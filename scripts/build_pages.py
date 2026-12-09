@@ -611,26 +611,24 @@ def home_answers():
         <p>{e(first_sentences(ANS[x]['short'], 2))}</p>
         <em>Read the answer →</em>
       </a>
-""" for x in A.HOME_FEATURED)
-    return f"""    <div class="ha-head">
-      <span class="eyebrow">Answers for you</span>
-      <h2 class="display">Real questions about AI, answered in plain English.</h2>
+""" for x in A.HOME_FEATURED[:3])
+    return f"""    <div class="today-head">
+      <div><span class="eyebrow">Answers for you</span><h2 class="display">Real questions about AI, answered in plain English.</h2></div>
+      <a class="today-all" href="/answers/">Browse all {len(A.ANSWERS)} answers →</a>
     </div>
     <div class="ha-auds">
 {aud}    </div>
-    <h3 class="ha-sub">What people are reading</h3>
+    <h3 class="ha-sub">Most read</h3>
     <div class="ha-grid">
-{cards}    </div>
-    <div class="ha-foot"><a class="btn-outline" href="/answers/">Browse all {len(A.ANSWERS)} answers</a> <a class="btn-primary" href="/ask/?source=homepage-answers">Ask your own question</a></div>"""
+{cards}    </div>"""
 
 
 def update_home():
     p = ROOT / "index.html"
     t = p.read_text(encoding="utf-8")
     t = inject(t, "ANSWERS", home_answers())
-    t = inject(t, "ASK", ask_card("source=homepage"))
     p.write_text(t, encoding="utf-8")
-    print("  updated index.html (answers, ask card)")
+    print("  updated index.html (answers)")
 
 
 def sitemap():

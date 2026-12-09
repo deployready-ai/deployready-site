@@ -198,3 +198,24 @@
 }
 .home-answers .ha-card p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
 .hooks .wotd-foot button{white-space:nowrap;}
+
+/* ── Homepage: tighter, clearly separated sections ── */
+.hooks{padding:56px 0;}
+.teams-band{padding:56px 0;}
+.home-answers{padding:56px 0;border-top:1px solid #ebe8e3;}
+.home-answers .today-head{margin-bottom:26px;}
+.home-answers .today-head h2{max-width:620px;}
+.home-answers .ha-auds{margin-bottom:32px;}
+.today-ai{padding:56px 0;}
+.today-head .eyebrow,.home-answers .eyebrow,#faq .eyebrow{color:#b91c1c;margin-bottom:10px;}
+#faq .faq-cols{display:grid;grid-template-columns:1fr 1.7fr;gap:48px;align-items:start;}
+#faq .faq-header{margin-bottom:0;}
+#faq .faq-header h2{font-size:34px;}
+#faq .faq-header p{font-size:15px;color:#666;line-height:1.7;margin-top:10px;}
+#faq .faq-header a{color:#b91c1c;font-weight:600;text-decoration:none;}
+@media(max-width:960px){
+  .hooks,.teams-band,.home-answers,.today-ai{padding:40px 0;}
+  #faq .faq-cols{grid-template-columns:1fr;gap:20px;}
+  #faq .faq-header h2{font-size:28px;}
+  .hero{padding-top:96px;}
+}

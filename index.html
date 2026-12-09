@@ -117,7 +117,7 @@ nav.scrolled{background:rgba(8,16,30,0.97);}
 .nav-links a:hover{color:#fff;}
 .nav-cta{background:#b91c1c;color:#fff;border:none;cursor:pointer;padding:10px 22px;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;border-radius:6px;transition:background 0.2s;}
 .nav-cta:hover{background:#991b1b;}
-section{padding:64px 0;}
+section{padding:56px 0;}
 .container{max-width:1160px;margin:0 auto;padding:0 48px;}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#fca5a5;margin-bottom:20px;display:block;}
 h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15;}
@@ -125,10 +125,10 @@ h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15;}
 /* ── VIDEO HERO ── */
 .hero{
   position:relative;
-  padding-top:120px;
-  padding-bottom:64px;
+  padding-top:112px;
+  padding-bottom:52px;
   overflow:hidden;
-  min-height:88vh;
+  min-height:0;
   display:flex;
   align-items:center;
 }
@@ -162,10 +162,10 @@ h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15;}
   z-index:2;
 }
 .hero .container{position:relative;z-index:3;width:100%;}
-.hero-grid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:40px;}
-.hero h1{font-size:56px;color:#fff;margin-bottom:24px;line-height:1.08;max-width:820px;}
+.hero-grid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;}
+.hero h1{font-size:50px;color:#fff;margin-bottom:16px;line-height:1.08;max-width:820px;}
 .hero h1 em{font-style:normal;color:#fca5a5;}
-.hero p{font-size:17px;color:rgba(255,255,255,0.72);line-height:1.75;max-width:580px;margin-bottom:40px;}
+.hero p{font-size:17px;color:rgba(255,255,255,0.72);line-height:1.7;max-width:580px;margin-bottom:26px;}
 .hero-visual{display:none;}
 .cta-group{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;}
 .btn-primary{background:#b91c1c;color:#fff;border:none;cursor:pointer;padding:14px 30px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;border-radius:6px;transition:background 0.2s;display:inline-block;}
@@ -343,9 +343,9 @@ h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15;}
 .faq-answer{display:none;padding-bottom:22px;}
 .faq-item.open .faq-answer{display:block;}
 .faq-answer p{font-size:15px;color:#666;line-height:1.75;}
-.closing-cta{background:#0f1c2e;padding:64px 0;text-align:center;}
-.closing-cta h2{font-size:48px;color:#fff;margin-bottom:22px;max-width:680px;margin-left:auto;margin-right:auto;}
-.closing-cta p{font-size:17px;color:rgba(255,255,255,0.6);max-width:500px;margin:0 auto 40px;line-height:1.7;}
+.closing-cta{background:#0f1c2e;padding:56px 0;text-align:center;}
+.closing-cta h2{font-size:38px;color:#fff;margin-bottom:22px;max-width:680px;margin-left:auto;margin-right:auto;}
+.closing-cta p{font-size:16px;color:rgba(255,255,255,0.6);max-width:500px;margin:0 auto 24px;line-height:1.7;}
 .closing-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
 .btn-white{background:#fff;color:#0f1c2e;border:none;cursor:pointer;padding:14px 30px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;border-radius:6px;transition:all 0.2s;}
 .btn-white:hover{background:#fee2e2;}
@@ -621,9 +621,9 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 <section class="home-answers" id="answers">
   <div class="container">
 <!-- ANSWERS:START -->
-    <div class="ha-head">
-      <span class="eyebrow">Answers for you</span>
-      <h2 class="display">Real questions about AI, answered in plain English.</h2>
+    <div class="today-head">
+      <div><span class="eyebrow">Answers for you</span><h2 class="display">Real questions about AI, answered in plain English.</h2></div>
+      <a class="today-all" href="/answers/">Browse all 12 answers →</a>
     </div>
     <div class="ha-auds">
       <div class="ha-aud">
@@ -645,7 +645,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
         <a class="ha-more" href="/answers/?category=Small+Business">See all answers →</a>
       </div>
     </div>
-    <h3 class="ha-sub">What people are reading</h3>
+    <h3 class="ha-sub">Most read</h3>
     <div class="ha-grid">
       <a class="ha-card" href="/answers/will-ai-take-my-job/">
         <span>Job Seekers &amp; Professionals</span>
@@ -665,58 +665,18 @@ a.nav-cta{text-decoration:none;display:inline-block;}
         <p>AI is most useful to small businesses for everyday admin and communication: drafting emails and social posts, answering common customer questions, summarising documents, writing product descriptions and helping with bookkeeping. Start with one time-consuming task, try an affordable tool for a month, and measure the hours saved before you spend more.</p>
         <em>Read the answer →</em>
       </a>
-      <a class="ha-card" href="/answers/which-ai-assistant-should-i-use/">
-        <span>For Everyone</span>
-        <h3>ChatGPT, Claude, Gemini or Copilot: which AI assistant should I use?</h3>
-        <p>All the major AI assistants are capable for everyday tasks, and the best one depends on what you do most and the tools you already use. Try two of them on the same real tasks for a week.</p>
-        <em>Read the answer →</em>
-      </a>
-      <a class="ha-card" href="/answers/students-use-ai-without-cheating/">
-        <span>Students &amp; Learners</span>
-        <h3>How can students use AI without cheating?</h3>
-        <p>Use AI to help you learn, not to do the work you&#x27;ll be assessed on. Explaining concepts, quizzing you, giving feedback on your draft and helping you plan are usually fine.</p>
-        <em>Read the answer →</em>
-      </a>
-      <a class="ha-card" href="/answers/can-i-trust-ai-answers/">
-        <span>For Everyone</span>
-        <h3>Can I trust AI answers? How to spot when AI is wrong</h3>
-        <p>Treat AI answers like advice from a confident, well-read friend who is sometimes wrong. AI can invent facts, quotes, sources and numbers that sound completely convincing; these are called hallucinations.</p>
-        <em>Read the answer →</em>
-      </a>
     </div>
-    <div class="ha-foot"><a class="btn-outline" href="/answers/">Browse all 12 answers</a> <a class="btn-primary" href="/ask/?source=homepage-answers">Ask your own question</a></div>
 <!-- ANSWERS:END -->
   </div>
 </section>
 
-<!-- 3. ASK A QUESTION -->
-<section class="ask-section" id="ask" style="background:#f9f8f7;">
-  <div class="container">
-<!-- ASK:START -->
-<div class="ask-card">
-  <div class="ask-card-main">
-    <span class="ask-badge">Free · Ask DeployReady</span>
-    <h2 class="display">Got a question about AI? Ask us.</h2>
-    <p>Careers, studying, tools or your business: ask anything about AI. We answer the most useful questions in plain English and publish them, anonymised, in the Answers library.</p>
-    <ul class="ask-checks"><li>Plain-English answers, no jargon</li><li>Anonymised: we never publish your name</li><li>Free, with no sign-up needed</li><li>Optional email when your answer is live</li></ul>
-  </div>
-  <div class="ask-card-price">
-    <span class="ask-price-label">Cost</span>
-    <strong class="ask-price">Free</strong>
-    <a class="ask-btn" href="/ask/?source=homepage">Ask your question →</a>
-    <span class="ask-fine">No sign-up needed</span>
-  </div>
-</div>
-<!-- ASK:END -->
-  </div>
-</section>
 
 <!-- TODAY IN AI (filled from the AI Radar feed by assets/js/home-news.js; hidden until there are items) -->
-<section class="today-ai" id="today-in-ai" hidden>
+<section class="today-ai home-sec" id="today-in-ai" hidden>
   <div class="container">
     <div class="today-head">
       <div><span class="eyebrow">More AI news</span><h2 class="display">The AI news worth knowing.</h2></div>
-      <a class="today-all" href="/radar/">See the AI Radar →</a>
+      <a class="today-all" href="/radar/">See all AI news →</a>
     </div>
     <div class="today-grid" id="todayGrid"></div>
   </div>
@@ -756,10 +716,11 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 
 <!-- 8. FAQs -->
 <section id="faq">
-  <div class="container">
+  <div class="container faq-cols">
     <div class="faq-header">
       <span class="eyebrow">Frequently asked</span>
       <h2 class="display">About DeployReady.</h2>
+      <p>Still curious? <a href="/about/">Read more about us</a> or <a href="/ask/?source=faq">ask a question</a>.</p>
     </div>
     <div class="faq-list" id="faqList"></div>
   </div>
