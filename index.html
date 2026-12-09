@@ -51,7 +51,7 @@
      "name": "What is DeployReady?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "DeployReady is an independent, vendor-neutral place to get plain-English answers about AI. Students, job seekers, professionals and small business owners can ask any question about AI and read practical answers in the free Answers library. For teams building with AI, it also publishes production blueprints and Ship It, a pilot-to-production simulation. The daily AI Radar curates the AI news everyone should know."
+      "text": "DeployReady is an independent, vendor-neutral place to get plain-English answers about AI. Students, job seekers, professionals and small business owners can ask any question about AI and read practical answers in the free Answers library. For teams building with AI, it also publishes production blueprints and Ship It, a pilot-to-production simulation. The AI Radar curates the AI news everyone should know, and the homepage has a 60-second AI myth-or-fact challenge and an AI word of the day."
      }
     },
     {
@@ -67,7 +67,7 @@
      "name": "How is the AI Radar curated?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Every morning an automated pipeline checks AI labs, engineering blogs and technology news, from OpenAI, Google DeepMind and Anthropic to The Verge, TechCrunch and MIT Technology Review. An AI model scores each story for how important it is for everyone to know, and for how relevant it is to teams deploying AI, and keeps only stories scoring 7 or above. Each gets a two-sentence plain-English summary in our own words, with a link to the original. The curation is AI-assisted, so always read the original source before acting on it."
+      "text": "An automated pipeline checks AI labs, engineering blogs and technology news, from OpenAI, Google DeepMind and Anthropic to The Verge, TechCrunch and MIT Technology Review. An AI model scores each story for how important it is for everyone to know, and how relevant it is to teams deploying AI, and keeps only the strongest AI and technology stories. Each gets a short plain-English summary and a link to the original. The summaries are AI-generated, so read the original before acting on it."
      }
     },
     {
@@ -92,14 +92,6 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "No. DeployReady holds no vendor relationships and takes no referral fees for its recommendations. Any paid placement on the site, such as a sponsored resource on the Radar, is clearly labelled as sponsored."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Which regulations do the frameworks cover?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "The governance material is built around the frameworks enterprises actually operate under: the DPDP Act 2023 and RBI, IRDAI and MeitY guidance in India; the NIST AI RMF, CCPA/CPRA and sector rules such as HIPAA and GLBA in the US; and the EU AI Act. It is practical guidance, not legal advice."
      }
     }
    ]
@@ -136,7 +128,7 @@ h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15;}
   padding-top:120px;
   padding-bottom:64px;
   overflow:hidden;
-  min-height:100vh;
+  min-height:88vh;
   display:flex;
   align-items:center;
 }
@@ -561,7 +553,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 
   <div class="container">
     <div class="hero-grid">
-      <div id="brief">
+      <div>
         <span class="hero-badge">Free · Plain-English AI Answers</span>
         <h1 class="display">Got a question about AI?<br/><em>Ask it here.</em></h1>
         <p style="margin-left:auto;margin-right:auto;">Practical, plain-English answers for students, job seekers, professionals and small business owners. No jargon, no hype, no sign-up.</p>
@@ -576,17 +568,52 @@ a.nav-cta{text-decoration:none;display:inline-block;}
           <a href="/answers/learn-ai-with-no-coding/">Learn AI with no coding</a>
           <a href="/answers/ai-for-small-business/">AI for my small business</a>
         </div>
-        <form class="nl-bar" data-newsletter data-source="hero" novalidate>
+        <div class="hero-news" id="heroNews" hidden>
+          <div class="hn-head"><span class="hn-badge"><i></i>New in AI this week</span><a href="/radar/">All AI news →</a></div>
+          <div class="hn-list" id="heroNewsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MYTH OR FACT + AI WORD OF THE DAY (assets/js/home-hooks.js) -->
+<section class="hooks" id="myth-or-fact">
+  <div class="container hooks-grid">
+    <div class="mf" id="mf">
+      <div class="mf-head">
+        <span class="eyebrow">60-second challenge</span>
+        <h2 class="display">AI: myth or fact?</h2>
+        <p>Six things people believe about AI. How many can you call right?</p>
+      </div>
+      <div class="mf-card" id="mfCard" aria-live="polite">
+        <noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+      </div>
+      <div class="mf-end" id="mfEnd" hidden>
+        <p class="mf-score" id="mfScore"></p>
+        <p class="mf-verdict" id="mfVerdict"></p>
+        <div class="mf-actions">
+          <button type="button" class="btn-primary" id="mfShare">Challenge a friend</button>
+          <button type="button" class="btn-outline" id="mfAgain">Try again</button>
+        </div>
+        <form class="nl-bar mf-nl" data-newsletter data-source="myth-or-fact" novalidate>
+          <p class="mf-nl-lead">Get one plain-English AI email a week, with a new myth busted every time.</p>
           <div class="nl-row">
             <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
             <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
             <button type="submit">Get the Weekly Brief</button>
           </div>
           <div class="nl-msg" role="status"></div>
-          <div class="nl-note">One plain-English AI email a week. Unsubscribe anytime.</div>
         </form>
       </div>
     </div>
+    <aside class="wotd" id="wotd" aria-labelledby="wotdWord">
+      <span class="wotd-label">AI word of the day</span>
+      <h3 class="wotd-word" id="wotdWord">Hallucination</h3>
+      <p class="wotd-def" id="wotdDef">When an AI tool states something false, such as a made-up fact, quote or source, as if it were true.</p>
+      <p class="wotd-eg" id="wotdEg"><b>Example:</b> A chatbot recommends a book that doesn't exist, complete with an author and a year.</p>
+      <div class="wotd-foot"><span id="wotdDate"></span><button type="button" id="wotdNext">Another word →</button></div>
+    </aside>
   </div>
 </section>
 
@@ -623,32 +650,38 @@ a.nav-cta{text-decoration:none;display:inline-block;}
       <a class="ha-card" href="/answers/will-ai-take-my-job/">
         <span>Job Seekers &amp; Professionals</span>
         <h3>Will AI take my job?</h3>
-        <p>For most people, AI will change their job before it replaces it.</p>
+        <p>For most people, AI will change their job before it replaces it. AI is good at specific tasks, not whole jobs.</p>
+        <em>Read the answer →</em>
       </a>
       <a class="ha-card" href="/answers/learn-ai-with-no-coding/">
         <span>Students &amp; Learners</span>
         <h3>How do I start learning AI with no coding background?</h3>
-        <p>Start by using AI, not studying it.</p>
+        <p>Start by using AI, not studying it. Spend a few weeks using an AI assistant for real tasks, learn how to write good prompts and how AI gets things wrong, then pick a direction: using AI in your field, building simple no-code automations, or learning Python if you want to go technical.</p>
+        <em>Read the answer →</em>
       </a>
       <a class="ha-card" href="/answers/ai-for-small-business/">
         <span>Small Business</span>
         <h3>How can AI help my small business?</h3>
-        <p>AI is most useful to small businesses for everyday admin and communication: drafting emails and social posts, answering common customer questions, summarising documents, writing product descriptions and helping with bookkeeping.</p>
+        <p>AI is most useful to small businesses for everyday admin and communication: drafting emails and social posts, answering common customer questions, summarising documents, writing product descriptions and helping with bookkeeping. Start with one time-consuming task, try an affordable tool for a month, and measure the hours saved before you spend more.</p>
+        <em>Read the answer →</em>
       </a>
       <a class="ha-card" href="/answers/which-ai-assistant-should-i-use/">
         <span>For Everyone</span>
         <h3>ChatGPT, Claude, Gemini or Copilot: which AI assistant should I use?</h3>
-        <p>All the major AI assistants are capable for everyday tasks, and the best one depends on what you do most and the tools you already use.</p>
+        <p>All the major AI assistants are capable for everyday tasks, and the best one depends on what you do most and the tools you already use. Try two of them on the same real tasks for a week.</p>
+        <em>Read the answer →</em>
       </a>
       <a class="ha-card" href="/answers/students-use-ai-without-cheating/">
         <span>Students &amp; Learners</span>
         <h3>How can students use AI without cheating?</h3>
-        <p>Use AI to help you learn, not to do the work you&#x27;ll be assessed on.</p>
+        <p>Use AI to help you learn, not to do the work you&#x27;ll be assessed on. Explaining concepts, quizzing you, giving feedback on your draft and helping you plan are usually fine.</p>
+        <em>Read the answer →</em>
       </a>
       <a class="ha-card" href="/answers/can-i-trust-ai-answers/">
         <span>For Everyone</span>
         <h3>Can I trust AI answers? How to spot when AI is wrong</h3>
-        <p>Treat AI answers like advice from a confident, well-read friend who is sometimes wrong.</p>
+        <p>Treat AI answers like advice from a confident, well-read friend who is sometimes wrong. AI can invent facts, quotes, sources and numbers that sound completely convincing; these are called hallucinations.</p>
+        <em>Read the answer →</em>
       </a>
     </div>
     <div class="ha-foot"><a class="btn-outline" href="/answers/">Browse all 12 answers</a> <a class="btn-primary" href="/ask/?source=homepage-answers">Ask your own question</a></div>
@@ -682,157 +715,42 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 <section class="today-ai" id="today-in-ai" hidden>
   <div class="container">
     <div class="today-head">
-      <div><span class="eyebrow">Today in AI</span><h2 class="display">The AI news worth knowing.</h2></div>
+      <div><span class="eyebrow">More AI news</span><h2 class="display">The AI news worth knowing.</h2></div>
       <a class="today-all" href="/radar/">See the AI Radar →</a>
     </div>
     <div class="today-grid" id="todayGrid"></div>
   </div>
 </section>
 
-<!-- FOR BUILDERS & TEAMS -->
-<section class="teams-divider" id="teams">
+<!-- FOR TEAMS: one compact band -->
+<section class="teams-band" id="teams">
   <div class="container">
-    <span class="eyebrow">For builders &amp; teams</span>
-    <h2 class="display">Taking AI to production at work?</h2>
-    <p>Production blueprints, the AI Radar, Ship It and toolkits for teams moving AI from pilot to production.</p>
-  </div>
-</section>
-
-<!-- 2. STATS -->
-<section class="stats-band">
-  <div class="container">
-    <div class="stats-grid">
-      <div class="stat-item">
-        <div class="stat-number">88%</div>
-        <div class="stat-label">of AI pilots never reach production</div>
-        <div class="stat-source">Source: IDC / Lenovo AI CIO Playbook, 2025</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">74%</div>
-        <div class="stat-label">of companies have yet to generate tangible value from AI</div>
-        <div class="stat-source">Source: BCG Where's the Value in AI, 2024</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">36%</div>
-        <div class="stat-label">of enterprises have a formal AI governance framework</div>
-        <div class="stat-source">Source: Pacific AI Governance Survey, 2025</div>
-      </div>
+    <div class="tb-head">
+      <span class="eyebrow">For builders &amp; teams</span>
+      <h2 class="display">Taking AI to production at work?</h2>
+      <p>Most AI pilots never make it to production. These are for the people trying to change that.</p>
     </div>
-  </div>
-</section>
-
-<!-- 3. ARCHITECTURE -->
-<section class="architecture" id="architecture">
-  <div class="container">
-    <div class="arch-header">
-      <span class="eyebrow">DeployReady Adoption Architecture</span>
-      <h2 class="display">End to End AI Implementation Journey</h2>
-      <p>Eight structured stages, from first readiness assessment to enterprise-scale deployment. Each stage has a defined purpose, a defined output, and templates in the Toolkit to help you produce it.</p>
-    </div>
-    <div class="arch-tabs" id="archTabs"></div>
-    <div class="arch-tab-dropdown" style="margin-bottom:20px;">
-      <select id="archDropdown" onchange="setTab(parseInt(this.value))" aria-label="Choose a stage" style="width:100%;padding:14px 16px;font-size:15px;font-family:'DM Sans',sans-serif;color:#0f1c2e;background:#fff;border:1.5px solid #e8e8e8;border-radius:8px;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2220%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23b91c1c%22 d=%22M7 10l5 5 5-5z%22/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 14px center;background-size:20px;padding-right:44px;"></select>
-    </div>
-    <div class="arch-panel" id="archPanel"></div>
-    <div class="arch-footer"><span><b>8 stages</b> · full lifecycle · <b>defined outputs</b> · production-focused</span></div>
-    <div class="arch-snapshot-grid" id="archSnapshot"></div>
-  </div>
-</section>
-
-<!-- 4. PRODUCTION ARCHITECTURE BLUEPRINTS -->
-<section class="impl-examples" id="blueprints">
-  <div class="container">
-    <div class="impl-header">
-      <span class="eyebrow">Production Architecture Blueprints</span>
-      <h2 class="display">How real AI workflows are built to survive production.</h2>
-    </div>
-    <!-- BLUEPRINTS:START -->
-    <div class="bp-grid">
-      <a class="bp-card" href="/blueprints/supervisor-worker-multi-agent/">
-        <div class="bp-sector">Agentic Systems</div>
-        <div class="bp-badges"><span class="bp-badge cx-prod dark">Production-Grade</span><span class="bp-badge sla dark" title="Target latency / SLA">⏱ p95 &lt; 45 s per task</span></div>
-        <h3 class="display">Supervisor-Worker Multi-Agent Orchestration</h3>
-        <p>A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results.</p>
-        <span class="bp-link">View Reference Architecture</span>
+    <div class="tb-grid">
+      <a class="tb-card tb-feature" href="/ship-it/" id="ship-it">
+        <span class="tb-tag">Free · 5-minute simulation</span>
+        <h3 class="display">Ship It: can you take an AI pilot to production?</h3>
+        <p>Run AI at a mid-size insurer. Make 8 decisions and watch each one move your speed, trust, value and budget. Finish with a score and your deployment style.</p>
+        <div class="tb-meters" aria-hidden="true"><i style="--w:65%"><b>Speed</b></i><i style="--w:70%"><b>Trust</b></i><i style="--w:80%"><b>Value</b></i><i style="--w:60%"><b>Budget</b></i></div>
+        <span class="tb-link">Start the simulation →</span>
       </a>
-      <a class="bp-card" href="/blueprints/streaming-voice-agent/">
-        <div class="bp-sector">Voice AI</div>
-        <div class="bp-badges"><span class="bp-badge cx-prod dark">Production-Grade</span><span class="bp-badge sla dark" title="Target latency / SLA">⏱ &lt; 800 ms voice-to-voice</span></div>
-        <h3 class="display">Sub-Second Streaming Voice AI Agent</h3>
-        <p>Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping.</p>
-        <span class="bp-link">View Reference Architecture</span>
+      <a class="tb-card" href="/blueprints/" id="blueprints">
+        <span class="tb-tag">6 reference architectures</span>
+        <h3 class="display">Production blueprints</h3>
+        <p>How real AI systems are built to survive production: multi-agent orchestration, voice agents, RAG with citation checks, AI gateways and more.</p>
+        <span class="tb-link">Explore the blueprints →</span>
       </a>
-      <a class="bp-card" href="/blueprints/agentic-rag-self-correcting/">
-        <div class="bp-sector">Chat &amp; RAG</div>
-        <div class="bp-badges"><span class="bp-badge cx-mid dark">Intermediate</span><span class="bp-badge sla dark" title="Target latency / SLA">⏱ TTFT &lt; 1.5 s · p95 &lt; 6 s</span></div>
-        <h3 class="display">Agentic RAG with Self-Correcting Retrieval &amp; Citation Guardrails</h3>
-        <p>Queries are rewritten, routed across SQL and vector search, and every draft answer is scored for evidence before it&#x27;s shown.</p>
-        <span class="bp-link">View Reference Architecture</span>
+      <a class="tb-card" href="/toolkits/" id="toolkits">
+        <span class="tb-tag">Coming soon</span>
+        <h3 class="display">The DeployReady AI Toolkit</h3>
+        <p>Governance policy templates, a vendor evaluation matrix, an ROI calculator and architecture diagrams, ready to adapt.</p>
+        <span class="tb-link">Join the launch list →</span>
       </a>
     </div>
-    <div class="bp-footer"><a href="/blueprints/">Explore all 6 blueprints</a></div>
-<!-- BLUEPRINTS:END -->
-  </div>
-</section>
-
-<!-- 5. TOOLKIT PREVIEW -->
-<section id="toolkits">
-  <div class="container">
-    <div class="tk-preview">
-      <div>
-        <span class="eyebrow">Digital Toolkit · Coming Soon</span>
-        <h2 class="display">The DeployReady AI Toolkit.</h2>
-        <p>The templates, matrices and models you'd otherwise build from scratch, ready to adapt. Use them to get governance sign-off, choose vendors and defend the business case.</p>
-        <div class="tk-price"><strong>Coming soon</strong><span>join the launch list to hear first</span></div>
-        <div class="tk-actions">
-          <a class="btn-primary" href="/toolkits/#waitlist">Join the launch list</a>
-          <a class="btn-outline" href="/toolkits/">See what's inside</a>
-        </div>
-      </div>
-      <div class="tk-list" id="tkList"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. SHIP IT -->
-<section class="readiness" id="ship-it">
-  <div class="container">
-    <div class="readiness-grid">
-      <div>
-        <span class="eyebrow">Free · Ship It</span>
-        <h2 class="display">88% of AI pilots never reach production. Can you ship yours?</h2>
-        <p>Ship It puts you in charge of AI at a mid-size insurer. Make 8 real decisions, from the first use case to scaling across the business, and watch each one move your speed, trust, value and budget.</p>
-        <p>Whether you're a student, a professional or an executive, you finish with a score, a deployment personality and the production lesson behind every call. It takes about 5 minutes, with no sign-up.</p>
-        <a class="btn-primary" href="/ship-it/">Start the Simulation</a>
-      </div>
-      <div class="sip-card" aria-hidden="true">
-        <div class="sip-top"><span>Decision 4 of 8</span><span>Launch pressure</span></div>
-        <div class="sip-meters">
-          <div><span>Speed</span><strong>65</strong><i style="--w:65%"></i></div>
-          <div><span>Trust</span><strong>70</strong><i style="--w:70%"></i></div>
-          <div><span>Value</span><strong>80</strong><i style="--w:80%"></i></div>
-          <div><span>Budget</span><strong>60</strong><i style="--w:60%"></i></div>
-        </div>
-        <p class="sip-q">The demo hit 94% accuracy. Risk asks for an audit trail before launch. Launch is in two weeks.</p>
-        <div class="sip-opt"><b>A</b>Launch on schedule and add logging afterwards.</div>
-        <div class="sip-opt"><b>B</b>Delay three weeks and build the full audit trail.</div>
-        <div class="sip-opt sel"><b>C</b>Launch to 5% of claims with a human reviewer and logging from day one.</div>
-        <div class="sip-verdict">Strong call · Trust +10 · Speed +10</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- 7. WHY DEPLOYREADY -->
-<section id="why">
-  <div class="container">
-    <div class="why-header">
-      <span class="eyebrow">Why DeployReady</span>
-      <h2 class="display">Built by people who've shipped it.</h2>
-      <p>Four things that make DeployReady different from the usual AI commentary.</p>
-    </div>
-    <div class="why-grid" id="whyGrid"></div>
   </div>
 </section>
 
@@ -848,7 +766,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 </section>
 
 <!-- 9. CLOSING CTA: NEWSLETTER -->
-<section class="closing-cta" id="closing">
+<section class="closing-cta" id="brief">
   <div class="container">
     <h2 class="display">Get the Weekly Brief.</h2>
     <p>One plain-English email a week: new answers, useful AI tools and what the latest AI news means for you. Free.</p>
@@ -929,31 +847,15 @@ const icons = {
 function ico(key,c='#b91c1c',s=24){ return `<svg width="${s}" height="${s}" viewBox="0 0 36 36" fill="none">${icons[key].replace(/stroke="#b91c1c"/g,`stroke="${c}"`).replace(/fill="#b91c1c"/g,`fill="${c}"`)}</svg>`; }
 
 // ── Data ──
-const tools = [
-  {num:"01",name:"AI Navigator",stage:"AI Awareness & Readiness",icon:"readiness",desc:"Build understanding and align leadership on AI potential. Benchmarks current AI maturity, leadership alignment, and capability gaps.",deliverables:["AI Readiness Report","Maturity Scorecard","Capability Map"]},
-  {num:"02",name:"ValueLens",stage:"Business Value Discovery",icon:"valuelens",desc:"Identify how AI can create measurable business impact. Maps business processes to AI opportunities and quantifies potential ROI before any build decision.",deliverables:["Opportunity Matrix","Value Heatmap","ROI Estimate"]},
-  {num:"03",name:"UseCaseIQ",stage:"Use Case Prioritisation",icon:"usecaseiq",desc:"Select the right use cases to deliver high impact and quick wins. Scores and prioritises use cases by impact and feasibility.",deliverables:["Use Case Catalog","Prioritised Use Cases","POC Recommendations","Quick Win Plan"]},
-  {num:"04",name:"AI Blueprint",stage:"Architecture & Platform Strategy",icon:"blueprint",desc:"Design a secure, scalable and future-ready AI foundation aligned to India and global regulatory requirements.",deliverables:["Target Architecture","Platform Blueprint","Integration Plan","Security Architecture"]},
-  {num:"05",name:"RapidPilot",stage:"Pilot & Rapid Prototyping",icon:"rapidpilot",desc:"Validate solutions quickly and learn through iteration. Rapid proof-of-concept build surfaces go/no-go signals early.",deliverables:["Prototype / POC","Validation Report","Impact Assessment","Go / No-Go Decision"]},
-  {num:"06",name:"DeployIQ",stage:"Production Deployment",icon:"deployiq",desc:"Deploy at scale with robust operations and monitoring. Manages enterprise-grade rollout with workflow integration and change management.",deliverables:["Deployed Solution","Monitoring Dashboard","Performance Report","Adoption Metrics"]},
-  {num:"07",name:"TrustGuard",stage:"Governance & Responsible AI",icon:"trustguard",desc:"Ensure AI is safe, compliant, ethical and trustworthy. Aligned to SR 26-02, CCPA, NIST AI RMF (US) and DPDP, RBI, IRDAI, MeitY (India).",deliverables:["AI Governance Model","Policies & Standards","Risk Assessment","Audit Framework"]},
-  {num:"08",name:"ScaleX",stage:"Scale & AI-Native Transformation",icon:"scalex",desc:"Scale AI across the enterprise and become AI-native. Reuses assets, tracks ROI continuously, and drives an AI-first operating model.",deliverables:["AI Operating Model","CoE Charter","Roadmap 2.0","Business Impact Report"]},
-];
 
 
 
-const whyItems = [
-  {icon:"barchart",title:"Grounded in production experience",body:"DeployReady is built from hands-on experience designing, deploying and stabilising AI systems inside large enterprises. Every blueprint reflects what actually survives contact with production."},
-  {icon:"globe",title:"US & India regulatory depth",body:"Our frameworks are built around the regulations enterprises actually operate under: the DPDP Act 2023 and RBI, IRDAI and MeitY guidance in India; the NIST AI RMF, CCPA and sector rules in the US. Governance is designed in from the start, not bolted on at the end."},
-  {icon:"loop",title:"The full lifecycle, not just the pilot",body:"The 8-Stage Adoption Architecture runs from readiness through production and scale, with a defined output for every stage, so you know what done looks like before you start."},
-  {icon:"target",title:"Vendor-neutral and production-focused",body:"No vendor relationships and no referral fees for recommendations. We care about one outcome: AI that runs reliably in production, with the governance and monitoring that keep it there."},
-];
 
 
 const faqs = [
  {
   "q": "What is DeployReady?",
-  "a": "DeployReady is an independent, vendor-neutral place to get plain-English answers about AI. Students, job seekers, professionals and small business owners can ask any question about AI and read practical answers in the free Answers library. For teams building with AI, it also publishes production blueprints and Ship It, a pilot-to-production simulation. The daily AI Radar curates the AI news everyone should know."
+  "a": "DeployReady is an independent, vendor-neutral place to get plain-English answers about AI. Students, job seekers, professionals and small business owners can ask any question about AI and read practical answers in the free Answers library. For teams building with AI, it also publishes production blueprints and Ship It, a pilot-to-production simulation. The AI Radar curates the AI news everyone should know, and the homepage has a 60-second AI myth-or-fact challenge and an AI word of the day."
  },
  {
   "q": "Who is it written for?",
@@ -961,7 +863,7 @@ const faqs = [
  },
  {
   "q": "How is the AI Radar curated?",
-  "a": "Every morning an automated pipeline checks AI labs, engineering blogs and technology news, from OpenAI, Google DeepMind and Anthropic to The Verge, TechCrunch and MIT Technology Review. An AI model scores each story for how important it is for everyone to know, and for how relevant it is to teams deploying AI, and keeps only stories scoring 7 or above. Each gets a two-sentence plain-English summary in our own words, with a link to the original. The curation is AI-assisted, so always read the original source before acting on it."
+  "a": "An automated pipeline checks AI labs, engineering blogs and technology news, from OpenAI, Google DeepMind and Anthropic to The Verge, TechCrunch and MIT Technology Review. An AI model scores each story for how important it is for everyone to know, and how relevant it is to teams deploying AI, and keeps only the strongest AI and technology stories. Each gets a short plain-English summary and a link to the original. The summaries are AI-generated, so read the original before acting on it."
  },
  {
   "q": "What is Ship It?",
@@ -974,47 +876,14 @@ const faqs = [
  {
   "q": "Are you affiliated with any AI vendor?",
   "a": "No. DeployReady holds no vendor relationships and takes no referral fees for its recommendations. Any paid placement on the site, such as a sponsored resource on the Radar, is clearly labelled as sponsored."
- },
- {
-  "q": "Which regulations do the frameworks cover?",
-  "a": "The governance material is built around the frameworks enterprises actually operate under: the DPDP Act 2023 and RBI, IRDAI and MeitY guidance in India; the NIST AI RMF, CCPA/CPRA and sector rules such as HIPAA and GLBA in the US; and the EU AI Act. It is practical guidance, not legal advice."
  }
 ];
 
-// ── Architecture tabs ──
-let activeTab = 0;
-function renderArch(){
-  const tabsEl = document.getElementById('archTabs');
-  const panelEl = document.getElementById('archPanel');
-  const snapEl = document.getElementById('archSnapshot');
-  const dropEl = document.getElementById('archDropdown');
-  const T = tools[activeTab];
-  tabsEl.innerHTML = tools.map((t,i)=>`<button class="arch-tab${i===activeTab?' active':''}" onclick="setTab(${i})"><span class="arch-tab-num">${t.num}</span><span class="arch-tab-name">${t.name}</span></button>`).join('');
-  if(dropEl){
-    if(dropEl.options.length===0){
-      tools.forEach((t,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=t.num+' · '+t.name+' — '+t.stage; dropEl.appendChild(o); });
-    }
-    dropEl.value=activeTab;
-  }
-  panelEl.innerHTML = `<div><div class="arch-panel-stage">${ico(T.icon,'#b91c1c',13)} Stage ${T.num} · ${T.stage}</div><div class="arch-panel-name display">${T.name}</div><p class="arch-panel-desc">${T.desc}</p><a class="arch-panel-cta" href="/toolkits/" style="text-decoration:none;">Get the templates for this stage →</a></div><div><span class="arch-deliv-label">Key Deliverables</span><ul class="arch-deliv-list">${T.deliverables.map(d=>`<li><span class="deliv-sq"></span>${d}</li>`).join('')}</ul></div>`;
-  snapEl.innerHTML = tools.map((t,i)=>`<div class="arch-snapshot-card${i===activeTab?' arch-snapshot-active':''}" onclick="setTab(${i})"><div class="arch-snapshot-top"><span class="arch-snapshot-num">${t.num}</span>${ico(t.icon,i===activeTab?'#fff':'#b91c1c',24)}</div><div class="arch-snapshot-name">${t.name}</div><div class="arch-snapshot-stage">${t.stage}</div></div>`).join('');
-}
-function setTab(i){ activeTab=i; renderArch(); }
-renderArch();
-
-// ── Toolkit preview ──
-const toolkitItems = [
-  {icon:"trustguard",title:"AI Governance Policy Templates",body:"AI policy, risk tiering, use-case dossier and model inventory, ready to adapt and take to risk and compliance."},
-  {icon:"usecaseiq",title:"LLM Vendor Evaluation Matrix",body:"Weighted criteria for quality on your data, security and data terms, integration, total cost and exit."},
-  {icon:"valuelens",title:"CFO ROI Calculator",body:"Baseline, benefits, three-year run cost and payback, in the format finance teams expect."},
-  {icon:"blueprint",title:"Reference Architecture Diagrams",body:"Retrieval, agentic, human-in-the-loop and monitoring patterns you can adapt for design reviews."},
-];
-document.getElementById('tkList').innerHTML = toolkitItems.map(t=>`<div class="tk-item"><div>${ico(t.icon,'#fca5a5',30)}</div><div><h3 class="display">${t.title}</h3><p>${t.body}</p></div></div>`).join('');
 
 
 
-// ── Why grid ──
-document.getElementById('whyGrid').innerHTML = whyItems.map(w=>`<div class="why-card"><div class="why-icon">${ico(w.icon,'#b91c1c',38)}</div><h3 class="display">${w.title}</h3><p>${w.body}</p></div>`).join('');
+
+
 
 
 // ── FAQs ──
@@ -1024,6 +893,7 @@ function toggleFaq(i){ const el=document.getElementById('faq'+i); el.classList.t
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/site.js" defer></script>
 <script src="/assets/js/home-news.js" defer></script>
+<script src="/assets/js/home-hooks.js" defer></script>
 
 </body>
 </html>

@@ -608,7 +608,8 @@ def home_answers():
     cards = "".join(f"""      <a class="ha-card" href="/answers/{ANS[x]['slug']}/">
         <span>{e(ANS[x]['audience'])}</span>
         <h3>{e(ANS[x]['q'])}</h3>
-        <p>{e(first_sentences(ANS[x]['short'], 1))}</p>
+        <p>{e(first_sentences(ANS[x]['short'], 2))}</p>
+        <em>Read the answer →</em>
       </a>
 """ for x in A.HOME_FEATURED)
     return f"""    <div class="ha-head">
@@ -627,10 +628,9 @@ def update_home():
     p = ROOT / "index.html"
     t = p.read_text(encoding="utf-8")
     t = inject(t, "ANSWERS", home_answers())
-    t = inject(t, "BLUEPRINTS", "    " + home_blueprints())
     t = inject(t, "ASK", ask_card("source=homepage"))
     p.write_text(t, encoding="utf-8")
-    print("  updated index.html (answers, blueprint preview, ask card)")
+    print("  updated index.html (answers, ask card)")
 
 
 def sitemap():
