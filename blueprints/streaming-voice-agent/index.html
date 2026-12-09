@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sub-Second Streaming Voice AI Agent: Reference Architecture | DeployReady</title>
+<meta name="description" content="Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling…"/>
+<link rel="canonical" href="https://deployready.ai/blueprints/streaming-voice-agent/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://deployready.ai/blueprints/streaming-voice-agent/"/>
+<meta property="og:title" content="Sub-Second Streaming Voice AI Agent: Reference Architecture | DeployReady"/>
+<meta property="og:description" content="Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling…"/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Sub-Second Streaming Voice AI Agent", "description": "Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget.", "about": "Voice AI", "keywords": "voice, telephony, WebRTC, streaming STT, streaming TTS, barge-in, VAD, latency budget", "author": {"@type": "Organization", "name": "DeployReady"}, "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": "https://deployready.ai/blueprints/streaming-voice-agent/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css"/>
+<link rel="stylesheet" href="/assets/css/components.css"/>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/ask/">Ask</a></li>
+    <li><a href="/answers/">Answers</a></li>
+    <li><a href="/radar/">Radar</a></li>
+    <li><a href="/blueprints/" aria-current="page">Blueprints</a></li>
+    <li><a href="/ship-it/">Ship It</a></li>
+    <li><a href="/toolkits/">Toolkits</a></li>
+    <li><a href="/about/">About</a></li>
+  </ul>
+  <a class="nav-cta" href="/#brief">Get the Weekly Brief</a>
+</nav>
+<header class="page-hero bp-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><span>Voice AI</span></nav>
+    <div class="bp-hero-tags"><span class="bph-cat cat-voice-ai on-dark">Voice AI</span><span class="bp-badge cx-prod dark">Production-Grade</span><span class="bp-badge sla dark" title="Target latency / SLA">⏱ &lt; 800 ms voice-to-voice</span><span class="bp-updated">Updated December 2026</span></div>
+    <h1>Sub-Second Streaming Voice AI Agent</h1>
+    <p class="lede">Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget.</p>
+    <div class="bp-metrics"><div class="bp-metric"><span>Voice-to-voice</span><strong>p50 &lt; 800 ms</strong></div><div class="bp-metric"><span>LLM time to first token</span><strong>&lt; 350 ms</strong></div><div class="bp-metric"><span>Barge-in stop</span><strong>&lt; 150 ms</strong></div><div class="bp-metric"><span>Cost / 1,000 calls</span><strong>$150–$400 (4 min avg)</strong></div></div>
+  </div>
+</header>
+
+<main class="bp-detail">
+  <div class="container">
+    <div class="bp-bottleneck"><span>The bottleneck</span><p>Sequential STT, then LLM, then TTS adds 2–4 seconds of dead air per turn, so callers talk over the bot and hang up.</p></div>
+
+    <section class="bp-sec" id="fit">
+      <h2>When to use vs. when to avoid</h2>
+      <p class="bp-sub">If the right column describes you, a simpler deterministic workflow will usually ship faster and fail less.</p>
+      <div class="table-wrap"><table class="fit-table">
+        <thead><tr><th scope="col">Use it when</th><th scope="col">Avoid it when</th></tr></thead>
+        <tbody><tr><td><span class="yes">✓</span>High-volume, well-scoped phone flows: booking, order status, triage, FAQs with handoff.</td><td><span class="no">✕</span>Complex, sensitive or regulated advice calls. Use human agents with AI assist.</td></tr><tr><td><span class="yes">✓</span>Response latency directly drives call completion.</td><td><span class="no">✕</span>A few fixed options. A deterministic IVR with keypad input is cheaper and more reliable.</td></tr><tr><td><span class="yes">✓</span>You can define clear escalation to human agents.</td><td><span class="no">✕</span>You can&#x27;t meet call recording and consent requirements in every jurisdiction you serve.</td></tr><tr><td><span class="yes">✓</span>Every stage in your stack supports streaming.</td><td><span class="no">✕</span>Backend lookups take seconds. Fix data access first.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="bp-sec" id="architecture">
+      <h2>System architecture</h2>
+      <p class="bp-sub">Ingress → Guardrails → Orchestrator → Memory / Tools → Observability</p>
+      <figure class="arch" aria-label="System architecture: Ingress → Guardrails → Orchestrator → Memory / Tools → Observability">
+  <div class="arch-flow" role="list"><div class="arch-col" role="listitem"><div class="arch-stage"><span>01</span>Ingress</div><div class="arch-node"><strong>SIP trunk / WebRTC edge</strong><span>Regional point of presence</span></div><div class="arch-node"><strong>Audio stream</strong><span>20 ms frames, echo cancellation</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><span>02</span>Guardrails</div><div class="arch-node"><strong>VAD and endpointing</strong><span>End-of-turn detection</span></div><div class="arch-node"><strong>Consent notice</strong><span>Recording disclosure per jurisdiction</span></div><div class="arch-node"><strong>Transcript redaction</strong><span>PII removed before storage</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><span>03</span>Orchestrator</div><div class="arch-node"><strong>Streaming STT</strong><span>Partial transcripts as the caller speaks</span></div><div class="arch-node"><strong>Turn manager</strong><span>Barge-in, interruptions, dialogue state</span></div><div class="arch-node"><strong>Fast LLM → streaming TTS</strong><span>Sentence-chunked synthesis</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><span>04</span>Memory / Tools</div><div class="arch-node"><strong>Call state</strong><span>Slots and context in Redis</span></div><div class="arch-node"><strong>Fast tools</strong><span>CRM and booking APIs, &lt; 300 ms budget</span></div><div class="arch-node"><strong>Human handoff</strong><span>Warm transfer with a summary</span></div></div></div>
+  <div class="arch-obs"><div class="arch-stage"><span>05</span>Observability</div><div class="arch-obs-items"><span>Per-turn latency breakdown</span><span>Interruption rate</span><span>Containment and transfer rate</span><span>Transcript QA sampling</span></div></div>
+  <figcaption>Request flow: Ingress → Guardrails → Orchestrator → Memory / Tools → Observability. Observability collects traces from every stage.</figcaption>
+</figure>
+    </section>
+
+    <section class="bp-sec" id="budget">
+      <h2>Latency &amp; cost budget</h2>
+      <p class="bp-sub">Planning estimates for a typical enterprise deployment. Validate against your own traffic before committing to an SLA.</p>
+      <div class="table-wrap"><table class="budget-table">
+        <thead><tr><th scope="col">Component</th><th scope="col" class="num">Latency</th><th scope="col" class="num">Cost</th><th scope="col">Notes</th></tr></thead>
+        <tbody><tr><td>Network and jitter buffer</td><td class="num">40–80 ms</td><td class="num">—</td><td class="note"></td></tr><tr><td>Endpointing (end of turn)</td><td class="num">150–250 ms</td><td class="num">—</td><td class="note">Biggest tunable lever</td></tr><tr><td>STT finalisation</td><td class="num">50–150 ms</td><td class="num">~$0.005–$0.01 / min</td><td class="note"></td></tr><tr><td>LLM time to first token</td><td class="num">150–350 ms</td><td class="num">~$0.005–$0.02 / min</td><td class="note">Small, fast model</td></tr><tr><td>TTS time to first audio</td><td class="num">80–200 ms</td><td class="num">~$0.02–$0.05 / min</td><td class="note"></td></tr><tr><td>Telephony</td><td class="num">—</td><td class="num">~$0.01–$0.02 / min</td><td class="note">Carrier-dependent</td></tr></tbody>
+        <tfoot><tr><th scope="row">Total target</th><td class="num">p50 &lt; 800 ms (p95 &lt; 1.2 s)</td><td class="num" colspan="2">$0.04–$0.10 per call minute</td></tr></tfoot>
+      </table></div>
+      <p class="bp-assume">Model costs assume mid-tier hosted models at roughly $2 input / $10 output per million tokens. Frontier models typically cost 2–5× more; small models, less.</p>
+    </section>
+
+    <section class="bp-sec" id="failures">
+      <h2>Top 3 production failure modes</h2>
+      <div class="fm-list"><article class="fm">
+  <div class="fm-num">1</div>
+  <div><h3>Barge-in not handled</h3>
+    <p class="fm-sym"><span>Symptom</span>The bot keeps talking over the caller, or loses what the caller said while it was speaking.</p>
+    <div class="fm-fix"><span>Mitigation</span><ul><li>Run full-duplex audio. On detected speech, stop TTS within 150 ms and flush queued audio.</li><li>Truncate the assistant turn in history to what was actually spoken.</li><li>Track interruption rate per flow as a first-class metric.</li></ul></div></div>
+</article><article class="fm">
+  <div class="fm-num">2</div>
+  <div><h3>Endpointing too aggressive or too slow</h3>
+    <p class="fm-sym"><span>Symptom</span>The bot cuts callers off mid-sentence, or leaves long pauses before replying.</p>
+    <div class="fm-fix"><span>Mitigation</span><ul><li>Combine VAD with a semantic end-of-turn model.</li><li>Adapt silence thresholds to context, longer after questions like account numbers.</li><li>Use short acknowledgements while slower steps complete.</li></ul></div></div>
+</article><article class="fm">
+  <div class="fm-num">3</div>
+  <div><h3>Slow tool calls blow the budget</h3>
+    <p class="fm-sym"><span>Symptom</span>Two or three seconds of silence while a CRM lookup runs.</p>
+    <div class="fm-fix"><span>Mitigation</span><ul><li>Prefetch caller context when the call connects (caller ID lookup).</li><li>Speak a bridging phrase while tools execute.</li><li>Set a hard per-tool timeout with a graceful fallback, and cache frequent lookups.</li></ul></div></div>
+</article></div>
+    </section>
+
+    <aside class="bp-convert" aria-label="Go further">
+      <a class="bp-convert-card" data-cfg-href="starterKit.url" href="/toolkits/#waitlist">
+        <span class="bp-convert-label">Self-serve · Coming soon</span>
+        <h3><span data-cfg="starterKit.name">DeployReady AI Toolkit</span> · <span data-cfg="starterKit.price">Coming soon</span></h3>
+        <p>Governance templates, a vendor evaluation matrix, an ROI calculator and reference diagrams to take this pattern through review.</p>
+        <span class="bp-convert-cta">Join the launch list →</span>
+      </a>
+      <a class="bp-convert-card alt" href="/ask/?blueprint=streaming-voice-agent">
+        <span class="bp-convert-label">Free · Weekly Brief</span>
+        <h3>Ask DeployReady</h3>
+        <p>Stuck on your version of this architecture? Send your question. We answer the most useful ones in depth, anonymised, every week.</p>
+        <span class="bp-convert-cta">Ask a question →</span>
+      </a>
+    </aside>
+  </div>
+</main>
+
+<section class="bp-related">
+  <div class="container">
+    <h2>Related blueprints</h2>
+    <div class="bph-grid"><article class="bph-card" data-category="Agentic Systems" data-search="supervisor-worker multi-agent orchestration a supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable. single-agent prompts collapse under multi-step work: tool sprawl, lost context, and no audit trail of which step decided what. agentic systems multi-agent supervisor state machine checkpointing human-in-the-loop step caps">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ p95 &lt; 45 s per task</span></div>
+  <h2><a href="/blueprints/supervisor-worker-multi-agent/">Supervisor-Worker Multi-Agent Orchestration</a></h2>
+  <p>A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. Step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable.</p>
+  <a class="bph-link" href="/blueprints/supervisor-worker-multi-agent/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Agentic Systems" data-search="mcp enterprise tool gateway erps, crms and sql databases are exposed to every agent through one model context protocol gateway, replacing brittle per-agent api wrappers. the gateway enforces identity, rbac, rate limits and audit centrally, so new agents get governed tool access on day one. every team hand-writes api wrappers for its own agent, with inconsistent auth, no central audit, and credentials scattered across prompts and repos. agentic systems mcp model context protocol rbac oauth tool registry audit erp crm sql">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Gateway overhead p95 &lt; 50 ms</span></div>
+  <h2><a href="/blueprints/mcp-enterprise-tool-gateway/">MCP Enterprise Tool Gateway</a></h2>
+  <p>ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.</p>
+  <a class="bph-link" href="/blueprints/mcp-enterprise-tool-gateway/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Search &amp; Recommendations" data-search="hybrid semantic + llm re-ranking recommendation engine vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an llm re-ranks a short list using live session intent, cart state and inventory. a cached fast path keeps pages responsive while the llm layer handles ambiguous, intent-heavy queries. collaborative filtering and embedding similarity ignore what the shopper is trying to do right now, and llm ranking over the whole catalog is far too slow and expensive. search &amp; recommendations recommendations search vector retrieval bm25 learning to rank re-ranking session intent inventory">
+  <div class="bph-top"><span class="bph-cat cat-search-recommendations">Search &amp; Recommendations</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Fast path p95 &lt; 300 ms</span></div>
+  <h2><a href="/blueprints/hybrid-llm-reranking-recommendations/">Hybrid Semantic + LLM Re-Ranking Recommendation Engine</a></h2>
+  <p>Vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an LLM re-ranks a short list using live session intent, cart state and inventory. A cached fast path keeps pages responsive while the LLM layer handles ambiguous, intent-heavy queries.</p>
+  <a class="bph-link" href="/blueprints/hybrid-llm-reranking-recommendations/">View Reference Architecture →</a>
+</article></div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>Plain-English answers about AI, plus production playbooks for teams.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/ask/">Ask a question</a></li>
+        <li><a href="/answers/">Answers</a></li>
+        <li><a href="/radar/">AI Radar</a></li>
+        <li><a href="/blueprints/">Blueprints</a></li>
+        <li><a href="/ship-it/">Ship It</a></li>
+        <li><a href="/toolkits/">Toolkits</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

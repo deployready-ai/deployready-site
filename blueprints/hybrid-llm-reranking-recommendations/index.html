@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hybrid Semantic + LLM Re-Ranking Recommendation Engine: Reference Architecture | DeployReady</title>
+<meta name="description" content="Vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an LLM re-ranks a short list using live…"/>
+<link rel="canonical" href="https://deployready.ai/blueprints/hybrid-llm-reranking-recommendations/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://deployready.ai/blueprints/hybrid-llm-reranking-recommendations/"/>
+<meta property="og:title" content="Hybrid Semantic + LLM Re-Ranking Recommendation Engine: Reference Architecture | DeployReady"/>
+<meta property="og:description" content="Vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an LLM re-ranks a short list using live…"/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Hybrid Semantic + LLM Re-Ranking Recommendation Engine", "description": "Vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an LLM re-ranks a short list using live session intent, cart state and inventory. A cached fast path keeps pages responsive while the LLM layer handles ambiguous, intent-heavy queries.", "about": "Search & Recommendations", "keywords": "recommendations, search, vector retrieval, BM25, learning to rank, re-ranking, session intent, inventory", "author": {"@type": "Organization", "name": "DeployReady"}, "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": "https://deployready.ai/blueprints/hybrid-llm-reranking-recommendations/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css"/>
+<link rel="stylesheet" href="/assets/css/components.css"/>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/ask/">Ask</a></li>
+    <li><a href="/answers/">Answers</a></li>
+    <li><a href="/radar/">Radar</a></li>
+    <li><a href="/blueprints/" aria-current="page">Blueprints</a></li>
+    <li><a href="/ship-it/">Ship It</a></li>
+    <li><a href="/toolkits/">Toolkits</a></li>
+    <li><a href="/about/">About</a></li>
+  </ul>
+  <a class="nav-cta" href="/#brief">Get the Weekly Brief</a>
+</nav>
+<header class="page-hero bp-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><span>Search &amp; Recommendations</span></nav>
+    <div class="bp-hero-tags"><span class="bph-cat cat-search-recommendations on-dark">Search &amp; Recommendations</span><span class="bp-badge cx-prod dark">Production-Grade</span><span class="bp-badge sla dark" title="Target latency / SLA">⏱ Fast path p95 &lt; 300 ms</span><span class="bp-updated">Updated December 2026</span></div>
+    <h1>Hybrid Semantic + LLM Re-Ranking Recommendation Engine</h1>
+    <p class="lede">Vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an LLM re-ranks a short list using live session intent, cart state and inventory. A cached fast path keeps pages responsive while the LLM layer handles ambiguous, intent-heavy queries.</p>
+    <div class="bp-metrics"><div class="bp-metric"><span>Candidate retrieval</span><strong>p95 &lt; 40 ms</strong></div><div class="bp-metric"><span>Fast-path response</span><strong>p95 &lt; 300 ms</strong></div><div class="bp-metric"><span>LLM re-rank</span><strong>p95 &lt; 1.2 s (async)</strong></div><div class="bp-metric"><span>Cost / 1,000 requests</span><strong>$0.50–$3</strong></div></div>
+  </div>
+</header>
+
+<main class="bp-detail">
+  <div class="container">
+    <div class="bp-bottleneck"><span>The bottleneck</span><p>Collaborative filtering and embedding similarity ignore what the shopper is trying to do right now, and LLM ranking over the whole catalog is far too slow and expensive.</p></div>
+
+    <section class="bp-sec" id="fit">
+      <h2>When to use vs. when to avoid</h2>
+      <p class="bp-sub">If the right column describes you, a simpler deterministic workflow will usually ship faster and fail less.</p>
+      <div class="table-wrap"><table class="fit-table">
+        <thead><tr><th scope="col">Use it when</th><th scope="col">Avoid it when</th></tr></thead>
+        <tbody><tr><td><span class="yes">✓</span>Large catalogs with rich attributes and intent-heavy queries (&quot;a gift for a runner under $100&quot;).</td><td><span class="no">✕</span>Small catalogs or head queries, where popularity and collaborative filtering already work.</td></tr><tr><td><span class="yes">✓</span>Session context such as cart and recent views changes what&#x27;s relevant.</td><td><span class="no">✕</span>A strict &lt; 100 ms budget with no place in the UI for an async update.</td></tr><tr><td><span class="yes">✓</span>Recommendations must respect inventory, margin and regional rules.</td><td><span class="no">✕</span>No clickstream or labelled sessions to evaluate against.</td></tr><tr><td><span class="yes">✓</span>You can run online A/B tests to prove impact.</td><td><span class="no">✕</span>Explainability rules you can&#x27;t satisfy with logged reason strings.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="bp-sec" id="architecture">
+      <h2>System architecture</h2>
+      <p class="bp-sub">Ingress → Guardrails → Orchestrator → Memory / Tools → Observability</p>
+      <figure class="arch" aria-label="System architecture: Ingress → Guardrails → Orchestrator → Memory / Tools → Observability">
+  <div class="arch-flow" role="list"><div class="arch-col" role="listitem"><div class="arch-stage"><span>01</span>Ingress</div><div class="arch-node"><strong>Search / product page / cart</strong><span>Recommendation request</span></div><div class="arch-node"><strong>Session context</strong><span>Recent views, cart, locale</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><span>02</span>Guardrails</div><div class="arch-node"><strong>Business rules</strong><span>In stock, region, exclusions, compliance</span></div><div class="arch-node"><strong>Query normalisation</strong><span>Safety filter and spelling</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><span>03</span>Orchestrator</div><div class="arch-node"><strong>Candidate generation</strong><span>ANN vectors + BM25, top 300</span></div><div class="arch-node"><strong>Feature ranker</strong><span>Learning to rank, top 30</span></div><div class="arch-node"><strong>LLM re-ranker</strong><span>Top 10 with reason strings</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><span>04</span>Memory / Tools</div><div class="arch-node"><strong>Vector index</strong><span>Catalog embeddings</span></div><div class="arch-node"><strong>Feature store</strong><span>Inventory, price, margin, popularity</span></div><div class="arch-node"><strong>Re-rank cache</strong><span>Keyed by intent cluster</span></div></div></div>
+  <div class="arch-obs"><div class="arch-stage"><span>05</span>Observability</div><div class="arch-obs-items"><span>CTR and add-to-cart by arm</span><span>Revenue per session</span><span>Latency per stage</span><span>LLM override rate</span></div></div>
+  <figcaption>Request flow: Ingress → Guardrails → Orchestrator → Memory / Tools → Observability. Observability collects traces from every stage.</figcaption>
+</figure>
+    </section>
+
+    <section class="bp-sec" id="budget">
+      <h2>Latency &amp; cost budget</h2>
+      <p class="bp-sub">Planning estimates for a typical enterprise deployment. Validate against your own traffic before committing to an SLA.</p>
+      <div class="table-wrap"><table class="budget-table">
+        <thead><tr><th scope="col">Component</th><th scope="col" class="num">Latency</th><th scope="col" class="num">Cost</th><th scope="col">Notes</th></tr></thead>
+        <tbody><tr><td>Session and feature fetch</td><td class="num">5–15 ms</td><td class="num">Infra</td><td class="note"></td></tr><tr><td>ANN + BM25 retrieval (top 300)</td><td class="num">10–40 ms</td><td class="num">Infra</td><td class="note"></td></tr><tr><td>Rules filter and ranker (top 30)</td><td class="num">10–30 ms</td><td class="num">Infra</td><td class="note"></td></tr><tr><td>Fast-path render (ranker order)</td><td class="num">p95 &lt; 300 ms total</td><td class="num">—</td><td class="note">Page never waits on the LLM</td></tr><tr><td>LLM re-rank (30 → 10, small model)</td><td class="num">400–1,200 ms</td><td class="num">$0.0005–$0.003 / call</td><td class="note">Streamed in or served from cache</td></tr><tr><td>Re-rank cache</td><td class="num">&lt; 10 ms on hit</td><td class="num">—</td><td class="note">Target 40–70% hit rate</td></tr></tbody>
+        <tfoot><tr><th scope="row">Total target</th><td class="num">Fast path p95 &lt; 300 ms</td><td class="num" colspan="2">$0.50–$3 per 1,000 requests</td></tr></tfoot>
+      </table></div>
+      <p class="bp-assume">Model costs assume mid-tier hosted models at roughly $2 input / $10 output per million tokens. Frontier models typically cost 2–5× more; small models, less.</p>
+    </section>
+
+    <section class="bp-sec" id="failures">
+      <h2>Top 3 production failure modes</h2>
+      <div class="fm-list"><article class="fm">
+  <div class="fm-num">1</div>
+  <div><h3>LLM recommends unavailable or ineligible items</h3>
+    <p class="fm-sym"><span>Symptom</span>The re-ranker invents a product, or promotes one that sold out since retrieval.</p>
+    <div class="fm-fix"><span>Mitigation</span><ul><li>Let the LLM only reorder IDs from the candidate list, using a constrained output schema.</li><li>Validate returned IDs against fresh inventory before rendering.</li><li>Re-apply business rules after the re-rank, not just before.</li></ul></div></div>
+</article><article class="fm">
+  <div class="fm-num">2</div>
+  <div><h3>Latency regressions on the critical path</h3>
+    <p class="fm-sym"><span>Symptom</span>Someone puts the LLM call in the render path, and page load time doubles.</p>
+    <div class="fm-fix"><span>Mitigation</span><ul><li>Never block render on the LLM. Show ranker order first, then update or annotate.</li><li>Time-box the LLM at 1.2 s and fall back to ranker order.</li><li>Cache re-ranks by intent cluster.</li></ul></div></div>
+</article><article class="fm">
+  <div class="fm-num">3</div>
+  <div><h3>&quot;Smarter&quot; rankings that don&#x27;t move revenue</h3>
+    <p class="fm-sym"><span>Symptom</span>Recommendations look better in demos, but revenue is flat or down, distorted by position bias.</p>
+    <div class="fm-fix"><span>Mitigation</span><ul><li>Run online A/B tests with guardrail metrics: revenue, margin, returns.</li><li>Use interleaving tests to compare rankers efficiently.</li><li>Keep an offline eval set of labelled sessions, and log reason strings for audit.</li></ul></div></div>
+</article></div>
+    </section>
+
+    <aside class="bp-convert" aria-label="Go further">
+      <a class="bp-convert-card" data-cfg-href="starterKit.url" href="/toolkits/#waitlist">
+        <span class="bp-convert-label">Self-serve · Coming soon</span>
+        <h3><span data-cfg="starterKit.name">DeployReady AI Toolkit</span> · <span data-cfg="starterKit.price">Coming soon</span></h3>
+        <p>Governance templates, a vendor evaluation matrix, an ROI calculator and reference diagrams to take this pattern through review.</p>
+        <span class="bp-convert-cta">Join the launch list →</span>
+      </a>
+      <a class="bp-convert-card alt" href="/ask/?blueprint=hybrid-llm-reranking-recommendations">
+        <span class="bp-convert-label">Free · Weekly Brief</span>
+        <h3>Ask DeployReady</h3>
+        <p>Stuck on your version of this architecture? Send your question. We answer the most useful ones in depth, anonymised, every week.</p>
+        <span class="bp-convert-cta">Ask a question →</span>
+      </a>
+    </aside>
+  </div>
+</main>
+
+<section class="bp-related">
+  <div class="container">
+    <h2>Related blueprints</h2>
+    <div class="bph-grid"><article class="bph-card" data-category="Agentic Systems" data-search="supervisor-worker multi-agent orchestration a supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable. single-agent prompts collapse under multi-step work: tool sprawl, lost context, and no audit trail of which step decided what. agentic systems multi-agent supervisor state machine checkpointing human-in-the-loop step caps">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ p95 &lt; 45 s per task</span></div>
+  <h2><a href="/blueprints/supervisor-worker-multi-agent/">Supervisor-Worker Multi-Agent Orchestration</a></h2>
+  <p>A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. Step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable.</p>
+  <a class="bph-link" href="/blueprints/supervisor-worker-multi-agent/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Agentic Systems" data-search="mcp enterprise tool gateway erps, crms and sql databases are exposed to every agent through one model context protocol gateway, replacing brittle per-agent api wrappers. the gateway enforces identity, rbac, rate limits and audit centrally, so new agents get governed tool access on day one. every team hand-writes api wrappers for its own agent, with inconsistent auth, no central audit, and credentials scattered across prompts and repos. agentic systems mcp model context protocol rbac oauth tool registry audit erp crm sql">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Gateway overhead p95 &lt; 50 ms</span></div>
+  <h2><a href="/blueprints/mcp-enterprise-tool-gateway/">MCP Enterprise Tool Gateway</a></h2>
+  <p>ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.</p>
+  <a class="bph-link" href="/blueprints/mcp-enterprise-tool-gateway/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Voice AI" data-search="sub-second streaming voice ai agent telephony or webrtc audio streams through speech-to-text, a fast turn manager and llm, and text-to-speech, with every stage overlapping. barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget. sequential stt, then llm, then tts adds 2–4 seconds of dead air per turn, so callers talk over the bot and hang up. voice ai voice telephony webrtc streaming stt streaming tts barge-in vad latency budget">
+  <div class="bph-top"><span class="bph-cat cat-voice-ai">Voice AI</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ &lt; 800 ms voice-to-voice</span></div>
+  <h2><a href="/blueprints/streaming-voice-agent/">Sub-Second Streaming Voice AI Agent</a></h2>
+  <p>Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget.</p>
+  <a class="bph-link" href="/blueprints/streaming-voice-agent/">View Reference Architecture →</a>
+</article></div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>Plain-English answers about AI, plus production playbooks for teams.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/ask/">Ask a question</a></li>
+        <li><a href="/answers/">Answers</a></li>
+        <li><a href="/radar/">AI Radar</a></li>
+        <li><a href="/blueprints/">Blueprints</a></li>
+        <li><a href="/ship-it/">Ship It</a></li>
+        <li><a href="/toolkits/">Toolkits</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

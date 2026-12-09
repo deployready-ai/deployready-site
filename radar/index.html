@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Radar: Today's Top AI News, Curated Daily | DeployReady</title>
+<meta name="description" content="The AI news worth knowing, curated daily: new model launches and specs, tools, problems, fixes and policy, each explained in plain English, plus a feed for teams deploying AI."/>
+<link rel="canonical" href="https://deployready.ai/radar/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://deployready.ai/radar/"/>
+<meta property="og:title" content="AI Radar | DeployReady"/>
+<meta property="og:description" content="The AI news everyone should know, curated daily and explained in plain English."/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css"/>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/ask/">Ask</a></li>
+    <li><a href="/answers/">Answers</a></li>
+    <li><a href="/radar/" aria-current="page">Radar</a></li>
+    <li><a href="/blueprints/">Blueprints</a></li>
+    <li><a href="/ship-it/">Ship It</a></li>
+    <li><a href="/toolkits/">Toolkits</a></li>
+    <li><a href="/about/">About</a></li>
+  </ul>
+  <a class="nav-cta" href="#brief">Get the Weekly Brief</a>
+</nav>
+
+<header class="page-hero" id="brief">
+  <div class="container">
+    <span class="eyebrow">AI Radar</span>
+    <h1>What's happening in AI, <em>curated daily.</em></h1>
+    <p class="lede">The AI news worth knowing: new model launches and specs, useful tools, problems and the fixes for them, each explained in plain English. Plus a deeper feed for teams taking AI to production.</p>
+    <p class="meta" id="feedMeta">Refreshed every morning</p>
+    <form class="nl-bar" data-newsletter data-source="radar" novalidate>
+      <div class="nl-row">
+        <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
+        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
+        <button type="submit">Get the Weekly Brief</button>
+      </div>
+      <div class="nl-msg" role="status"></div>
+      <div class="nl-note">The week's most important AI news, explained in plain English. Unsubscribe anytime.</div>
+    </form>
+  </div>
+</header>
+
+<div class="radar-controls">
+  <div class="container">
+    <div class="view-tabs" id="views" role="tablist" aria-label="Radar section"></div>
+    <div class="pills" id="pills" role="group" aria-label="Filter by topic"></div>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="search" placeholder="Search the Radar…" aria-label="Search the Radar"/>
+    </label>
+  </div>
+</div>
+
+<main class="radar-body">
+  <div class="container">
+    <aside class="featured" id="featured" hidden></aside>
+    <div class="feed" id="feed" aria-live="polite"><div class="empty"><p>Loading the Radar…</p></div></div>
+    <div class="more" id="more" hidden><button class="btn-outline" type="button">Show more</button></div>
+    <p class="radar-credit">Headlines link to the original publishers, who own them. The plain-English summaries and Takes are DeployReady's own AI-assisted commentary; we don't republish article text or images. Publishers can ask us to remove an item at <a href="mailto:info@deployready.ai">info@deployready.ai</a>.</p>
+  </div>
+</main>
+
+<section class="method" id="method">
+  <div class="container method-grid">
+    <div>
+      <span class="eyebrow">Methodology</span>
+      <h2>How the AI Radar works</h2>
+    </div>
+    <ol>
+      <li><strong>Collect</strong>Every morning we check AI labs, engineering blogs and technology news, including OpenAI, Google DeepMind, Anthropic, Google AI, Hugging Face, NVIDIA, AWS, The Verge, TechCrunch, MIT Technology Review and Ars Technica.</li>
+      <li><strong>Score</strong>An AI model rates each story twice: how important it is for everyone to know, and how relevant it is to teams deploying AI at work. It filters out funding news, rumours and hype.</li>
+      <li><strong>Keep the best</strong>Only stories scoring 7 or above make the Radar, tagged by topic: Model Launches, Tools &amp; Features, Problems &amp; Risks, Fixes &amp; Breakthroughs or Policy &amp; Society, plus four topics for teams.</li>
+      <li><strong>Explain it</strong>Each story gets a two-sentence summary in our own words: what happened and why it matters. It's AI-generated, so read the original before you act on it.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>Plain-English answers about AI, plus production playbooks for teams.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/ask/">Ask a question</a></li>
+        <li><a href="/answers/">Answers</a></li>
+        <li><a href="/radar/">AI Radar</a></li>
+        <li><a href="/blueprints/">Blueprints</a></li>
+        <li><a href="/ship-it/">Ship It</a></li>
+        <li><a href="/toolkits/">Toolkits</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/radar.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Gateway, Semantic Caching &amp; Policy-as-Code Guardrails: Reference Architecture | DeployReady</title>
+<meta name="description" content="Every model call in the enterprise goes through one gateway, which routes across providers with automatic failover, redacts PII, enforces policy-as-code,…"/>
+<link rel="canonical" href="https://deployready.ai/blueprints/ai-gateway-semantic-cache-guardrails/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://deployready.ai/blueprints/ai-gateway-semantic-cache-guardrails/"/>
+<meta property="og:title" content="AI Gateway, Semantic Caching &amp; Policy-as-Code Guardrails: Reference Architecture | DeployReady"/>
+<meta property="og:description" content="Every model call in the enterprise goes through one gateway, which routes across providers with automatic failover, redacts PII, enforces policy-as-code,…"/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI Gateway, Semantic Caching & Policy-as-Code Guardrails", "description": "Every model call in the enterprise goes through one gateway, which routes across providers with automatic failover, redacts PII, enforces policy-as-code, and charges token spend back to departments. A semantic cache answers repeat questions without a model call, cutting cost and latency.", "about": "Governance & Gateway", "keywords": "AI gateway, LLM router, failover, semantic cache, PII redaction, OPA, policy as code, chargeback, FinOps", "author": {"@type": "Organization", "name": "DeployReady"}, "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": "https://deployready.ai/blueprints/ai-gateway-semantic-cache-guardrails/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css"/>
+<link rel="stylesheet" href="/assets/css/components.css"/>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/ask/">Ask</a></li>
+    <li><a href="/answers/">Answers</a></li>
+    <li><a href="/radar/">Radar</a></li>
+    <li><a href="/blueprints/" aria-current="page">Blueprints</a></li>
+    <li><a href="/ship-it/">Ship It</a></li>
+    <li><a href="/toolkits/">Toolkits</a></li>
+    <li><a href="/about/">About</a></li>
+  </ul>
+  <a class="nav-cta" href="/#brief">Get the Weekly Brief</a>
+</nav>
+<header class="page-hero bp-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><span>Governance &amp; Gateway</span></nav>
+    <div class="bp-hero-tags"><span class="bph-cat cat-governance-gateway on-dark">Governance &amp; Gateway</span><span class="bp-badge cx-mid dark">Intermediate</span><span class="bp-badge sla dark" title="Target latency / SLA">⏱ Gateway overhead p95 &lt; 60 ms</span><span class="bp-updated">Updated December 2026</span></div>
+    <h1>AI Gateway, Semantic Caching &amp; Policy-as-Code Guardrails</h1>
+    <p class="lede">Every model call in the enterprise goes through one gateway, which routes across providers with automatic failover, redacts PII, enforces policy-as-code, and charges token spend back to departments. A semantic cache answers repeat questions without a model call, cutting cost and latency.</p>
+    <div class="bp-metrics"><div class="bp-metric"><span>Gateway overhead</span><strong>p95 &lt; 60 ms</strong></div><div class="bp-metric"><span>Cache hit response</span><strong>&lt; 50 ms</strong></div><div class="bp-metric"><span>Cache hit rate</span><strong>15–40% (FAQ-style traffic)</strong></div><div class="bp-metric"><span>Provider failover</span><strong>&lt; 2 s</strong></div></div>
+  </div>
+</header>
+
+<main class="bp-detail">
+  <div class="container">
+    <div class="bp-bottleneck"><span>The bottleneck</span><p>Teams call model APIs directly with shared keys: no spend attribution, inconsistent PII handling, and an outage at one provider takes every AI feature down.</p></div>
+
+    <section class="bp-sec" id="fit">
+      <h2>When to use vs. when to avoid</h2>
+      <p class="bp-sub">If the right column describes you, a simpler deterministic workflow will usually ship faster and fail less.</p>
+      <div class="table-wrap"><table class="fit-table">
+        <thead><tr><th scope="col">Use it when</th><th scope="col">Avoid it when</th></tr></thead>
+        <tbody><tr><td><span class="yes">✓</span>Three or more teams or apps use LLMs and need budgets and chargeback.</td><td><span class="no">✕</span>One team, one early pilot. Use the provider SDK with basic logging.</td></tr><tr><td><span class="yes">✓</span>Regulated data requires consistent redaction and logging.</td><td><span class="no">✕</span>On-device or ultra-low-latency inference where an extra hop is unacceptable.</td></tr><tr><td><span class="yes">✓</span>AI features need to survive a provider outage.</td><td><span class="no">✕</span>Semantic caching of personalised or time-sensitive answers. Disable the cache on those routes.</td></tr><tr><td><span class="yes">✓</span>Traffic has a meaningful share of repeated questions.</td><td><span class="no">✕</span>No team to run it. Use a managed gateway instead.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="bp-sec" id="architecture">
+      <h2>System architecture</h2>
+      <p class="bp-sub">Ingress → Guardrails → Orchestrator → Memory / Tools → Observability</p>
+      <figure class="arch" aria-label="System architecture: Ingress → Guardrails → Orchestrator → Memory / Tools → Observability">
+  <div class="arch-flow" role="list"><div class="arch-col" role="listitem"><div class="arch-stage"><span>01</span>Ingress</div><div class="arch-node"><strong>Apps, agents, copilots</strong><span>One endpoint, virtual keys</span></div><div class="arch-node"><strong>Identity mapping</strong><span>Key → department and cost centre</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><span>02</span>Guardrails</div><div class="arch-node"><strong>PII redaction</strong><span>Reversible tokens before the call</span></div><div class="arch-node"><strong>Policy-as-code (OPA)</strong><span>Model allow-lists per data class, budget caps</span></div><div class="arch-node"><strong>Output validation</strong><span>JSON Schema and content filters</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><span>03</span>Orchestrator</div><div class="arch-node"><strong>Semantic cache lookup</strong><span>Embedding similarity above threshold</span></div><div class="arch-node"><strong>Router</strong><span>Model choice by task and cost tier</span></div><div class="arch-node"><strong>Failover</strong><span>Health checks and circuit breakers across providers</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><span>04</span>Memory / Tools</div><div class="arch-node"><strong>Semantic cache store</strong><span>Vectors, TTL, tenant-scoped keys</span></div><div class="arch-node"><strong>Policy bundles</strong><span>Versioned in Git, tested in CI</span></div><div class="arch-node"><strong>Usage ledger</strong><span>Tokens × price per department</span></div></div></div>
+  <div class="arch-obs"><div class="arch-stage"><span>05</span>Observability</div><div class="arch-obs-items"><span>Spend per department</span><span>Policy violations</span><span>Provider latency and errors</span><span>Cache hit rate and quality sampling</span></div></div>
+  <figcaption>Request flow: Ingress → Guardrails → Orchestrator → Memory / Tools → Observability. Observability collects traces from every stage.</figcaption>
+</figure>
+    </section>
+
+    <section class="bp-sec" id="budget">
+      <h2>Latency &amp; cost budget</h2>
+      <p class="bp-sub">Planning estimates for a typical enterprise deployment. Validate against your own traffic before committing to an SLA.</p>
+      <div class="table-wrap"><table class="budget-table">
+        <thead><tr><th scope="col">Component</th><th scope="col" class="num">Latency</th><th scope="col" class="num">Cost</th><th scope="col">Notes</th></tr></thead>
+        <tbody><tr><td>Auth and virtual key lookup</td><td class="num">1–3 ms</td><td class="num">Infra</td><td class="note"></td></tr><tr><td>PII redaction (patterns + NER)</td><td class="num">5–20 ms</td><td class="num">Infra</td><td class="note"></td></tr><tr><td>Policy evaluation (OPA)</td><td class="num">1–5 ms</td><td class="num">Infra</td><td class="note"></td></tr><tr><td>Semantic cache lookup (embed + ANN)</td><td class="num">10–30 ms</td><td class="num">~$0.002 / 1,000 embeds</td><td class="note">A hit skips the model call entirely</td></tr><tr><td>Routing decision</td><td class="num">&lt; 2 ms</td><td class="num">Infra</td><td class="note"></td></tr><tr><td>Output schema validation</td><td class="num">1–5 ms</td><td class="num">Infra</td><td class="note"></td></tr></tbody>
+        <tfoot><tr><th scope="row">Total target</th><td class="num">Overhead p95 &lt; 60 ms</td><td class="num" colspan="2">$0.02–$0.10 per 1,000 requests (infra)</td></tr></tfoot>
+      </table></div>
+      <p class="bp-assume">Model costs assume mid-tier hosted models at roughly $2 input / $10 output per million tokens. Frontier models typically cost 2–5× more; small models, less.</p>
+    </section>
+
+    <section class="bp-sec" id="failures">
+      <h2>Top 3 production failure modes</h2>
+      <div class="fm-list"><article class="fm">
+  <div class="fm-num">1</div>
+  <div><h3>Semantic cache returns wrong or stale answers</h3>
+    <p class="fm-sym"><span>Symptom</span>Similar but different questions (&quot;refund policy UK&quot; vs &quot;refund policy US&quot;) get the same cached answer.</p>
+    <div class="fm-fix"><span>Mitigation</span><ul><li>Tune similarity thresholds on labelled question pairs, and err high.</li><li>Include tenant, locale and user scope in the cache key.</li><li>Set TTLs, invalidate when sources change, and never cache personalised or tool-dependent responses.</li></ul></div></div>
+</article><article class="fm">
+  <div class="fm-num">2</div>
+  <div><h3>Redaction breaks the task, or leaks</h3>
+    <p class="fm-sym"><span>Symptom</span>Over-redaction makes outputs useless, while identifiers in free text slip through.</p>
+    <div class="fm-fix"><span>Mitigation</span><ul><li>Use reversible tokenisation: placeholders mapped back after the response, for fields you&#x27;re allowed to restore.</li><li>Use detectors specific to each data class, tested against a red-team set.</li><li>Log only redacted payloads.</li></ul></div></div>
+</article><article class="fm">
+  <div class="fm-num">3</div>
+  <div><h3>Failover silently changes behaviour</h3>
+    <p class="fm-sym"><span>Symptom</span>The fallback model formats output differently, and downstream parsers break.</p>
+    <div class="fm-fix"><span>Mitigation</span><ul><li>Run each route&#x27;s eval suite against every fallback model.</li><li>Validate output against a strict schema, with one repair-and-retry.</li><li>Pin model versions, and alert on every failover event.</li></ul></div></div>
+</article></div>
+    </section>
+
+    <aside class="bp-convert" aria-label="Go further">
+      <a class="bp-convert-card" data-cfg-href="starterKit.url" href="/toolkits/#waitlist">
+        <span class="bp-convert-label">Self-serve · Coming soon</span>
+        <h3><span data-cfg="starterKit.name">DeployReady AI Toolkit</span> · <span data-cfg="starterKit.price">Coming soon</span></h3>
+        <p>Governance templates, a vendor evaluation matrix, an ROI calculator and reference diagrams to take this pattern through review.</p>
+        <span class="bp-convert-cta">Join the launch list →</span>
+      </a>
+      <a class="bp-convert-card alt" href="/ask/?blueprint=ai-gateway-semantic-cache-guardrails">
+        <span class="bp-convert-label">Free · Weekly Brief</span>
+        <h3>Ask DeployReady</h3>
+        <p>Stuck on your version of this architecture? Send your question. We answer the most useful ones in depth, anonymised, every week.</p>
+        <span class="bp-convert-cta">Ask a question →</span>
+      </a>
+    </aside>
+  </div>
+</main>
+
+<section class="bp-related">
+  <div class="container">
+    <h2>Related blueprints</h2>
+    <div class="bph-grid"><article class="bph-card" data-category="Agentic Systems" data-search="supervisor-worker multi-agent orchestration a supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable. single-agent prompts collapse under multi-step work: tool sprawl, lost context, and no audit trail of which step decided what. agentic systems multi-agent supervisor state machine checkpointing human-in-the-loop step caps">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ p95 &lt; 45 s per task</span></div>
+  <h2><a href="/blueprints/supervisor-worker-multi-agent/">Supervisor-Worker Multi-Agent Orchestration</a></h2>
+  <p>A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. Step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable.</p>
+  <a class="bph-link" href="/blueprints/supervisor-worker-multi-agent/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Agentic Systems" data-search="mcp enterprise tool gateway erps, crms and sql databases are exposed to every agent through one model context protocol gateway, replacing brittle per-agent api wrappers. the gateway enforces identity, rbac, rate limits and audit centrally, so new agents get governed tool access on day one. every team hand-writes api wrappers for its own agent, with inconsistent auth, no central audit, and credentials scattered across prompts and repos. agentic systems mcp model context protocol rbac oauth tool registry audit erp crm sql">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Gateway overhead p95 &lt; 50 ms</span></div>
+  <h2><a href="/blueprints/mcp-enterprise-tool-gateway/">MCP Enterprise Tool Gateway</a></h2>
+  <p>ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.</p>
+  <a class="bph-link" href="/blueprints/mcp-enterprise-tool-gateway/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Voice AI" data-search="sub-second streaming voice ai agent telephony or webrtc audio streams through speech-to-text, a fast turn manager and llm, and text-to-speech, with every stage overlapping. barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget. sequential stt, then llm, then tts adds 2–4 seconds of dead air per turn, so callers talk over the bot and hang up. voice ai voice telephony webrtc streaming stt streaming tts barge-in vad latency budget">
+  <div class="bph-top"><span class="bph-cat cat-voice-ai">Voice AI</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ &lt; 800 ms voice-to-voice</span></div>
+  <h2><a href="/blueprints/streaming-voice-agent/">Sub-Second Streaming Voice AI Agent</a></h2>
+  <p>Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget.</p>
+  <a class="bph-link" href="/blueprints/streaming-voice-agent/">View Reference Architecture →</a>
+</article></div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>Plain-English answers about AI, plus production playbooks for teams.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/ask/">Ask a question</a></li>
+        <li><a href="/answers/">Answers</a></li>
+        <li><a href="/radar/">AI Radar</a></li>
+        <li><a href="/blueprints/">Blueprints</a></li>
+        <li><a href="/ship-it/">Ship It</a></li>
+        <li><a href="/toolkits/">Toolkits</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

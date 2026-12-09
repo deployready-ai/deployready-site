@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Architecture Blueprints: Production Reference Architectures | DeployReady</title>
+<meta name="description" content="Production reference architectures for agentic systems, voice AI, recommendations, RAG and AI gateways, with latency and cost budgets and failure modes."/>
+<link rel="canonical" href="https://deployready.ai/blueprints/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://deployready.ai/blueprints/"/>
+<meta property="og:title" content="AI Architecture Blueprints: Production Reference Architectures | DeployReady"/>
+<meta property="og:description" content="Production reference architectures for agentic systems, voice AI, recommendations, RAG and AI gateways, with latency and cost budgets and failure modes."/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "AI Architecture Blueprints", "url": "https://deployready.ai/blueprints/", "hasPart": [{"@type": "TechArticle", "headline": "Supervisor-Worker Multi-Agent Orchestration", "url": "https://deployready.ai/blueprints/supervisor-worker-multi-agent/"}, {"@type": "TechArticle", "headline": "MCP Enterprise Tool Gateway", "url": "https://deployready.ai/blueprints/mcp-enterprise-tool-gateway/"}, {"@type": "TechArticle", "headline": "Sub-Second Streaming Voice AI Agent", "url": "https://deployready.ai/blueprints/streaming-voice-agent/"}, {"@type": "TechArticle", "headline": "Hybrid Semantic + LLM Re-Ranking Recommendation Engine", "url": "https://deployready.ai/blueprints/hybrid-llm-reranking-recommendations/"}, {"@type": "TechArticle", "headline": "Agentic RAG with Self-Correcting Retrieval & Citation Guardrails", "url": "https://deployready.ai/blueprints/agentic-rag-self-correcting/"}, {"@type": "TechArticle", "headline": "AI Gateway, Semantic Caching & Policy-as-Code Guardrails", "url": "https://deployready.ai/blueprints/ai-gateway-semantic-cache-guardrails/"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css"/>
+<link rel="stylesheet" href="/assets/css/components.css"/>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/ask/">Ask</a></li>
+    <li><a href="/answers/">Answers</a></li>
+    <li><a href="/radar/">Radar</a></li>
+    <li><a href="/blueprints/" aria-current="page">Blueprints</a></li>
+    <li><a href="/ship-it/">Ship It</a></li>
+    <li><a href="/toolkits/">Toolkits</a></li>
+    <li><a href="/about/">About</a></li>
+  </ul>
+  <a class="nav-cta" href="/#brief">Get the Weekly Brief</a>
+</nav>
+<header class="page-hero">
+  <div class="container">
+    <span class="eyebrow">AI Architecture Blueprints</span>
+    <h1>Reference architectures for AI that <em>survives production.</em></h1>
+    <p class="lede">Each blueprint covers when to use the pattern (and when something simpler is better), a system diagram, a realistic latency and cost budget, and the failure modes that take it down in production.</p>
+  </div>
+</header>
+
+<div class="radar-controls">
+  <div class="container">
+    <div class="pills" id="bpPills" role="group" aria-label="Filter by category"><button class="pill" type="button" aria-pressed="true" data-cat="All">All<span class="count">6</span></button><button class="pill" type="button" aria-pressed="false" data-cat="Agentic Systems">Agentic Systems<span class="count">2</span></button><button class="pill" type="button" aria-pressed="false" data-cat="Voice AI">Voice AI<span class="count">1</span></button><button class="pill" type="button" aria-pressed="false" data-cat="Search &amp; Recommendations">Search &amp; Recommendations<span class="count">1</span></button><button class="pill" type="button" aria-pressed="false" data-cat="Chat &amp; RAG">Chat &amp; RAG<span class="count">1</span></button><button class="pill" type="button" aria-pressed="false" data-cat="Governance &amp; Gateway">Governance &amp; Gateway<span class="count">1</span></button></div>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="bpSearch" placeholder="Search titles, tags, bottlenecks…" aria-label="Search blueprints"/>
+    </label>
+  </div>
+</div>
+
+<main class="radar-body">
+  <div class="container">
+    <div class="bph-grid" id="bpGrid" aria-live="polite">
+<article class="bph-card" data-category="Agentic Systems" data-search="supervisor-worker multi-agent orchestration a supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable. single-agent prompts collapse under multi-step work: tool sprawl, lost context, and no audit trail of which step decided what. agentic systems multi-agent supervisor state machine checkpointing human-in-the-loop step caps">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ p95 &lt; 45 s per task</span></div>
+  <h2><a href="/blueprints/supervisor-worker-multi-agent/">Supervisor-Worker Multi-Agent Orchestration</a></h2>
+  <p>A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. Step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable.</p>
+  <a class="bph-link" href="/blueprints/supervisor-worker-multi-agent/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Agentic Systems" data-search="mcp enterprise tool gateway erps, crms and sql databases are exposed to every agent through one model context protocol gateway, replacing brittle per-agent api wrappers. the gateway enforces identity, rbac, rate limits and audit centrally, so new agents get governed tool access on day one. every team hand-writes api wrappers for its own agent, with inconsistent auth, no central audit, and credentials scattered across prompts and repos. agentic systems mcp model context protocol rbac oauth tool registry audit erp crm sql">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Gateway overhead p95 &lt; 50 ms</span></div>
+  <h2><a href="/blueprints/mcp-enterprise-tool-gateway/">MCP Enterprise Tool Gateway</a></h2>
+  <p>ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.</p>
+  <a class="bph-link" href="/blueprints/mcp-enterprise-tool-gateway/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Voice AI" data-search="sub-second streaming voice ai agent telephony or webrtc audio streams through speech-to-text, a fast turn manager and llm, and text-to-speech, with every stage overlapping. barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget. sequential stt, then llm, then tts adds 2–4 seconds of dead air per turn, so callers talk over the bot and hang up. voice ai voice telephony webrtc streaming stt streaming tts barge-in vad latency budget">
+  <div class="bph-top"><span class="bph-cat cat-voice-ai">Voice AI</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ &lt; 800 ms voice-to-voice</span></div>
+  <h2><a href="/blueprints/streaming-voice-agent/">Sub-Second Streaming Voice AI Agent</a></h2>
+  <p>Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget.</p>
+  <a class="bph-link" href="/blueprints/streaming-voice-agent/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Search &amp; Recommendations" data-search="hybrid semantic + llm re-ranking recommendation engine vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an llm re-ranks a short list using live session intent, cart state and inventory. a cached fast path keeps pages responsive while the llm layer handles ambiguous, intent-heavy queries. collaborative filtering and embedding similarity ignore what the shopper is trying to do right now, and llm ranking over the whole catalog is far too slow and expensive. search &amp; recommendations recommendations search vector retrieval bm25 learning to rank re-ranking session intent inventory">
+  <div class="bph-top"><span class="bph-cat cat-search-recommendations">Search &amp; Recommendations</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Fast path p95 &lt; 300 ms</span></div>
+  <h2><a href="/blueprints/hybrid-llm-reranking-recommendations/">Hybrid Semantic + LLM Re-Ranking Recommendation Engine</a></h2>
+  <p>Vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an LLM re-ranks a short list using live session intent, cart state and inventory. A cached fast path keeps pages responsive while the LLM layer handles ambiguous, intent-heavy queries.</p>
+  <a class="bph-link" href="/blueprints/hybrid-llm-reranking-recommendations/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Chat &amp; RAG" data-search="agentic rag with self-correcting retrieval &amp; citation guardrails queries are rewritten, routed across sql and vector search, and every draft answer is scored for evidence before it&#x27;s shown. when confidence is low the agent retrieves again with a corrected query, and if the evidence still isn&#x27;t there it declines rather than guessing, citing a source for every claim. single-shot rag retrieves the wrong passages for ambiguous or numerical questions, and the model fills the gap with confident, uncited answers. chat &amp; rag rag retrieval hybrid search text-to-sql citations groundedness hallucinations query rewriting">
+  <div class="bph-top"><span class="bph-cat cat-chat-rag">Chat &amp; RAG</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span><span class="bp-badge sla" title="Target latency / SLA">⏱ TTFT &lt; 1.5 s · p95 &lt; 6 s</span></div>
+  <h2><a href="/blueprints/agentic-rag-self-correcting/">Agentic RAG with Self-Correcting Retrieval &amp; Citation Guardrails</a></h2>
+  <p>Queries are rewritten, routed across SQL and vector search, and every draft answer is scored for evidence before it&#x27;s shown. When confidence is low the agent retrieves again with a corrected query, and if the evidence still isn&#x27;t there it declines rather than guessing, citing a source for every claim.</p>
+  <a class="bph-link" href="/blueprints/agentic-rag-self-correcting/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Governance &amp; Gateway" data-search="ai gateway, semantic caching &amp; policy-as-code guardrails every model call in the enterprise goes through one gateway, which routes across providers with automatic failover, redacts pii, enforces policy-as-code, and charges token spend back to departments. a semantic cache answers repeat questions without a model call, cutting cost and latency. teams call model apis directly with shared keys: no spend attribution, inconsistent pii handling, and an outage at one provider takes every ai feature down. governance &amp; gateway ai gateway llm router failover semantic cache pii redaction opa policy as code chargeback finops">
+  <div class="bph-top"><span class="bph-cat cat-governance-gateway">Governance &amp; Gateway</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Gateway overhead p95 &lt; 60 ms</span></div>
+  <h2><a href="/blueprints/ai-gateway-semantic-cache-guardrails/">AI Gateway, Semantic Caching &amp; Policy-as-Code Guardrails</a></h2>
+  <p>Every model call in the enterprise goes through one gateway, which routes across providers with automatic failover, redacts PII, enforces policy-as-code, and charges token spend back to departments. A semantic cache answers repeat questions without a model call, cutting cost and latency.</p>
+  <a class="bph-link" href="/blueprints/ai-gateway-semantic-cache-guardrails/">View Reference Architecture →</a>
+</article>
+      <div class="empty" id="bpEmpty" hidden><h3>No blueprints match.</h3><p>Try another category or a broader search.</p></div>
+    </div>
+  </div>
+</main>
+
+<section class="ask-section">
+  <div class="container"><div class="ask-card">
+  <div class="ask-card-main">
+    <span class="ask-badge">Free · Ask DeployReady</span>
+    <h2 class="display">Stuck on an architecture decision? Ask us.</h2>
+    <p>Careers, studying, tools or your business: ask anything about AI. We answer the most useful questions in plain English and publish them, anonymised, in the Answers library.</p>
+    <ul class="ask-checks"><li>Plain-English answers, no jargon</li><li>Anonymised: we never publish your name</li><li>Free, with no sign-up needed</li><li>Optional email when your answer is live</li></ul>
+  </div>
+  <div class="ask-card-price">
+    <span class="ask-price-label">Cost</span>
+    <strong class="ask-price">Free</strong>
+    <a class="ask-btn" href="/ask/?source=blueprints-hub">Ask your question →</a>
+    <span class="ask-fine">No sign-up needed</span>
+  </div>
+</div></div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>Plain-English answers about AI, plus production playbooks for teams.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/ask/">Ask a question</a></li>
+        <li><a href="/answers/">Answers</a></li>
+        <li><a href="/radar/">AI Radar</a></li>
+        <li><a href="/blueprints/">Blueprints</a></li>
+        <li><a href="/ship-it/">Ship It</a></li>
+        <li><a href="/toolkits/">Toolkits</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/blueprints.js" defer></script>
+</body>
+</html>

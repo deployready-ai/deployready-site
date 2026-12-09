@@ -1,0 +1,666 @@
+#!/usr/bin/env python3
+"""Generates the Answers library and answer pages, the Blueprints hub and
+blueprint pages, the /ask page, the homepage previews and sitemap.xml.
+
+    python3 scripts/build_pages.py
+
+Content lives in scripts/answers_data.py and scripts/blueprints_data.py. Toolkit details and endpoints
+live in assets/js/config.js (bound at runtime via data-cfg),
+so changing a price never requires a rebuild.
+"""
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from blueprints_data import BLUEPRINTS, CATEGORIES, STAGES, UPDATED  # noqa: E402
+import answers_data as A  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://deployready.ai"
+e = html.escape
+BY_SLUG = {b["slug"]: b for b in BLUEPRINTS}
+HOME_FEATURED = ["supervisor-worker-multi-agent", "streaming-voice-agent", "agentic-rag-self-correcting"]
+
+ROLES = ["Student or learner", "Job seeker or working professional", "Small business owner", "Something else"]
+
+ASK_DELIVERABLES = [
+    "Plain-English answers, no jargon",
+    "Anonymised: we never publish your name",
+    "Free, with no sign-up needed",
+    "Optional email when your answer is live",
+]
+DISCLAIMER = ("Answers are general information for educational purposes only. They are not professional, "
+              "legal, financial, medical or career advice.")
+
+
+# ─────────────────────────────────────────────────────────────── layout ──
+
+def head(title, desc, path, schema=None, og_type="website"):
+    ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n' if schema else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}"/>
+<link rel="canonical" href="{SITE}{path}"/>
+<meta property="og:type" content="{og_type}"/>
+<meta property="og:url" content="{SITE}{path}"/>
+<meta property="og:title" content="{e(title)}"/>
+<meta property="og:description" content="{e(desc)}"/>
+<meta property="og:image" content="{SITE}/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+{ld}<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css"/>
+<link rel="stylesheet" href="/assets/css/components.css"/>
+</head>
+<body>
+"""
+
+
+def nav(active=""):
+    def li(href, label, key):
+        cur = ' aria-current="page"' if key == active else ""
+        return f'<li><a href="{href}"{cur}>{label}</a></li>'
+    return f"""<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    {li('/ask/', 'Ask', 'ask')}
+    {li('/answers/', 'Answers', 'answers')}
+    {li('/radar/', 'Radar', 'radar')}
+    {li('/blueprints/', 'Blueprints', 'blueprints')}
+    {li('/ship-it/', 'Ship It', 'shipit')}
+    {li('/toolkits/', 'Toolkits', 'toolkits')}
+    {li('/about/', 'About', 'about')}
+  </ul>
+  <a class="nav-cta" href="/#brief">Get the Weekly Brief</a>
+</nav>
+"""
+
+
+def footer(scripts=""):
+    return f"""<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>Plain-English answers about AI, plus production playbooks for teams.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/ask/">Ask a question</a></li>
+        <li><a href="/answers/">Answers</a></li>
+        <li><a href="/radar/">AI Radar</a></li>
+        <li><a href="/blueprints/">Blueprints</a></li>
+        <li><a href="/ship-it/">Ship It</a></li>
+        <li><a href="/toolkits/">Toolkits</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js" defer></script>
+{scripts}</body>
+</html>
+"""
+
+
+def write(rel, content):
+    out = ROOT / rel
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(content, encoding="utf-8")
+    print("  wrote", rel)
+
+
+def cat_slug(cat):
+    return re.sub(r"[^a-z]+", "-", cat.lower()).strip("-")
+
+
+# ─────────────────────────────────────────────────────────── components ──
+
+def badges(b, dark=False):
+    cls = " dark" if dark else ""
+    cx = "prod" if b["complexity"] == "Production-Grade" else "mid"
+    return (f'<span class="bp-badge cx-{cx}{cls}">{e(b["complexity"])}</span>'
+            f'<span class="bp-badge sla{cls}" title="Target latency / SLA">⏱ {e(b["sla"])}</span>')
+
+
+def hub_card(b):
+    search = " ".join([b["title"], b["summary"], b["bottleneck"], b["category"]] + b["tags"]).lower()
+    return f"""<article class="bph-card" data-category="{e(b['category'])}" data-search="{e(search)}">
+  <div class="bph-top"><span class="bph-cat cat-{cat_slug(b['category'])}">{e(b['category'])}</span></div>
+  <div class="bph-badges">{badges(b)}</div>
+  <h2><a href="/blueprints/{b['slug']}/">{e(b['title'])}</a></h2>
+  <p>{e(b['summary'])}</p>
+  <a class="bph-link" href="/blueprints/{b['slug']}/">View Reference Architecture →</a>
+</article>"""
+
+
+def ask_card(params="", heading="Got a question about AI? Ask us."):
+    items = "".join(f"<li>{d}</li>" for d in ASK_DELIVERABLES)
+    href = "/ask/" + (f"?{params}" if params else "")
+    return f"""<div class="ask-card">
+  <div class="ask-card-main">
+    <span class="ask-badge">Free · Ask DeployReady</span>
+    <h2 class="display">{heading}</h2>
+    <p>Careers, studying, tools or your business: ask anything about AI. We answer the most useful questions in plain English and publish them, anonymised, in the Answers library.</p>
+    <ul class="ask-checks">{items}</ul>
+  </div>
+  <div class="ask-card-price">
+    <span class="ask-price-label">Cost</span>
+    <strong class="ask-price">Free</strong>
+    <a class="ask-btn" href="{href}">Ask your question →</a>
+    <span class="ask-fine">No sign-up needed</span>
+  </div>
+</div>"""
+
+
+def diagram(b):
+    d = b["diagram"]
+    cols = ""
+    for i, stage in enumerate(STAGES, 1):
+        nodes = "".join(f'<div class="arch-node"><strong>{e(n)}</strong><span>{e(sub)}</span></div>' for n, sub in d[stage])
+        cols += f'<div class="arch-col" role="listitem"><div class="arch-stage"><span>{i:02d}</span>{e(stage)}</div>{nodes}</div>'
+    obs = "".join(f"<span>{e(x)}</span>" for x in d["Observability"])
+    flow = " → ".join(STAGES + ["Observability"])
+    return f"""<figure class="arch" aria-label="System architecture: {e(flow)}">
+  <div class="arch-flow" role="list">{cols}</div>
+  <div class="arch-obs"><div class="arch-stage"><span>05</span>Observability</div><div class="arch-obs-items">{obs}</div></div>
+  <figcaption>Request flow: {e(flow)}. Observability collects traces from every stage.</figcaption>
+</figure>"""
+
+
+# ──────────────────────────────────────────────────────────────── pages ──
+
+def page_hub():
+    pills = '<button class="pill" type="button" aria-pressed="true" data-cat="All">All<span class="count">' + str(len(BLUEPRINTS)) + "</span></button>"
+    for c in CATEGORIES:
+        n = sum(1 for b in BLUEPRINTS if b["category"] == c)
+        pills += f'<button class="pill" type="button" aria-pressed="false" data-cat="{e(c)}">{e(c)}<span class="count">{n}</span></button>'
+    cards = "\n".join(hub_card(b) for b in BLUEPRINTS)
+    schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "AI Architecture Blueprints",
+              "url": f"{SITE}/blueprints/",
+              "hasPart": [{"@type": "TechArticle", "headline": b["title"], "url": f"{SITE}/blueprints/{b['slug']}/"} for b in BLUEPRINTS]}
+    body = f"""<header class="page-hero">
+  <div class="container">
+    <span class="eyebrow">AI Architecture Blueprints</span>
+    <h1>Reference architectures for AI that <em>survives production.</em></h1>
+    <p class="lede">Each blueprint covers when to use the pattern (and when something simpler is better), a system diagram, a realistic latency and cost budget, and the failure modes that take it down in production.</p>
+  </div>
+</header>
+
+<div class="radar-controls">
+  <div class="container">
+    <div class="pills" id="bpPills" role="group" aria-label="Filter by category">{pills}</div>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="bpSearch" placeholder="Search titles, tags, bottlenecks…" aria-label="Search blueprints"/>
+    </label>
+  </div>
+</div>
+
+<main class="radar-body">
+  <div class="container">
+    <div class="bph-grid" id="bpGrid" aria-live="polite">
+{cards}
+      <div class="empty" id="bpEmpty" hidden><h3>No blueprints match.</h3><p>Try another category or a broader search.</p></div>
+    </div>
+  </div>
+</main>
+
+<section class="ask-section">
+  <div class="container">{ask_card("source=blueprints-hub", "Stuck on an architecture decision? Ask us.")}</div>
+</section>
+"""
+    title = "AI Architecture Blueprints: Production Reference Architectures | DeployReady"
+    desc = "Production reference architectures for agentic systems, voice AI, recommendations, RAG and AI gateways, with latency and cost budgets and failure modes."
+    write("blueprints/index.html", head(title, desc, "/blueprints/", schema) + nav("blueprints") + body
+          + footer('<script src="/assets/js/blueprints.js" defer></script>\n'))
+
+
+def page_detail(b):
+    path = f"/blueprints/{b['slug']}/"
+    metrics = "".join(f'<div class="bp-metric"><span>{e(k)}</span><strong>{e(v)}</strong></div>' for k, v in b["metrics"])
+    rows = "".join(f'<tr><td><span class="yes">✓</span>{e(u)}</td><td><span class="no">✕</span>{e(a)}</td></tr>'
+                   for u, a in zip(b["use"], b["avoid"]))
+    budget = "".join(f'<tr><td>{e(c)}</td><td class="num">{e(l)}</td><td class="num">{e(cost)}</td><td class="note">{e(n)}</td></tr>'
+                     for c, l, cost, n in b["budget"])
+    lat_total, cost_total = b["budget_total"]
+    fails = ""
+    for i, (t, symptom, fixes) in enumerate(b["failures"], 1):
+        fx = "".join(f"<li>{e(f)}</li>" for f in fixes)
+        fails += f"""<article class="fm">
+  <div class="fm-num">{i}</div>
+  <div><h3>{e(t)}</h3>
+    <p class="fm-sym"><span>Symptom</span>{e(symptom)}</p>
+    <div class="fm-fix"><span>Mitigation</span><ul>{fx}</ul></div></div>
+</article>"""
+    others = [x for x in BLUEPRINTS if x["slug"] != b["slug"]]
+    related = sorted(others, key=lambda x: (x["category"] != b["category"]))[:3]
+    related_html = "\n".join(hub_card(x) for x in related)
+    schema = {"@context": "https://schema.org", "@type": "TechArticle", "headline": b["title"],
+              "description": b["summary"], "about": b["category"], "keywords": ", ".join(b["tags"]),
+              "author": {"@type": "Organization", "name": "DeployReady"},
+              "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": SITE + path}
+
+    body = f"""<header class="page-hero bp-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><span>{e(b['category'])}</span></nav>
+    <div class="bp-hero-tags"><span class="bph-cat cat-{cat_slug(b['category'])} on-dark">{e(b['category'])}</span>{badges(b, dark=True)}<span class="bp-updated">Updated {UPDATED}</span></div>
+    <h1>{e(b['title'])}</h1>
+    <p class="lede">{e(b['summary'])}</p>
+    <div class="bp-metrics">{metrics}</div>
+  </div>
+</header>
+
+<main class="bp-detail">
+  <div class="container">
+    <div class="bp-bottleneck"><span>The bottleneck</span><p>{e(b['bottleneck'])}</p></div>
+
+    <section class="bp-sec" id="fit">
+      <h2>When to use vs. when to avoid</h2>
+      <p class="bp-sub">If the right column describes you, a simpler deterministic workflow will usually ship faster and fail less.</p>
+      <div class="table-wrap"><table class="fit-table">
+        <thead><tr><th scope="col">Use it when</th><th scope="col">Avoid it when</th></tr></thead>
+        <tbody>{rows}</tbody>
+      </table></div>
+    </section>
+
+    <section class="bp-sec" id="architecture">
+      <h2>System architecture</h2>
+      <p class="bp-sub">Ingress → Guardrails → Orchestrator → Memory / Tools → Observability</p>
+      {diagram(b)}
+    </section>
+
+    <section class="bp-sec" id="budget">
+      <h2>Latency &amp; cost budget</h2>
+      <p class="bp-sub">Planning estimates for a typical enterprise deployment. Validate against your own traffic before committing to an SLA.</p>
+      <div class="table-wrap"><table class="budget-table">
+        <thead><tr><th scope="col">Component</th><th scope="col" class="num">Latency</th><th scope="col" class="num">Cost</th><th scope="col">Notes</th></tr></thead>
+        <tbody>{budget}</tbody>
+        <tfoot><tr><th scope="row">Total target</th><td class="num">{e(lat_total)}</td><td class="num" colspan="2">{e(cost_total)}</td></tr></tfoot>
+      </table></div>
+      <p class="bp-assume">Model costs assume mid-tier hosted models at roughly $2 input / $10 output per million tokens. Frontier models typically cost 2–5× more; small models, less.</p>
+    </section>
+
+    <section class="bp-sec" id="failures">
+      <h2>Top 3 production failure modes</h2>
+      <div class="fm-list">{fails}</div>
+    </section>
+
+    <aside class="bp-convert" aria-label="Go further">
+      <a class="bp-convert-card" data-cfg-href="starterKit.url" href="/toolkits/#waitlist">
+        <span class="bp-convert-label">Self-serve · Coming soon</span>
+        <h3><span data-cfg="starterKit.name">DeployReady AI Toolkit</span> · <span data-cfg="starterKit.price">Coming soon</span></h3>
+        <p>Governance templates, a vendor evaluation matrix, an ROI calculator and reference diagrams to take this pattern through review.</p>
+        <span class="bp-convert-cta">Join the launch list →</span>
+      </a>
+      <a class="bp-convert-card alt" href="/ask/?blueprint={b['slug']}">
+        <span class="bp-convert-label">Free · Weekly Brief</span>
+        <h3>Ask DeployReady</h3>
+        <p>Stuck on your version of this architecture? Send your question. We answer the most useful ones in depth, anonymised, every week.</p>
+        <span class="bp-convert-cta">Ask a question →</span>
+      </a>
+    </aside>
+  </div>
+</main>
+
+<section class="bp-related">
+  <div class="container">
+    <h2>Related blueprints</h2>
+    <div class="bph-grid">{related_html}</div>
+  </div>
+</section>
+"""
+    title = f"{b['title']}: Reference Architecture | DeployReady"
+    desc = b["summary"][:155].rsplit(" ", 1)[0] + "…"
+    write(f"blueprints/{b['slug']}/index.html", head(title, desc, path, schema, "article") + nav("blueprints") + body + footer())
+
+
+def page_ask():
+    roles = '<option value="">Prefer not to say</option>' + "".join(f"<option>{e(o)}</option>" for o in ROLES)
+    checks = "".join(f"<li>{d}</li>" for d in ASK_DELIVERABLES)
+    popular = "".join(f'<li><a href="/answers/{x}/">{e(ANS[x]["q"])}</a></li>' for x in A.HOME_FEATURED[:4])
+    titles = {b["slug"]: b["title"] for b in BLUEPRINTS}
+    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Ask DeployReady a question about AI",
+              "url": f"{SITE}/ask/", "publisher": {"@type": "Organization", "name": "DeployReady"}}
+    body = f"""<header class="page-hero ask-hero">
+  <div class="container">
+    <span class="ask-badge">Free · No sign-up needed</span>
+    <h1>Got a question about AI? <em>Ask it here.</em></h1>
+    <p class="lede">Careers, studying, tools or your business: ask anything about AI. We answer the most useful questions in plain English and publish them in our free Answers library.</p>
+  </div>
+</header>
+
+<main class="ask-body">
+  <div class="container">
+    <div class="ask-context" id="askContext" hidden></div>
+    <div class="ask-grid">
+      <aside class="ask-offer">
+        <div class="ask-offer-price"><strong>Free</strong><span>no sign-up needed</span></div>
+        <h2>What to expect</h2>
+        <ul class="ask-checks light">{checks}</ul>
+        <h3>How it works</h3>
+        <ol class="ask-steps">
+          <li><strong>Ask your question.</strong> One or two sentences is enough.</li>
+          <li><strong>We read every question.</strong> We pick the ones that will help the most people.</li>
+          <li><strong>Read the answer.</strong> It's published, anonymised, in the Answers library and the Weekly Brief.</li>
+        </ol>
+        <h3>People also read</h3>
+        <ul class="ask-popular">{popular}</ul>
+      </aside>
+
+      <form class="ask-form" id="askForm" novalidate>
+        <h2>Ask your question</h2>
+        <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off"/></label>
+        <input type="hidden" name="blueprint"/><input type="hidden" name="source"/>
+        <label>Your question about AI
+          <textarea name="question" rows="5" required placeholder="e.g. I'm a marketing manager. Which AI skills should I learn first?"></textarea>
+          <span class="word-count" id="wordCount" aria-live="polite">0 / 300 words</span></label>
+        <label>I'm a… <span class="opt">(optional)</span>
+          <select name="role">{roles}</select></label>
+        <label>Email <span class="opt">(optional)</span>
+          <input type="email" name="email" autocomplete="email" placeholder="you@email.com"/>
+          <span class="field-hint">Add it if you'd like us to tell you when your answer is published.</span></label>
+        <label class="ask-optin"><input type="checkbox" name="subscribe"/> <span>Also send me the free Weekly Brief: one plain-English AI email a week. Unsubscribe anytime.</span></label>
+        <button class="btn-primary ask-submit" type="submit">Send my question</button>
+        <p class="ask-msg" id="askMsg" role="status"></p>
+        <p class="ask-disclaimer">{e(DISCLAIMER)}</p>
+        <p class="ask-privacy">By sending, you agree we may publish an anonymised version of your question and our answer. We never publish your name or email. Please don't include passwords or sensitive personal details.</p>
+      </form>
+
+      <div class="ask-done" id="askDone" hidden>
+        <h2>Question received.</h2>
+        <p id="askDoneText"></p>
+        <p><a href="/answers/">Browse the Answers library →</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tk-faq">
+  <div class="container">
+    <h2>Questions</h2>
+    <dl>
+      <dt>Is it really free?</dt>
+      <dd>Yes. There's no payment and no sign-up. We answer questions in public because one good answer helps many people with the same question.</dd>
+      <dt>What can I ask?</dt>
+      <dd>Anything about AI: careers and skills, studying, choosing tools, using AI in your business, safety and privacy. We can't give personal medical, legal or financial advice.</dd>
+      <dt>Will every question be answered?</dt>
+      <dd>We read every question, but we can't answer each one individually. We answer the questions that will help the most people, and common themes shape what we write next.</dd>
+      <dt>Will my name be published?</dt>
+      <dd>No. We remove names and anything identifying before publishing. Your email is optional and only used to tell you when your answer is live, or to send the Weekly Brief if you ask for it.</dd>
+    </dl>
+  </div>
+</section>
+"""
+    scripts = (f"<script>window.DR_BLUEPRINT_TITLES={json.dumps(titles, ensure_ascii=False)};</script>\n"
+               '<script src="/assets/js/ask.js" defer></script>\n')
+    title = "Ask a Question About AI: Free, Plain-English Answers | DeployReady"
+    desc = "Ask anything about AI: careers, skills, studying, tools or your small business. We answer the most useful questions in plain English, free and with no sign-up."
+    write("ask/index.html", head(title, desc, "/ask/", schema) + nav("ask") + body + footer(scripts))
+
+
+# ──────────────────────────────────────────────────────────────── answers ──
+
+ANS = {a["slug"]: a for a in A.ANSWERS}
+
+
+def first_sentences(text, n=2):
+    parts = re.split(r"(?<=[.!?])\s+", text)
+    return " ".join(parts[:n])
+
+
+def render_blocks(blocks):
+    out = []
+    for kind, val in blocks:
+        if kind == "h":
+            out.append(f"<h2>{e(val)}</h2>")
+        elif kind == "p":
+            out.append(f"<p>{e(val)}</p>")
+        elif kind in ("ul", "ol"):
+            out.append(f"<{kind}>" + "".join(f"<li>{e(i)}</li>" for i in val) + f"</{kind}>")
+    return "\n      ".join(out)
+
+
+def answer_card(a):
+    search = " ".join([a["q"], a["short"], a["audience"]]).lower()
+    return f"""<article class="bph-card ans-card" data-category="{e(a['audience'])}" data-search="{e(search)}">
+  <div class="bph-top"><span class="bph-cat cat-{cat_slug(a['audience'])}">{e(a['audience'])}</span></div>
+  <h2><a href="/answers/{a['slug']}/">{e(a['q'])}</a></h2>
+  <p>{e(first_sentences(a['short']))}</p>
+  <a class="bph-link" href="/answers/{a['slug']}/">Read the answer →</a>
+</article>"""
+
+
+def page_answers_hub():
+    items = A.ANSWERS
+    pills = '<button class="pill" type="button" aria-pressed="true" data-cat="All">All<span class="count">' + str(len(items)) + "</span></button>"
+    for c in A.AUDIENCES:
+        n = sum(1 for a in items if a["audience"] == c)
+        pills += f'<button class="pill" type="button" aria-pressed="false" data-cat="{e(c)}">{e(c)}<span class="count">{n}</span></button>'
+    cards = "\n".join(answer_card(a) for a in items)
+    schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "AI Answers",
+              "url": f"{SITE}/answers/",
+              "hasPart": [{"@type": "Article", "headline": a["q"], "url": f"{SITE}/answers/{a['slug']}/"} for a in items]}
+    body = f"""<header class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Answers</span>
+    <h1>Plain-English answers to <em>the AI questions people actually ask.</em></h1>
+    <p class="lede">For students, job seekers, professionals and small business owners. Practical, vendor-neutral answers you can act on today. Can't find your question? <a href="/ask/?source=answers-hub" style="color:#fca5a5;">Ask it</a>.</p>
+  </div>
+</header>
+
+<div class="radar-controls">
+  <div class="container">
+    <div class="pills" id="bpPills" role="group" aria-label="Filter by audience">{pills}</div>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="bpSearch" placeholder="Search questions…" aria-label="Search answers"/>
+    </label>
+  </div>
+</div>
+
+<main class="radar-body">
+  <div class="container">
+    <div class="bph-grid" id="bpGrid" aria-live="polite">
+{cards}
+      <div class="empty" id="bpEmpty" hidden><h3>No answers match yet.</h3><p>Try a broader search, or <a href="/ask/?source=answers-search">ask your question</a> and we'll answer it.</p></div>
+    </div>
+  </div>
+</main>
+
+<section class="ask-section">
+  <div class="container">{ask_card("source=answers-hub", "Can't find your question? Ask us.")}</div>
+</section>
+"""
+    title = "AI Questions Answered in Plain English | DeployReady Answers"
+    desc = "Plain-English answers to common AI questions for students, job seekers, professionals and small business owners: careers, skills, tools, safety and using AI at work."
+    write("answers/index.html", head(title, desc, "/answers/", schema) + nav("answers") + body
+          + footer('<script src="/assets/js/blueprints.js" defer></script>\n'))
+
+
+def page_answer(a):
+    related = "".join(f'<li><a href="/answers/{r}/">{e(ANS[r]["q"])}</a></li>' for r in a["related"])
+    aud_href = "/answers/?category=" + a["audience"].replace(" ", "+").replace("&", "%26")
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": a["q"], "description": a["short"], "url": f"{SITE}/answers/{a['slug']}/",
+         "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "DeployReady"},
+         "publisher": {"@type": "Organization", "name": "DeployReady"}},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a["q"],
+                                             "acceptedAnswer": {"@type": "Answer", "text": a["short"]}}]}]}
+    body = f"""<header class="page-hero ans-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/answers/">Answers</a> › <a href="{aud_href}">{e(a['audience'])}</a></nav>
+    <h1>{e(a['q'])}</h1>
+    <p class="meta">Updated {e(A.UPDATED)} · DeployReady Answers</p>
+  </div>
+</header>
+
+<main class="ans-body">
+  <div class="container ans-grid">
+    <article class="ans-article">
+      <div class="ans-short"><span>Short answer</span><p>{e(a['short'])}</p></div>
+      {render_blocks(a['body'])}
+      <p class="ans-disclaimer">{e(DISCLAIMER)}</p>
+    </article>
+    <aside class="ans-side">
+      <div class="ans-ask">
+        <h3>Have a different question?</h3>
+        <p>Ask us anything about AI. It's free, and we answer the most useful questions here.</p>
+        <a class="btn-primary" href="/ask/?source=answer-{a['slug']}">Ask your question</a>
+      </div>
+      <div class="ans-related">
+        <h3>Related questions</h3>
+        <ul>{related}</ul>
+        <a href="/answers/">Browse all answers →</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<section class="waitlist" id="brief">
+  <div class="container waitlist-grid">
+    <div>
+      <span class="eyebrow" style="color:#fca5a5;">The Weekly Brief</span>
+      <h2>One plain-English AI email a week.</h2>
+      <p>New answers, useful AI tools and what the latest AI news means for you. Free.</p>
+    </div>
+    <form class="nl-bar" data-newsletter data-source="answer" novalidate style="margin-top:0;">
+      <div class="nl-row">
+        <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
+        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
+        <button type="submit">Subscribe</button>
+      </div>
+      <div class="nl-msg" role="status"></div>
+      <div class="nl-note">Unsubscribe anytime.</div>
+    </form>
+  </div>
+</section>
+"""
+    title = f"{a['q']} | DeployReady Answers"
+    write(f"answers/{a['slug']}/index.html", head(title, a["short"], f"/answers/{a['slug']}/", schema, "article")
+          + nav("answers") + body + footer())
+
+
+# ──────────────────────────────────────────────────── homepage injection ──
+
+def home_blueprints():
+    cards = ""
+    for slug in HOME_FEATURED:
+        b = BY_SLUG[slug]
+        cards += f"""      <a class="bp-card" href="/blueprints/{b['slug']}/">
+        <div class="bp-sector">{e(b['category'])}</div>
+        <div class="bp-badges">{badges(b, dark=True)}</div>
+        <h3 class="display">{e(b['title'])}</h3>
+        <p>{e(b['summary'].split('. ')[0].rstrip('.'))}.</p>
+        <span class="bp-link">View Reference Architecture</span>
+      </a>
+"""
+    return f"""<div class="bp-grid">
+{cards}    </div>
+    <div class="bp-footer"><a href="/blueprints/">Explore all {len(BLUEPRINTS)} blueprints</a></div>"""
+
+
+def inject(text, name, block):
+    pat = re.compile(rf"(<!-- {name}:START -->)(.*?)(<!-- {name}:END -->)", re.S)
+    if not pat.search(text):
+        raise SystemExit(f"index.html is missing the <!-- {name}:START/END --> markers")
+    return pat.sub(lambda m: f"{m.group(1)}\n{block}\n{m.group(3)}", text)
+
+
+def home_answers():
+    groups = [
+        ("Students & Learners", "I'm a student or learner", "Learn AI, study smarter and plan your career."),
+        ("Job Seekers & Professionals", "I'm job hunting or working", "Protect your career and use AI well at work."),
+        ("Small Business", "I run a small business", "Save time and grow with AI, without the hype."),
+    ]
+    aud = ""
+    for key, label, blurb in groups:
+        qs = [a for a in A.ANSWERS if a["audience"] == key][:2]
+        links = "".join(f'<li><a href="/answers/{a["slug"]}/">{e(a["q"])}</a></li>' for a in qs)
+        href = "/answers/?category=" + key.replace(" ", "+").replace("&", "%26")
+        aud += f"""      <div class="ha-aud">
+        <h3>{e(label)}</h3>
+        <p>{e(blurb)}</p>
+        <ul>{links}</ul>
+        <a class="ha-more" href="{href}">See all answers →</a>
+      </div>
+"""
+    cards = "".join(f"""      <a class="ha-card" href="/answers/{ANS[x]['slug']}/">
+        <span>{e(ANS[x]['audience'])}</span>
+        <h3>{e(ANS[x]['q'])}</h3>
+        <p>{e(first_sentences(ANS[x]['short'], 1))}</p>
+      </a>
+""" for x in A.HOME_FEATURED)
+    return f"""    <div class="ha-head">
+      <span class="eyebrow">Answers for you</span>
+      <h2 class="display">Real questions about AI, answered in plain English.</h2>
+    </div>
+    <div class="ha-auds">
+{aud}    </div>
+    <h3 class="ha-sub">What people are reading</h3>
+    <div class="ha-grid">
+{cards}    </div>
+    <div class="ha-foot"><a class="btn-outline" href="/answers/">Browse all {len(A.ANSWERS)} answers</a> <a class="btn-primary" href="/ask/?source=homepage-answers">Ask your own question</a></div>"""
+
+
+def update_home():
+    p = ROOT / "index.html"
+    t = p.read_text(encoding="utf-8")
+    t = inject(t, "ANSWERS", home_answers())
+    t = inject(t, "BLUEPRINTS", "    " + home_blueprints())
+    t = inject(t, "ASK", ask_card("source=homepage"))
+    p.write_text(t, encoding="utf-8")
+    print("  updated index.html (answers, blueprint preview, ask card)")
+
+
+def sitemap():
+    urls = ["/", "/answers/"] + [f"/answers/{a['slug']}/" for a in A.ANSWERS] + ["/ask/", "/radar/", "/blueprints/"] + [f"/blueprints/{b['slug']}/" for b in BLUEPRINTS] + [
+        "/ship-it/", "/toolkits/", "/about/"]
+    body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-08</lastmod></url>\n" for u in urls)
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
+
+
+def main():
+    for b in BLUEPRINTS:
+        assert b["category"] in CATEGORIES, b["slug"]
+        assert set(STAGES) <= set(b["diagram"]) and "Observability" in b["diagram"], b["slug"]
+        assert len(b["use"]) == len(b["avoid"]) and len(b["failures"]) == 3, b["slug"]
+    for a in A.ANSWERS:
+        assert a["audience"] in A.AUDIENCES, a["slug"]
+        assert all(r in ANS for r in a["related"]), a["slug"]
+    assert all(x in ANS for x in A.HOME_FEATURED)
+    print("Building pages…")
+    page_answers_hub()
+    for a in A.ANSWERS:
+        page_answer(a)
+    page_hub()
+    for b in BLUEPRINTS:
+        page_detail(b)
+    page_ask()
+    update_home()
+    sitemap()
+    print("Done.")
+
+
+if __name__ == "__main__":
+    main()

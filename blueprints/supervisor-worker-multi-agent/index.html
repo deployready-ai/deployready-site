@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Supervisor-Worker Multi-Agent Orchestration: Reference Architecture | DeployReady</title>
+<meta name="description" content="A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. Step caps, durable state checkpoints…"/>
+<link rel="canonical" href="https://deployready.ai/blueprints/supervisor-worker-multi-agent/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://deployready.ai/blueprints/supervisor-worker-multi-agent/"/>
+<meta property="og:title" content="Supervisor-Worker Multi-Agent Orchestration: Reference Architecture | DeployReady"/>
+<meta property="og:description" content="A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. Step caps, durable state checkpoints…"/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Supervisor-Worker Multi-Agent Orchestration", "description": "A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. Step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable.", "about": "Agentic Systems", "keywords": "multi-agent, supervisor, state machine, checkpointing, human-in-the-loop, step caps", "author": {"@type": "Organization", "name": "DeployReady"}, "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": "https://deployready.ai/blueprints/supervisor-worker-multi-agent/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css"/>
+<link rel="stylesheet" href="/assets/css/components.css"/>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/ask/">Ask</a></li>
+    <li><a href="/answers/">Answers</a></li>
+    <li><a href="/radar/">Radar</a></li>
+    <li><a href="/blueprints/" aria-current="page">Blueprints</a></li>
+    <li><a href="/ship-it/">Ship It</a></li>
+    <li><a href="/toolkits/">Toolkits</a></li>
+    <li><a href="/about/">About</a></li>
+  </ul>
+  <a class="nav-cta" href="/#brief">Get the Weekly Brief</a>
+</nav>
+<header class="page-hero bp-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><span>Agentic Systems</span></nav>
+    <div class="bp-hero-tags"><span class="bph-cat cat-agentic-systems on-dark">Agentic Systems</span><span class="bp-badge cx-prod dark">Production-Grade</span><span class="bp-badge sla dark" title="Target latency / SLA">⏱ p95 &lt; 45 s per task</span><span class="bp-updated">Updated December 2026</span></div>
+    <h1>Supervisor-Worker Multi-Agent Orchestration</h1>
+    <p class="lede">A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. Step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable.</p>
+    <div class="bp-metrics"><div class="bp-metric"><span>Routing decision</span><strong>&lt; 1.5 s</strong></div><div class="bp-metric"><span>Task completion</span><strong>p95 &lt; 45 s</strong></div><div class="bp-metric"><span>Cost / 1,000 tasks</span><strong>$40–$120</strong></div><div class="bp-metric"><span>Step cap</span><strong>12 per task</strong></div></div>
+  </div>
+</header>
+
+<main class="bp-detail">
+  <div class="container">
+    <div class="bp-bottleneck"><span>The bottleneck</span><p>Single-agent prompts collapse under multi-step work: tool sprawl, lost context, and no audit trail of which step decided what.</p></div>
+
+    <section class="bp-sec" id="fit">
+      <h2>When to use vs. when to avoid</h2>
+      <p class="bp-sub">If the right column describes you, a simpler deterministic workflow will usually ship faster and fail less.</p>
+      <div class="table-wrap"><table class="fit-table">
+        <thead><tr><th scope="col">Use it when</th><th scope="col">Avoid it when</th></tr></thead>
+        <tbody><tr><td><span class="yes">✓</span>The task splits into distinct skills that need different tools or permissions, such as research, calculation and drafting.</td><td><span class="no">✕</span>The process is a fixed sequence. A deterministic workflow with LLM steps is cheaper and easier to test.</td></tr><tr><td><span class="yes">✓</span>You need a per-step audit trail and approval before any action with side effects.</td><td><span class="no">✕</span>One skill and a handful of tools. A single agent with tools is enough.</td></tr><tr><td><span class="yes">✓</span>Sub-tasks can run in parallel, and specialised workers measurably beat one generalist on your eval set.</td><td><span class="no">✕</span>Users need sub-second answers.</td></tr><tr><td><span class="yes">✓</span>Tasks run in the background, so tens of seconds is acceptable.</td><td><span class="no">✕</span>You can&#x27;t yet evaluate a single agent reliably. Multi-agent multiplies the failure modes.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="bp-sec" id="architecture">
+      <h2>System architecture</h2>
+      <p class="bp-sub">Ingress → Guardrails → Orchestrator → Memory / Tools → Observability</p>
+      <figure class="arch" aria-label="System architecture: Ingress → Guardrails → Orchestrator → Memory / Tools → Observability">
+  <div class="arch-flow" role="list"><div class="arch-col" role="listitem"><div class="arch-stage"><span>01</span>Ingress</div><div class="arch-node"><strong>API / chat request</strong><span>Task submitted with user identity and tenant</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><span>02</span>Guardrails</div><div class="arch-node"><strong>Input policy</strong><span>PII and prompt-injection screening</span></div><div class="arch-node"><strong>Budget allocator</strong><span>Step cap, token budget, deadline</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><span>03</span>Orchestrator</div><div class="arch-node"><strong>Supervisor</strong><span>Plans, routes, merges, verifies</span></div><div class="arch-node"><strong>Worker agents</strong><span>Research · Analysis · Drafting</span></div><div class="arch-node"><strong>HITL approval gate</strong><span>Required before any write action</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><span>04</span>Memory / Tools</div><div class="arch-node"><strong>Checkpoint store</strong><span>State persisted after every step</span></div><div class="arch-node"><strong>Scoped tool registry</strong><span>Each worker sees only its own tools</span></div><div class="arch-node"><strong>Task memory</strong><span>Artefacts stored by reference</span></div></div></div>
+  <div class="arch-obs"><div class="arch-stage"><span>05</span>Observability</div><div class="arch-obs-items"><span>Per-step traces</span><span>Cost per task</span><span>Approval audit log</span><span>Sampled evals</span></div></div>
+  <figcaption>Request flow: Ingress → Guardrails → Orchestrator → Memory / Tools → Observability. Observability collects traces from every stage.</figcaption>
+</figure>
+    </section>
+
+    <section class="bp-sec" id="budget">
+      <h2>Latency &amp; cost budget</h2>
+      <p class="bp-sub">Planning estimates for a typical enterprise deployment. Validate against your own traffic before committing to an SLA.</p>
+      <div class="table-wrap"><table class="budget-table">
+        <thead><tr><th scope="col">Component</th><th scope="col" class="num">Latency</th><th scope="col" class="num">Cost</th><th scope="col">Notes</th></tr></thead>
+        <tbody><tr><td>Supervisor planning (1 call)</td><td class="num">1.0–1.5 s</td><td class="num">$0.004</td><td class="note"></td></tr><tr><td>Worker calls (4–6, partly parallel)</td><td class="num">15–30 s</td><td class="num">$0.03–$0.08</td><td class="note">Largest cost driver</td></tr><tr><td>Tool calls (APIs, databases)</td><td class="num">3–8 s</td><td class="num">Infra</td><td class="note">Timeout budget per tool</td></tr><tr><td>Supervisor merge and verification</td><td class="num">2–4 s</td><td class="num">$0.006</td><td class="note"></td></tr><tr><td>Checkpoint writes</td><td class="num">&lt; 50 ms each</td><td class="num">Negligible</td><td class="note">Enables resume after failure</td></tr><tr><td>Human approval wait</td><td class="num">Async</td><td class="num">—</td><td class="note">Excluded from the SLA</td></tr></tbody>
+        <tfoot><tr><th scope="row">Total target</th><td class="num">p95 &lt; 45 s</td><td class="num" colspan="2">$40–$120 per 1,000 tasks</td></tr></tfoot>
+      </table></div>
+      <p class="bp-assume">Model costs assume mid-tier hosted models at roughly $2 input / $10 output per million tokens. Frontier models typically cost 2–5× more; small models, less.</p>
+    </section>
+
+    <section class="bp-sec" id="failures">
+      <h2>Top 3 production failure modes</h2>
+      <div class="fm-list"><article class="fm">
+  <div class="fm-num">1</div>
+  <div><h3>Infinite delegation and tool loops</h3>
+    <p class="fm-sym"><span>Symptom</span>The supervisor keeps re-delegating the same sub-task, or a worker retries a failing tool until the request times out. Cost spikes with no output.</p>
+    <div class="fm-fix"><span>Mitigation</span><ul><li>Enforce hard step caps per task and per worker (for example 12 and 4).</li><li>Hash each (tool, arguments) pair and break the loop on a repeat.</li><li>On budget exhaustion, return the partial result with an explicit escalation instead of failing silently.</li></ul></div></div>
+</article><article class="fm">
+  <div class="fm-num">2</div>
+  <div><h3>Context bloat across hand-offs</h3>
+    <p class="fm-sym"><span>Symptom</span>Each hand-off appends the full transcript. Latency and cost grow faster than the task does, and workers lose the original instruction.</p>
+    <div class="fm-fix"><span>Mitigation</span><ul><li>Pass structured task briefs (goal, inputs, constraints, output schema), not transcripts.</li><li>Store artefacts in the state store and pass references.</li><li>Summarise completed steps at each checkpoint.</li></ul></div></div>
+</article><article class="fm">
+  <div class="fm-num">3</div>
+  <div><h3>Side effects without approval</h3>
+    <p class="fm-sym"><span>Symptom</span>A worker sends an email or updates a record based on a hallucinated intermediate result.</p>
+    <div class="fm-fix"><span>Mitigation</span><ul><li>Classify every tool as read or write. Route writes through the approval gate with a diff preview.</li><li>Use idempotency keys and a dry-run mode for write tools.</li><li>Resume from the last checkpoint after approval, so nothing re-runs.</li></ul></div></div>
+</article></div>
+    </section>
+
+    <aside class="bp-convert" aria-label="Go further">
+      <a class="bp-convert-card" data-cfg-href="starterKit.url" href="/toolkits/#waitlist">
+        <span class="bp-convert-label">Self-serve · Coming soon</span>
+        <h3><span data-cfg="starterKit.name">DeployReady AI Toolkit</span> · <span data-cfg="starterKit.price">Coming soon</span></h3>
+        <p>Governance templates, a vendor evaluation matrix, an ROI calculator and reference diagrams to take this pattern through review.</p>
+        <span class="bp-convert-cta">Join the launch list →</span>
+      </a>
+      <a class="bp-convert-card alt" href="/ask/?blueprint=supervisor-worker-multi-agent">
+        <span class="bp-convert-label">Free · Weekly Brief</span>
+        <h3>Ask DeployReady</h3>
+        <p>Stuck on your version of this architecture? Send your question. We answer the most useful ones in depth, anonymised, every week.</p>
+        <span class="bp-convert-cta">Ask a question →</span>
+      </a>
+    </aside>
+  </div>
+</main>
+
+<section class="bp-related">
+  <div class="container">
+    <h2>Related blueprints</h2>
+    <div class="bph-grid"><article class="bph-card" data-category="Agentic Systems" data-search="mcp enterprise tool gateway erps, crms and sql databases are exposed to every agent through one model context protocol gateway, replacing brittle per-agent api wrappers. the gateway enforces identity, rbac, rate limits and audit centrally, so new agents get governed tool access on day one. every team hand-writes api wrappers for its own agent, with inconsistent auth, no central audit, and credentials scattered across prompts and repos. agentic systems mcp model context protocol rbac oauth tool registry audit erp crm sql">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Gateway overhead p95 &lt; 50 ms</span></div>
+  <h2><a href="/blueprints/mcp-enterprise-tool-gateway/">MCP Enterprise Tool Gateway</a></h2>
+  <p>ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.</p>
+  <a class="bph-link" href="/blueprints/mcp-enterprise-tool-gateway/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Voice AI" data-search="sub-second streaming voice ai agent telephony or webrtc audio streams through speech-to-text, a fast turn manager and llm, and text-to-speech, with every stage overlapping. barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget. sequential stt, then llm, then tts adds 2–4 seconds of dead air per turn, so callers talk over the bot and hang up. voice ai voice telephony webrtc streaming stt streaming tts barge-in vad latency budget">
+  <div class="bph-top"><span class="bph-cat cat-voice-ai">Voice AI</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ &lt; 800 ms voice-to-voice</span></div>
+  <h2><a href="/blueprints/streaming-voice-agent/">Sub-Second Streaming Voice AI Agent</a></h2>
+  <p>Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget.</p>
+  <a class="bph-link" href="/blueprints/streaming-voice-agent/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Search &amp; Recommendations" data-search="hybrid semantic + llm re-ranking recommendation engine vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an llm re-ranks a short list using live session intent, cart state and inventory. a cached fast path keeps pages responsive while the llm layer handles ambiguous, intent-heavy queries. collaborative filtering and embedding similarity ignore what the shopper is trying to do right now, and llm ranking over the whole catalog is far too slow and expensive. search &amp; recommendations recommendations search vector retrieval bm25 learning to rank re-ranking session intent inventory">
+  <div class="bph-top"><span class="bph-cat cat-search-recommendations">Search &amp; Recommendations</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Fast path p95 &lt; 300 ms</span></div>
+  <h2><a href="/blueprints/hybrid-llm-reranking-recommendations/">Hybrid Semantic + LLM Re-Ranking Recommendation Engine</a></h2>
+  <p>Vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an LLM re-ranks a short list using live session intent, cart state and inventory. A cached fast path keeps pages responsive while the LLM layer handles ambiguous, intent-heavy queries.</p>
+  <a class="bph-link" href="/blueprints/hybrid-llm-reranking-recommendations/">View Reference Architecture →</a>
+</article></div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>Plain-English answers about AI, plus production playbooks for teams.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/ask/">Ask a question</a></li>
+        <li><a href="/answers/">Answers</a></li>
+        <li><a href="/radar/">AI Radar</a></li>
+        <li><a href="/blueprints/">Blueprints</a></li>
+        <li><a href="/ship-it/">Ship It</a></li>
+        <li><a href="/toolkits/">Toolkits</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

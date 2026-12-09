@@ -1,0 +1,97 @@
+# DeployReady
+
+**Plain-English answers about AI** for students, job seekers, professionals and small business owners, plus production playbooks for teams, at `deployready.ai`. It's a static site on GitHub Pages, with one automated content pipeline.
+
+## Structure
+
+| Path | What it is |
+|---|---|
+| `index.html` | Homepage: ask-a-question hero, answers by audience, ask card, then the "For builders & teams" sections (stats, architecture, blueprints, toolkit, Ship It), FAQ |
+| `answers/` | Answers library + one page per answer (**generated** from `scripts/answers_data.py`) |
+| `radar/` | AI Radar: "Top AI News" for everyone and a "For teams" feed, rendered from `public/data/feed.json` |
+| `blueprints/` | Blueprints hub + 6 reference architectures (**generated**) |
+| `ask/` | Ask a question: free, no sign-up; email optional (**generated**). Questions arrive in the Web3Forms inbox |
+| `toolkits/` | Digital toolkit storefront |
+| `ship-it/` | Ship It: 8-decision pilot-to-production simulation (`assets/js/shipit.js`, `assets/css/shipit.css`) |
+| `assessment.html` | Redirects the retired Readiness Meter to `/ship-it/` |
+| `assets/js/config.js` | **Site settings**: newsletter webhook, checkout URL, featured Radar banner |
+| `assets/js/site.js` | Nav, newsletter forms, checkout buttons |
+| `assets/js/radar.js` | Radar rendering, filters, search |
+| `assets/css/brand.css` | Shared styles for sub-pages (same tokens as `index.html`) |
+| `public/data/feed.json` | Radar data, written by the pipeline |
+| `scripts/blueprints_data.py` | **Blueprint content**: edit here |
+| `scripts/build_pages.py` | Generates `blueprints/`, `ask/`, the homepage blueprint and review blocks, and `sitemap.xml` |
+| `scripts/update_feed.py` | Radar pipeline: RSS, then Claude scoring, then merge |
+| `.github/workflows/daily-feed.yml` | Runs the pipeline daily at 11:00 UTC and commits to `main` |
+
+## Setup checklist
+
+1. **Anthropic API key.** In the repo, go to Settings → Secrets and variables → Actions and add the secret `ANTHROPIC_API_KEY`. Optionally add a *variable* `RADAR_MODEL` to override the default model (`claude-haiku-5-5`).
+2. **First Radar run.** Go to Actions → Daily AI Radar → Run workflow. After that it runs every day at 11:00 UTC.
+3. **Newsletter.** Set `newsletterEndpoint` in `assets/js/config.js` to your email platform's webhook. Until you do, signups arrive by email through Web3Forms.
+4. **Toolkit launch.** The toolkit is marked "coming soon" and its buttons go to the launch list. At launch, set `toolkitCheckoutUrl` in `assets/js/config.js` and restore the price and `data-checkout` buttons on `/toolkits/` and the homepage.
+
+## Blueprints and the review page
+
+```bash
+python3 scripts/build_pages.py   # after editing scripts/answers_data.py or scripts/blueprints_data.py
+```
+
+The toolkit banner text and link on blueprint pages (`starterKit`) live in `assets/js/config.js` and are applied at page load, so changing them needs no rebuild. Questions from `/ask/` go to `askIntakeEndpoint`, or to the Web3Forms inbox; visitors who tick the opt-in are also subscribed to the newsletter.
+
+## Radar pipeline
+
+```bash
+pip install -r scripts/requirements.txt
+python scripts/update_feed.py --dry-run   # fetch sources and list candidates; no API calls
+python scripts/update_feed.py             # score with Claude and update public/data/feed.json
+```
+
+Sources: AWS ML Blog, NVIDIA Technical Blog, Anthropic (newsroom page; there's no RSS), LangChain, Hugging Face and VentureBeat AI. A source that fails is logged and skipped. Already-scored URLs are recorded in `scripts/state/radar_seen.json`, so no article is scored twice. Each run scores at most 60 articles.
+
+Behind a TLS-inspecting proxy, point `SSL_CERT_FILE` at your CA bundle.
+
+## Local preview
+
+```bash
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+## Deploying with GitHub Pages
+
+This repository is already set up for a custom domain by including a `CNAME` file with:
+
+```text
+deployready.ai
+```
+
+To publish the site:
+
+1. Push the repository to GitHub.
+2. Open the GitHub repository settings.
+3. Go to Pages.
+4. Select the branch to deploy, typically `main`.
+5. Set the folder as `/root` for a static site.
+6. Save the configuration.
+7. After GitHub publishes the site, ensure custom domain enforcement is enabled.
+
+## Custom domain configuration
+
+For a GitHub Pages custom domain, configure the DNS records at your registrar.
+
+If you want the apex root domain (`deployready.ai`) to work, use these A records:
+
+```text
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+```
+
+If you also want `www.deployready.ai`, add a `CNAME` record pointing to:
+
+```text
+<your-github-username>.github.io
+```
+
+GitHub Pages will also require the custom domain to be verified and HTTPS enabled.

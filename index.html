@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<!-- ── Primary SEO ── -->
+<title>DeployReady — Ask Anything About AI | Plain-English Answers</title>
+<meta name="description" content="Got a question about AI? Ask it here. Free, plain-English answers on AI careers, skills, studying, tools and small business, plus production playbooks for teams."/>
+<meta name="robots" content="index, follow"/>
+<meta name="author" content="DeployReady"/>
+<link rel="canonical" href="https://deployready.ai/"/>
+<!-- ── Open Graph ── -->
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://deployready.ai/"/>
+<meta property="og:title" content="DeployReady — Ask Anything About AI"/>
+<meta property="og:description" content="Free, plain-English answers about AI for students, job seekers, professionals and small business owners."/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta property="og:site_name" content="DeployReady"/>
+<!-- ── Twitter / X Card ── -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="DeployReady — Ask Anything About AI"/>
+<meta name="twitter:description" content="Free, plain-English answers about AI for students, job seekers, professionals and small business owners."/>
+<meta name="twitter:image" content="https://deployready.ai/og-image.png"/>
+<!-- ── Schema.org ── -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://deployready.ai/#org",
+   "name": "DeployReady",
+   "url": "https://deployready.ai",
+   "email": "info@deployready.ai"
+  },
+  {
+   "@type": "WebSite",
+   "name": "DeployReady",
+   "url": "https://deployready.ai",
+   "description": "Plain-English answers about AI for everyone, plus production playbooks for teams.",
+   "publisher": {
+    "@id": "https://deployready.ai/#org"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is DeployReady?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "DeployReady is an independent, vendor-neutral place to get plain-English answers about AI. Students, job seekers, professionals and small business owners can ask any question about AI and read practical answers in the free Answers library. For teams building with AI, it also publishes production blueprints and Ship It, a pilot-to-production simulation. The daily AI Radar curates the AI news everyone should know."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who is it written for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anyone with a practical question about AI: students and learners, job seekers and working professionals, and small business owners. The blueprints, Radar and Ship It are written for teams taking AI into production at work."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is the AI Radar curated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every morning an automated pipeline checks AI labs, engineering blogs and technology news, from OpenAI, Google DeepMind and Anthropic to The Verge, TechCrunch and MIT Technology Review. An AI model scores each story for how important it is for everyone to know, and for how relevant it is to teams deploying AI, and keeps only stories scoring 7 or above. Each gets a two-sentence plain-English summary in our own words, with a link to the original. The curation is AI-assisted, so always read the original source before acting on it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Ship It?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A free, 5-minute pilot-to-production simulation. You make 8 real decisions, from choosing the first use case to scaling across the business, and see how each one moves your speed, trust, value and budget. You finish with a score, a deployment personality and the production lesson behind every call. No sign-up needed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is in the DeployReady AI Toolkit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "AI governance policy templates, an LLM vendor evaluation matrix, a CFO-ready ROI calculator, and reference architecture diagrams, ready to adapt to your organisation. It is coming soon: join the launch list to hear first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are you affiliated with any AI vendor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. DeployReady holds no vendor relationships and takes no referral fees for its recommendations. Any paid placement on the site, such as a sponsored resource on the Radar, is clearly labelled as sponsored."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which regulations do the frameworks cover?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The governance material is built around the frameworks enterprises actually operate under: the DPDP Act 2023 and RBI, IRDAI and MeitY guidance in India; the NIST AI RMF, CCPA/CPRA and sector rules such as HIPAA and GLBA in the US; and the EU AI Act. It is practical guidance, not legal advice."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/components.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:#1a1a1a;line-height:1.6;}
+.display{font-family:'Playfair Display',serif;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,16,30,0.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.08);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px;transition:background 0.3s;}
+nav.scrolled{background:rgba(8,16,30,0.97);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;letter-spacing:-0.5px;line-height:1;display:block;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+@media(min-width:961px) and (max-width:1240px){.nav-links{gap:20px !important;}.nav-links a{font-size:13.5px !important;}}
+.nav-links a{font-size:14px;color:rgba(255,255,255,0.7);text-decoration:none;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:#fff;}
+.nav-cta{background:#b91c1c;color:#fff;border:none;cursor:pointer;padding:10px 22px;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;border-radius:6px;transition:background 0.2s;}
+.nav-cta:hover{background:#991b1b;}
+section{padding:64px 0;}
+.container{max-width:1160px;margin:0 auto;padding:0 48px;}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#fca5a5;margin-bottom:20px;display:block;}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15;}
+
+/* ── VIDEO HERO ── */
+.hero{
+  position:relative;
+  padding-top:120px;
+  padding-bottom:64px;
+  overflow:hidden;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+}
+.hero-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+  z-index:0;
+}
+/* Overlay: navy left → deep red-tinted right, matching brand exactly */
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    110deg,
+    rgba(8,16,30,0.91) 0%,
+    rgba(15,28,46,0.82) 45%,
+    rgba(100,10,10,0.55) 100%
+  );
+  z-index:1;
+}
+/* Bottom fade — fades hero into stats band below */
+.hero-fade{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:80px;
+  background:linear-gradient(to bottom, transparent, rgba(8,16,30,0.6));
+  z-index:2;
+}
+.hero .container{position:relative;z-index:3;width:100%;}
+.hero-grid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:40px;}
+.hero h1{font-size:56px;color:#fff;margin-bottom:24px;line-height:1.08;max-width:820px;}
+.hero h1 em{font-style:normal;color:#fca5a5;}
+.hero p{font-size:17px;color:rgba(255,255,255,0.72);line-height:1.75;max-width:580px;margin-bottom:40px;}
+.hero-visual{display:none;}
+.cta-group{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;}
+.btn-primary{background:#b91c1c;color:#fff;border:none;cursor:pointer;padding:14px 30px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;border-radius:6px;transition:background 0.2s;display:inline-block;}
+.btn-primary:hover{background:#991b1b;}
+.btn-secondary{background:rgba(255,255,255,0.08);color:#fff;border:1.5px solid rgba(255,255,255,0.35);cursor:pointer;padding:13px 28px;font-size:15px;font-weight:500;font-family:'DM Sans',sans-serif;border-radius:6px;transition:all 0.2s;backdrop-filter:blur(4px);}
+.btn-secondary:hover{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.6);}
+@keyframes readinessPulseWhite{
+  0%{box-shadow:0 0 0 0 rgba(255,255,255,0.3);}
+  50%{box-shadow:0 0 0 10px rgba(255,255,255,0);}
+  100%{box-shadow:0 0 0 0 rgba(255,255,255,0);}
+}
+@keyframes readinessPulse{
+  0%{box-shadow:0 0 0 0 rgba(252,165,165,0.5);}
+  50%{box-shadow:0 0 0 10px rgba(252,165,165,0);}
+  100%{box-shadow:0 0 0 0 rgba(252,165,165,0);}
+}
+.btn-readiness-pulse{
+  animation:readinessPulseWhite 2s ease-in-out infinite;
+  border-color:rgba(255,255,255,0.5) !important;
+}
+.btn-readiness-pulse:hover{
+  background:rgba(255,255,255,0.22) !important;
+  border-color:#fff !important;
+}
+.hero-visual{display:none !important;}
+.stats-band{background:#f9f4f4;padding:52px 0;border-top:3px solid #b91c1c;border-bottom:3px solid #b91c1c;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);}
+.stat-item{text-align:center;padding:0 40px;border-right:1px solid rgba(185,28,28,0.15);}
+.stat-item:last-child{border-right:none;}
+.stat-number{font-family:'Playfair Display',serif;font-size:68px;color:#b91c1c;line-height:1;margin-bottom:12px;font-weight:700;}
+.stat-label{font-size:15px;color:#444;margin-bottom:10px;line-height:1.45;}
+.stat-source{font-size:11px;color:#999;font-style:italic;}
+.architecture{background:#f9f8f7;}
+.arch-header{max-width:860px;margin-bottom:36px;}
+.arch-header .eyebrow{color:#b91c1c;}
+.arch-header h2{font-size:44px;color:#0f1c2e;margin-bottom:14px;}
+.arch-header p{font-size:15px;color:#666;line-height:1.75;}
+.arch-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;border-bottom:none;overflow-x:visible;}
+.arch-tabs::-webkit-scrollbar{display:none;}
+.arch-tab{flex-shrink:0;padding:10px 16px;cursor:pointer;border:1.5px solid #e8e8e8;border-radius:8px;margin-bottom:0;background:#fff;border-top:1.5px solid #e8e8e8;border-left:1.5px solid #e8e8e8;border-right:1.5px solid #e8e8e8;font-family:'DM Sans',sans-serif;text-align:left;transition:all 0.15s;}
+.arch-tab-num{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#bbb;text-transform:uppercase;margin-bottom:3px;display:block;transition:color 0.15s;}
+.arch-tab-name{font-size:13px;font-weight:600;color:#666;white-space:nowrap;transition:color 0.15s;}
+.arch-tab:hover{border-color:#0f1c2e;background:#f5f7fa;}
+.arch-tab:hover .arch-tab-name{color:#0f1c2e;}
+.arch-tab.active{background:#0f1c2e;border-color:#0f1c2e;}
+.arch-tab.active .arch-tab-num{color:rgba(255,255,255,0.4);}
+.arch-tab.active .arch-tab-name{color:#fff;}
+.arch-panel{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+.arch-panel-stage{display:inline-flex;align-items:center;gap:8px;background:#fef2f2;color:#b91c1c;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:20px;}
+.arch-panel-name{font-family:'Playfair Display',serif;font-size:40px;color:#0f1c2e;margin-bottom:16px;line-height:1.1;}
+.arch-panel-desc{font-size:15px;color:#555;line-height:1.75;margin-bottom:28px;}
+.arch-panel-cta{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #b91c1c;color:#b91c1c;padding:10px 20px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;background:none;font-family:'DM Sans',sans-serif;transition:all 0.18s;}
+.arch-panel-cta:hover{background:#b91c1c;color:#fff;}
+.arch-deliv-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-bottom:20px;display:block;}
+.arch-deliv-list{list-style:none;margin-bottom:32px;}
+.arch-deliv-list li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #f0f0f0;font-size:15px;color:#333;font-weight:500;}
+.arch-deliv-list li:last-child{border-bottom:none;}
+.deliv-sq{width:8px;height:8px;background:#b91c1c;border-radius:1px;flex-shrink:0;}
+.arch-footer{text-align:center;margin-top:36px;}
+.arch-footer span{font-size:13px;color:#999;}
+.arch-footer span b{color:#0f1c2e;font-weight:600;}
+.arch-snapshot-grid{display:none;}
+.arch-snapshot-card{border:1px solid #e8e8e8;border-radius:10px;padding:24px 20px;cursor:pointer;transition:all 0.2s;background:#fff;}
+.arch-snapshot-card:hover{border-color:#b91c1c;box-shadow:0 6px 20px rgba(0,0,0,0.06);}
+.arch-snapshot-active{background:#0f1c2e!important;border-color:#0f1c2e!important;}
+.arch-snapshot-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.arch-snapshot-num{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#ddd;}
+.arch-snapshot-active .arch-snapshot-num{color:rgba(255,255,255,0.2);}
+.arch-snapshot-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#0f1c2e;margin-bottom:4px;}
+.arch-snapshot-active .arch-snapshot-name{color:#fff;}
+.arch-snapshot-stage{font-size:10px;font-weight:700;color:#b91c1c;text-transform:uppercase;letter-spacing:1.5px;}
+.arch-snapshot-active .arch-snapshot-stage{color:#fca5a5;}
+.howhelp-intro{max-width:640px;margin-bottom:40px;}
+.howhelp-intro .eyebrow{color:#b91c1c;}
+.howhelp-intro h2{font-size:44px;color:#0f1c2e;margin-bottom:16px;}
+.howhelp-intro p{font-size:16px;color:#666;}
+.engagements{display:flex;flex-direction:column;gap:0;}
+.engagement-card{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-bottom:1px solid #ebebeb;align-items:start;}
+.engagement-card:first-child{border-top:1px solid #ebebeb;}
+.eng-card-header{background:#0f1c2e;padding:28px 24px 28px 32px;display:flex;align-items:baseline;gap:20px;}
+.eng-card-num{font-family:'Playfair Display',serif;font-size:48px;color:rgba(255,255,255,0.45);font-weight:700;line-height:1;}
+.eng-card-titles h3{font-family:'Playfair Display',serif;font-size:24px;color:#fff;margin-bottom:4px;}
+.eng-card-titles span{font-size:12px;color:rgba(255,255,255,0.4);font-weight:500;text-transform:uppercase;letter-spacing:1.5px;}
+.eng-card-content{padding:24px 28px 36px;}
+.eng-card-body{font-size:15px;color:#555;line-height:1.75;margin-bottom:24px;}
+.eng-card-outcome{background:#fef2f2;border-radius:8px;padding:18px 22px;border-left:3px solid #b91c1c;}
+.eng-card-outcome-label{font-size:10px;font-weight:700;color:#b91c1c;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.eng-card-outcome p{font-size:14px;color:#444;line-height:1.65;}
+.eng-card-right{padding:24px 28px 36px 0;}
+.eng-card-what-label{font-size:11px;font-weight:700;color:#0f1c2e;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:20px;border-bottom:2px solid #0f1c2e;padding-bottom:10px;display:inline-block;}
+.eng-card-what ul{list-style:none;}
+.eng-card-what li{font-size:14px;color:#555;padding:12px 0;border-bottom:1px solid #f0f0f0;display:flex;gap:12px;align-items:flex-start;line-height:1.5;}
+.eng-card-what li:last-child{border-bottom:none;}
+.eng-card-what li::before{content:'→';color:#b91c1c;flex-shrink:0;margin-top:1px;font-weight:600;}
+.impl-examples{background:#0a1628;padding:52px 0;}
+.impl-header{max-width:640px;margin-bottom:32px;}
+.impl-header .eyebrow{color:#b91c1c;}
+.impl-header h2{font-size:44px;color:#fff;margin-bottom:14px;line-height:1.15;}
+.impl-demo-wrap{max-width:860px;}
+.impl-demo-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.impl-demo-label::before{content:'';width:20px;height:1px;background:#b91c1c;display:inline-block;}
+.impl-demo-container{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.07);box-shadow:0 32px 80px rgba(0,0,0,0.5);}
+.impl-tabs{display:flex;gap:0;margin-bottom:24px;border-bottom:2px solid rgba(255,255,255,0.1);}
+.impl-tab{padding:14px 32px;font-size:14px;font-weight:600;color:rgba(255,255,255,0.3);cursor:pointer;border:none;background:transparent;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.2s;font-family:'DM Sans',sans-serif;letter-spacing:0.3px;white-space:nowrap;}
+.impl-tab:hover{color:rgba(255,255,255,0.7);}
+.impl-tab.act{color:#ffffff;border-bottom-color:#b91c1c;}
+.impl-tab-panel{display:none;}
+.impl-tab-panel.act{display:block;}
+.impl-panel-heading{padding:16px 0 12px;}
+.impl-panel-heading h3{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;line-height:1.35;color:#ffffff;}
+
+
+
+
+
+.readiness{background:#0f1c2e;padding:64px 0;}
+.readiness-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.readiness .eyebrow{color:#b91c1c;}
+.impl-header .eyebrow{color:#b91c1c;}
+.readiness h2{font-size:42px;color:#fff;margin-bottom:22px;}
+.readiness p{font-size:15px;color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:18px;}
+.readiness-note{background:rgba(255,255,255,0.05);border-left:3px solid #b91c1c;padding:18px 22px;border-radius:0 8px 8px 0;margin-bottom:32px;}
+.readiness-note p{font-size:13px;margin-bottom:0;}
+.sip-card{background:#fff;border-radius:16px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,0.35);}
+.sip-top{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#b91c1c;margin-bottom:14px;}
+.sip-top span:first-child{color:#999;}
+.sip-meters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px;}
+.sip-meters div{background:#f9f8f7;border-radius:8px;padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:6px;}
+.sip-meters span{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;}
+.sip-meters strong{font-size:13px;color:#0f1c2e;}
+.sip-meters i{grid-column:1/-1;height:3px;border-radius:2px;background:linear-gradient(90deg,#b91c1c var(--w),#e7e2da var(--w));}
+.sip-q{font-family:'Playfair Display',serif;font-size:19px !important;color:#0f1c2e !important;line-height:1.4 !important;margin-bottom:14px !important;}
+.sip-opt{display:flex;gap:10px;font-size:13.5px;color:#333;background:#f9f8f7;border:1.5px solid #ece7df;border-radius:8px;padding:10px 12px;margin-bottom:8px;line-height:1.45;}
+.sip-opt b{flex:none;width:20px;height:20px;border-radius:50%;background:#0f1c2e;color:#fff;font-size:11px;display:grid;place-items:center;}
+.sip-opt.sel{border-color:#166534;background:#f0fdf4;}
+.sip-verdict{margin-top:12px;font-size:12px;font-weight:700;color:#166534;letter-spacing:0.5px;}
+.score-summary{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;}
+.score-composite span{font-size:11px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;}
+.score-composite strong{font-family:'Playfair Display',serif;font-size:26px;color:#fff;display:block;}
+.score-stage{background:rgba(185,28,28,0.2);border:1px solid rgba(185,28,28,0.4);color:#fca5a5;padding:5px 13px;border-radius:20px;font-size:11px;font-weight:600;}
+.why-header{max-width:640px;margin-bottom:36px;}
+.why-header .eyebrow{color:#b91c1c;}
+.why-header h2{font-size:44px;color:#0f1c2e;margin-bottom:14px;}
+.why-header p{font-size:16px;color:#666;}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;}
+.why-card{padding:28px;border:1px solid #e8e8e8;border-radius:12px;transition:border-color 0.2s,box-shadow 0.2s;}
+.why-card:hover{border-color:#b91c1c;box-shadow:0 6px 24px rgba(0,0,0,0.05);}
+.why-icon{margin-bottom:22px;}
+.why-card h3{font-family:'Playfair Display',serif;font-size:21px;color:#0f1c2e;margin-bottom:12px;}
+.why-card p{font-size:14px;color:#666;line-height:1.75;}
+.team{background:#f9f8f7;}
+.team-header{text-align:center;max-width:600px;margin:0 auto 40px;}
+.team-header .eyebrow{color:#b91c1c;}
+.team-header h2{font-size:44px;color:#0f1c2e;margin-bottom:14px;}
+.team-header p{font-size:15px;color:#888;}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.team-card{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:30px 22px;text-align:center;transition:all 0.2s;}
+.team-card:hover{border-color:#b91c1c;box-shadow:0 8px 24px rgba(0,0,0,0.06);}
+.team-avatar{width:68px;height:68px;background:#fef2f2;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;color:#b91c1c;font-weight:700;margin:0 auto 18px;}
+.team-name{font-family:'Playfair Display',serif;font-size:17px;color:#0f1c2e;margin-bottom:6px;}
+.team-role{font-size:12px;color:#999;margin-bottom:5px;line-height:1.5;}
+.team-years{font-size:11px;font-weight:700;color:#b91c1c;margin-bottom:14px;}
+.team-bio{font-size:12px;color:#777;line-height:1.65;margin-bottom:18px;text-align:left;}
+.team-tags{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;}
+.team-tag{font-size:10px;background:#fef2f2;color:#991b1b;padding:3px 8px;border-radius:20px;font-weight:600;}
+.faq-header{max-width:600px;margin-bottom:36px;}
+.faq-header .eyebrow{color:#b91c1c;}
+.faq-header h2{font-size:44px;color:#0f1c2e;margin-bottom:14px;}
+.faq-list{max-width:820px;}
+.faq-item{border-bottom:1px solid #ebebeb;}
+.faq-question{display:flex;justify-content:space-between;align-items:center;padding:22px 0;cursor:pointer;gap:24px;}
+.faq-question h3{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;color:#0f1c2e;line-height:1.45;}
+.faq-toggle{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:1.5px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:17px;color:#aaa;transition:all 0.2s;}
+.faq-item.open .faq-toggle{background:#b91c1c;border-color:#b91c1c;color:#fff;transform:rotate(45deg);}
+.faq-answer{display:none;padding-bottom:22px;}
+.faq-item.open .faq-answer{display:block;}
+.faq-answer p{font-size:15px;color:#666;line-height:1.75;}
+.closing-cta{background:#0f1c2e;padding:64px 0;text-align:center;}
+.closing-cta h2{font-size:48px;color:#fff;margin-bottom:22px;max-width:680px;margin-left:auto;margin-right:auto;}
+.closing-cta p{font-size:17px;color:rgba(255,255,255,0.6);max-width:500px;margin:0 auto 40px;line-height:1.7;}
+.closing-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-white{background:#fff;color:#0f1c2e;border:none;cursor:pointer;padding:14px 30px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;border-radius:6px;transition:all 0.2s;}
+.btn-white:hover{background:#fee2e2;}
+.btn-ghost{background:transparent;color:rgba(255,255,255,0.65);border:1px solid rgba(255,255,255,0.2);cursor:pointer;padding:13px 26px;font-size:14px;font-weight:500;font-family:'DM Sans',sans-serif;border-radius:6px;transition:all 0.2s;}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.5);color:#fff;}
+footer{background:#080f18;color:rgba(255,255,255,0.45);padding:40px 0 24px;}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-bottom:24px;}
+footer h4{font-size:12px;font-weight:600;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+footer ul{list-style:none;padding:0;}
+footer ul li{margin-bottom:6px;}
+footer ul li a{font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s;}
+footer ul li a:hover{color:#fff;}
+footer .footer-contact a{font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;}
+footer .footer-contact a:hover{color:#fff;}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-bottom:32px;}
+.footer-brand .nav-logo{color:#fff;font-size:22px;display:block;margin-bottom:10px;}
+.footer-brand p{font-size:13px;line-height:1.65;}
+.footer-nav h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.25);margin-bottom:18px;}
+.footer-nav ul{list-style:none;}
+.footer-nav li{margin-bottom:10px;}
+.footer-nav a{font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s;}
+.footer-nav a:hover{color:#fff;}
+.footer-contact h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.25);margin-bottom:18px;}
+.footer-contact a{font-size:13px;color:#b91c1c;text-decoration:none;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:26px;font-size:12px;}
+@media(max-width:960px){
+  section{padding:44px 0;}
+  .container{padding:0 24px;}
+  nav{padding:0 24px;}
+  nav .nav-links{display:none;}
+  .hero-grid,.readiness-grid,.footer-grid{grid-template-columns:1fr;gap:40px;}
+  .hero h1{font-size:38px;}
+  .hero{padding-top:90px;padding-bottom:48px;}
+  .stats-grid{grid-template-columns:1fr;}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(185,28,28,0.15);padding-bottom:28px;}
+  .stat-item:last-child{border-bottom:none;}
+  .why-grid{grid-template-columns:1fr;}
+  .arch-panel{grid-template-columns:1fr;gap:24px;padding:24px;}
+  .arch-snapshot-grid{grid-template-columns:repeat(2,1fr);}
+  .engagement-card{grid-template-columns:1fr;}
+  .eng-card-right{padding:20px 24px 32px;}
+  .closing-cta h2{font-size:28px;}
+
+  /* Fix 1: Hero image */
+  .hero-visual{display:none !important;}
+
+  /* Fix 2: Arch tabs — show as wrapping boxes on mobile */
+  .arch-tabs{display:flex !important;flex-wrap:wrap;gap:6px;}
+  .arch-tab{padding:8px 12px;font-size:11px;}
+  .arch-tab-dropdown{display:none !important;}
+
+  /* Fix 3: Demo mobile */
+  .impl-demo-wrap{max-width:100%;}
+  .impl-demo-container{border-radius:8px;}
+
+  /* Fix 5: Impl tabs mobile — scrollable */
+  .impl-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:0;gap:0;margin-bottom:28px;}
+  .impl-tabs::-webkit-scrollbar{display:none;}
+  .impl-tab{padding:12px 20px;font-size:12px;flex-shrink:0;}
+  .impl-panel-heading h3{font-size:18px !important;}
+}
+@media(max-width:960px){
+  /* Demo internals — scoped separately to avoid conflicts */
+  #demoContainer .dscr{height:420px !important;}
+  #demoContainer .mni .mn{font-size:6px !important;padding:4px 2px !important;}
+  #demoContainer .kr{grid-template-columns:repeat(3,1fr) !important;}
+  #demoContainer .mr{grid-template-columns:1fr !important;}
+  #demoContainer .eg{grid-template-columns:1fr !important;}
+  #demoContainer .fg{grid-template-columns:1fr !important;}
+  #demoContainer .pg{grid-template-columns:1fr !important;}
+  #demoContainer .cap{min-height:52px !important;padding:0 10px !important;}
+  #demoContainer .cm{font-size:12px !important;}
+  #demoContainer .co{padding:7px 9px !important;}
+  #demoContainer .kv{font-size:11px !important;}
+  #demoContainer .sc-title{font-size:16px !important;}
+  #demoContainer .ql{display:none !important;}
+  #demoContainer .eg{grid-template-columns:1fr !important;}
+
+  /* Markdown demo mobile */
+  #mdContainer .dscr{height:380px !important;}
+  #mdContainer .layout{grid-template-columns:1fr !important;}
+  #mdContainer .sidebar{display:none !important;}
+  #mdContainer .two-col{grid-template-columns:1fr !important;}
+  #mdContainer .kr{grid-template-columns:repeat(3,1fr) !important;}
+  #mdContainer .cap{min-height:52px !important;padding:0 10px !important;}
+  #mdContainer .cm{font-size:12px !important;}
+  #mdContainer .co{padding:8px 10px !important;}
+
+  /* RevIntel demo mobile */
+  #riContainer .layout{grid-template-columns:1fr !important;}
+  #riContainer .sb{display:none !important;}
+  #riContainer .screen{height:380px !important;}
+  #riContainer .two{grid-template-columns:1fr !important;}
+  #riContainer .cap{min-height:52px !important;padding:0 10px !important;}
+  #riContainer .cm{font-size:12px !important;}
+  #riContainer .co{padding:8px 10px !important;}
+  #riContainer .kpi-strip{grid-template-columns:repeat(2,1fr) !important;}
+
+  /* Fix 4: Team — 1 column with horizontal card layout */
+  .team-grid{grid-template-columns:1fr !important;}
+  .team-card{text-align:left !important;display:grid !important;grid-template-columns:72px 1fr !important;gap:0 16px !important;align-items:start !important;}
+  .team-avatar{margin:0 !important;grid-row:1/4 !important;}
+  .team-name{grid-column:2 !important;}
+  .team-role{grid-column:2 !important;}
+  .team-years{grid-column:2 !important;margin-bottom:0 !important;}
+  .team-bio{grid-column:1/3 !important;margin-top:14px !important;text-align:left !important;}
+  .team-tags{grid-column:1/3 !important;justify-content:flex-start !important;}
+}
+/* Desktop: hide dropdown */
+.arch-tab-dropdown{display:none;}
+
+/* ── Publication refactor additions ── */
+a.btn-primary,a.btn-secondary,a.btn-white,a.btn-ghost{text-decoration:none;display:inline-block;}
+.nav-logo-link{text-decoration:none;}
+.nav-links a[aria-current]{color:#fff;}
+a.nav-cta{text-decoration:none;display:inline-block;}
+.nav-burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:6px;}
+.nav-burger span{display:block;width:22px;height:2px;background:#fff;}
+.nl-bar{margin:28px auto 0;width:100%;max-width:580px;}
+.nl-row{display:flex;gap:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:10px;padding:6px;backdrop-filter:blur(6px);}
+.nl-row input[type=email]{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#fff;font:15px 'DM Sans',sans-serif;padding:10px 12px;}
+.nl-row input[type=email]::placeholder{color:rgba(255,255,255,0.5);}
+.nl-row button{background:#fff;color:#0f1c2e;border:0;border-radius:6px;padding:11px 18px;font:600 14px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:background 0.2s;}
+.nl-row button:hover:not(:disabled){background:#fee2e2;}
+.nl-note{font-size:12px;color:rgba(255,255,255,0.45);margin-top:10px;}
+.nl-msg{font-size:13px;margin-top:8px;min-height:1em;color:#fca5a5;}
+.nl-msg.ok{color:#86efac;}
+.hp{position:absolute;left:-9999px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fca5a5;border:1px solid rgba(252,165,165,0.35);background:rgba(185,28,28,0.15);padding:7px 14px;border-radius:20px;margin-bottom:24px;}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#fca5a5;}
+/* Blueprints */
+.bp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.bp-card{display:flex;flex-direction:column;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:28px;text-decoration:none;transition:all 0.2s;}
+.bp-card:hover{border-color:#b91c1c;background:rgba(255,255,255,0.05);transform:translateY(-2px);}
+.bp-sector{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fca5a5;margin-bottom:14px;}
+.bp-card h3{font-size:21px;color:#fff;line-height:1.3;margin-bottom:12px;}
+.bp-card p{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.7;margin-bottom:20px;flex:1;}
+.bp-sections{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;}
+.bp-sections span{font-size:11px;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.12);padding:3px 9px;border-radius:20px;}
+.bp-link{font-size:13px;font-weight:600;color:#fff;}
+.bp-link::after{content:' →';color:#b91c1c;}
+.bp-footer{margin-top:28px;}
+.bp-footer a{color:rgba(255,255,255,0.75);font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid #b91c1c;padding-bottom:2px;}
+.bp-footer a:hover{color:#fff;}
+/* Toolkit preview */
+.tk-preview{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;}
+.tk-preview .eyebrow{color:#b91c1c;}
+.tk-preview h2{font-size:44px;color:#0f1c2e;margin-bottom:16px;}
+.tk-preview > div > p{font-size:16px;color:#666;line-height:1.75;margin-bottom:24px;}
+.tk-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:24px;}
+.tk-price strong{font-family:'Playfair Display',serif;font-size:36px;color:#0f1c2e;line-height:1;}
+.tk-price span{font-size:13px;color:#999;}
+.tk-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-outline{display:inline-block;text-decoration:none;border:1.5px solid #0f1c2e;color:#0f1c2e;padding:13px 26px;border-radius:6px;font-weight:600;font-size:15px;transition:all 0.2s;}
+.btn-outline:hover{background:#0f1c2e;color:#fff;}
+.tk-list{background:#0f1c2e;border-radius:14px;padding:8px 32px;}
+.tk-item{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,0.08);}
+.tk-item:last-child{border-bottom:0;}
+.tk-item h3{font-size:18px;color:#fff;margin-bottom:4px;}
+.tk-item p{font-size:13.5px;color:rgba(255,255,255,0.55);line-height:1.6;}
+.tk-stage{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fca5a5;margin-top:6px;display:block;}
+.closing-cta .nl-bar{margin-top:8px;}
+.closing-alt{margin-top:22px;font-size:14px;}
+.closing-alt a{color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(185,28,28,0.7);padding-bottom:2px;}
+.closing-alt a:hover{color:#fff;}
+@media(max-width:960px){
+  .nav-burger{display:flex;}
+  nav .nav-cta{display:none;}
+  nav .nav-links.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(8,16,30,0.98);padding:8px 24px 20px;border-bottom:1px solid rgba(255,255,255,0.08);}
+  nav .nav-links.open a{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:15px;}
+  .bp-grid,.tk-preview{grid-template-columns:1fr;gap:32px;}
+  .tk-preview h2{font-size:32px;}
+  .nl-row{flex-direction:column;}
+  .nl-row button{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo-link" style="display:flex;flex-direction:column;line-height:1;gap:6px;" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/ask/">Ask</a></li>
+    <li><a href="/answers/">Answers</a></li>
+    <li><a href="/radar/">Radar</a></li>
+    <li><a href="/blueprints/">Blueprints</a></li>
+    <li><a href="/ship-it/">Ship It</a></li>
+    <li><a href="/toolkits/">Toolkits</a></li>
+    <li><a href="/about/">About</a></li>
+  </ul>
+  <a class="nav-cta" href="#brief">Get the Weekly Brief</a>
+</nav>
+
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <video class="hero-video" autoplay loop muted playsinline poster="">
+    <source src="hero-bg.mp4" type="video/mp4"/>
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-fade"></div>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div id="brief">
+        <span class="hero-badge">Free · Plain-English AI Answers</span>
+        <h1 class="display">Got a question about AI?<br/><em>Ask it here.</em></h1>
+        <p style="margin-left:auto;margin-right:auto;">Practical, plain-English answers for students, job seekers, professionals and small business owners. No jargon, no hype, no sign-up.</p>
+        <form class="hero-ask" action="/ask/" method="get" role="search">
+          <label for="heroQ" class="sr-only">Your question about AI</label>
+          <input id="heroQ" type="text" name="q" maxlength="300" placeholder="e.g. Which AI skills should I learn to stay employable?" autocomplete="off"/>
+          <input type="hidden" name="source" value="hero"/>
+          <button type="submit">Ask</button>
+        </form>
+        <div class="hero-popular"><span>Popular:</span>
+          <a href="/answers/will-ai-take-my-job/">Will AI take my job?</a>
+          <a href="/answers/learn-ai-with-no-coding/">Learn AI with no coding</a>
+          <a href="/answers/ai-for-small-business/">AI for my small business</a>
+        </div>
+        <form class="nl-bar" data-newsletter data-source="hero" novalidate>
+          <div class="nl-row">
+            <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
+            <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
+            <button type="submit">Get the Weekly Brief</button>
+          </div>
+          <div class="nl-msg" role="status"></div>
+          <div class="nl-note">One plain-English AI email a week. Unsubscribe anytime.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ANSWERS (generated by scripts/build_pages.py) -->
+<section class="home-answers" id="answers">
+  <div class="container">
+<!-- ANSWERS:START -->
+    <div class="ha-head">
+      <span class="eyebrow">Answers for you</span>
+      <h2 class="display">Real questions about AI, answered in plain English.</h2>
+    </div>
+    <div class="ha-auds">
+      <div class="ha-aud">
+        <h3>I&#x27;m a student or learner</h3>
+        <p>Learn AI, study smarter and plan your career.</p>
+        <ul><li><a href="/answers/learn-ai-with-no-coding/">How do I start learning AI with no coding background?</a></li><li><a href="/answers/students-use-ai-without-cheating/">How can students use AI without cheating?</a></li></ul>
+        <a class="ha-more" href="/answers/?category=Students+%26+Learners">See all answers →</a>
+      </div>
+      <div class="ha-aud">
+        <h3>I&#x27;m job hunting or working</h3>
+        <p>Protect your career and use AI well at work.</p>
+        <ul><li><a href="/answers/will-ai-take-my-job/">Will AI take my job?</a></li><li><a href="/answers/ai-skills-employers-want/">What AI skills are employers looking for?</a></li></ul>
+        <a class="ha-more" href="/answers/?category=Job+Seekers+%26+Professionals">See all answers →</a>
+      </div>
+      <div class="ha-aud">
+        <h3>I run a small business</h3>
+        <p>Save time and grow with AI, without the hype.</p>
+        <ul><li><a href="/answers/ai-for-small-business/">How can AI help my small business?</a></li><li><a href="/answers/what-to-automate-first-small-business/">What should a small business automate with AI first?</a></li></ul>
+        <a class="ha-more" href="/answers/?category=Small+Business">See all answers →</a>
+      </div>
+    </div>
+    <h3 class="ha-sub">What people are reading</h3>
+    <div class="ha-grid">
+      <a class="ha-card" href="/answers/will-ai-take-my-job/">
+        <span>Job Seekers &amp; Professionals</span>
+        <h3>Will AI take my job?</h3>
+        <p>For most people, AI will change their job before it replaces it.</p>
+      </a>
+      <a class="ha-card" href="/answers/learn-ai-with-no-coding/">
+        <span>Students &amp; Learners</span>
+        <h3>How do I start learning AI with no coding background?</h3>
+        <p>Start by using AI, not studying it.</p>
+      </a>
+      <a class="ha-card" href="/answers/ai-for-small-business/">
+        <span>Small Business</span>
+        <h3>How can AI help my small business?</h3>
+        <p>AI is most useful to small businesses for everyday admin and communication: drafting emails and social posts, answering common customer questions, summarising documents, writing product descriptions and helping with bookkeeping.</p>
+      </a>
+      <a class="ha-card" href="/answers/which-ai-assistant-should-i-use/">
+        <span>For Everyone</span>
+        <h3>ChatGPT, Claude, Gemini or Copilot: which AI assistant should I use?</h3>
+        <p>All the major AI assistants are capable for everyday tasks, and the best one depends on what you do most and the tools you already use.</p>
+      </a>
+      <a class="ha-card" href="/answers/students-use-ai-without-cheating/">
+        <span>Students &amp; Learners</span>
+        <h3>How can students use AI without cheating?</h3>
+        <p>Use AI to help you learn, not to do the work you&#x27;ll be assessed on.</p>
+      </a>
+      <a class="ha-card" href="/answers/can-i-trust-ai-answers/">
+        <span>For Everyone</span>
+        <h3>Can I trust AI answers? How to spot when AI is wrong</h3>
+        <p>Treat AI answers like advice from a confident, well-read friend who is sometimes wrong.</p>
+      </a>
+    </div>
+    <div class="ha-foot"><a class="btn-outline" href="/answers/">Browse all 12 answers</a> <a class="btn-primary" href="/ask/?source=homepage-answers">Ask your own question</a></div>
+<!-- ANSWERS:END -->
+  </div>
+</section>
+
+<!-- 3. ASK A QUESTION -->
+<section class="ask-section" id="ask" style="background:#f9f8f7;">
+  <div class="container">
+<!-- ASK:START -->
+<div class="ask-card">
+  <div class="ask-card-main">
+    <span class="ask-badge">Free · Ask DeployReady</span>
+    <h2 class="display">Got a question about AI? Ask us.</h2>
+    <p>Careers, studying, tools or your business: ask anything about AI. We answer the most useful questions in plain English and publish them, anonymised, in the Answers library.</p>
+    <ul class="ask-checks"><li>Plain-English answers, no jargon</li><li>Anonymised: we never publish your name</li><li>Free, with no sign-up needed</li><li>Optional email when your answer is live</li></ul>
+  </div>
+  <div class="ask-card-price">
+    <span class="ask-price-label">Cost</span>
+    <strong class="ask-price">Free</strong>
+    <a class="ask-btn" href="/ask/?source=homepage">Ask your question →</a>
+    <span class="ask-fine">No sign-up needed</span>
+  </div>
+</div>
+<!-- ASK:END -->
+  </div>
+</section>
+
+<!-- TODAY IN AI (filled from the AI Radar feed by assets/js/home-news.js; hidden until there are items) -->
+<section class="today-ai" id="today-in-ai" hidden>
+  <div class="container">
+    <div class="today-head">
+      <div><span class="eyebrow">Today in AI</span><h2 class="display">The AI news worth knowing.</h2></div>
+      <a class="today-all" href="/radar/">See the AI Radar →</a>
+    </div>
+    <div class="today-grid" id="todayGrid"></div>
+  </div>
+</section>
+
+<!-- FOR BUILDERS & TEAMS -->
+<section class="teams-divider" id="teams">
+  <div class="container">
+    <span class="eyebrow">For builders &amp; teams</span>
+    <h2 class="display">Taking AI to production at work?</h2>
+    <p>Production blueprints, the AI Radar, Ship It and toolkits for teams moving AI from pilot to production.</p>
+  </div>
+</section>
+
+<!-- 2. STATS -->
+<section class="stats-band">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">88%</div>
+        <div class="stat-label">of AI pilots never reach production</div>
+        <div class="stat-source">Source: IDC / Lenovo AI CIO Playbook, 2025</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">74%</div>
+        <div class="stat-label">of companies have yet to generate tangible value from AI</div>
+        <div class="stat-source">Source: BCG Where's the Value in AI, 2024</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">36%</div>
+        <div class="stat-label">of enterprises have a formal AI governance framework</div>
+        <div class="stat-source">Source: Pacific AI Governance Survey, 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ARCHITECTURE -->
+<section class="architecture" id="architecture">
+  <div class="container">
+    <div class="arch-header">
+      <span class="eyebrow">DeployReady Adoption Architecture</span>
+      <h2 class="display">End to End AI Implementation Journey</h2>
+      <p>Eight structured stages, from first readiness assessment to enterprise-scale deployment. Each stage has a defined purpose, a defined output, and templates in the Toolkit to help you produce it.</p>
+    </div>
+    <div class="arch-tabs" id="archTabs"></div>
+    <div class="arch-tab-dropdown" style="margin-bottom:20px;">
+      <select id="archDropdown" onchange="setTab(parseInt(this.value))" aria-label="Choose a stage" style="width:100%;padding:14px 16px;font-size:15px;font-family:'DM Sans',sans-serif;color:#0f1c2e;background:#fff;border:1.5px solid #e8e8e8;border-radius:8px;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2220%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23b91c1c%22 d=%22M7 10l5 5 5-5z%22/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 14px center;background-size:20px;padding-right:44px;"></select>
+    </div>
+    <div class="arch-panel" id="archPanel"></div>
+    <div class="arch-footer"><span><b>8 stages</b> · full lifecycle · <b>defined outputs</b> · production-focused</span></div>
+    <div class="arch-snapshot-grid" id="archSnapshot"></div>
+  </div>
+</section>
+
+<!-- 4. PRODUCTION ARCHITECTURE BLUEPRINTS -->
+<section class="impl-examples" id="blueprints">
+  <div class="container">
+    <div class="impl-header">
+      <span class="eyebrow">Production Architecture Blueprints</span>
+      <h2 class="display">How real AI workflows are built to survive production.</h2>
+    </div>
+    <!-- BLUEPRINTS:START -->
+    <div class="bp-grid">
+      <a class="bp-card" href="/blueprints/supervisor-worker-multi-agent/">
+        <div class="bp-sector">Agentic Systems</div>
+        <div class="bp-badges"><span class="bp-badge cx-prod dark">Production-Grade</span><span class="bp-badge sla dark" title="Target latency / SLA">⏱ p95 &lt; 45 s per task</span></div>
+        <h3 class="display">Supervisor-Worker Multi-Agent Orchestration</h3>
+        <p>A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results.</p>
+        <span class="bp-link">View Reference Architecture</span>
+      </a>
+      <a class="bp-card" href="/blueprints/streaming-voice-agent/">
+        <div class="bp-sector">Voice AI</div>
+        <div class="bp-badges"><span class="bp-badge cx-prod dark">Production-Grade</span><span class="bp-badge sla dark" title="Target latency / SLA">⏱ &lt; 800 ms voice-to-voice</span></div>
+        <h3 class="display">Sub-Second Streaming Voice AI Agent</h3>
+        <p>Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping.</p>
+        <span class="bp-link">View Reference Architecture</span>
+      </a>
+      <a class="bp-card" href="/blueprints/agentic-rag-self-correcting/">
+        <div class="bp-sector">Chat &amp; RAG</div>
+        <div class="bp-badges"><span class="bp-badge cx-mid dark">Intermediate</span><span class="bp-badge sla dark" title="Target latency / SLA">⏱ TTFT &lt; 1.5 s · p95 &lt; 6 s</span></div>
+        <h3 class="display">Agentic RAG with Self-Correcting Retrieval &amp; Citation Guardrails</h3>
+        <p>Queries are rewritten, routed across SQL and vector search, and every draft answer is scored for evidence before it&#x27;s shown.</p>
+        <span class="bp-link">View Reference Architecture</span>
+      </a>
+    </div>
+    <div class="bp-footer"><a href="/blueprints/">Explore all 6 blueprints</a></div>
+<!-- BLUEPRINTS:END -->
+  </div>
+</section>
+
+<!-- 5. TOOLKIT PREVIEW -->
+<section id="toolkits">
+  <div class="container">
+    <div class="tk-preview">
+      <div>
+        <span class="eyebrow">Digital Toolkit · Coming Soon</span>
+        <h2 class="display">The DeployReady AI Toolkit.</h2>
+        <p>The templates, matrices and models you'd otherwise build from scratch, ready to adapt. Use them to get governance sign-off, choose vendors and defend the business case.</p>
+        <div class="tk-price"><strong>Coming soon</strong><span>join the launch list to hear first</span></div>
+        <div class="tk-actions">
+          <a class="btn-primary" href="/toolkits/#waitlist">Join the launch list</a>
+          <a class="btn-outline" href="/toolkits/">See what's inside</a>
+        </div>
+      </div>
+      <div class="tk-list" id="tkList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SHIP IT -->
+<section class="readiness" id="ship-it">
+  <div class="container">
+    <div class="readiness-grid">
+      <div>
+        <span class="eyebrow">Free · Ship It</span>
+        <h2 class="display">88% of AI pilots never reach production. Can you ship yours?</h2>
+        <p>Ship It puts you in charge of AI at a mid-size insurer. Make 8 real decisions, from the first use case to scaling across the business, and watch each one move your speed, trust, value and budget.</p>
+        <p>Whether you're a student, a professional or an executive, you finish with a score, a deployment personality and the production lesson behind every call. It takes about 5 minutes, with no sign-up.</p>
+        <a class="btn-primary" href="/ship-it/">Start the Simulation</a>
+      </div>
+      <div class="sip-card" aria-hidden="true">
+        <div class="sip-top"><span>Decision 4 of 8</span><span>Launch pressure</span></div>
+        <div class="sip-meters">
+          <div><span>Speed</span><strong>65</strong><i style="--w:65%"></i></div>
+          <div><span>Trust</span><strong>70</strong><i style="--w:70%"></i></div>
+          <div><span>Value</span><strong>80</strong><i style="--w:80%"></i></div>
+          <div><span>Budget</span><strong>60</strong><i style="--w:60%"></i></div>
+        </div>
+        <p class="sip-q">The demo hit 94% accuracy. Risk asks for an audit trail before launch. Launch is in two weeks.</p>
+        <div class="sip-opt"><b>A</b>Launch on schedule and add logging afterwards.</div>
+        <div class="sip-opt"><b>B</b>Delay three weeks and build the full audit trail.</div>
+        <div class="sip-opt sel"><b>C</b>Launch to 5% of claims with a human reviewer and logging from day one.</div>
+        <div class="sip-verdict">Strong call · Trust +10 · Speed +10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 7. WHY DEPLOYREADY -->
+<section id="why">
+  <div class="container">
+    <div class="why-header">
+      <span class="eyebrow">Why DeployReady</span>
+      <h2 class="display">Built by people who've shipped it.</h2>
+      <p>Four things that make DeployReady different from the usual AI commentary.</p>
+    </div>
+    <div class="why-grid" id="whyGrid"></div>
+  </div>
+</section>
+
+<!-- 8. FAQs -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-header">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="display">About DeployReady.</h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- 9. CLOSING CTA: NEWSLETTER -->
+<section class="closing-cta" id="closing">
+  <div class="container">
+    <h2 class="display">Get the Weekly Brief.</h2>
+    <p>One plain-English email a week: new answers, useful AI tools and what the latest AI news means for you. Free.</p>
+    <form class="nl-bar" data-newsletter data-source="closing" novalidate>
+          <div class="nl-row">
+            <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
+            <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
+            <button type="submit">Get the Weekly Brief</button>
+          </div>
+          <div class="nl-msg" role="status"></div>
+          <div class="nl-note">Unsubscribe anytime.</div>
+        </form>
+    <div class="closing-alt"><a href="/ask/?source=closing">Or ask your own question about AI</a></div>
+  </div>
+</section>
+
+<!-- 10. FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;flex-direction:column;line-height:1;gap:6px;">
+    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </div>
+        <p style="margin-top:12px;">Plain-English answers about AI, plus production playbooks for teams.</p>
+      </div>
+      <div class="footer-nav">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/ask/">Ask a question</a></li>
+          <li><a href="/answers/">Answers</a></li>
+          <li><a href="/radar/">AI Radar</a></li>
+          <li><a href="/blueprints/">Blueprints</a></li>
+          <li><a href="/ship-it/">Ship It</a></li>
+          <li><a href="/toolkits/">Toolkits</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <a href="mailto:info@deployready.ai">info@deployready.ai</a>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:24px;">
+      <div>
+        <h4 style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Legal</h4>
+        <ul style="list-style:none;padding:0;">
+          <li style="margin-bottom:6px;"><a href="privacy-policy.html" style="font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;">Privacy Policy</a></li>
+          <li style="margin-bottom:6px;"><a href="terms-of-service.html" style="font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;">Terms of Service</a></li>
+          <li><a href="cookie-policy.html" style="font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+// ── Utilities ──
+function scrollTo(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+
+// ── SVG Icons (inline) ──
+function icoSVG(paths){ return `<svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">${paths}</svg>`; }
+const icons = {
+  readiness: `<rect x="3" y="22" width="5" height="11" rx="1" stroke="#b91c1c" stroke-width="1.5"/><rect x="10.5" y="16" width="5" height="17" rx="1" stroke="#b91c1c" stroke-width="1.5"/><rect x="18" y="10" width="5" height="23" rx="1" stroke="#b91c1c" stroke-width="1.5"/><rect x="25.5" y="4" width="5" height="29" rx="1" stroke="#b91c1c" stroke-width="1.5"/><path d="M3 19 L8 15 L13 10 L18 7 L26 4" stroke="#b91c1c" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 2"/><circle cx="26" cy="4" r="2" fill="#b91c1c"/>`,
+  valuelens: `<circle cx="15" cy="15" r="10" stroke="#b91c1c" stroke-width="1.5"/><line x1="22.5" y1="22.5" x2="32" y2="32" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/><line x1="15" y1="9" x2="15" y2="21" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="9" y1="15" x2="21" y2="15" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>`,
+  usecaseiq: `<rect x="3" y="3" width="30" height="30" rx="2" stroke="#b91c1c" stroke-width="1.5"/><line x1="3" y1="12" x2="33" y2="12" stroke="#b91c1c" stroke-width="1.2"/><polyline points="10,21 15,26 26,15" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
+  blueprint: `<rect x="4" y="4" width="28" height="28" rx="2" stroke="#b91c1c" stroke-width="1.5"/><line x1="4" y1="13" x2="32" y2="13" stroke="#b91c1c" stroke-width="0.9" stroke-dasharray="2 2"/><line x1="4" y1="23" x2="32" y2="23" stroke="#b91c1c" stroke-width="0.9" stroke-dasharray="2 2"/><line x1="13" y1="4" x2="13" y2="32" stroke="#b91c1c" stroke-width="0.9" stroke-dasharray="2 2"/><line x1="23" y1="4" x2="23" y2="32" stroke="#b91c1c" stroke-width="0.9" stroke-dasharray="2 2"/><rect x="14" y="14" width="8" height="8" rx="1" stroke="#b91c1c" stroke-width="1.8"/>`,
+  rapidpilot: `<path d="M18 4C18 4 28 8 28 18C28 22.5 25.5 26 22 28L18 33L14 28C10.5 26 8 22.5 8 18C8 8 18 4 18 4Z" stroke="#b91c1c" stroke-width="1.5" stroke-linejoin="round"/><circle cx="18" cy="18" r="3.5" stroke="#b91c1c" stroke-width="1.5"/><line x1="18" y1="14.5" x2="18" y2="9" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>`,
+  deployiq: `<rect x="3" y="22" width="30" height="11" rx="2" stroke="#b91c1c" stroke-width="1.5"/><line x1="10" y1="22" x2="10" y2="15" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="18" y1="22" x2="18" y2="9" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="26" y1="22" x2="26" y2="15" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13.5" r="2" stroke="#b91c1c" stroke-width="1.5"/><circle cx="18" cy="7.5" r="2" stroke="#b91c1c" stroke-width="1.5"/><circle cx="26" cy="13.5" r="2" stroke="#b91c1c" stroke-width="1.5"/>`,
+  trustguard: `<path d="M18 3L5 8.5V18C5 25.2 10.8 31.5 18 33C25.2 31.5 31 25.2 31 18V8.5L18 3Z" stroke="#b91c1c" stroke-width="1.5" stroke-linejoin="round"/><polyline points="12,18 16,22 24,14" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
+  scalex: `<polyline points="3,29 10,19 17,23 24,11 33,7" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="7" r="2.5" fill="#b91c1c"/><line x1="3" y1="33" x2="33" y2="33" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="3" y1="33" x2="3" y2="5" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>`,
+  barchart: `<rect x="3" y="22" width="7" height="13" rx="1" stroke="#b91c1c" stroke-width="1.5"/><rect x="13" y="14" width="7" height="21" rx="1" stroke="#b91c1c" stroke-width="1.5"/><rect x="23" y="7" width="7" height="28" rx="1" stroke="#b91c1c" stroke-width="1.5"/><path d="M3 18 L10 13 L16 8 L23 5" stroke="#b91c1c" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 2"/><circle cx="23" cy="5" r="2" fill="#b91c1c"/>`,
+  globe: `<circle cx="19" cy="19" r="14" stroke="#b91c1c" stroke-width="1.5"/><ellipse cx="19" cy="19" rx="6" ry="14" stroke="#b91c1c" stroke-width="1.5"/><line x1="5" y1="19" x2="33" y2="19" stroke="#b91c1c" stroke-width="1.5"/><path d="M7 12h24M7 26h24" stroke="#b91c1c" stroke-width="1.1" stroke-dasharray="2 2"/>`,
+  loop: `<path d="M7 19A12 12 0 0 1 31 13" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><path d="M31 19A12 12 0 0 1 7 25" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><polyline points="27,9 31,13 27,17" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="11,21 7,25 11,29" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  target: `<circle cx="19" cy="19" r="14" stroke="#b91c1c" stroke-width="1.5"/><circle cx="19" cy="19" r="9" stroke="#b91c1c" stroke-width="1.5"/><circle cx="19" cy="19" r="4" stroke="#b91c1c" stroke-width="1.5"/><circle cx="19" cy="19" r="1.5" fill="#b91c1c"/><line x1="19" y1="3" x2="19" y2="7" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="19" y1="31" x2="19" y2="35" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="3" y1="19" x2="7" y2="19" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="31" y1="19" x2="35" y2="19" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>`
+};
+function ico(key,c='#b91c1c',s=24){ return `<svg width="${s}" height="${s}" viewBox="0 0 36 36" fill="none">${icons[key].replace(/stroke="#b91c1c"/g,`stroke="${c}"`).replace(/fill="#b91c1c"/g,`fill="${c}"`)}</svg>`; }
+
+// ── Data ──
+const tools = [
+  {num:"01",name:"AI Navigator",stage:"AI Awareness & Readiness",icon:"readiness",desc:"Build understanding and align leadership on AI potential. Benchmarks current AI maturity, leadership alignment, and capability gaps.",deliverables:["AI Readiness Report","Maturity Scorecard","Capability Map"]},
+  {num:"02",name:"ValueLens",stage:"Business Value Discovery",icon:"valuelens",desc:"Identify how AI can create measurable business impact. Maps business processes to AI opportunities and quantifies potential ROI before any build decision.",deliverables:["Opportunity Matrix","Value Heatmap","ROI Estimate"]},
+  {num:"03",name:"UseCaseIQ",stage:"Use Case Prioritisation",icon:"usecaseiq",desc:"Select the right use cases to deliver high impact and quick wins. Scores and prioritises use cases by impact and feasibility.",deliverables:["Use Case Catalog","Prioritised Use Cases","POC Recommendations","Quick Win Plan"]},
+  {num:"04",name:"AI Blueprint",stage:"Architecture & Platform Strategy",icon:"blueprint",desc:"Design a secure, scalable and future-ready AI foundation aligned to India and global regulatory requirements.",deliverables:["Target Architecture","Platform Blueprint","Integration Plan","Security Architecture"]},
+  {num:"05",name:"RapidPilot",stage:"Pilot & Rapid Prototyping",icon:"rapidpilot",desc:"Validate solutions quickly and learn through iteration. Rapid proof-of-concept build surfaces go/no-go signals early.",deliverables:["Prototype / POC","Validation Report","Impact Assessment","Go / No-Go Decision"]},
+  {num:"06",name:"DeployIQ",stage:"Production Deployment",icon:"deployiq",desc:"Deploy at scale with robust operations and monitoring. Manages enterprise-grade rollout with workflow integration and change management.",deliverables:["Deployed Solution","Monitoring Dashboard","Performance Report","Adoption Metrics"]},
+  {num:"07",name:"TrustGuard",stage:"Governance & Responsible AI",icon:"trustguard",desc:"Ensure AI is safe, compliant, ethical and trustworthy. Aligned to SR 26-02, CCPA, NIST AI RMF (US) and DPDP, RBI, IRDAI, MeitY (India).",deliverables:["AI Governance Model","Policies & Standards","Risk Assessment","Audit Framework"]},
+  {num:"08",name:"ScaleX",stage:"Scale & AI-Native Transformation",icon:"scalex",desc:"Scale AI across the enterprise and become AI-native. Reuses assets, tracks ROI continuously, and drives an AI-first operating model.",deliverables:["AI Operating Model","CoE Charter","Roadmap 2.0","Business Impact Report"]},
+];
+
+
+
+const whyItems = [
+  {icon:"barchart",title:"Grounded in production experience",body:"DeployReady is built from hands-on experience designing, deploying and stabilising AI systems inside large enterprises. Every blueprint reflects what actually survives contact with production."},
+  {icon:"globe",title:"US & India regulatory depth",body:"Our frameworks are built around the regulations enterprises actually operate under: the DPDP Act 2023 and RBI, IRDAI and MeitY guidance in India; the NIST AI RMF, CCPA and sector rules in the US. Governance is designed in from the start, not bolted on at the end."},
+  {icon:"loop",title:"The full lifecycle, not just the pilot",body:"The 8-Stage Adoption Architecture runs from readiness through production and scale, with a defined output for every stage, so you know what done looks like before you start."},
+  {icon:"target",title:"Vendor-neutral and production-focused",body:"No vendor relationships and no referral fees for recommendations. We care about one outcome: AI that runs reliably in production, with the governance and monitoring that keep it there."},
+];
+
+
+const faqs = [
+ {
+  "q": "What is DeployReady?",
+  "a": "DeployReady is an independent, vendor-neutral place to get plain-English answers about AI. Students, job seekers, professionals and small business owners can ask any question about AI and read practical answers in the free Answers library. For teams building with AI, it also publishes production blueprints and Ship It, a pilot-to-production simulation. The daily AI Radar curates the AI news everyone should know."
+ },
+ {
+  "q": "Who is it written for?",
+  "a": "Anyone with a practical question about AI: students and learners, job seekers and working professionals, and small business owners. The blueprints, Radar and Ship It are written for teams taking AI into production at work."
+ },
+ {
+  "q": "How is the AI Radar curated?",
+  "a": "Every morning an automated pipeline checks AI labs, engineering blogs and technology news, from OpenAI, Google DeepMind and Anthropic to The Verge, TechCrunch and MIT Technology Review. An AI model scores each story for how important it is for everyone to know, and for how relevant it is to teams deploying AI, and keeps only stories scoring 7 or above. Each gets a two-sentence plain-English summary in our own words, with a link to the original. The curation is AI-assisted, so always read the original source before acting on it."
+ },
+ {
+  "q": "What is Ship It?",
+  "a": "A free, 5-minute pilot-to-production simulation. You make 8 real decisions, from choosing the first use case to scaling across the business, and see how each one moves your speed, trust, value and budget. You finish with a score, a deployment personality and the production lesson behind every call. No sign-up needed."
+ },
+ {
+  "q": "What is in the DeployReady AI Toolkit?",
+  "a": "AI governance policy templates, an LLM vendor evaluation matrix, a CFO-ready ROI calculator, and reference architecture diagrams, ready to adapt to your organisation. It is coming soon: join the launch list to hear first."
+ },
+ {
+  "q": "Are you affiliated with any AI vendor?",
+  "a": "No. DeployReady holds no vendor relationships and takes no referral fees for its recommendations. Any paid placement on the site, such as a sponsored resource on the Radar, is clearly labelled as sponsored."
+ },
+ {
+  "q": "Which regulations do the frameworks cover?",
+  "a": "The governance material is built around the frameworks enterprises actually operate under: the DPDP Act 2023 and RBI, IRDAI and MeitY guidance in India; the NIST AI RMF, CCPA/CPRA and sector rules such as HIPAA and GLBA in the US; and the EU AI Act. It is practical guidance, not legal advice."
+ }
+];
+
+// ── Architecture tabs ──
+let activeTab = 0;
+function renderArch(){
+  const tabsEl = document.getElementById('archTabs');
+  const panelEl = document.getElementById('archPanel');
+  const snapEl = document.getElementById('archSnapshot');
+  const dropEl = document.getElementById('archDropdown');
+  const T = tools[activeTab];
+  tabsEl.innerHTML = tools.map((t,i)=>`<button class="arch-tab${i===activeTab?' active':''}" onclick="setTab(${i})"><span class="arch-tab-num">${t.num}</span><span class="arch-tab-name">${t.name}</span></button>`).join('');
+  if(dropEl){
+    if(dropEl.options.length===0){
+      tools.forEach((t,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=t.num+' · '+t.name+' — '+t.stage; dropEl.appendChild(o); });
+    }
+    dropEl.value=activeTab;
+  }
+  panelEl.innerHTML = `<div><div class="arch-panel-stage">${ico(T.icon,'#b91c1c',13)} Stage ${T.num} · ${T.stage}</div><div class="arch-panel-name display">${T.name}</div><p class="arch-panel-desc">${T.desc}</p><a class="arch-panel-cta" href="/toolkits/" style="text-decoration:none;">Get the templates for this stage →</a></div><div><span class="arch-deliv-label">Key Deliverables</span><ul class="arch-deliv-list">${T.deliverables.map(d=>`<li><span class="deliv-sq"></span>${d}</li>`).join('')}</ul></div>`;
+  snapEl.innerHTML = tools.map((t,i)=>`<div class="arch-snapshot-card${i===activeTab?' arch-snapshot-active':''}" onclick="setTab(${i})"><div class="arch-snapshot-top"><span class="arch-snapshot-num">${t.num}</span>${ico(t.icon,i===activeTab?'#fff':'#b91c1c',24)}</div><div class="arch-snapshot-name">${t.name}</div><div class="arch-snapshot-stage">${t.stage}</div></div>`).join('');
+}
+function setTab(i){ activeTab=i; renderArch(); }
+renderArch();
+
+// ── Toolkit preview ──
+const toolkitItems = [
+  {icon:"trustguard",title:"AI Governance Policy Templates",body:"AI policy, risk tiering, use-case dossier and model inventory, ready to adapt and take to risk and compliance."},
+  {icon:"usecaseiq",title:"LLM Vendor Evaluation Matrix",body:"Weighted criteria for quality on your data, security and data terms, integration, total cost and exit."},
+  {icon:"valuelens",title:"CFO ROI Calculator",body:"Baseline, benefits, three-year run cost and payback, in the format finance teams expect."},
+  {icon:"blueprint",title:"Reference Architecture Diagrams",body:"Retrieval, agentic, human-in-the-loop and monitoring patterns you can adapt for design reviews."},
+];
+document.getElementById('tkList').innerHTML = toolkitItems.map(t=>`<div class="tk-item"><div>${ico(t.icon,'#fca5a5',30)}</div><div><h3 class="display">${t.title}</h3><p>${t.body}</p></div></div>`).join('');
+
+
+
+// ── Why grid ──
+document.getElementById('whyGrid').innerHTML = whyItems.map(w=>`<div class="why-card"><div class="why-icon">${ico(w.icon,'#b91c1c',38)}</div><h3 class="display">${w.title}</h3><p>${w.body}</p></div>`).join('');
+
+
+// ── FAQs ──
+document.getElementById('faqList').innerHTML = faqs.map((f,i)=>`<div class="faq-item" id="faq${i}"><div class="faq-question" onclick="toggleFaq(${i})"><h3>${f.q}</h3><div class="faq-toggle">+</div></div><div class="faq-answer"><p>${f.a}</p></div></div>`).join('');
+function toggleFaq(i){ const el=document.getElementById('faq'+i); el.classList.toggle('open'); }
+</script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/home-news.js" defer></script>
+
+</body>
+</html>
