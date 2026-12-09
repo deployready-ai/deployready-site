@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-09T23:32:28+00:00",
-  "count": 36,
+  "count": 33,
   "items": [
     {
       "id": "ec8b3cc9d965",
@@ -24,22 +24,6 @@
           "Ask vendors for their own testing methodology and measured results before relying on claimed reductions, and track false positives and escalation outcomes in your monitoring."
         ]
       }
-    },
-    {
-      "id": "632d89193a91",
-      "title": "Unsealed texts show Alice Huang’s alleged role in smuggling Nvidia chips to China",
-      "url": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-alleged-role-in-smuggling-nvidia-chips-to-china/",
-      "source": "Ars Technica",
-      "published": "2026-12-09T21:15:28+00:00",
-      "news": {
-        "score": 7,
-        "category": "Problems & Risks",
-        "takeaways": [
-          "US prosecutors moved against three men accused of helping smuggle Nvidia AI chips into China, evading export controls, rules that restrict sending advanced technology abroad.",
-          "Chips are the core hardware behind modern AI, so this case shows governments are closely policing where advanced technology goes and how companies verify their buyers."
-        ]
-      },
-      "teams": null
     },
     {
       "id": "e65b4a6e57cd",
@@ -232,29 +216,6 @@
       }
     },
     {
-      "id": "a2c35f269a2e",
-      "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
-      "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
-      "source": "The Verge",
-      "published": "2026-12-08T19:40:46+00:00",
-      "news": {
-        "score": 8,
-        "category": "Problems & Risks",
-        "takeaways": [
-          "US prosecutors allege a Megaspeed-linked executive helped divert Nvidia's advanced AI chips to China, according to an updated indictment made public.",
-          "AI chips are the core hardware behind modern AI, so enforcement of export rules affects who can get powerful computing and how supply chains are policed."
-        ]
-      },
-      "teams": {
-        "score": 7,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Screen GPU server resellers and integrators for export-control exposure, including shipment routing and end-user destinations, before signing purchase or supply agreements.",
-          "Ask hardware vendors and partners for documented end-use and shipment controls, and watch for enforcement actions that could delay or disrupt AI infrastructure deliveries."
-        ]
-      }
-    },
-    {
       "id": "85be454710ec",
       "title": "New York Times sues SpaceX to stop Grok from stealing news in real time",
       "url": "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/",
@@ -381,22 +342,6 @@
           "Review whether reusable compute configurations and task queue priorities in Studio can standardise GPU allocation and quotas across teams, and check that ownership settings match your access controls."
         ]
       }
-    },
-    {
-      "id": "82cdf9a3f722",
-      "title": "Iran claims it captured US drone boat that rescued F-16 pilot near Strait of Hormuz",
-      "url": "https://arstechnica.com/gadgets/2026/12/iran-claims-it-captured-us-drone-boat-that-rescued-f-16-pilot-near-strait-of-hormuz/",
-      "source": "Ars Technica",
-      "published": "2026-12-07T19:02:43+00:00",
-      "news": {
-        "score": 7,
-        "category": "Problems & Risks",
-        "takeaways": [
-          "A US Navy drone boat reportedly helped rescue an F-16 pilot after a friendly-fire shootdown near the Strait of Hormuz, and Iran now claims it captured that uncrewed vessel.",
-          "It shows how unmanned military systems can be pulled into high-stakes conflicts, and how disputed claims about them can circulate before officials confirm the facts."
-        ]
-      },
-      "teams": null
     },
     {
       "id": "f5e8afd938ec",

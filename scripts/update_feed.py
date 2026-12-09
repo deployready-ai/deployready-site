@@ -8,6 +8,10 @@ Claude to score each one for two sections of the Radar:
 Items scoring 7+ in either section are merged into public/data/feed.json
 (capped at the 80 most recent unique articles).
 
+Topic filter: only AI and technology stories are published, never political news. Claude
+flags each article (about_ai_or_tech, political), and a headline word-list backs it up;
+the word-list is also applied to stories already in the feed, so a rule change cleans them out.
+
 Copyright: the feed stores only the headline, link, source, date and our own
 AI-written takeaways. Article text is used for scoring only and is never published.
 
@@ -81,7 +85,30 @@ SOURCES = [
     {"name": "Ars Technica", "kind": "rss", "url": "https://arstechnica.com/ai/feed/"},
 ]
 
+# Headline backstop for the topic filter. Kept narrow so AI stories aren't caught by accident:
+# politics, elections, government figures, war and military, geopolitics, and criminal cases.
+POLITICAL_TITLE = re.compile(r"\b(" + "|".join([
+    r"elections?", r"electoral", r"vot(e|es|ers|ing)", r"ballots?", r"campaign trail", r"democrats?", r"republicans?", r"gop",
+    r"senat(e|or|ors)", r"congress(ional|man|woman)?", r"parliament(ary)?", r"lawmakers?", r"politic(s|al|ian|ians)",
+    r"white house", r"pentagon", r"kremlin", r"prime minister", r"president (trump|biden|putin|xi)", r"trump", r"biden", r"putin",
+    r"military", r"army", r"navy", r"troops", r"warfare", r"missiles?", r"drone boats?", r"airstrikes?", r"ceasefire",
+    r"sanctions?", r"smuggl(e|ed|ing|er|ers)", r"espionage", r"geopolitic(s|al)", r"tariffs?", r"immigration", r"protests?",
+    r"iran(ian)?", r"israel(i)?", r"gaza", r"ukrain(e|ian)", r"russia(n)?", r"north korea(n)?", r"strait of hormuz",
+    r"doj", r"department of justice", r"indicted", r"indictment", r"unsealed",
+]) + r")\b", re.I)
+
+
+def political_title(title: str) -> bool:
+    return bool(POLITICAL_TITLE.search(title or ""))
+
+
 SYSTEM_PROMPT = """You are the editor of DeployReady's AI Radar, a daily curated feed with two sections. Assess each article for both.
+
+FIRST, TOPIC CHECK. The Radar publishes only AI and technology stories and never political news.
+- about_ai_or_tech: true only if the article's main subject is artificial intelligence or technology (models, products, research, engineering, infrastructure, chips, security, the tech industry). False if AI or tech is only mentioned in passing.
+- political: true if the article's main subject is politics or government affairs: elections, politicians or parties, government conflicts, war, military or defence, diplomacy or geopolitics, sanctions, export controls or smuggling, criminal investigations or prosecutions, protests, or partisan debate. This applies even when AI or chips are involved.
+- Not political: AI-specific rules, standards or compliance obligations that directly change how AI can be built or used (for example an AI act taking effect), and copyright or product lawsuits between companies over AI.
+If about_ai_or_tech is false or political is true, set news_score and team_score to 1.
 
 SECTION 1: TOP AI NEWS, for a broad audience: students, professionals, small business owners and curious readers who want to know the AI developments everyone should be aware of.
 news_score from 1 to 10:
@@ -94,7 +121,7 @@ news_category, the single best fit:
 - Tools & Features: new products and features people can use.
 - Problems & Risks: failures, incidents, safety, security, misuse, legal disputes.
 - Fixes & Breakthroughs: solutions, research results, improvements.
-- Policy & Society: regulation, jobs, education and wider impact.
+- Policy & Society: AI-specific rules and standards, jobs, education and wider impact (never politics).
 news_takeaways: exactly two plain-English sentences, each at most 30 words. First: what happened, in your own words. Second: why it matters to an everyday reader. Explain any jargon briefly.
 
 SECTION 2: FOR TEAMS, for enterprise AI leaders (CIOs, heads of AI and data, architects, risk and compliance leads) moving AI from pilot to production.
@@ -115,6 +142,8 @@ Rules for all takeaways: use only what the article supports, never invent specs,
 
 
 class Assessment(BaseModel):
+    about_ai_or_tech: bool
+    political: bool
     news_score: int
     news_category: Literal["Model Launches", "Tools & Features", "Problems & Risks", "Fixes & Breakthroughs", "Policy & Society"]
     news_takeaways: List[str]
@@ -392,6 +421,10 @@ def main() -> int:
             tk = [t.strip() for t in takes_ if t and t.strip()][:2]
             return {"score": sc, "category": category, "takeaways": tk} if ok(sc) and len(tk) == 2 else None
 
+        if not a.about_ai_or_tech or a.political or political_title(cand["title"]):
+            why = "not AI/tech" if not a.about_ai_or_tech else "political"
+            log(f"    filtered ({why}) | {cand['title'][:60]}")
+            continue
         news = section(a.news_score, a.news_takeaways, a.news_category, lambda sc: sc >= MIN_SCORE)
         teams = section(a.team_score, a.team_takeaways, a.team_category,
                         lambda sc: sc >= MIN_SCORE and not a.consumer_hype)
@@ -412,6 +445,8 @@ def main() -> int:
     # Merge: unique by normalized URL, newest first, capped.
     merged: dict[str, dict] = {}
     for it in kept + items:
+        if political_title(it["title"]):   # also cleans out stories published before a rule change
+            continue
         merged.setdefault(normalize_url(it["url"]), it)
     new_items = sorted(merged.values(), key=lambda i: i["published"], reverse=True)[:MAX_ITEMS]
 
