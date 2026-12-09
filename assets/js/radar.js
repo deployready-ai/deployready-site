@@ -5,7 +5,7 @@
   var VIEWS = {
     news: {
       label: 'Top AI News',
-      cats: ['Model Launches', 'Tools & Features', 'Problems & Risks', 'Fixes & Breakthroughs', 'Policy & Society'],
+      cats: ['Model Launches', 'Tools & Features', 'Problems & Risks', 'Fixes & Breakthroughs', 'Society & Impact'],
       take: 'In plain English',
       scoreTitle: 'How important this is for everyone to know, scored 1–10',
       empty: 'The first edition of Top AI News is on its way.'

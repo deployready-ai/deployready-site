@@ -3,12 +3,12 @@
 
 Fetches new posts from AI labs, engineering blogs and technology news, and asks
 Claude to score each one for two sections of the Radar:
-  - Top AI News: what everyone should know (launches, specs, problems, fixes, policy)
+  - Top AI News: what everyone should know (launches, specs, problems, fixes, wider impact)
   - For teams:   relevance to deploying and governing AI inside an enterprise
 Items scoring 7+ in either section are merged into public/data/feed.json
 (capped at the 80 most recent unique articles).
 
-Topic filter: only AI and technology stories are published, never political news. Claude
+Topic filter: only AI and technology stories are published, never political, regulatory or legal news. Claude
 flags each article (about_ai_or_tech, political), and a headline word-list backs it up;
 the word-list is also applied to stories already in the feed, so a rule change cleans them out.
 
@@ -64,7 +64,7 @@ MAX_SEEN = 3000
 UA = "Mozilla/5.0 (compatible; DeployReadyRadar/1.0; +https://deployready.ai/radar/)"
 
 TEAM_CATEGORIES = ("Governance & Risk", "Architecture", "Agents in Production", "ROI & Strategy")
-NEWS_CATEGORIES = ("Model Launches", "Tools & Features", "Problems & Risks", "Fixes & Breakthroughs", "Policy & Society")
+NEWS_CATEGORIES = ("Model Launches", "Tools & Features", "Problems & Risks", "Fixes & Breakthroughs", "Society & Impact")
 
 SOURCES = [
     {"name": "AWS Machine Learning Blog", "kind": "rss", "url": "https://aws.amazon.com/blogs/machine-learning/feed/"},
@@ -86,7 +86,8 @@ SOURCES = [
 ]
 
 # Headline backstop for the topic filter. Kept narrow so AI stories aren't caught by accident:
-# politics, elections, government figures, war and military, geopolitics, and criminal cases.
+# politics, elections, government figures, war and military, geopolitics, criminal cases,
+# regulation and legislation, and lawsuits or court cases.
 POLITICAL_TITLE = re.compile(r"\b(" + "|".join([
     r"elections?", r"electoral", r"vot(e|es|ers|ing)", r"ballots?", r"campaign trail", r"democrats?", r"republicans?", r"gop",
     r"senat(e|or|ors)", r"congress(ional|man|woman)?", r"parliament(ary)?", r"lawmakers?", r"politic(s|al|ian|ians)",
@@ -95,6 +96,9 @@ POLITICAL_TITLE = re.compile(r"\b(" + "|".join([
     r"sanctions?", r"smuggl(e|ed|ing|er|ers)", r"espionage", r"geopolitic(s|al)", r"tariffs?", r"immigration", r"protests?",
     r"iran(ian)?", r"israel(i)?", r"gaza", r"ukrain(e|ian)", r"russia(n)?", r"north korea(n)?", r"strait of hormuz",
     r"doj", r"department of justice", r"indicted", r"indictment", r"unsealed",
+    r"lawsuits?", r"sues", r"sued", r"suing", r"courts?", r"judges?", r"ruling", r"verdict", r"settlement", r"antitrust",
+    r"regulat(e|es|ed|ion|ions|or|ors|ory)", r"legislat(ion|ive|ure|ors)", r"laws?", r"ftc", r"european commission",
+    r"ai act", r"copyright office",
 ]) + r")\b", re.I)
 
 
@@ -104,15 +108,14 @@ def political_title(title: str) -> bool:
 
 SYSTEM_PROMPT = """You are the editor of DeployReady's AI Radar, a daily curated feed with two sections. Assess each article for both.
 
-FIRST, TOPIC CHECK. The Radar publishes only AI and technology stories and never political news.
+FIRST, TOPIC CHECK. The Radar publishes only AI and technology stories, and never political, regulatory or legal news.
 - about_ai_or_tech: true only if the article's main subject is artificial intelligence or technology (models, products, research, engineering, infrastructure, chips, security, the tech industry). False if AI or tech is only mentioned in passing.
-- political: true if the article's main subject is politics or government affairs: elections, politicians or parties, government conflicts, war, military or defence, diplomacy or geopolitics, sanctions, export controls or smuggling, criminal investigations or prosecutions, protests, or partisan debate. This applies even when AI or chips are involved.
-- Not political: AI-specific rules, standards or compliance obligations that directly change how AI can be built or used (for example an AI act taking effect), and copyright or product lawsuits between companies over AI.
+- political: true if the article's main subject is politics, government, regulation or the law: elections, politicians or parties, government conflicts, war, military or defence, diplomacy or geopolitics, sanctions, export controls or smuggling, laws, regulations, regulators and AI acts, lawsuits, court cases, copyright disputes, criminal investigations or prosecutions, protests, or partisan debate. This applies even when AI or chips are involved.
 If about_ai_or_tech is false or political is true, set news_score and team_score to 1.
 
 SECTION 1: TOP AI NEWS, for a broad audience: students, professionals, small business owners and curious readers who want to know the AI developments everyone should be aware of.
 news_score from 1 to 10:
-- 9-10: major model or product launches from leading AI companies with notable capabilities or specs; significant failures, safety or security incidents affecting many people; important regulation; breakthroughs with clear real-world impact.
+- 9-10: major model or product launches from leading AI companies with notable capabilities or specs; significant failures, safety or security incidents affecting many people; breakthroughs with clear real-world impact.
 - 7-8: notable launches, features, research results, problems or fixes that an informed, curious person would want to know about.
 - 4-6: incremental updates, niche technical posts, minor partnerships.
 - 1-3: funding, valuations, deals, events, hiring, rumour, opinion without substance, or promotional content.
@@ -121,18 +124,18 @@ news_category, the single best fit:
 - Tools & Features: new products and features people can use.
 - Problems & Risks: failures, incidents, safety, security, misuse, legal disputes.
 - Fixes & Breakthroughs: solutions, research results, improvements.
-- Policy & Society: AI-specific rules and standards, jobs, education and wider impact (never politics).
+- Society & Impact: effects on jobs, education, daily life and safety debates (never politics, regulation or legal cases).
 news_takeaways: exactly two plain-English sentences, each at most 30 words. First: what happened, in your own words. Second: why it matters to an everyday reader. Explain any jargon briefly.
 
 SECTION 2: FOR TEAMS, for enterprise AI leaders (CIOs, heads of AI and data, architects, risk and compliance leads) moving AI from pilot to production.
 team_score from 1 to 10:
-- 9-10: concrete production lessons, reference architectures, regulatory or governance changes with direct obligations, case studies with measured outcomes.
+- 9-10: concrete production lessons, reference architectures, governance and risk practices teams can adopt, case studies with measured outcomes.
 - 7-8: practical enterprise-relevant guidance, or announcements that change what enterprises can deploy (enterprise capabilities, security and compliance features, evaluation and monitoring methods).
 - 4-6: interesting but general; research-heavy; narrow developer tutorials without enterprise implications.
 - 1-3: consumer features, funding or valuation news, hype, events, hiring, opinion without substance.
 Set consumer_hype to true for consumer-product, marketing or hype pieces.
 team_category, the single best fit:
-- Governance & Risk: regulation, compliance, security, safety, model risk, assurance and evaluation for sign-off.
+- Governance & Risk: internal AI governance, security, safety, model risk, assurance and evaluation for sign-off.
 - Architecture: platforms, infrastructure, retrieval, data, MLOps/LLMOps, inference, cost and performance engineering.
 - Agents in Production: agentic systems, tool use, multi-agent workflows, agent reliability and operations.
 - ROI & Strategy: business value, adoption, operating models, outcome-backed case studies, market shifts that matter to enterprise buyers.
@@ -145,7 +148,7 @@ class Assessment(BaseModel):
     about_ai_or_tech: bool
     political: bool
     news_score: int
-    news_category: Literal["Model Launches", "Tools & Features", "Problems & Risks", "Fixes & Breakthroughs", "Policy & Society"]
+    news_category: Literal["Model Launches", "Tools & Features", "Problems & Risks", "Fixes & Breakthroughs", "Society & Impact"]
     news_takeaways: List[str]
     team_score: int
     consumer_hype: bool

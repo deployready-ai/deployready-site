@@ -446,6 +446,6 @@ tbody tr:last-child td{border-bottom:0;}
 .tag[data-cat="Tools & Features"]{background:#ecf6ef;color:#1f5d36;}
 .tag[data-cat="Problems & Risks"]{background:#fef2f2;color:#991b1b;}
 .tag[data-cat="Fixes & Breakthroughs"]{background:#f1edf9;color:#4c2a85;}
-.tag[data-cat="Policy & Society"]{background:#fff7ed;color:#9a3412;}
+.tag[data-cat="Society & Impact"]{background:#fff7ed;color:#9a3412;}
 .radar-credit{font-size:12.5px;color:#999;line-height:1.6;max-width:760px;margin:28px auto 0;text-align:center;}
 .radar-credit a{color:#b91c1c;}

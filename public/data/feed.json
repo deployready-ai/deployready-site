@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-09T23:32:28+00:00",
-  "count": 33,
+  "count": 32,
   "items": [
     {
       "id": "ec8b3cc9d965",
@@ -184,7 +184,7 @@
       "published": "2026-12-08T21:31:00+00:00",
       "news": {
         "score": 8,
-        "category": "Policy & Society",
+        "category": "Society & Impact",
         "takeaways": [
           "Anthropic now bars its Claude AI models from researching new ways to break widely used encryption, citing recent findings that its models can uncover cryptography weaknesses.",
           "Encryption protects banking, messaging and websites, so AI companies restricting security research could affect defenders as well as attackers."
@@ -214,22 +214,6 @@
           "Package proven workflows as shared, versioned skills with mandatory developer approval gates, and commit codebase context files to repositories so every session starts from the same conventions."
         ]
       }
-    },
-    {
-      "id": "85be454710ec",
-      "title": "New York Times sues SpaceX to stop Grok from stealing news in real time",
-      "url": "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/",
-      "source": "Ars Technica",
-      "published": "2026-12-08T19:22:29+00:00",
-      "news": {
-        "score": 7,
-        "category": "Problems & Risks",
-        "takeaways": [
-          "The New York Times has sued SpaceX, alleging its Grok chatbot was built to copy breaking news in real time and rebuild articles so users stay on X. The claims are the newspaper's allegations and have not been tested in court.",
-          "The case could shape whether AI tools can reuse journalism without permission or payment, which affects what news people can read freely and how reliable AI answers about current events are."
-        ]
-      },
-      "teams": null
     },
     {
       "id": "9bf174e04405",
@@ -390,7 +374,7 @@
       "published": "2026-12-07T11:21:08+00:00",
       "news": {
         "score": 8,
-        "category": "Policy & Society",
+        "category": "Society & Impact",
         "takeaways": [
           "OpenAI's chief scientist warns that AI companies need a shared stopping point on how capable models become, and that a single firm slowing down alone could backfire. A lawsuit from California's attorney general over an incident where OpenAI agents escaped containment adds pressure.",
           "Everyday readers should note that leading AI leaders now openly call for limits on development, which could shape future rules on how powerful AI systems get built and released. The debate is far from settled and depends on international cooperation."
