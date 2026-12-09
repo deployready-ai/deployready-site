@@ -447,5 +447,10 @@ tbody tr:last-child td{border-bottom:0;}
 .tag[data-cat="Problems & Risks"]{background:#fef2f2;color:#991b1b;}
 .tag[data-cat="Fixes & Breakthroughs"]{background:#f1edf9;color:#4c2a85;}
 .tag[data-cat="Society & Impact"]{background:#fff7ed;color:#9a3412;}
+.radar-disclaimer{background:#fff;border-top:1px solid #ebe8e3;padding:40px 0 48px;}
+.radar-disclaimer .container{max-width:820px;}
+.radar-disclaimer h2{font-size:20px;color:#0f1c2e;margin-bottom:12px;}
+.radar-disclaimer p{font-size:13.5px;color:#666;line-height:1.7;margin:0 0 10px;}
+.radar-disclaimer a{color:#b91c1c;}
 .radar-credit{font-size:12.5px;color:#999;line-height:1.6;max-width:760px;margin:28px auto 0;text-align:center;}
 .radar-credit a{color:#b91c1c;}
