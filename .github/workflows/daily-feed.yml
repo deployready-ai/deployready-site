@@ -1,9 +1,16 @@
 name: Daily AI Radar
 
+# Manual only for now: Actions -> Daily AI Radar -> Run workflow.
+# To run daily again, add back under "on:":
+#   schedule:
+#     - cron: "0 11 * * *"   # 11:00 UTC every day
 on:
-  schedule:
-    - cron: "0 11 * * *"   # 11:00 UTC every day
-  workflow_dispatch:        # "Run workflow" button for manual runs
+  workflow_dispatch:
+    inputs:
+      max_articles:
+        description: "Most articles to score this run (each one is one API call)"
+        required: false
+        default: "40"
 
 permissions:
   contents: write
@@ -45,6 +52,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           RADAR_MODEL: ${{ vars.RADAR_MODEL }}
+          RADAR_MAX_ARTICLES: ${{ inputs.max_articles }}
         run: python scripts/update_feed.py
 
       - name: Commit changes
@@ -57,6 +65,6 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "radar: daily feed update $(date -u +%Y-%m-%d)"
+          git commit -m "radar: feed update $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
           git push origin HEAD:main

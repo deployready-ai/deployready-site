@@ -17,6 +17,11 @@ AI-written takeaways. Article text is used for scoring only and is never publish
 Environment:
     ANTHROPIC_API_KEY   required for scoring
     RADAR_MODEL         optional model override (default: claude-haiku-5-5)
+    RADAR_MAX_ARTICLES  optional cap on articles scored this run (default: 40)
+
+Token use is kept low: thinking is off (scoring is a classification task), the system
+prompt is cached so each call after the first reads it at a tenth of the price, article
+text is trimmed to the opening section, and the run prints its token use and cost.
 """
 from __future__ import annotations
 
@@ -45,9 +50,12 @@ MODEL = os.environ.get("RADAR_MODEL") or "claude-haiku-5-5"  # empty when the Ac
 MIN_SCORE = 7
 MAX_ITEMS = 80
 LOOKBACK_DAYS = 10
-MAX_PER_SOURCE = 8         # newest unseen items considered per source per run
-MAX_SCORED_PER_RUN = 100   # hard cap on API calls per run (candidates alternate between sources)
-MAX_CONTENT_CHARS = 6000   # article text sent for scoring; RSS summaries are usually far shorter
+MAX_PER_SOURCE = 5         # newest unseen items considered per source per run
+MAX_SCORED_PER_RUN = int(os.environ.get("RADAR_MAX_ARTICLES") or 40)  # cap on API calls per run (candidates alternate between sources)
+MAX_CONTENT_CHARS = 2500   # opening of the article sent for scoring; enough to judge it, far fewer tokens
+MAX_OUTPUT_TOKENS = 600    # the JSON assessment is ~200 tokens
+# USD per million tokens, for the cost line in the log (claude-haiku-5-5, prompts up to 100K tokens).
+PRICE_IN, PRICE_OUT = 0.10, 0.50
 MAX_SEEN = 3000
 UA = "Mozilla/5.0 (compatible; DeployReadyRadar/1.0; +https://deployready.ai/radar/)"
 
@@ -262,14 +270,43 @@ def collect_candidates(known: set[str]) -> list[dict]:
 
 # ─────────────────────────────────────────────────────────── scoring ──
 
+# System prompt as a cached block: identical on every call, so after the first call of a run
+# it is read from the cache (0.1x input price) instead of being billed in full each time.
+SYSTEM_BLOCKS = [{"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}]
+# Scoring needs no extended thinking, and thinking tokens are billed as output. Some models
+# (e.g. claude-opus-5-5) reject "disabled"; score() then drops the setting for the rest of the run.
+_THINKING = {"thinking": {"type": "disabled"}}
+USAGE = {"input": 0, "cache_write": 0, "cache_read": 0, "output": 0, "calls": 0}
+
+
+def _record_usage(u) -> None:
+    USAGE["calls"] += 1
+    USAGE["input"] += u.input_tokens or 0
+    USAGE["output"] += u.output_tokens or 0
+    USAGE["cache_write"] += getattr(u, "cache_creation_input_tokens", 0) or 0
+    USAGE["cache_read"] += getattr(u, "cache_read_input_tokens", 0) or 0
+
+
+def usage_summary() -> str:
+    u = USAGE
+    line = (f"Tokens over {u['calls']} calls: input {u['input']:,}, cache write {u['cache_write']:,}, "
+            f"cache read {u['cache_read']:,}, output {u['output']:,}.")
+    if MODEL == "claude-haiku-5-5":
+        cost = (u["input"] + 1.25 * u["cache_write"] + 0.1 * u["cache_read"]) * PRICE_IN / 1e6 \
+               + u["output"] * PRICE_OUT / 1e6
+        line += f" Estimated cost ${cost:.4f}."
+    return line
+
+
 def score(client, cand: dict) -> Assessment | None:
     """Returns the assessment, or None if the model declined or the output was unusable."""
+    global _THINKING
     content = cand["content"][:MAX_CONTENT_CHARS] or "(no summary available; judge from the title and source)"
     published = cand["published"].date().isoformat() if cand["published"] else "unknown"
-    resp = client.messages.parse(
+    request = dict(
         model=MODEL,
-        max_tokens=2000,
-        system=SYSTEM_PROMPT,
+        max_tokens=MAX_OUTPUT_TOKENS,
+        system=SYSTEM_BLOCKS,
         messages=[{
             "role": "user",
             "content": f"Source: {cand['source']}\nTitle: {cand['title']}\nPublished: {published}\n"
@@ -277,6 +314,16 @@ def score(client, cand: dict) -> Assessment | None:
         }],
         output_format=Assessment,
     )
+    import anthropic
+    try:
+        resp = client.messages.parse(**request, **_THINKING)
+    except anthropic.BadRequestError as exc:
+        if not _THINKING or "thinking" not in str(exc.message).lower():
+            raise
+        log(f"Model {MODEL!r} does not accept thinking disabled; using its default for this run.")
+        _THINKING = {}
+        resp = client.messages.parse(**request)
+    _record_usage(resp.usage)
     if resp.stop_reason in ("refusal", "max_tokens"):
         log(f"    · {resp.stop_reason}: {cand['title'][:70]}")
         return None
@@ -381,6 +428,7 @@ def main() -> int:
         log(f"Scored {scored}, kept {len(kept)}. feed.json now has {len(new_items)} items.")
     else:
         log(f"Scored {scored}, kept {len(kept)}. No change to feed.json.")
+    log(usage_summary())
     return 0
 
 
