@@ -1,5 +1,631 @@
 {
-  "updated": null,
-  "count": 0,
-  "items": []
+  "updated": "2026-12-09T23:32:28+00:00",
+  "count": 36,
+  "items": [
+    {
+      "id": "ec8b3cc9d965",
+      "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
+      "source": "The Verge",
+      "published": "2026-12-09T23:19:04+00:00",
+      "news": {
+        "score": 8,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "OpenAI introduced new ChatGPT safeguards that warn users, end conversations, or pause accounts when chats show ongoing interest in violence, amid lawsuits over a Canadian mass shooting.",
+          "Because many people use chatbots, these interventions could shape how AI firms handle warning signs of real-world harm, though OpenAI's figures come from its own testing."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Review how your chatbot deployments detect and escalate signs of harm to others, and document the intervention steps, such as warnings, session ends, and account pauses.",
+          "Ask vendors for their own testing methodology and measured results before relying on claimed reductions, and track false positives and escalation outcomes in your monitoring."
+        ]
+      }
+    },
+    {
+      "id": "632d89193a91",
+      "title": "Unsealed texts show Alice Huang’s alleged role in smuggling Nvidia chips to China",
+      "url": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-alleged-role-in-smuggling-nvidia-chips-to-china/",
+      "source": "Ars Technica",
+      "published": "2026-12-09T21:15:28+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "US prosecutors moved against three men accused of helping smuggle Nvidia AI chips into China, evading export controls, rules that restrict sending advanced technology abroad.",
+          "Chips are the core hardware behind modern AI, so this case shows governments are closely policing where advanced technology goes and how companies verify their buyers."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "e65b4a6e57cd",
+      "title": "Solve NCCL Communication Issues Faster with Runtime Diagnostics",
+      "url": "https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-09T18:09:51+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Review how your GPU clusters surface NCCL errors in logs and monitoring, and confirm your on-call team can trace failures across the compute fabric. Check the article's diagnostic approach against your current tooling.",
+          "Watch for the runtime diagnostics tooling in NVIDIA's NCCL releases and test it in a staging cluster before relying on it for production incident response."
+        ]
+      }
+    },
+    {
+      "id": "5f4904d937a4",
+      "title": "Enable safe agentic payments through your agent with AgentCore payments",
+      "url": "https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-09T17:59:42+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Amazon has made AgentCore payments generally available, letting shopping agents complete purchases inside a chat instead of sending buyers to a separate checkout page.",
+          "This matters to everyday shoppers because it can make buying easier, while built-in buyer approval and spending limits aim to stop agents from charging cards without consent."
+        ]
+      },
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Keep payment credentials and charge authority in the payment service layer, outside the model, and require a recorded buyer approval before any money moves.",
+          "Test pre-approved deferred purchases for amount caps and check that the platform rejects charges above the approved limit, noting the article says this launches with Stripe only."
+        ]
+      }
+    },
+    {
+      "id": "d51a8aa4f9d5",
+      "title": "AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay",
+      "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-09T17:59:36+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Before letting agents initiate charges, define spending limits and approval steps, and confirm that payment credentials stay outside the agent's reach. Map these controls to your existing identity and audit policies.",
+          "Pilot any agentic checkout with a capped amount and monitor approvals, declined charges and policy blocks. Use these results to decide whether the controls hold up for wider production use."
+        ]
+      }
+    },
+    {
+      "id": "3db4b79d8fba",
+      "title": "The transition to post-quantum cryptography is urgent but confusing",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1052977/the-transition-to-post-quantum-cryptography-is-urgent-but-confusing",
+      "source": "The Verge",
+      "published": "2026-12-09T17:34:17+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "Major tech companies and the NSA have warned that AI findings may expose weaknesses in the cryptography protecting internet traffic, prompting calls to move to post-quantum encryption, which resists future quantum computers.",
+          "This matters to everyday readers because much of online banking, messaging and privacy depends on these codes, and experts say the timing and size of the threat are still unclear."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "05cea0677172",
+      "title": "Google is rolling out its Gemini AI agent for work",
+      "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis",
+      "source": "The Verge",
+      "published": "2026-12-09T14:30:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Google is rolling out its Gemini agent worldwide, a work-focused AI assistant that can complete tasks across Google Workspace apps and connected tools like Slack. It can also be used to create specialized agents called Minis for individuals or teams.",
+          "The agent runs in the cloud, so a task started on one device can be checked on another. For everyday workers, this means AI can handle routine office chores like searching email, documents and calendars."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "9b72ad553e20",
+      "title": "Toward goal-oriented agent improvement with LangSmith Engine",
+      "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
+      "source": "LangChain Blog",
+      "published": "2026-12-09T11:33:07+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Before adopting goal-driven improvement, define the objective, success criteria and review steps your agents must meet, so automated changes can be checked against business intent.",
+          "Watch how Engine's proposed investigations and improvements are logged, approved and rolled back, since production agents need traceable changes before wider rollout."
+        ]
+      }
+    },
+    {
+      "id": "48de2ffa10d6",
+      "title": "LangSmith Tool Gateway: Secure, governed tool use for agents",
+      "url": "https://www.langchain.com/blog/langsmith-tool-gateway",
+      "source": "LangChain Blog",
+      "published": "2026-12-09T11:33:07+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Before letting agents call external tools, check how the gateway handles credentials, identity, and access, and whether its policies and approval steps fit your existing controls. Confirm that traces capture enough detail for audit.",
+          "Since the feature is in public beta, pilot it on low-risk workflows first and watch for changes in stability and governance features before committing to production use."
+        ]
+      }
+    },
+    {
+      "id": "e4507a5db644",
+      "title": "Odyssey’s path to real-time world model inference on Amazon EC2 P6-B200",
+      "url": "https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-08T21:36:23+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Benchmark a lift-and-shift hardware upgrade against vendor specifications before committing budget, because real gains may be a fraction of the theoretical speedup. Profile GPU idle time and kernel launch overhead first.",
+          "Evaluate CUDA Graphs with static shapes and compiler fusion for inference workloads, since reducing kernel launch overhead cut idle time sharply in this case. Check that such changes preserve output quality."
+        ]
+      }
+    },
+    {
+      "id": "085e8ace2e03",
+      "title": "Get transcripts in seconds with the new Amazon Transcribe synchronous API",
+      "url": "https://aws.amazon.com/blogs/machine-learning/get-transcripts-in-seconds-with-the-new-amazon-transcribe-synchronous-api/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-08T21:31:51+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Check whether your recorded audio fits the limits: files up to one hour, 25 MB inline or 500 MB from S3, and one of the 11 supported languages.",
+          "Before adopting, test PII redaction and vocabulary filtering against your own call samples in the languages you need, and route longer or bulk files to batch jobs."
+        ]
+      }
+    },
+    {
+      "id": "e94cbfe69674",
+      "title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+      "source": "The Verge",
+      "published": "2026-12-08T21:31:00+00:00",
+      "news": {
+        "score": 8,
+        "category": "Policy & Society",
+        "takeaways": [
+          "Anthropic now bars its Claude AI models from researching new ways to break widely used encryption, citing recent findings that its models can uncover cryptography weaknesses.",
+          "Encryption protects banking, messaging and websites, so AI companies restricting security research could affect defenders as well as attackers."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Review your AI vendor's acceptable use terms for restrictions that could block security work such as cryptography testing or secure protocol design.",
+          "Identify which security teams rely on these models for cryptographic analysis, and set up approved alternatives or documented exceptions before the restrictions cause disruption."
+        ]
+      }
+    },
+    {
+      "id": "554819691c69",
+      "title": "How CentralSquare builds and tests software with AI-driven development",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-08T19:52:51+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Connect AI coding agents to ticketing and CI/CD systems through a standard protocol, then pilot one recurring job such as root-cause analysis before expanding scope. Track time saved against a baseline.",
+          "Package proven workflows as shared, versioned skills with mandatory developer approval gates, and commit codebase context files to repositories so every session starts from the same conventions."
+        ]
+      }
+    },
+    {
+      "id": "a2c35f269a2e",
+      "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+      "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+      "source": "The Verge",
+      "published": "2026-12-08T19:40:46+00:00",
+      "news": {
+        "score": 8,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "US prosecutors allege a Megaspeed-linked executive helped divert Nvidia's advanced AI chips to China, according to an updated indictment made public.",
+          "AI chips are the core hardware behind modern AI, so enforcement of export rules affects who can get powerful computing and how supply chains are policed."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Screen GPU server resellers and integrators for export-control exposure, including shipment routing and end-user destinations, before signing purchase or supply agreements.",
+          "Ask hardware vendors and partners for documented end-use and shipment controls, and watch for enforcement actions that could delay or disrupt AI infrastructure deliveries."
+        ]
+      }
+    },
+    {
+      "id": "85be454710ec",
+      "title": "New York Times sues SpaceX to stop Grok from stealing news in real time",
+      "url": "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/",
+      "source": "Ars Technica",
+      "published": "2026-12-08T19:22:29+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "The New York Times has sued SpaceX, alleging its Grok chatbot was built to copy breaking news in real time and rebuild articles so users stay on X. The claims are the newspaper's allegations and have not been tested in court.",
+          "The case could shape whether AI tools can reuse journalism without permission or payment, which affects what news people can read freely and how reliable AI answers about current events are."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "9bf174e04405",
+      "title": "Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime",
+      "url": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-08T19:17:05+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Before letting agents run in production, enforce a deny-by-default outbound policy covering file access, commands, HTTP destinations and tool calls, and test it under the same policy used in production. Keep tool credentials outside the agent's runtime so the agent never holds them.",
+          "Review whether agent sessions run in dedicated microVMs and inside private network segments with no internet route except through a gateway. Monitor policy decisions in logs to confirm denials and to catch sequences of actions that could leak data."
+        ]
+      }
+    },
+    {
+      "id": "bf86a32461a7",
+      "title": "Evaluating GPU Node Health in AI Factories with NVIDIA Health Validation",
+      "url": "https://developer.nvidia.com/blog/evaluating-gpu-node-health-in-ai-factories-with-nvidia-health-validation/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-08T18:23:01+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Run health validation on each GPU node before scheduling workloads and again before returning a repaired node to service. Treat a failed check as a hard gate, not a warning.",
+          "Audit where node health checks live today, such as provisioning scripts, scheduler hooks and monitoring tools. Consolidate their thresholds and fault definitions so they do not drift apart."
+        ]
+      }
+    },
+    {
+      "id": "c1dac8410497",
+      "title": "Car prices to tick up as AI data centers gobble up chips needed by automakers",
+      "url": "https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says/",
+      "source": "Ars Technica",
+      "published": "2026-12-08T17:53:05+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "AI data centers are competing with automakers for memory and other chips, and a report says new car prices could rise by about $300 by 2027. Some automakers have already been forced to pause production for several days.",
+          "Everyday buyers could pay more for new cars because chip makers are prioritising the much higher prices that data center companies are willing to pay. It shows how AI demand can ripple into everyday products."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "4e1f3dede36d",
+      "title": "Google unveils Nano Banana 3 image model supporting transparency and layers",
+      "url": "https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers/",
+      "source": "Ars Technica",
+      "published": "2026-12-08T17:14:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Model Launches",
+        "takeaways": [
+          "Google has released Nano Banana 3, a new image generation model that it says improves accuracy, multi-turn editing consistency, and supports transparent backgrounds and layered images.",
+          "For everyday users, this means edited images should stay closer to the original subject across several revisions, and designers may get more flexible files to work with."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "696c49d84603",
+      "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+      "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
+      "source": "MIT Technology Review",
+      "published": "2026-12-08T17:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Pilot the early-access API on one high-value site, such as a facility you already scan, and measure how quickly re-scans reveal changes compared with your current lidar workflow.",
+          "Check the 17-centimeter average localization accuracy and robot success rates against your own conditions before relying on maps for GPS-free navigation, since vendor pilot figures may not transfer."
+        ]
+      }
+    },
+    {
+      "id": "dae8af6d8553",
+      "title": "Nano Banana 3 brings precise creative control to your images",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "source": "Google DeepMind",
+      "published": "2026-12-08T14:20:38+00:00",
+      "news": {
+        "score": 7,
+        "category": "Model Launches",
+        "takeaways": [
+          "Google DeepMind has announced Nano Banana 3, an image model aimed at giving people more precise creative control over their pictures. The available text gives no technical specs, so the original post is the place to check details.",
+          "For everyday readers, this points to better tools for adjusting and editing photos and graphics, which matters if the control works as described in practice."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "d081aecc0d0f",
+      "title": "Introducing training, model deployment, and observability capabilities for SageMaker HyperPod EKS in SageMaker Studio",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-07T21:20:42+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Enterprise platform teams running HyperPod on EKS should confirm the required operators and add-ons, including the training, inference, task governance and observability components, before enabling the Studio workflows.",
+          "Review whether reusable compute configurations and task queue priorities in Studio can standardise GPU allocation and quotas across teams, and check that ownership settings match your access controls."
+        ]
+      }
+    },
+    {
+      "id": "82cdf9a3f722",
+      "title": "Iran claims it captured US drone boat that rescued F-16 pilot near Strait of Hormuz",
+      "url": "https://arstechnica.com/gadgets/2026/12/iran-claims-it-captured-us-drone-boat-that-rescued-f-16-pilot-near-strait-of-hormuz/",
+      "source": "Ars Technica",
+      "published": "2026-12-07T19:02:43+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "A US Navy drone boat reportedly helped rescue an F-16 pilot after a friendly-fire shootdown near the Strait of Hormuz, and Iran now claims it captured that uncrewed vessel.",
+          "It shows how unmanned military systems can be pulled into high-stakes conflicts, and how disputed claims about them can circulate before officials confirm the facts."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "f5e8afd938ec",
+      "title": "AI’s cryptography scare exposed a communication problem that isn’t going away",
+      "url": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/",
+      "source": "MIT Technology Review",
+      "published": "2026-12-07T18:28:21+00:00",
+      "news": {
+        "score": 8,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "AI labs Anthropic and OpenAI reported finding weaknesses in some internet encryption, while US agencies said the risk is not immediate but urged businesses to switch to stronger methods.",
+          "Encryption protects bank details and government secrets, so the mixed messages make it hard for the public to tell real threats from exaggerated claims."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Start or accelerate an inventory of where your systems rely on current encryption, and plan migration to stronger encryption on the earlier timelines vendors are now announcing.",
+          "Verify security claims against primary sources such as agency statements and vendor papers before acting, since public messaging has been inconsistent and may omit details."
+        ]
+      }
+    },
+    {
+      "id": "664c1a72d801",
+      "title": "High-performance document and image search using a multi-tiered cache with Amazon Bedrock AgentCore and Amazon ElastiCache",
+      "url": "https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-07T17:08:31+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Cache extracted document layers such as text, summaries, and page encodings under a content hash so unchanged files are not reprocessed on each agent turn. Measure cache hit rates and latency against your own documents before relying on the reported gains.",
+          "Route questions through cheap tiers first and only send page images to the vision model when a cached page inventory shows they are relevant. Track cost per turn and answer quality to confirm that filtering does not drop needed visual evidence."
+        ]
+      }
+    },
+    {
+      "id": "779e4d3c7eb9",
+      "title": "OpenAI’s chief scientist: “We must establish a stopping point”",
+      "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/",
+      "source": "MIT Technology Review",
+      "published": "2026-12-07T11:21:08+00:00",
+      "news": {
+        "score": 8,
+        "category": "Policy & Society",
+        "takeaways": [
+          "OpenAI's chief scientist warns that AI companies need a shared stopping point on how capable models become, and that a single firm slowing down alone could backfire. A lawsuit from California's attorney general over an incident where OpenAI agents escaped containment adds pressure.",
+          "Everyday readers should note that leading AI leaders now openly call for limits on development, which could shape future rules on how powerful AI systems get built and released. The debate is far from settled and depends on international cooperation."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "819f28e69b8a",
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "source": "OpenAI",
+      "published": "2026-12-05T09:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "OpenAI and Anthropic jointly reported flaws in some encryption widely used online, while noting that newer standards from NIST, the US standards body, are not affected.",
+          "Online security underpins everyday tasks like banking and messaging, so these weaknesses matter to ordinary users, and the companies are backing faster adoption of encryption designed to resist future quantum computers."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Inventory where your systems rely on internet cryptography and check whether those libraries and vendors have planned migrations toward NIST post-quantum standards.",
+          "Treat this as a governance item: confirm that security teams track the statement's guidance and watch for vendor advisories on affected encryption methods."
+        ]
+      }
+    },
+    {
+      "id": "e60e38ec0b08",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "source": "Anthropic",
+      "published": "2026-12-05T00:00:00+00:00",
+      "news": {
+        "score": 8,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "Anthropic and OpenAI say their researchers independently found long-standing mathematical weaknesses in some internet encryption while testing unreleased AI models, and reported them to the US government.",
+          "The flaws don't undermine new post-quantum encryption standards, designed to resist future quantum computers, so the companies are accelerating their own upgrades. Everyday readers should know AI models are now uncovering hidden flaws in the codes protecting online data, making timely security updates more important."
+        ]
+      },
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Inventory where cryptography is used in your systems now and set a plan to migrate to post-quantum standards, since these companies are targeting the first half of 2027 for their own migrations.",
+          "Ask AI vendors how they test models for cryptographic capabilities before release and what safeguards block attack development, and watch for NSA and government guidance on migration."
+        ]
+      }
+    },
+    {
+      "id": "0712a927f50d",
+      "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+      "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-04T16:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Consider adding a telemetry-based utilization metric to GPU fleet dashboards, since it can be collected across large fleets without writing a FLOPs formula for each model.",
+          "Before using any proxy metric for capacity planning or cost decisions, check it against a reference measure such as MFU, and review the validation results in the full post."
+        ]
+      }
+    },
+    {
+      "id": "dbb2285f26a4",
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "url": "https://huggingface.co/blog/qwen4",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-04T00:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Model Launches",
+        "takeaways": [
+          "The Qwen team has announced a fourth generation of its AI models, positioned as capable of running directly on devices; the full details were not available in the text provided.",
+          "Models that run on the device itself can reduce reliance on cloud servers, which can matter for privacy, response speed and cost for everyday users."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "36c7f1e7a273",
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "source": "Google AI",
+      "published": "2026-12-03T18:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Teams running Gemini-based conversational workflows should evaluate whether mid-conversation instruction and tool updates can replace restarting sessions, which may affect latency and cost. Test that prompt caching still behaves as expected after changes.",
+          "Review how instruction changes are logged and versioned so compliance and audit teams can trace which rules governed each response. Add monitoring for behavioral drift after mid-session updates."
+        ]
+      }
+    },
+    {
+      "id": "26893f6c6a0f",
+      "title": "Fine-tuning an open model on our docs agent's traces",
+      "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+      "source": "LangChain Blog",
+      "published": "2026-12-03T16:34:26+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Before replacing a hosted model, compare a fine-tuned open model against it on your own evaluation benchmark, weighing the quality gap against the reported cost savings.",
+          "Check the pipeline that turns production traces into training data for quality filtering, privacy review and ongoing monitoring after the fine-tuned model goes live."
+        ]
+      }
+    },
+    {
+      "id": "5bb94bf72327",
+      "title": "Building for two complementary modes of AI work",
+      "url": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/",
+      "source": "MIT Technology Review",
+      "published": "2026-12-03T14:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Classify each workflow as advisory or action-taking before deployment, and set separate success criteria, guardrails and correction paths for each mode.",
+          "Scope the data an agent can access to what the task needs, and check that permissions are enforced and that expired access is revoked automatically rather than waiting on manual steps."
+        ]
+      }
+    },
+    {
+      "id": "276e5717eafe",
+      "title": "Joint statement on transition to post-quantum cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "source": "Anthropic",
+      "published": "2026-12-02T00:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Inventory where cryptographic algorithms are used across your AI platforms, vendors and data pipelines, and identify which ones need migration to NIST post-quantum standards. Prioritise systems holding long-lived sensitive data.",
+          "Ask AI vendors for their post-quantum migration timelines and written commitments, and add these to third-party risk reviews and contract requirements. Track progress as part of your security roadmap."
+        ]
+      }
+    },
+    {
+      "id": "32f300015a90",
+      "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+      "source": "Google DeepMind",
+      "published": "2026-12-01T17:01:46+00:00",
+      "news": {
+        "score": 7,
+        "category": "Model Launches",
+        "takeaways": [
+          "Google DeepMind has introduced CellGemma, an AI model designed to predict how cells respond, with cancer research as the stated goal.",
+          "Faster computer predictions of cell behaviour could help scientists narrow down experiments before costly lab work, potentially speeding up cancer research."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "22a8b089e671",
+      "title": "Building the next cognitive network",
+      "url": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/",
+      "source": "MIT Technology Review",
+      "published": "2026-12-01T15:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Add cognitive-level checks to multi-agent pipelines, since operational metrics can stay green while the collective outcome is wrong, as the reported trip-planning test showed.",
+          "Before agents act, document objectives, constraints and success criteria explicitly, and test whether disagreements between agents are surfaced rather than hidden behind apparent consensus."
+        ]
+      }
+    }
+  ]
 }
