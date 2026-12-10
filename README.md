@@ -6,14 +6,14 @@
 
 | Path | What it is |
 |---|---|
-| `index.html` | Homepage: ask-a-question hero, answers by audience, ask card, then the "For builders & teams" sections (stats, architecture, blueprints, toolkit, Ship It), FAQ |
+| `index.html` | Homepage: ask-a-question hero, answers by audience, ask card, then the "For builders & teams" sections (stats, architecture, blueprints, toolkit, AI Strategy Lab), FAQ |
 | `answers/` | Answers library + one page per answer (**generated** from `scripts/answers_data.py`) |
 | `radar/` | AI Radar: "Top AI News" for everyone and a "For teams" feed, rendered from `public/data/feed.json` |
 | `blueprints/` | Blueprints hub + 6 reference architectures (**generated**) |
 | `ask/` | Ask a question: free, no sign-up; email optional (**generated**). Questions arrive in the Web3Forms inbox |
 | `toolkits/` | Digital toolkit storefront |
-| `ship-it/` | Ship It: 8-decision pilot-to-production simulation (`assets/js/shipit.js`, `assets/css/shipit.css`) |
-| `assessment.html` | Redirects the retired Readiness Meter to `/ship-it/` |
+| `ship-it/` | AI Strategy Lab: three 7-decision tracks (student, professional, executive) (`assets/js/shipit.js`, `assets/css/shipit.css`) |
+| `assessment.html` | Redirects the retired Readiness Meter to the AI Strategy Lab (`/ship-it/`) |
 | `assets/js/config.js` | **Site settings**: newsletter webhook, checkout URL, featured Radar banner |
 | `assets/js/site.js` | Nav, newsletter forms, checkout buttons |
 | `assets/js/radar.js` | Radar rendering, filters, search |

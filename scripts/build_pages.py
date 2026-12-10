@@ -121,7 +121,7 @@ def nav(active=""):
     {li('/radar/', 'AI Radar', 'radar')}
     {li('/thoughts/', 'AI Thoughts', 'thoughts')}
     {li('/blueprints/', 'AI Blueprints', 'blueprints')}
-    {li('/ship-it/', 'AI Simulator', 'shipit')}
+    {li('/ship-it/', 'AI Strategy Lab', 'shipit')}
     {li('/toolkits/', 'AI Toolkits', 'toolkits')}
     {li('/about/', 'About', 'about')}
   </ul>
@@ -144,7 +144,7 @@ def footer(scripts=""):
         <li><a href="/radar/">AI Radar</a></li>
         <li><a href="/thoughts/">AI Thoughts</a></li>
         <li><a href="/blueprints/">AI Blueprints</a></li>
-        <li><a href="/ship-it/">AI Simulator</a></li>
+        <li><a href="/ship-it/">AI Strategy Lab</a></li>
         <li><a href="/toolkits/">AI Toolkits</a></li>
       </ul></div>
       <div><h4>Company</h4><ul>

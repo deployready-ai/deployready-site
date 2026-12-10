@@ -9,9 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NAV = [("/ask/", "Ask AI"), ("/answers/", "AI Answers"), ("/radar/", "AI Radar"), ("/thoughts/", "AI Thoughts"),
-       ("/blueprints/", "AI Blueprints"), ("/ship-it/", "AI Simulator"), ("/toolkits/", "AI Toolkits"), ("/about/", "About")]
+       ("/blueprints/", "AI Blueprints"), ("/ship-it/", "AI Strategy Lab"), ("/toolkits/", "AI Toolkits"), ("/about/", "About")]
 FOOTER_LABELS = {"/ask/": "Ask AI", "/answers/": "AI Answers", "/radar/": "AI Radar", "/thoughts/": "AI Thoughts",
-                 "/blueprints/": "AI Blueprints", "/ship-it/": "AI Simulator", "/toolkits/": "AI Toolkits"}
+                 "/blueprints/": "AI Blueprints", "/ship-it/": "AI Strategy Lab", "/toolkits/": "AI Toolkits"}
 NAV_UL = re.compile(r'(<ul class="nav-links"[^>]*>)(.*?)(\s*</ul>)', re.S)
 FOOTER = re.compile(r"<footer.*?</footer>", re.S)
 
