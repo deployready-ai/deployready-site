@@ -1,4 +1,4 @@
-// DeployReady homepage hooks: "AI: myth or fact?" quiz and "AI word of the day".
+// DeployReady homepage hooks: "AI: myth or fact?" quiz (a new set of 6 every day) and "AI word of the day".
 (function () {
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -8,7 +8,7 @@
   }
 
   // ── Myth or fact ─────────────────────────────────────────────────────────
-  var QUIZ = [
+  var POOL = [
     { s: 'You need to know how to code to get real value from AI.',
       fact: false,
       why: 'Most everyday AI tools work in plain language. Clear instructions and good context matter far more than programming skills.',
@@ -32,8 +32,156 @@
     { s: 'What you type into a free AI chatbot may be stored and used to improve the service.',
       fact: true,
       why: 'Many services keep conversations, and some use them for training unless you opt out. Keep personal and confidential information out, and check the settings.',
-      link: '/answers/use-ai-at-work-safely/', more: 'How to use AI at work safely' }
+      link: '/answers/use-ai-at-work-safely/', more: 'How to use AI at work safely' },
+    { s: 'AI image generators work by cutting and pasting pieces of existing pictures.',
+      fact: false,
+      why: 'They create new pixels from patterns learned in training, starting from random noise. They can still produce close copies of very famous images, which is why copyright questions come up.',
+      link: '', more: '' },
+    { s: 'Ask the same chatbot the same question twice and you can get two different answers.',
+      fact: true,
+      why: 'Chatbots add a little randomness when choosing each word, so wording and sometimes content change. For important answers, ask twice and compare.',
+      link: '/answers/can-i-trust-ai-answers/', more: 'How to spot when AI is wrong' },
+    { s: 'AI chatbots always know about events up to today.',
+      fact: false,
+      why: 'A model learns from data collected up to a cut-off date. Unless the tool searches the web, it may not know about recent news, prices or changes.',
+      link: '/answers/which-ai-assistant-should-i-use/', more: 'Which AI assistant should I use?' },
+    { s: 'Giving an AI tool more context usually gets you a better answer.',
+      fact: true,
+      why: 'Saying who it’s for, what you already know and what format you want helps the AI aim its answer. Vague questions get generic replies.',
+      link: '/answers/learn-ai-with-no-coding/', more: 'Start learning AI with no coding' },
+    { s: 'AI will completely replace most people’s jobs within the next couple of years.',
+      fact: false,
+      why: 'So far AI mostly changes tasks within jobs rather than removing whole jobs overnight. People who learn to use it well tend to benefit most.',
+      link: '/answers/will-ai-take-my-job/', more: 'Will AI take my job?' },
+    { s: 'Scammers can use AI to write convincing phishing emails with perfect spelling.',
+      fact: true,
+      why: 'Bad grammar is no longer a reliable warning sign. Check the sender, be wary of urgency, and confirm requests through a channel you trust.',
+      link: '/answers/use-ai-at-work-safely/', more: 'How to use AI at work safely' },
+    { s: 'If an AI answer links to a source, that source must say what the AI claims.',
+      fact: false,
+      why: 'AI tools sometimes cite real pages that don’t support the claim, or describe them wrongly. Click through and check anything that matters.',
+      link: '/answers/can-i-trust-ai-answers/', more: 'How to spot when AI is wrong' },
+    { s: 'AI can create realistic fake videos of real people.',
+      fact: true,
+      why: 'These deepfakes are getting easier to make. If a shocking clip appears, check whether trusted news sources or the person’s official channels confirm it.',
+      link: '', more: '' },
+    { s: 'The biggest AI model is always the best choice for every task.',
+      fact: false,
+      why: 'Smaller models are faster and much cheaper, and they’re often good enough for simple jobs like sorting or summarising. Teams match the model to the task.',
+      link: '/blueprints/ai-gateway-semantic-cache-guardrails/', more: 'How teams route work to the right model' },
+    { s: 'AI systems can pick up unfair biases from the data they learn from.',
+      fact: true,
+      why: 'If past data reflects unfair treatment or leaves groups out, a model can repeat it. Good teams test results across different groups before launch.',
+      link: '', more: '' },
+    { s: 'You can always spot an AI-generated photo by checking the hands and fingers.',
+      fact: false,
+      why: 'Early image tools often got hands wrong, but newer ones rarely do. Check where an image came from rather than hunting for glitches.',
+      link: '', more: '' },
+    { s: 'Using AI for homework is always cheating.',
+      fact: false,
+      why: 'It depends on your school’s rules and how you use it. Using AI to explain a topic or quiz you is often allowed; handing in its work as yours usually isn’t.',
+      link: '/answers/students-use-ai-without-cheating/', more: 'How students can use AI without cheating' },
+    { s: 'Small businesses can get value from AI without a big budget or a tech team.',
+      fact: true,
+      why: 'Many useful AI tools are cheap or built into software you already use, for drafting emails, answering FAQs or summarising documents.',
+      link: '/answers/ai-for-small-business/', more: 'How small businesses can use AI' },
+    { s: 'AI chatbots never make simple arithmetic mistakes.',
+      fact: false,
+      why: 'Chatbots predict text, and can slip on sums, especially long ones. Many now use a built-in calculator, but double-check numbers that matter.',
+      link: '', more: '' },
+    { s: 'Hidden instructions in a web page or email can trick an AI assistant.',
+      fact: true,
+      why: 'This is called prompt injection. An AI reading untrusted content may follow instructions hidden in it, which is why AI tools that take actions need safeguards.',
+      link: '/thoughts/prompt-injection-agent-internal-records/', more: 'Read our deep dive on prompt injection' },
+    { s: 'Deleting a chat always erases it from the AI company’s systems straight away.',
+      fact: false,
+      why: 'Many providers keep copies for a period, for example for safety reviews. Check the privacy settings and policy, and avoid sharing sensitive details in the first place.',
+      link: '/answers/use-ai-at-work-safely/', more: 'How to use AI at work safely' },
+    { s: 'AI can help blind and partially sighted people by describing images aloud.',
+      fact: true,
+      why: 'Phone apps can now describe scenes, read signs and identify objects through the camera, which is one of AI’s most practical everyday benefits.',
+      link: '', more: '' },
+    { s: 'AI tools only work properly in English.',
+      fact: false,
+      why: 'Most popular AI tools handle dozens of languages. Quality is often best in widely used languages, so check important output in less common ones.',
+      link: '', more: '' },
+    { s: 'An AI that sounds confident is more likely to be right.',
+      fact: false,
+      why: 'AI tools sound equally fluent when they’re right and when they’re wrong. Confidence of tone tells you nothing about accuracy.',
+      link: '/answers/can-i-trust-ai-answers/', more: 'How to spot when AI is wrong' },
+    { s: 'A chatbot permanently learns from your conversation as you talk to it.',
+      fact: false,
+      why: 'The model itself doesn’t change during your chat. Some apps have a memory feature that saves notes about you, which you can usually view and switch off.',
+      link: '', more: '' },
+    { s: 'It’s safe to send an AI-written CV without checking it, because AI doesn’t make mistakes.',
+      fact: false,
+      why: 'AI can invent experience, exaggerate or get details wrong. Use it for a first draft, then make every line accurate and yours.',
+      link: '/answers/use-ai-for-resume-and-job-search/', more: 'Use AI for your CV and job search' },
+    { s: 'Training a large AI model uses a lot of electricity.',
+      fact: true,
+      why: 'Training runs on thousands of specialised chips for weeks or months, so the energy use is large, and running the models for millions of users adds more.',
+      link: '', more: '' },
+    { s: 'You need an expensive computer to try AI tools.',
+      fact: false,
+      why: 'Most AI tools run in the cloud, so a phone or an ordinary laptop with a browser is enough, and many have free versions.',
+      link: '/answers/learn-ai-with-no-coding/', more: 'Start learning AI with no coding' },
+    { s: 'AI can write computer code that actually works.',
+      fact: true,
+      why: 'Coding assistants are now widely used by developers. The code still needs reviewing and testing, because it can contain bugs or security holes.',
+      link: '', more: '' },
+    { s: 'AI chatbots have feelings and can be hurt or offended.',
+      fact: false,
+      why: 'Chatbots can talk about feelings because they learned from human writing, but there’s no evidence they experience emotions as people do.',
+      link: '', more: '' },
+    { s: 'AI translation is now good enough for most everyday conversations.',
+      fact: true,
+      why: 'Apps can translate speech and text in real time well enough for travel and casual chats. For legal or medical matters, use a professional.',
+      link: '', more: '' },
+    { s: 'Some AI tools can take actions for you, like sending emails or booking things.',
+      fact: true,
+      why: 'These are called AI agents. Because they act on your behalf, it matters what access you give them and whether you approve important steps.',
+      link: '/blueprints/mcp-enterprise-tool-gateway/', more: 'How teams keep AI agents safe' },
+    { s: 'Text written by AI can’t count as plagiarism.',
+      fact: false,
+      why: 'AI can reproduce phrases from its training data, and most schools and employers treat undisclosed AI work like any other copied work.',
+      link: '/answers/students-use-ai-without-cheating/', more: 'How students can use AI without cheating' },
+    { s: 'Recommendations on streaming and shopping sites are shaped by what you do there.',
+      fact: true,
+      why: 'Recommendation systems learn from what you watch, click, buy and skip, and compare it with people who behave like you.',
+      link: '', more: '' }
   ];
+
+  // A different set of 6 each day (3 myths, 3 facts), the same for everyone that day.
+  // "Play 6 more" moves to further sets. Uses the visitor's local date.
+  var now = new Date();
+  var DAY = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(2026, 0, 1)) / 86400000);
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, r) {
+    arr = arr.slice();
+    for (var x = arr.length - 1; x > 0; x--) { var y = Math.floor(r() * (x + 1)), tmp = arr[x]; arr[x] = arr[y]; arr[y] = tmp; }
+    return arr;
+  }
+  // One fixed order of facts and of myths; each day slides 3 places along both,
+  // so consecutive days never share a statement.
+  var FACTS = shuffle(POOL.filter(function (q) { return q.fact; }), rng(17));
+  var MYTHS = shuffle(POOL.filter(function (q) { return !q.fact; }), rng(29));
+  function quizFor(n) {
+    var pick = [];
+    for (var j = 0; j < 3; j++) {
+      pick.push(FACTS[(((n * 3 + j) % FACTS.length) + FACTS.length) % FACTS.length]);
+      pick.push(MYTHS[(((n * 3 + j) % MYTHS.length) + MYTHS.length) % MYTHS.length]);
+    }
+    return shuffle(pick, rng(n * 31 + 5));
+  }
+  var setNo = DAY;
+  var QUIZ = quizFor(setNo);
 
   var card = $('mfCard'), end = $('mfEnd');
   if (card && end) {
@@ -49,7 +197,7 @@
       answered = false;
       var q = QUIZ[i];
       card.innerHTML = dots() +
-        '<p class="mf-count">Question ' + (i + 1) + ' of ' + QUIZ.length + '</p>' +
+        '<p class="mf-count">' + (setNo === DAY ? 'Today’s set · ' : 'Bonus set · ') + 'Question ' + (i + 1) + ' of ' + QUIZ.length + '</p>' +
         '<p class="mf-statement">“' + esc(q.s) + '”</p>' +
         '<div class="mf-choices">' +
         '<button type="button" class="mf-btn" data-a="myth">Myth</button>' +
@@ -107,9 +255,17 @@
       i = 0; score = 0; end.hidden = true; card.hidden = false; show();
     });
 
+    var more = $('mfMore');
+    if (more) more.addEventListener('click', function () {
+      setNo += 2;
+      QUIZ = quizFor(setNo);
+      i = 0; score = 0; end.hidden = true; card.hidden = false; show();
+      if (window.gtag) window.gtag('event', 'mf_more');
+    });
+
     $('mfShare').addEventListener('click', function () {
       var url = location.origin + '/#myth-or-fact';
-      var text = 'I got ' + score + '/' + QUIZ.length + ' on the AI myth-or-fact challenge. Can you beat me?';
+      var text = 'I got ' + score + '/' + QUIZ.length + ' on today’s AI myth-or-fact challenge. Can you beat me?';
       var btn = this;
       if (navigator.share) {
         navigator.share({ title: 'AI: myth or fact?', text: text, url: url }).catch(function () {});
@@ -177,3 +333,4 @@
     render();
   }
 })();
+
