@@ -43,6 +43,6 @@ window.DR_CONFIG = {
     repo: "deployready-ai/deployready-site",
     repoId: "R_kgDOWNeW0A",
     category: "AI Thoughts",
-    categoryId: ""
+    categoryId: "DIC_kwDOWNeW0M4DNGJy"
   }
 };
