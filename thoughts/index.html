@@ -53,6 +53,24 @@
 </header>
 <main class="th-hub">
   <div class="container">
+    <section class="th-next" aria-labelledby="th-next-title">
+      <div class="th-next-main">
+        <span class="th-next-label">Coming up next</span>
+        <span class="th-next-when">Expected <time data-next-slot datetime="2026-12-15">15 December 2026</time></span>
+        <h2 id="th-next-title">Context rot: why AI gets worse the more you tell it</h2>
+        <p>Long chats and huge documents should make AI smarter. Often they make it worse. What is going on inside the model, and how the best teams work around it.</p>
+        <a class="th-next-cta" href="#brief">Get it in your inbox when it's out →</a>
+      </div>
+      <div class="th-next-after"><span class="th-next-label">After that</span><ul><li>Hallucinations: how to catch AI making things up</li><li>What one AI answer really costs</li></ul></div>
+    </section>
+    <script>
+    (function(){var t=document.querySelector('[data-next-slot]');if(!t)return;
+      var n=new Date(),d=n.getDate(),s;
+      if(d===1||d===15)s=new Date(n.getFullYear(),n.getMonth(),d);
+      else if(d<15)s=new Date(n.getFullYear(),n.getMonth(),15);
+      else s=new Date(n.getFullYear(),n.getMonth()+1,1);
+      t.textContent=s.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});})();
+    </script>
     <div class="th-lead"><a class="thc" href="/thoughts/prompt-injection-agent-internal-records/">
   <div class="thc-img"><img src="/thoughts/prompt-injection-agent-internal-records/d1.svg" alt="" loading="lazy"/></div><div class="thc-body"><span class="thc-meta">10 December 2026 · 15 min read</span>
   <h3>Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records</h3><p>Prompt injection is moving from the chat box into plans, approval notes, memory and tool output. Here is how to protect those channels and test them.</p><span class="thc-tags">Prompt Injection · AI Agents · Agent Security</span></div>

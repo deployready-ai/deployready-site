@@ -1,0 +1,35 @@
+{
+  "_how_to_edit": "Upcoming AI Thoughts, in order. The page shows the first topic as 'Next up' and the two after it as 'After that'. Each twice-monthly draft uses the first 'planned' topic (unless you type a topic when running the workflow by hand). Add, remove or reorder entries freely; keep status as 'planned' for new ones. The scripts set 'drafted' and remove topics when their post is published.",
+  "topics": [
+    {
+      "topic": "Context rot: why AI gets worse the more you tell it",
+      "teaser": "Long chats and huge documents should make AI smarter. Often they make it worse. What is going on inside the model, and how the best teams work around it.",
+      "status": "planned"
+    },
+    {
+      "topic": "Hallucinations: how to catch AI making things up",
+      "teaser": "Every AI model invents facts sometimes. Why it happens, and the practical checks that catch it before your readers, customers or teachers do.",
+      "status": "planned"
+    },
+    {
+      "topic": "What one AI answer really costs",
+      "teaser": "A single AI reply can cost a fraction of a cent or several dollars. Where the money goes, and the techniques that cut the bill in half.",
+      "status": "planned"
+    },
+    {
+      "topic": "AI agents in the real world: why they still stumble",
+      "teaser": "Agents that book, buy and code for you look magical in demos. Why they break in practice, and what makes the reliable ones different.",
+      "status": "planned"
+    },
+    {
+      "topic": "Small models, big results",
+      "teaser": "Not every job needs the biggest AI. When small and on-device models win on speed, cost and privacy, and when they don't.",
+      "status": "planned"
+    },
+    {
+      "topic": "How AI assistants remember you",
+      "teaser": "Assistants now remember you between conversations. How that memory works, what can go wrong, and how to design memory people can trust.",
+      "status": "planned"
+    }
+  ]
+}

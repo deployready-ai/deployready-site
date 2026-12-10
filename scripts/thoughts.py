@@ -32,7 +32,7 @@ import secrets
 import shutil
 import sys
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import List
 
@@ -43,6 +43,7 @@ import build_pages as BP  # noqa: E402  (shared head, nav, footer, sitemap)
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "thoughts"
+UPCOMING = ROOT / "content" / "thoughts-upcoming.json"   # editorial queue shown as "Coming up"
 OUT = ROOT / "thoughts"
 SITE = BP.SITE
 MODEL = os.environ.get("THOUGHTS_MODEL") or "claude-opus-5-5"                      # writes the post
@@ -223,6 +224,18 @@ def save_post(p: dict):
     (CONTENT / f"{p['slug']}.json").write_text(json.dumps(p, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def load_upcoming() -> dict:
+    if not UPCOMING.exists():
+        return {"topics": []}
+    data = json.loads(UPCOMING.read_text(encoding="utf-8"))
+    data["topics"] = [t for t in data.get("topics", []) if isinstance(t, dict) and str(t.get("topic", "")).strip()]
+    return data
+
+
+def save_upcoming(data: dict):
+    UPCOMING.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def post_path(p: dict) -> str:
     return f"/thoughts/{p['slug']}/" if p["status"] == "published" else f"/thoughts/drafts/{p['draft_token']}/"
 
@@ -369,7 +382,14 @@ def cmd_generate(topic: str):
     client = anthropic.Anthropic()
     posts = load_posts()
     previous = [p["title"] for p in posts]
-    log(f"Researching with {MODEL}…")
+    queue = load_upcoming()
+    queued = None
+    if not topic:
+        queued = next((t for t in queue["topics"] if t.get("status", "planned") == "planned"), None)
+        if queued:
+            topic = queued["topic"].strip() + (f". Angle promised to readers: {queued['teaser'].strip()}" if queued.get("teaser") else "")
+            log(f"Using the next planned topic: {queued['topic']}")
+    log(f"Researching with {RESEARCH_MODEL}…")
     brief, found = research(client, topic, previous)
     log("Writing…")
     post = write_post(client, brief)
@@ -407,6 +427,9 @@ def cmd_generate(topic: str):
         "takeaways": post.takeaways, "sources": sources, "model": MODEL, "brief": brief,
     }
     save_post(p)
+    if queued:
+        queued["status"], queued["slug"] = "drafted", slug
+        save_upcoming(queue)
     build()
     url = SITE + post_path(p)
     log(f"Draft ready: {url}")
@@ -430,6 +453,11 @@ def cmd_publish(slug: str):
     p["status"] = "published"
     p["published"] = now_iso()
     save_post(p)
+    queue = load_upcoming()
+    left = [t for t in queue["topics"] if t.get("slug") != slug]
+    if len(left) != len(queue["topics"]):
+        queue["topics"] = left
+        save_upcoming(queue)
     build()
     gh_output(url=SITE + post_path(p), title=p["title"])
     log(f"Published: {SITE}{post_path(p)}")
@@ -440,6 +468,12 @@ def cmd_discard(slug: str):
     if p["status"] == "published":
         raise SystemExit(f"{slug} is published; discard only removes drafts.")
     (CONTENT / f"{slug}.json").unlink()
+    queue = load_upcoming()
+    for t in queue["topics"]:
+        if t.get("slug") == slug:
+            t["status"] = "planned"
+            t.pop("slug", None)
+            save_upcoming(queue)
     build()
     gh_output(title=p["title"])
     log(f"Discarded draft {slug}.")
@@ -593,6 +627,53 @@ def card(p: dict) -> str:
 </a>"""
 
 
+def next_slot(today: date) -> date:
+    """The next scheduled draft day (1st or 15th, today included)."""
+    if today.day in (1, 15):
+        return today
+    if today.day < 15:
+        return today.replace(day=15)
+    return (today.replace(day=28) + timedelta(days=4)).replace(day=1)
+
+
+def coming_up() -> str:
+    topics = load_upcoming()["topics"]
+    if not topics:
+        return ""
+    drafted = [t for t in topics if t.get("status") == "drafted"]
+    planned = [t for t in topics if t.get("status", "planned") == "planned"]
+    nxt = (drafted or planned)[0]
+    later = [t for t in planned if t is not nxt][:2]
+    if nxt.get("status") == "drafted":
+        when = '<span class="th-next-when">In final review · publishing in the next few days</span>'
+    else:
+        d = next_slot(datetime.now(timezone.utc).date())
+        when = (f'<span class="th-next-when">Expected <time data-next-slot datetime="{d.isoformat()}">'
+                f'{d.day} {d.strftime("%B %Y")}</time></span>')
+    after = ""
+    if later:
+        after = ('<div class="th-next-after"><span class="th-next-label">After that</span><ul>'
+                 + "".join(f"<li>{e(t['topic'])}</li>" for t in later) + "</ul></div>")
+    return f"""<section class="th-next" aria-labelledby="th-next-title">
+      <div class="th-next-main">
+        <span class="th-next-label">Coming up next</span>
+        {when}
+        <h2 id="th-next-title">{e(nxt['topic'])}</h2>
+        <p>{e(nxt.get('teaser', ''))}</p>
+        <a class="th-next-cta" href="#brief">Get it in your inbox when it's out →</a>
+      </div>
+      {after}
+    </section>
+    <script>
+    (function(){{var t=document.querySelector('[data-next-slot]');if(!t)return;
+      var n=new Date(),d=n.getDate(),s;
+      if(d===1||d===15)s=new Date(n.getFullYear(),n.getMonth(),d);
+      else if(d<15)s=new Date(n.getFullYear(),n.getMonth(),15);
+      else s=new Date(n.getFullYear(),n.getMonth()+1,1);
+      t.textContent=s.toLocaleDateString('en-GB',{{day:'numeric',month:'long',year:'numeric'}});}})();
+    </script>"""
+
+
 def page_hub(published: list[dict]):
     if published:
         lead, rest = published[0], published[1:]
@@ -618,6 +699,7 @@ def page_hub(published: list[dict]):
 </header>
 <main class="th-hub">
   <div class="container">
+    {coming_up()}
     {listing}
   </div>
 </main>

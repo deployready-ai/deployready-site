@@ -60,6 +60,8 @@ On the 1st and 15th of each month the **AI Thoughts - draft (twice a month)** wo
 1. The draft is saved to `content/thoughts/SLUG.json` and rendered at an unlisted, `noindex` URL (`/thoughts/drafts/TOKEN/`). A GitHub issue labelled `ai-thought` links to it.
 2. Read the draft, then run **Actions → Publish AI Thought** with the slug and choose `publish` or `discard`. The issue closes itself.
 
+**Upcoming topics.** `content/thoughts-upcoming.json` is the editorial queue. The AI Thoughts page shows its first topic as "Coming up next" (with the expected date: the next 1st or 15th) and the two after it as "After that". Each scheduled draft uses the first `planned` topic and its teaser as the angle; publishing removes it from the queue and discarding puts it back. A topic typed when running the workflow by hand bypasses the queue. Edit, add or reorder topics in that file and push; an empty list hides the panel.
+
 ```bash
 python scripts/thoughts.py generate --topic "Context rot"   # needs ANTHROPIC_API_KEY
 python scripts/thoughts.py publish --slug SLUG
