@@ -219,3 +219,7 @@
   #faq .faq-header h2{font-size:28px;}
   .hero{padding-top:96px;}
 }
+
+/* 8-item menu: no wrapping; hide the CTA button on mid-width screens */
+@media(min-width:961px) and (max-width:1240px){nav .nav-cta{display:none !important;}.nav-links{gap:18px !important;}.nav-links a{font-size:13.5px !important;}}
+.nav-links a{white-space:nowrap;}

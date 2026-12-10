@@ -51,6 +51,26 @@ Sources: AWS ML Blog, NVIDIA Technical Blog, Anthropic (newsroom page; there's n
 
 Behind a TLS-inspecting proxy, point `SSL_CERT_FILE` at your CA bundle.
 
+## AI Thoughts (weekly technical blog)
+
+Every Monday the **AI Thoughts - weekly draft** workflow asks Claude to research a trending AI engineering topic with live web search and write an in-depth post with SVG diagrams, code and sources. Nothing goes live without review:
+
+1. The draft is saved to `content/thoughts/SLUG.json` and rendered at an unlisted, `noindex` URL (`/thoughts/drafts/TOKEN/`). A GitHub issue labelled `ai-thought` links to it.
+2. Read the draft, then run **Actions → Publish AI Thought** with the slug and choose `publish` or `discard`. The issue closes itself.
+
+```bash
+python scripts/thoughts.py generate --topic "Context rot"   # needs ANTHROPIC_API_KEY
+python scripts/thoughts.py publish --slug SLUG
+python scripts/thoughts.py discard --slug SLUG
+python scripts/thoughts.py build                             # re-render after editing a post's JSON
+```
+
+To change a draft before publishing, edit its JSON in `content/thoughts/` (the `sections[].markdown` fields) and run `build`. The model defaults to `claude-opus-5-5`; set the `THOUGHTS_MODEL` Actions variable to change it. The repository is public, so draft content is visible to anyone browsing it.
+
+Comments use [Giscus](https://giscus.app) (GitHub Discussions). They stay hidden until `giscus.categoryId` is filled in `assets/js/config.js`.
+
+Menu labels on hand-written pages are kept in step with `build_pages.nav()` by `python scripts/update_nav.py`.
+
 ## Local preview
 
 ```bash

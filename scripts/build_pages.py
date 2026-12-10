@@ -74,12 +74,13 @@ def nav(active=""):
   </a>
   <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
-    {li('/ask/', 'Ask', 'ask')}
-    {li('/answers/', 'Answers', 'answers')}
-    {li('/radar/', 'Radar', 'radar')}
-    {li('/blueprints/', 'Blueprints', 'blueprints')}
-    {li('/ship-it/', 'Ship It', 'shipit')}
-    {li('/toolkits/', 'Toolkits', 'toolkits')}
+    {li('/ask/', 'Ask AI', 'ask')}
+    {li('/answers/', 'AI Answers', 'answers')}
+    {li('/radar/', 'AI Radar', 'radar')}
+    {li('/thoughts/', 'AI Thoughts', 'thoughts')}
+    {li('/blueprints/', 'AI Blueprints', 'blueprints')}
+    {li('/ship-it/', 'AI Simulator', 'shipit')}
+    {li('/toolkits/', 'AI Toolkits', 'toolkits')}
     {li('/about/', 'About', 'about')}
   </ul>
   <a class="nav-cta" href="/#brief">Get the Weekly Brief</a>
@@ -96,12 +97,13 @@ def footer(scripts=""):
         <p>Plain-English answers about AI, plus production playbooks for teams.</p>
       </div>
       <div><h4>Explore</h4><ul>
-        <li><a href="/ask/">Ask a question</a></li>
-        <li><a href="/answers/">Answers</a></li>
+        <li><a href="/ask/">Ask AI</a></li>
+        <li><a href="/answers/">AI Answers</a></li>
         <li><a href="/radar/">AI Radar</a></li>
-        <li><a href="/blueprints/">Blueprints</a></li>
-        <li><a href="/ship-it/">Ship It</a></li>
-        <li><a href="/toolkits/">Toolkits</a></li>
+        <li><a href="/thoughts/">AI Thoughts</a></li>
+        <li><a href="/blueprints/">AI Blueprints</a></li>
+        <li><a href="/ship-it/">AI Simulator</a></li>
+        <li><a href="/toolkits/">AI Toolkits</a></li>
       </ul></div>
       <div><h4>Company</h4><ul>
         <li><a href="/about/">About</a></li>
@@ -634,6 +636,9 @@ def update_home():
 def sitemap():
     urls = ["/", "/answers/"] + [f"/answers/{a['slug']}/" for a in A.ANSWERS] + ["/ask/", "/radar/", "/blueprints/"] + [f"/blueprints/{b['slug']}/" for b in BLUEPRINTS] + [
         "/ship-it/", "/toolkits/", "/about/"]
+    thoughts_dir = ROOT / "content" / "thoughts"
+    posts = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(thoughts_dir.glob("*.json"))] if thoughts_dir.exists() else []
+    urls += ["/thoughts/"] + [f"/thoughts/{p['slug']}/" for p in posts if p.get("status") == "published"]
     body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-08</lastmod></url>\n" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
 

@@ -454,3 +454,7 @@ tbody tr:last-child td{border-bottom:0;}
 .radar-disclaimer a{color:#b91c1c;}
 .radar-credit{font-size:12.5px;color:#999;line-height:1.6;max-width:760px;margin:28px auto 0;text-align:center;}
 .radar-credit a{color:#b91c1c;}
+
+/* 8-item menu: no wrapping; hide the CTA button on mid-width screens */
+@media(min-width:961px) and (max-width:1240px){nav .nav-cta{display:none !important;}.nav-links{gap:18px !important;}.nav-links a{font-size:13.5px !important;}}
+.nav-links a{white-space:nowrap;}

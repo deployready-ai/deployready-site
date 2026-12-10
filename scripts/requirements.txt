@@ -1,3 +1,4 @@
 anthropic
 feedparser
 pydantic>=2
+markdown>=3.5

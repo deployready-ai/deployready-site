@@ -32,5 +32,17 @@ window.DR_CONFIG = {
   // Product promoted in each blueprint page's bottom banner.
   starterKit: { name: "DeployReady AI Toolkit", price: "Coming soon", url: "/toolkits/#waitlist" },
 
-  feedUrl: "/public/data/feed.json"
+  feedUrl: "/public/data/feed.json",
+
+  // AI Thoughts comments (Giscus, stored in this repo's GitHub Discussions).
+  // Setup: turn on Discussions in the repo, add a category named "AI Thoughts"
+  // (type: Announcement), install the Giscus app (https://github.com/apps/giscus),
+  // then copy the category ID from https://giscus.app into categoryId below.
+  // Comments stay hidden until categoryId is filled in.
+  giscus: {
+    repo: "deployready-ai/deployready-site",
+    repoId: "R_kgDOWNeW0A",
+    category: "AI Thoughts",
+    categoryId: ""
+  }
 };
