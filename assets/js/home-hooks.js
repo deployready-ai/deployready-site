@@ -162,7 +162,7 @@
   if (w) {
     var start = new Date(2026, 0, 1);
     var today = new Date();
-    var dayIdx = Math.floor((new Date(today.getFullYear(), today.getMonth(), today.getDate()) - start) / 86400000);
+    var dayIdx = Math.round((new Date(today.getFullYear(), today.getMonth(), today.getDate()) - start) / 86400000);
     var k = ((dayIdx % WORDS.length) + WORDS.length) % WORDS.length;
     var shownToday = k;
     function render() {

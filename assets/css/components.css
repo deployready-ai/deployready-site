@@ -164,6 +164,21 @@
 .hooks .wotd-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:rgba(255,255,255,0.5);position:relative;z-index:1;}
 .hooks .wotd-foot button{background:none;border:1px solid rgba(255,255,255,0.25);color:#fff;border-radius:999px;padding:7px 14px;font:600 13px 'DM Sans',sans-serif;cursor:pointer;}
 .hooks .wotd-foot button:hover{background:rgba(255,255,255,0.1);}
+.hooks .lesson{margin-top:24px;display:grid;grid-template-columns:0.9fr 1.4fr;gap:0;background:#fff;border:1px solid #ebe8e3;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(15,28,46,0.05);scroll-margin-top:90px;}
+.hooks .lesson-main{background:linear-gradient(160deg,#7f1d1d 0%,#b91c1c 100%);color:#fff;padding:30px 32px;display:flex;flex-direction:column;}
+.hooks .lesson-label{font:700 11px 'DM Sans',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#fecaca;margin-bottom:14px;}
+.hooks .lesson-term{font-size:34px;line-height:1.15;color:#fff;margin-bottom:12px;}
+.hooks .lesson-cat{align-self:flex-start;font:600 12px 'DM Sans',sans-serif;color:#fff;background:rgba(255,255,255,0.16);border-radius:999px;padding:5px 12px;margin-bottom:16px;}
+.hooks .lesson-one{font-size:16.5px;line-height:1.65;color:rgba(255,255,255,0.92);margin-bottom:24px;}
+.hooks .lesson-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px;font-size:12.5px;color:rgba(255,255,255,0.7);}
+.hooks .lesson-btns{display:flex;flex-wrap:wrap;gap:8px;}
+.hooks .lesson-btns button{background:none;border:1px solid rgba(255,255,255,0.4);color:#fff;border-radius:999px;padding:7px 14px;font:600 13px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;}
+.hooks .lesson-btns button:hover{background:rgba(255,255,255,0.14);}
+.hooks .lesson-body{padding:28px 32px;display:flex;flex-direction:column;gap:18px;}
+.hooks .lesson-part h4{font:700 11px 'DM Sans',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#b91c1c;margin-bottom:6px;}
+.hooks .lesson-part p{font-size:15px;line-height:1.7;color:#333;}
+.hooks .lesson-eg{background:#fef7ed;border-left:4px solid #f59e0b;border-radius:0 10px 10px 0;padding:14px 18px;}
+.hooks .lesson-eg h4{color:#b45309;}
 
 /* ── Homepage: fuller answer cards ── */
 .home-answers .ha-card{display:flex;flex-direction:column;}
@@ -190,6 +205,9 @@
 @media(max-width:960px){
   .hero .hn-list{grid-template-columns:1fr;}
   .hooks .hooks-grid,.teams-band .tb-grid{grid-template-columns:1fr;}
+  .hooks .lesson{grid-template-columns:1fr;}
+  .hooks .lesson-main,.hooks .lesson-body{padding:24px 20px;}
+  .hooks .lesson-term{font-size:28px;}
   .hooks .mf{padding:24px 20px;}
   .hooks .mf-head h2,.teams-band h2{font-size:28px;}
   .hooks .mf-statement{font-size:21px;}
