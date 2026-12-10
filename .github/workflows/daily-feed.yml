@@ -51,6 +51,7 @@ jobs:
         if: env.HAS_KEY == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RADAR_BUDGET_USD: ${{ vars.RADAR_BUDGET_USD }}
           RADAR_MODEL: ${{ vars.RADAR_MODEL }}
           RADAR_MAX_ARTICLES: ${{ inputs.max_articles }}
         run: python scripts/update_feed.py

@@ -53,6 +53,7 @@ jobs:
         if: env.HAS_KEY == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          THOUGHTS_BUDGET_USD: ${{ vars.THOUGHTS_BUDGET_USD }}
           THOUGHTS_MODEL: ${{ vars.THOUGHTS_MODEL }}
           TOPIC: ${{ inputs.topic }}
         run: python scripts/thoughts.py generate --topic "$TOPIC"

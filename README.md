@@ -27,6 +27,8 @@
 ## Setup checklist
 
 1. **Anthropic API key.** In the repo, go to Settings → Secrets and variables → Actions and add the secret `ANTHROPIC_API_KEY`. Optionally add a *variable* `RADAR_MODEL` to override the default model (`claude-haiku-5-5`).
+
+   **Spending caps.** Each run stops before its next API call once its estimated cost reaches a cap: `RADAR_BUDGET_USD` (default `0.50`; a normal run costs about $0.01) and `THOUGHTS_BUDGET_USD` (default `5.00` per draft; writing alone can cost up to about $1.04 on Opus). Change them with Actions *variables* of the same names. These are estimates per run, so also set a monthly spend limit for the key's workspace in the Anthropic Console, which is the real ceiling.
 2. **First Radar run.** Go to Actions → Daily AI Radar → Run workflow. After that it runs every day at 11:00 UTC.
 3. **Newsletter.** Set `newsletterEndpoint` in `assets/js/config.js` to your email platform's webhook. Until you do, signups arrive by email through Web3Forms.
 4. **Toolkit launch.** The toolkit is marked "coming soon" and its buttons go to the launch list. At launch, set `toolkitCheckoutUrl` in `assets/js/config.js` and restore the price and `data-checkout` buttons on `/toolkits/` and the homepage.

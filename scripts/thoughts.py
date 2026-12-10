@@ -46,6 +46,31 @@ CONTENT = ROOT / "content" / "thoughts"
 OUT = ROOT / "thoughts"
 SITE = BP.SITE
 MODEL = os.environ.get("THOUGHTS_MODEL") or "claude-opus-5-5"
+# USD per million tokens (input, output). Unknown models use the highest rate, so the cap errs safe.
+PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (1.50, 7.50), "claude-opus-5-5": (4.00, 20.00)}
+PRICE_IN, PRICE_OUT = PRICES.get(MODEL, (4.00, 20.00))
+WEB_SEARCH_USD = 0.01          # per search ($10 per 1,000)
+# Hard cap on estimated spend per draft (USD). Checked before every API call; the run stops
+# with an error (and nothing is committed) once it is reached.
+RUN_BUDGET_USD = float(os.environ.get("THOUGHTS_BUDGET_USD") or 5.00)
+SPEND = {"usd": 0.0, "searches": 0}
+
+
+def _record(resp) -> None:
+    u = resp.usage
+    stu = getattr(u, "server_tool_use", None)
+    searches = (getattr(stu, "web_search_requests", 0) or 0) if stu else 0
+    SPEND["searches"] += searches
+    SPEND["usd"] += ((u.input_tokens or 0) + 1.25 * (getattr(u, "cache_creation_input_tokens", 0) or 0)
+                     + 0.1 * (getattr(u, "cache_read_input_tokens", 0) or 0)) * PRICE_IN / 1e6 \
+        + (u.output_tokens or 0) * PRICE_OUT / 1e6 + searches * WEB_SEARCH_USD
+    log(f"  spend so far: ${SPEND['usd']:.2f} of ${RUN_BUDGET_USD:.2f} budget ({SPEND['searches']} searches)")
+
+
+def _check_budget(step: str) -> None:
+    if SPEND["usd"] >= RUN_BUDGET_USD:
+        raise SystemExit(f"Budget of ${RUN_BUDGET_USD:.2f} reached before {step} (spent ${SPEND['usd']:.2f}). "
+                         "Nothing was published. Raise THOUGHTS_BUDGET_USD if this keeps happening.")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 e = html.escape
 
@@ -269,10 +294,12 @@ def research(client, topic_hint: str, previous: list[str]) -> tuple[str, set[str
     tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 10}]
     urls: set[str] = set()
     for _ in range(6):
+        _check_budget("a research turn")
         with client.messages.stream(model=MODEL, max_tokens=16000, system=RESEARCH_SYSTEM,
                                     tools=tools, messages=messages) as stream:
             resp = stream.get_final_message()
         log(f"  research turn: stop={resp.stop_reason} in={resp.usage.input_tokens} out={resp.usage.output_tokens}")
+        _record(resp)
         for block in resp.content:
             if block.type == "web_search_tool_result" and isinstance(block.content, list):
                 urls.update(r.url for r in block.content if getattr(r, "url", None))
@@ -289,6 +316,11 @@ def research(client, topic_hint: str, previous: list[str]) -> tuple[str, set[str
 
 
 def write_post(client, brief: str) -> Post:
+    # Writing can use up to 48,000 output tokens; make sure that worst case still fits the budget.
+    worst = 48000 * PRICE_OUT / 1e6 + 20000 * PRICE_IN / 1e6
+    if SPEND["usd"] + worst > RUN_BUDGET_USD:
+        raise SystemExit(f"Not enough budget left to write safely (spent ${SPEND['usd']:.2f}, writing can cost up to "
+                         f"${worst:.2f}, budget ${RUN_BUDGET_USD:.2f}). Nothing was published.")
     with client.messages.stream(
         model=MODEL, max_tokens=48000, system=WRITER_SYSTEM,
         messages=[{"role": "user", "content": f"Research brief:\n\n{brief}\n\nWrite the post now."}],
@@ -296,6 +328,7 @@ def write_post(client, brief: str) -> Post:
     ) as stream:
         resp = stream.get_final_message()
     log(f"  writing: stop={resp.stop_reason} in={resp.usage.input_tokens} out={resp.usage.output_tokens}")
+    _record(resp)
     if resp.stop_reason in ("refusal", "max_tokens") or resp.parsed_output is None:
         raise SystemExit(f"Writing failed (stop_reason={resp.stop_reason}).")
     return resp.parsed_output

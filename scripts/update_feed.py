@@ -22,6 +22,7 @@ Environment:
     ANTHROPIC_API_KEY   required for scoring
     RADAR_MODEL         optional model override (default: claude-haiku-5-5)
     RADAR_MAX_ARTICLES  optional cap on articles scored this run (default: 40)
+    RADAR_BUDGET_USD    optional hard cap on estimated spend per run in USD (default: 0.50)
 
 Token use is kept low: thinking is off (scoring is a classification task), the system
 prompt is cached so each call after the first reads it at a tenth of the price, article
@@ -58,8 +59,12 @@ MAX_PER_SOURCE = 5         # newest unseen items considered per source per run
 MAX_SCORED_PER_RUN = int(os.environ.get("RADAR_MAX_ARTICLES") or 40)  # cap on API calls per run (candidates alternate between sources)
 MAX_CONTENT_CHARS = 2500   # opening of the article sent for scoring; enough to judge it, far fewer tokens
 MAX_OUTPUT_TOKENS = 600    # the JSON assessment is ~200 tokens
-# USD per million tokens, for the cost line in the log (claude-haiku-5-5, prompts up to 100K tokens).
-PRICE_IN, PRICE_OUT = 0.10, 0.50
+# USD per million tokens (input, output), for the cost estimate and the per-run budget.
+# Unknown models are costed at the most expensive rate, so the budget errs on the safe side.
+PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (1.50, 7.50), "claude-opus-5-5": (4.00, 20.00)}
+PRICE_IN, PRICE_OUT = PRICES.get(MODEL, (4.00, 20.00))
+# Hard cap on estimated spend per run (USD). The run stops before the next API call once reached.
+RUN_BUDGET_USD = float(os.environ.get("RADAR_BUDGET_USD") or 0.50)
 MAX_SEEN = 3000
 UA = "Mozilla/5.0 (compatible; DeployReadyRadar/1.0; +https://deployready.ai/radar/)"
 
@@ -319,15 +324,17 @@ def _record_usage(u) -> None:
     USAGE["cache_read"] += getattr(u, "cache_read_input_tokens", 0) or 0
 
 
+def run_cost() -> float:
+    u = USAGE
+    return (u["input"] + 1.25 * u["cache_write"] + 0.1 * u["cache_read"]) * PRICE_IN / 1e6 \
+        + u["output"] * PRICE_OUT / 1e6
+
+
 def usage_summary() -> str:
     u = USAGE
-    line = (f"Tokens over {u['calls']} calls: input {u['input']:,}, cache write {u['cache_write']:,}, "
-            f"cache read {u['cache_read']:,}, output {u['output']:,}.")
-    if MODEL == "claude-haiku-5-5":
-        cost = (u["input"] + 1.25 * u["cache_write"] + 0.1 * u["cache_read"]) * PRICE_IN / 1e6 \
-               + u["output"] * PRICE_OUT / 1e6
-        line += f" Estimated cost ${cost:.4f}."
-    return line
+    return (f"Tokens over {u['calls']} calls: input {u['input']:,}, cache write {u['cache_write']:,}, "
+            f"cache read {u['cache_read']:,}, output {u['output']:,}. "
+            f"Estimated cost ${run_cost():.4f} (run budget ${RUN_BUDGET_USD:.2f}).")
 
 
 def score(client, cand: dict) -> Assessment | None:
@@ -391,6 +398,9 @@ def main() -> int:
     client = anthropic.Anthropic()
     kept, scored = [], 0
     for cand in candidates[:MAX_SCORED_PER_RUN]:
+        if run_cost() >= RUN_BUDGET_USD:
+            log(f"Run budget of ${RUN_BUDGET_USD:.2f} reached; stopping. The rest will be scored next run.")
+            break
         try:
             a = score(client, cand)
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as exc:
