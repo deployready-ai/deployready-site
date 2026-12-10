@@ -32,6 +32,7 @@
    "@id": "https://deployready.ai/#org",
    "name": "DeployReady",
    "url": "https://deployready.ai",
+   "logo": "https://deployready.ai/logo-512.png",
    "email": "info@deployready.ai"
   },
   {
@@ -522,6 +523,10 @@ a.nav-cta{text-decoration:none;display:inline-block;}
   .nl-row button{width:100%;}
 }
 </style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="theme-color" content="#0f1c2e"/>
 </head>
 <body>
 
@@ -546,9 +551,14 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 
 <!-- 1. HERO -->
 <section class="hero" id="hero">
-  <video class="hero-video" autoplay loop muted playsinline poster="">
-    <source src="hero-bg.mp4" type="video/mp4"/>
-  </video>
+  <video class="hero-video" autoplay loop muted playsinline preload="none" data-src="/hero-bg.mp4"></video>
+  <script>
+  // The 6.9 MB background video loads only on larger screens without data-saver or reduced motion;
+  // phones get the gradient background, which keeps the page fast.
+  (function(){var v=document.currentScript.previousElementSibling,c=navigator.connection||{};
+  if(innerWidth>=900&&!c.saveData&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+  v.src=v.getAttribute('data-src');v.preload='auto';try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}})();
+  </script>
   <div class="hero-overlay"></div>
   <div class="hero-fade"></div>
 
@@ -682,6 +692,27 @@ a.nav-cta{text-decoration:none;display:inline-block;}
     <div class="today-grid" id="todayGrid"></div>
   </div>
 </section>
+
+<!-- LATEST AI THOUGHT (written by scripts/thoughts.py build) -->
+<!-- THOUGHT:START -->
+<section class="home-thought" id="ai-thoughts">
+  <div class="container">
+    <div class="today-head">
+      <div><span class="eyebrow">AI Thoughts · this week's deep dive</span><h2 class="display">One technical read worth your time.</h2></div>
+      <a class="today-all" href="/thoughts/">All AI Thoughts →</a>
+    </div>
+    <a class="ht-card" href="/thoughts/prompt-injection-agent-internal-records/">
+      <div class="ht-img"><img src="/thoughts/prompt-injection-agent-internal-records/d1.svg" alt="" loading="lazy"/></div>
+      <div class="ht-body">
+        <span class="ht-meta">10 December 2026 · 15 min read · Prompt Injection · AI Agents · Agent Security</span>
+        <h3>Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records</h3>
+        <p>Prompt injection is moving from the chat box into plans, approval notes, memory and tool output. Here is how to protect those channels and test them.</p>
+        <span class="ht-link">Read the deep dive →</span>
+      </div>
+    </a>
+  </div>
+</section>
+<!-- THOUGHT:END -->
 
 <!-- FOR TEAMS: one compact band -->
 <section class="teams-band" id="teams">

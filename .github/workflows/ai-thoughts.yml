@@ -64,7 +64,7 @@ jobs:
         run: |
           git config user.name "deployready-thoughts[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/thoughts thoughts public/data/thoughts-index.json sitemap.xml
+          git add content/thoughts thoughts public/data/thoughts-index.json sitemap.xml index.html
           git commit -m "AI Thoughts draft: $TITLE"
           git pull --rebase origin main
           git push origin HEAD:main

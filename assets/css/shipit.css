@@ -5,8 +5,8 @@
 .si-kicker{display:inline-block;font:700 10.5px 'DM Sans',sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#fca5a5;margin-bottom:12px;}
 
 /* intro */
-.si-intro h2{font-size:44px;line-height:1.12;margin-bottom:20px;}
-.si-intro h2 em{font-style:normal;color:#fca5a5;}
+.si-intro h1,.si-intro h2{font-size:44px;line-height:1.12;margin-bottom:20px;}
+.si-intro h1 em,.si-intro h2 em{font-style:normal;color:#fca5a5;}
 .si-intro > p{font-size:16.5px;color:rgba(255,255,255,0.72);line-height:1.75;margin-bottom:22px;}
 .si-facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;}
 .si-facts span{font-size:12.5px;color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:6px 14px;}
@@ -92,7 +92,7 @@
 
 @media(max-width:720px){
   .si-section{padding:96px 0 48px;}
-  .si-intro h2{font-size:32px;}
+  .si-intro h1,.si-intro h2{font-size:32px;}
   .si-hud{grid-template-columns:repeat(2,1fr);gap:8px;}
   .si-card{padding:22px 18px;}
   .si-card h2{font-size:21px;}

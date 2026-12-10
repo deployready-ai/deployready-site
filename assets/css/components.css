@@ -223,3 +223,16 @@
 /* 8-item menu: no wrapping; hide the CTA button on mid-width screens */
 @media(min-width:961px) and (max-width:1240px){nav .nav-cta{display:none !important;}.nav-links{gap:18px !important;}.nav-links a{font-size:13.5px !important;}}
 .nav-links a{white-space:nowrap;}
+
+/* ── Homepage: latest AI Thought ── */
+.home-thought{background:#fff;padding:56px 0;border-top:1px solid #ebe8e3;}
+.home-thought .ht-card{display:grid;grid-template-columns:1fr 1.15fr;border:1px solid #ebe8e3;border-radius:16px;overflow:hidden;text-decoration:none;background:#fff;transition:transform 0.2s,box-shadow 0.2s;}
+.home-thought .ht-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(15,28,46,0.08);}
+.home-thought .ht-img{background:#f9f8f7;border-right:1px solid #ebe8e3;display:flex;align-items:center;}
+.home-thought .ht-img img{width:100%;height:auto;display:block;}
+.home-thought .ht-body{padding:32px 34px;display:flex;flex-direction:column;justify-content:center;gap:10px;}
+.home-thought .ht-meta{font:700 10.5px 'DM Sans',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#b91c1c;}
+.home-thought .ht-body h3{font-family:'Playfair Display',serif;font-size:28px;line-height:1.25;color:#0f1c2e;}
+.home-thought .ht-body p{font-size:16px;color:#555;line-height:1.65;}
+.home-thought .ht-link{font-weight:600;color:#0f1c2e;font-size:15px;}
+@media(max-width:960px){.home-thought{padding:40px 0;}.home-thought .ht-card{grid-template-columns:1fr;}.home-thought .ht-img{border-right:0;border-bottom:1px solid #ebe8e3;}.home-thought .ht-body{padding:22px;}.home-thought .ht-body h3{font-size:22px;}}

@@ -197,7 +197,7 @@
     render(
       '<div class="si-intro">' + challenge +
       '<span class="si-kicker">The pilot-to-production simulation</span>' +
-      '<h2>88% of AI pilots never reach production. <em>Can you ship yours?</em></h2>' +
+      '<h1>88% of AI pilots never reach production. <em>Can you ship yours?</em></h1>' +
       '<p>You’ve just been put in charge of AI at a mid-size insurer. Make 8 real decisions, from the first use case to scaling across the business, and see whether your pilot makes it to production. Every choice moves your Speed, Trust, Value and Budget.</p>' +
       '<div class="si-facts"><span>8 decisions</span><span>About 5 minutes</span><span>No sign-up</span></div>' +
       '<p class="si-role-q">Start as:</p>' +

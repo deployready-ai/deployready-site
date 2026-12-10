@@ -458,3 +458,4 @@ tbody tr:last-child td{border-bottom:0;}
 /* 8-item menu: no wrapping; hide the CTA button on mid-width screens */
 @media(min-width:961px) and (max-width:1240px){nav .nav-cta{display:none !important;}.nav-links{gap:18px !important;}.nav-links a{font-size:13.5px !important;}}
 .nav-links a{white-space:nowrap;}
+.nf-links{list-style:none;padding:0;font-size:17px;line-height:2.2;color:#555;}.nf-links a{color:#b91c1c;font-weight:600;text-decoration:none;}

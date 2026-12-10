@@ -38,7 +38,48 @@ DISCLAIMER = ("Answers are general information for educational purposes only. Th
 
 # ─────────────────────────────────────────────────────────────── layout ──
 
-def head(title, desc, path, schema=None, og_type="website"):
+ICONS = """<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="theme-color" content="#0f1c2e"/>
+"""
+
+
+# Hand-written titles where automatic shortening would lose the meaning (path -> title, max 60 chars).
+SEO_TITLES = {
+    "/answers/which-ai-assistant-should-i-use/": "Which AI Assistant Should I Use? ChatGPT vs Claude vs Gemini",
+    "/blueprints/agentic-rag-self-correcting/": "Agentic RAG with Self-Correcting Retrieval | DeployReady",
+    "/answers/ai-chatbot-for-small-business/": "Should My Small Business Use an AI Chatbot? | DeployReady",
+}
+
+
+def seo_title(title, limit=60):
+    """Keeps titles within what Google shows (~60 chars): drops the suffix, then any subtitle."""
+    if len(title) <= limit:
+        return title
+    main = title.split(" | ")[0]
+    short = main.split(": ")[0] if ": " in main else main
+    for cand in (f"{main} | DeployReady", f"{short} | DeployReady", main, short):
+        if len(cand) <= limit:
+            return cand
+    return short[:limit - 1].rsplit(" ", 1)[0] + "…"
+
+
+def clip_desc(text, limit=155):
+    """Meta descriptions: whole sentences up to the limit, otherwise cut at a word."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    out = ""
+    for sent in re.split(r"(?<=[.!?])\s+", text):
+        if len(out) + len(sent) + 1 > limit:
+            break
+        out = f"{out} {sent}".strip()
+    return out if len(out) >= 90 else text[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def head(title, desc, path, schema=None, og_type="website", extra=""):
+    title, desc = SEO_TITLES.get(path) or seo_title(title), clip_desc(desc)
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n' if schema else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -53,8 +94,9 @@ def head(title, desc, path, schema=None, og_type="website"):
 <meta property="og:title" content="{e(title)}"/>
 <meta property="og:description" content="{e(desc)}"/>
 <meta property="og:image" content="{SITE}/og-image.png"/>
+<meta property="og:site_name" content="DeployReady"/>
 <meta name="twitter:card" content="summary_large_image"/>
-{ld}<link rel="preconnect" href="https://fonts.googleapis.com"/>
+{ICONS}{extra}{ld}<link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/brand.css"/>
@@ -633,14 +675,58 @@ def update_home():
     print("  updated index.html (answers)")
 
 
+def last_modified(url):
+    """Date the page's file last changed in git (today if it has uncommitted changes or is new)."""
+    import subprocess
+    from datetime import date
+    rel = url.lstrip("/") or "index.html"
+    if rel.endswith("/"):
+        rel += "index.html"
+    today = date.today().isoformat()
+    try:
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", rel], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        if dirty:
+            return today
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        return out or today
+    except OSError:
+        return today
+
+
 def sitemap():
     urls = ["/", "/answers/"] + [f"/answers/{a['slug']}/" for a in A.ANSWERS] + ["/ask/", "/radar/", "/blueprints/"] + [f"/blueprints/{b['slug']}/" for b in BLUEPRINTS] + [
         "/ship-it/", "/toolkits/", "/about/"]
     thoughts_dir = ROOT / "content" / "thoughts"
     posts = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(thoughts_dir.glob("*.json"))] if thoughts_dir.exists() else []
     urls += ["/thoughts/"] + [f"/thoughts/{p['slug']}/" for p in posts if p.get("status") == "published"]
-    body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-08</lastmod></url>\n" for u in urls)
+    urls += ["/privacy-policy.html", "/terms-of-service.html", "/cookie-policy.html"]
+    body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{last_modified(u)}</lastmod></url>\n" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
+
+
+def page_404():
+    body = """<header class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Page not found</span>
+    <h1>We couldn't find that page.</h1>
+    <p>It may have moved, or the link may be mistyped. These are good places to start:</p>
+  </div>
+</header>
+<main class="ans-body">
+  <div class="container" style="max-width:820px;">
+    <ul class="nf-links">
+      <li><a href="/">Home</a> · questions, news and a 60-second AI challenge</li>
+      <li><a href="/answers/">AI Answers</a> · plain-English answers to real questions</li>
+      <li><a href="/radar/">AI Radar</a> · the AI news worth knowing</li>
+      <li><a href="/thoughts/">AI Thoughts</a> · one deep technical read every week</li>
+      <li><a href="/ask/">Ask AI</a> · ask us anything about AI</li>
+    </ul>
+  </div>
+</main>
+"""
+    page = head("Page not found | DeployReady", "The page you were looking for could not be found. Try AI Answers, the AI Radar or AI Thoughts instead.", "/404.html",
+                extra='<meta name="robots" content="noindex"/>\n')
+    write("404.html", page + nav() + body + footer())
 
 
 def main():
@@ -660,6 +746,7 @@ def main():
     for b in BLUEPRINTS:
         page_detail(b)
     page_ask()
+    page_404()
     update_home()
     sitemap()
     print("Done.")

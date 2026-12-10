@@ -71,6 +71,10 @@ Comments use [Giscus](https://giscus.app) (GitHub Discussions). They stay hidden
 
 Menu labels on hand-written pages are kept in step with `build_pages.nav()` by `python scripts/update_nav.py`.
 
+## SEO
+
+Generated pages get titles (60 chars max, with hand-written overrides in `SEO_TITLES`), descriptions (155 chars max), canonical, Open Graph, favicon and structured data from `build_pages.head()`. Hand-written pages get the same housekeeping from `python scripts/seo_static.py`. The sitemap's `lastmod` comes from each page's last git commit. AI Thoughts has an RSS feed at `/thoughts/feed.xml`, and the homepage card for the latest post is written by `scripts/thoughts.py build`.
+
 ## Local preview
 
 ```bash

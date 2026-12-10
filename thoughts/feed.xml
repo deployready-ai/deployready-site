@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>AI Thoughts by DeployReady</title>
+  <link>https://deployready.ai/thoughts/</link>
+  <atom:link href="https://deployready.ai/thoughts/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>One in-depth technical read on building and running AI, every week.</description>
+  <language>en</language>
+  <item>
+    <title>Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records</title>
+    <link>https://deployready.ai/thoughts/prompt-injection-agent-internal-records/</link>
+    <guid isPermaLink="true">https://deployready.ai/thoughts/prompt-injection-agent-internal-records/</guid>
+    <pubDate>Thu, 10 Dec 2026 01:59:49 +0000</pubDate>
+    <description>Prompt injection is moving from the chat box into plans, approval notes, memory and tool output. Here is how to protect those channels and test them.</description>
+    <category>Prompt Injection</category>
+    <category>AI Agents</category>
+    <category>Agent Security</category>
+    <category>Red Teaming</category>
+    <category>LLM Memory</category>
+  </item>
+</channel>
+</rss>

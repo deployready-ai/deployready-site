@@ -134,7 +134,7 @@ Depth: 2,200 to 3,200 words across 6 to 9 sections. Teach the mechanics, not jus
 Facts and sources: use only facts from the brief. Cite sources inline as Markdown links to the brief's URLs, e.g. [Anthropic engineering blog](https://...). Never invent numbers, quotes, product features or URLs. If something is uncertain, say so. Never copy sentences from sources. No politics, regulation or legal cases.
 
 Fields:
-- title: specific and compelling, at most 80 characters, no clickbait.
+- title: specific and compelling, at most 60 characters (search engines cut longer titles), no clickbait.
 - subtitle: one sentence, at most 160 characters.
 - description: for search engines, 140 to 160 characters.
 - slug: lowercase words joined by hyphens, at most 60 characters.
@@ -443,7 +443,8 @@ def page_post(p: dict):
               "description": p["description"], "url": url, "datePublished": p.get("published") or p["created"],
               "keywords": ", ".join(p["tags"]), "author": {"@type": "Organization", "name": "DeployReady"},
               "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": url}
-    page = BP.head(f"{p['title']} | AI Thoughts | DeployReady", p["description"], path, None if draft else schema, "article")
+    page = BP.head(f"{p['title']} | AI Thoughts | DeployReady", p["description"], path, None if draft else schema, "article",
+                   extra='<link rel="alternate" type="application/rss+xml" title="AI Thoughts by DeployReady" href="/thoughts/feed.xml"/>\n')
     page = page.replace("</head>", '<link rel="stylesheet" href="/assets/css/thoughts.css"/>\n</head>')
     if draft:
         page = page.replace("<head>\n", '<head>\n<meta name="robots" content="noindex, nofollow"/>\n', 1)
@@ -547,7 +548,7 @@ def page_hub(published: list[dict]):
               "url": f"{SITE}/thoughts/", "publisher": {"@type": "Organization", "name": "DeployReady"}}
     page = BP.head("AI Thoughts | Weekly Technical Deep Dives on AI | DeployReady",
                    "One in-depth technical read every week on building and running AI: data governance, cost, context, latency, evaluation and more.",
-                   "/thoughts/", schema)
+                   "/thoughts/", schema, extra='<link rel="alternate" type="application/rss+xml" title="AI Thoughts by DeployReady" href="/thoughts/feed.xml"/>\n')
     page = page.replace("</head>", '<link rel="stylesheet" href="/assets/css/thoughts.css"/>\n</head>')
     page += BP.nav("thoughts") + f"""<header class="page-hero">
   <div class="container">
@@ -598,7 +599,64 @@ def build():
               "tags": p["tags"], "minutes": max(1, round(words(p) / 220)), "thumb": thumb(p)} for p in published]
     BP.write("public/data/thoughts-index.json",
              json.dumps({"items": index}, indent=2, ensure_ascii=False) + "\n")
+    rss(published)
+    home_latest(published[0] if published else None)
     BP.sitemap()
+
+
+def rss(published: list[dict]):
+    from email.utils import format_datetime
+    items = "".join(f"""  <item>
+    <title>{e(p['title'])}</title>
+    <link>{SITE}/thoughts/{p['slug']}/</link>
+    <guid isPermaLink="true">{SITE}/thoughts/{p['slug']}/</guid>
+    <pubDate>{format_datetime(datetime.fromisoformat(p['published']))}</pubDate>
+    <description>{e(p['subtitle'])}</description>
+{''.join(f'    <category>{e(t)}</category>' + chr(10) for t in p['tags'])}  </item>
+""" for p in published[:20])
+    BP.write("thoughts/feed.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>AI Thoughts by DeployReady</title>
+  <link>{SITE}/thoughts/</link>
+  <atom:link href="{SITE}/thoughts/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>One in-depth technical read on building and running AI, every week.</description>
+  <language>en</language>
+{items}</channel>
+</rss>
+""")
+
+
+def home_latest(p: dict | None):
+    """Writes the latest published post into the homepage between the THOUGHT markers."""
+    home = ROOT / "index.html"
+    t = home.read_text(encoding="utf-8")
+    if "<!-- THOUGHT:START -->" not in t:
+        return
+    if p:
+        img = f'<img src="{thumb(p)}" alt="" loading="lazy"/>' if thumb(p) else ""
+        tags = " · ".join(e(x) for x in p["tags"][:3])
+        block = f"""<section class="home-thought" id="ai-thoughts">
+  <div class="container">
+    <div class="today-head">
+      <div><span class="eyebrow">AI Thoughts · this week's deep dive</span><h2 class="display">One technical read worth your time.</h2></div>
+      <a class="today-all" href="/thoughts/">All AI Thoughts →</a>
+    </div>
+    <a class="ht-card" href="/thoughts/{p['slug']}/">
+      <div class="ht-img">{img}</div>
+      <div class="ht-body">
+        <span class="ht-meta">{fmt_date(p['published'])} · {max(1, round(words(p) / 220))} min read · {tags}</span>
+        <h3>{e(p['title'])}</h3>
+        <p>{e(p['subtitle'])}</p>
+        <span class="ht-link">Read the deep dive →</span>
+      </div>
+    </a>
+  </div>
+</section>"""
+    else:
+        block = ""
+    t = re.sub(r"(<!-- THOUGHT:START -->)(.*?)(<!-- THOUGHT:END -->)", lambda m: f"{m.group(1)}\n{block}\n{m.group(3)}", t, flags=re.S)
+    home.write_text(t, encoding="utf-8")
 
 
 def main():
