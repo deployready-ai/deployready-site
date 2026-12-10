@@ -291,11 +291,8 @@
     if (history.replaceState && location.search) history.replaceState(null, '', location.pathname);
     render(
       '<div class="si-intro">' +
-      '<span class="si-kicker">AI Strategy Lab</span>' +
-      '<h1>Build your AI strategy, <em>as a student, professional or leader.</em></h1>' +
-      '<p>Answer 5 quick questions about where you are and where you want to go. We’ll turn your answers into personal guidance: what to learn, what to do next and what to avoid.</p>' +
-      '<div class="si-facts"><span>5 questions</span><span>About 2 minutes</span><span>No sign-up</span><span>Answers stay in your browser</span></div>' +
-      '<p class="si-role-q">Choose your track:</p>' +
+      '<h2>Choose your track</h2>' +
+      '<p>Pick the one that fits you best. You can try the others afterwards.</p>' +
       '<div class="si-tracks">' + Object.keys(TRACKS).map(function (k) {
         var t = TRACKS[k];
         return '<button type="button" class="si-track" data-track="' + k + '">' +
@@ -303,7 +300,7 @@
           '<strong>' + esc(t.tagline) + '</strong>' +
           '<span class="si-track-card">' + esc(t.card) + '</span>' +
           '<span class="si-track-go">Start →</span></button>';
-      }).join('') + '</div></div>', 'h1');
+      }).join('') + '</div></div>', 'h2');
     root.querySelectorAll('.si-track').forEach(function (btn) {
       btn.addEventListener('click', function () { start(btn.dataset.track); });
     });
