@@ -32,7 +32,7 @@ META = {  # page: (title, description)
     "cookie-policy.html": ("Cookie Policy | DeployReady",
                            "Which cookies and similar technologies deployready.ai uses, why we use them, and how you can control them in your browser."),
 }
-NOINDEX = ["clarity_ai_real_demo.html", "sample-report.html", "team.html", "assessment.html"]
+NOINDEX = ["team.html", "assessment.html"]
 
 
 def set_meta(t, title, desc, path):
