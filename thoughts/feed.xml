@@ -4,7 +4,7 @@
   <title>AI Thoughts by DeployReady</title>
   <link>https://deployready.ai/thoughts/</link>
   <atom:link href="https://deployready.ai/thoughts/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>One in-depth technical read on building and running AI, every week.</description>
+  <description>One in-depth technical read on building and running AI, twice a month.</description>
   <language>en</language>
   <item>
     <title>Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records</title>

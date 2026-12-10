@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AI Thoughts: a weekly, in-depth technical blog post, drafted by Claude and published
+"""AI Thoughts: a twice-monthly, in-depth technical blog post, drafted by Claude and published
 only after human review.
 
     python scripts/thoughts.py generate [--topic "Context rot"]   # research + write a draft
@@ -45,32 +45,57 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "thoughts"
 OUT = ROOT / "thoughts"
 SITE = BP.SITE
-MODEL = os.environ.get("THOUGHTS_MODEL") or "claude-opus-5-5"
-# USD per million tokens (input, output). Unknown models use the highest rate, so the cap errs safe.
-PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (1.50, 7.50), "claude-opus-5-5": (4.00, 20.00)}
-PRICE_IN, PRICE_OUT = PRICES.get(MODEL, (4.00, 20.00))
+MODEL = os.environ.get("THOUGHTS_MODEL") or "claude-opus-5-5"                      # writes the post
+RESEARCH_MODEL = os.environ.get("THOUGHTS_RESEARCH_MODEL") or "claude-sonnet-5-5"   # searches + brief
+# USD per million tokens (input, output). Unknown models use the highest rate, so estimates err safe.
+PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00), "claude-opus-5-5": (4.00, 20.00)}
+CACHE_READ = {"claude-sonnet-5-5": 0.05, "claude-opus-5-5": 0.05}   # cache reads as a share of input price
 WEB_SEARCH_USD = 0.01          # per search ($10 per 1,000)
-# Hard cap on estimated spend per draft (USD). Checked before every API call; the run stops
-# with an error (and nothing is committed) once it is reached.
-RUN_BUDGET_USD = float(os.environ.get("THOUGHTS_BUDGET_USD") or 5.00)
+MAX_SEARCHES = 6               # per research request
+MAX_RESEARCH_TURNS = 3
+RESEARCH_MAX_TOKENS = 8000
+WRITE_MAX_TOKENS = 30000       # a full post is ~12K output tokens plus thinking
+# Hard cap on spend per draft (USD). Before every API call the script adds the most that call
+# could cost to what has been spent; if that would pass the cap, it stops and publishes nothing.
+# Money for the writing step is reserved while researching, so research can't eat it.
+RUN_BUDGET_USD = float(os.environ.get("THOUGHTS_BUDGET_USD") or 1.50)
 SPEND = {"usd": 0.0, "searches": 0}
 
 
-def _record(resp) -> None:
+def _price(model: str) -> tuple[float, float]:
+    return PRICES.get(model, (4.00, 20.00))
+
+
+def _record(resp, model: str) -> None:
     u = resp.usage
+    pin, pout = _price(model)
     stu = getattr(u, "server_tool_use", None)
     searches = (getattr(stu, "web_search_requests", 0) or 0) if stu else 0
     SPEND["searches"] += searches
     SPEND["usd"] += ((u.input_tokens or 0) + 1.25 * (getattr(u, "cache_creation_input_tokens", 0) or 0)
-                     + 0.1 * (getattr(u, "cache_read_input_tokens", 0) or 0)) * PRICE_IN / 1e6 \
-        + (u.output_tokens or 0) * PRICE_OUT / 1e6 + searches * WEB_SEARCH_USD
+                     + CACHE_READ.get(model, 0.1) * (getattr(u, "cache_read_input_tokens", 0) or 0)) * pin / 1e6 \
+        + (u.output_tokens or 0) * pout / 1e6 + searches * WEB_SEARCH_USD
     log(f"  spend so far: ${SPEND['usd']:.2f} of ${RUN_BUDGET_USD:.2f} budget ({SPEND['searches']} searches)")
 
 
-def _check_budget(step: str) -> None:
-    if SPEND["usd"] >= RUN_BUDGET_USD:
-        raise SystemExit(f"Budget of ${RUN_BUDGET_USD:.2f} reached before {step} (spent ${SPEND['usd']:.2f}). "
-                         "Nothing was published. Raise THOUGHTS_BUDGET_USD if this keeps happening.")
+def write_worst(brief_chars: int = 20000) -> float:
+    pin, pout = _price(MODEL)
+    return (brief_chars / 3 + 3000) * pin / 1e6 + WRITE_MAX_TOKENS * pout / 1e6
+
+
+def research_turn_worst(prev_input: int) -> float:
+    # The conversation grows each turn: previous input + this turn's search results (~15K tokens each).
+    pin, pout = _price(RESEARCH_MODEL)
+    return (prev_input + 8000 + MAX_SEARCHES * 15000) * pin / 1e6 + RESEARCH_MAX_TOKENS * pout / 1e6 \
+        + MAX_SEARCHES * WEB_SEARCH_USD
+
+
+def _check_budget(step: str, worst: float) -> None:
+    if SPEND["usd"] + worst > RUN_BUDGET_USD:
+        raise SystemExit(f"Stopping before {step}: spent ${SPEND['usd']:.2f}, this step could cost up to ${worst:.2f}, "
+                         f"budget ${RUN_BUDGET_USD:.2f}. Nothing was published. Raise THOUGHTS_BUDGET_USD if needed.")
+
+
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 e = html.escape
 
@@ -119,7 +144,7 @@ class Post(BaseModel):
     sources: List[Source]
 
 
-RESEARCH_SYSTEM = """You are the research editor of "AI Thoughts", DeployReady's weekly in-depth technical blog for engineers, architects and AI leaders who build and run AI systems.
+RESEARCH_SYSTEM = """You are the research editor of "AI Thoughts", DeployReady's in-depth technical blog for engineers, architects and AI leaders who build and run AI systems.
 
 Your job: use web search to find what practitioners are discussing in AI engineering right now (roughly the last two to four weeks), choose ONE topic for this week's post, and produce a research brief for the writer.
 
@@ -143,7 +168,7 @@ SOURCES: one per line as "Title | URL", only pages you actually found with searc
 
 Be accurate. Never invent figures, names, products or URLs."""
 
-WRITER_SYSTEM = """You are the lead writer of "AI Thoughts", DeployReady's weekly in-depth technical blog. Readers are engineers, architects, data and platform teams, and technical leaders who build and operate AI systems. Write one post from the research brief.
+WRITER_SYSTEM = """You are the lead writer of "AI Thoughts", DeployReady's in-depth technical blog. Readers are engineers, architects, data and platform teams, and technical leaders who build and operate AI systems. Write one post from the research brief.
 
 Voice: clear, confident and specific, like a senior engineer explaining something to a respected colleague. Write as "DeployReady" or "we". Never name or invent individual authors. No hype words (revolutionary, game-changing, unlock, delve, landscape). Plain British-neutral English. Short paragraphs.
 
@@ -291,15 +316,19 @@ def research(client, topic_hint: str, previous: list[str]) -> tuple[str, set[str
         prompt += f"\n\nThe editor asked for this topic this week: {topic_hint}. Research it and find a timely angle."
     prompt += "\n\nResearch now, then write the brief."
     messages = [{"role": "user", "content": prompt}]
-    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 10}]
+    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": MAX_SEARCHES}]
     urls: set[str] = set()
-    for _ in range(6):
-        _check_budget("a research turn")
-        with client.messages.stream(model=MODEL, max_tokens=16000, system=RESEARCH_SYSTEM,
-                                    tools=tools, messages=messages) as stream:
+    prev_input = 0
+    for _ in range(MAX_RESEARCH_TURNS):
+        # Keep the writing money in reserve while researching.
+        _check_budget("a research turn", research_turn_worst(prev_input) + write_worst())
+        with client.messages.stream(model=RESEARCH_MODEL, max_tokens=RESEARCH_MAX_TOKENS, system=RESEARCH_SYSTEM,
+                                    tools=tools, messages=messages,
+                                    output_config={"effort": "medium"}) as stream:
             resp = stream.get_final_message()
         log(f"  research turn: stop={resp.stop_reason} in={resp.usage.input_tokens} out={resp.usage.output_tokens}")
-        _record(resp)
+        _record(resp, RESEARCH_MODEL)
+        prev_input = resp.usage.input_tokens or 0
         for block in resp.content:
             if block.type == "web_search_tool_result" and isinstance(block.content, list):
                 urls.update(r.url for r in block.content if getattr(r, "url", None))
@@ -316,19 +345,16 @@ def research(client, topic_hint: str, previous: list[str]) -> tuple[str, set[str
 
 
 def write_post(client, brief: str) -> Post:
-    # Writing can use up to 48,000 output tokens; make sure that worst case still fits the budget.
-    worst = 48000 * PRICE_OUT / 1e6 + 20000 * PRICE_IN / 1e6
-    if SPEND["usd"] + worst > RUN_BUDGET_USD:
-        raise SystemExit(f"Not enough budget left to write safely (spent ${SPEND['usd']:.2f}, writing can cost up to "
-                         f"${worst:.2f}, budget ${RUN_BUDGET_USD:.2f}). Nothing was published.")
+    _check_budget("writing", write_worst(len(brief)))
     with client.messages.stream(
-        model=MODEL, max_tokens=48000, system=WRITER_SYSTEM,
+        model=MODEL, max_tokens=WRITE_MAX_TOKENS, system=WRITER_SYSTEM,
+        output_config={"effort": "medium"},
         messages=[{"role": "user", "content": f"Research brief:\n\n{brief}\n\nWrite the post now."}],
         output_format=Post,
     ) as stream:
         resp = stream.get_final_message()
     log(f"  writing: stop={resp.stop_reason} in={resp.usage.input_tokens} out={resp.usage.output_tokens}")
-    _record(resp)
+    _record(resp, MODEL)
     if resp.stop_reason in ("refusal", "max_tokens") or resp.parsed_output is None:
         raise SystemExit(f"Writing failed (stop_reason={resp.stop_reason}).")
     return resp.parsed_output
@@ -536,7 +562,7 @@ def page_post(p: dict):
     <div>
       <span class="eyebrow" style="color:#fca5a5;">The Weekly Brief</span>
       <h2>Get each AI Thought in your inbox.</h2>
-      <p>One deep technical read every week, plus the AI news worth knowing. Free.</p>
+      <p>The AI news worth knowing every week, plus our newest deep technical read. Free.</p>
     </div>
     <form class="nl-bar" data-newsletter data-source="thoughts" novalidate style="margin-top:0;">
       <div class="nl-row">
@@ -575,18 +601,18 @@ def page_hub(published: list[dict]):
     else:
         listing = """<div class="th-empty">
       <h2>The first AI Thought is on its way.</h2>
-      <p>Every week we publish one in-depth technical read on what teams building with AI are wrestling with right now: data governance, cost, context rot, latency and more. Subscribe below to get it first.</p>
+      <p>Twice a month we publish one in-depth technical read on what teams building with AI are wrestling with right now: data governance, cost, context rot, latency and more. Subscribe below to get it first.</p>
     </div>"""
     schema = {"@context": "https://schema.org", "@type": "Blog", "name": "AI Thoughts by DeployReady",
               "url": f"{SITE}/thoughts/", "publisher": {"@type": "Organization", "name": "DeployReady"}}
-    page = BP.head("AI Thoughts | Weekly Technical Deep Dives on AI | DeployReady",
-                   "One in-depth technical read every week on building and running AI: data governance, cost, context, latency, evaluation and more.",
+    page = BP.head("AI Thoughts | Technical Deep Dives on AI | DeployReady",
+                   "An in-depth technical read twice a month on building and running AI: data governance, cost, context, latency, evaluation and more.",
                    "/thoughts/", schema, extra='<link rel="alternate" type="application/rss+xml" title="AI Thoughts by DeployReady" href="/thoughts/feed.xml"/>\n')
     page = page.replace("</head>", '<link rel="stylesheet" href="/assets/css/thoughts.css"/>\n</head>')
     page += BP.nav("thoughts") + f"""<header class="page-hero">
   <div class="container">
     <span class="eyebrow">AI Thoughts</span>
-    <h1>One deep technical read on AI, every week.</h1>
+    <h1>One deep technical read on AI, twice a month.</h1>
     <p>What teams building with AI are wrestling with right now, explained properly: data governance, cost, context rot, latency, evaluation and more. With diagrams, code and sources.</p>
   </div>
 </header>
@@ -600,7 +626,7 @@ def page_hub(published: list[dict]):
     <div>
       <span class="eyebrow" style="color:#fca5a5;">The Weekly Brief</span>
       <h2>Get each AI Thought in your inbox.</h2>
-      <p>One deep technical read every week, plus the AI news worth knowing. Free.</p>
+      <p>The AI news worth knowing every week, plus our newest deep technical read. Free.</p>
     </div>
     <form class="nl-bar" data-newsletter data-source="thoughts-hub" novalidate style="margin-top:0;">
       <div class="nl-row">
@@ -653,7 +679,7 @@ def rss(published: list[dict]):
   <title>AI Thoughts by DeployReady</title>
   <link>{SITE}/thoughts/</link>
   <atom:link href="{SITE}/thoughts/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>One in-depth technical read on building and running AI, every week.</description>
+  <description>One in-depth technical read on building and running AI, twice a month.</description>
   <language>en</language>
 {items}</channel>
 </rss>
