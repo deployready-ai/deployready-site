@@ -30,7 +30,7 @@
 
    **Spending caps.** Each run stops before its next API call once its estimated cost reaches a cap: `RADAR_BUDGET_USD` (default `0.50`; a normal run costs about $0.01) and `THOUGHTS_BUDGET_USD` (default `5.00` per draft; writing alone can cost up to about $1.04 on Opus). Change them with Actions *variables* of the same names. These are estimates per run, so also set a monthly spend limit for the key's workspace in the Anthropic Console, which is the real ceiling.
 2. **First Radar run.** Go to Actions → Daily AI Radar → Run workflow. After that it runs every day at 11:00 UTC.
-3. **Newsletter.** Set `newsletterEndpoint` in `assets/js/config.js` to your email platform's webhook. Until you do, signups arrive by email through Web3Forms.
+3. **Newsletter (Kit).** Subscribers live in Kit (ConvertKit), which stores the list, sends the Weekly Brief, adds an unsubscribe link to every email and removes people who unsubscribe. Set `kitFormAction` in `assets/js/config.js` to your Kit form's action URL (Kit: Grow → Landing Pages & Forms → form → Publish → HTML; it looks like `https://app.kit.com/forms/1234567/subscriptions`) and `kitDoubleOptIn` to match the form's confirmation setting. Every newsletter form, including the opt-ins on Ask AI and the AI Strategy Lab, then adds people to that form. Until it's set, or if Kit can't be reached, signups arrive in the Web3Forms inbox (subject "New Weekly Brief subscriber"); add those to Kit by hand.
 4. **Toolkit launch.** The toolkit is marked "coming soon" and its buttons go to the launch list. At launch, set `toolkitCheckoutUrl` in `assets/js/config.js` and restore the price and `data-checkout` buttons on `/toolkits/` and the homepage.
 
 ## Blueprints and the review page

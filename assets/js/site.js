@@ -22,21 +22,44 @@
   }
 
   // Newsletter forms: <form data-newsletter data-source="hero">
-  function subscribe(email, source) {
-    var payload = { email: email, source: source, page: location.pathname, submitted_at: new Date().toISOString() };
-    if (C.newsletterEndpoint) {
-      return fetch(C.newsletterEndpoint, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
-      }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); });
-    }
+  // Signups go to Kit when config.kitFormAction is set, else newsletterEndpoint, else the Web3Forms inbox.
+  function toInbox(email, source, page, note) {
     return fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        access_key: C.web3formsKey, subject: 'New Weekly Deployment Brief subscriber',
-        from_name: 'DeployReady Website', email: email, source: source, page: payload.page
+        access_key: C.web3formsKey, subject: 'New Weekly Brief subscriber' + (note ? ' (' + note + ')' : ''),
+        from_name: 'DeployReady Website', email: email, source: source, page: page
       })
     }).then(function (r) { return r.json(); }).then(function (d) { if (!d.success) throw new Error(d.message); });
+  }
+
+  function toKit(email, source) {
+    var body = new FormData();
+    body.append('email_address', email);
+    return fetch(C.kitFormAction, { method: 'POST', headers: { Accept: 'application/json' }, body: body })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().catch(function () { return {}; });
+      })
+      .then(function (d) { if (d && d.status && d.status !== 'success') throw new Error(d.status); return 'kit'; });
+  }
+
+  // Resolves with 'kit' (added to the Kit list; Kit may send a confirmation email) or 'inbox'.
+  function subscribe(email, source) {
+    var page = location.pathname;
+    if (C.kitFormAction) {
+      return toKit(email, source).catch(function () {
+        return toInbox(email, source, page, 'Kit unavailable: add to Kit by hand').then(function () { return 'inbox'; });
+      });
+    }
+    if (C.newsletterEndpoint) {
+      var payload = { email: email, source: source, page: page, submitted_at: new Date().toISOString() };
+      return fetch(C.newsletterEndpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return 'inbox'; });
+    }
+    return toInbox(email, source, page).then(function () { return 'inbox'; });
   }
 
   window.DR_subscribe = subscribe;   // used by ask.js for the newsletter opt-in
@@ -53,8 +76,13 @@
       var label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Subscribing…';
       if (msg) { msg.className = 'nl-msg'; msg.textContent = ''; }
-      subscribe(input.value.trim(), form.dataset.source || 'site').then(function () {
-        if (msg) { msg.classList.add('ok'); msg.textContent = form.dataset.success || "You're in. The next Weekly Deployment Brief is on its way."; }
+      subscribe(input.value.trim(), form.dataset.source || 'site').then(function (where) {
+        if (msg) {
+          msg.classList.add('ok');
+          msg.textContent = where === 'kit' && C.kitDoubleOptIn !== false
+            ? 'Almost done: check your inbox and click the link to confirm your subscription.'
+            : (form.dataset.success || "You're in. The next Weekly Brief is on its way.");
+        }
         input.value = ''; input.disabled = true; btn.textContent = 'Subscribed ✓';
         if (window.gtag) window.gtag('event', 'newsletter_signup', { source: form.dataset.source || 'site' });
       }).catch(function () {

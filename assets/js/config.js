@@ -8,6 +8,18 @@ window.DR_CONFIG = {
   newsletterEndpoint: "",
   web3formsKey: "741af212-2431-4266-86ff-fc5e9ce5e65a",
 
+  // Kit (ConvertKit) newsletter list. In Kit: Grow → Landing Pages & Forms → your form →
+  // Publish → HTML, and copy the form's action URL, which looks like
+  //   https://app.kit.com/forms/1234567/subscriptions
+  // Paste it below. Every newsletter form on the site then adds people to that Kit form
+  // (Kit sends the confirmation email if double opt-in is on, and handles unsubscribes).
+  // Leave it empty to keep using the Web3Forms inbox. If Kit can't be reached, a signup
+  // falls back to the Web3Forms inbox so nobody is lost.
+  kitFormAction: "",
+  // Match your Kit form's "double opt-in" setting (recommended on): it changes the success
+  // message from "check your inbox to confirm" to "you're subscribed".
+  kitDoubleOptIn: true,
+
   // Toolkit is "coming soon". At launch: paste a Stripe Payment Link or LemonSqueezy URL
   // here, and put data-checkout back on the toolkit buttons (see site.js).
   toolkitCheckoutUrl: "",
