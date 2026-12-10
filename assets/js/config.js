@@ -15,7 +15,7 @@ window.DR_CONFIG = {
   // (Kit sends the confirmation email if double opt-in is on, and handles unsubscribes).
   // Leave it empty to keep using the Web3Forms inbox. If Kit can't be reached, a signup
   // falls back to the Web3Forms inbox so nobody is lost.
-  kitFormAction: "",
+  kitFormAction: "https://app.kit.com/forms/10311790/subscriptions",
   // Match your Kit form's "double opt-in" setting (recommended on): it changes the success
   // message from "check your inbox to confirm" to "you're subscribed".
   kitDoubleOptIn: true,
