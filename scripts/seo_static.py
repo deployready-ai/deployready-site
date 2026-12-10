@@ -17,8 +17,8 @@ ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>\n'
          '<meta name="theme-color" content="#0f1c2e"/>\n')
 
 META = {  # page: (title, description)
-    "about/index.html": ("About DeployReady | Plain-English Answers About AI",
-                         "DeployReady is an independent, vendor-neutral source of plain-English AI answers, curated AI news and in-depth technical guides for teams building with AI."),
+    "about/index.html": ("About DeployReady | AI Information to Help You Reach Your Goals",
+                         "DeployReady is an independent, vendor-neutral source of plain-English AI information that helps students, professionals and small business owners reach their goals."),
     "radar/index.html": ("AI Radar: The AI News Worth Knowing | DeployReady",
                          "The AI news worth knowing: model launches, new tools, problems and fixes, each explained in plain English, plus a feed for teams deploying AI."),
     "ship-it/index.html": ("AI Strategy Lab: Your Personal AI Plan | DeployReady",
