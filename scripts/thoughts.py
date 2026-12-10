@@ -476,7 +476,7 @@ def page_post(p: dict):
 <main class="th-main">
   <div class="container th-grid">
     <article class="th-article">
-      <div class="th-tldr"><h2>TL;DR</h2><ul>{tldr}</ul></div>
+      <div class="th-tldr"><h2>TLDR</h2><ul>{tldr}</ul></div>
       {body}
       <div class="th-takeaways"><h2>Key takeaways</h2><ol>{takeaways}</ol></div>
       {'<div class="th-sources"><h2>Sources</h2><ol>' + sources + '</ol></div>' if sources else ''}
