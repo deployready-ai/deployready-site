@@ -1,3 +1,19 @@
 {
-  "items": []
+  "items": [
+    {
+      "slug": "prompt-injection-agent-internal-records",
+      "title": "Refused in Chat, Obeyed in the Plan: Securing Your Agent's Internal Records",
+      "subtitle": "Prompt injection is moving from the chat box into plans, approval notes, memory and tool output. Here is how to protect those channels and test them.",
+      "published": "2026-12-10T01:59:49+00:00",
+      "tags": [
+        "Prompt Injection",
+        "AI Agents",
+        "Agent Security",
+        "Red Teaming",
+        "LLM Memory"
+      ],
+      "minutes": 15,
+      "thumb": "/thoughts/prompt-injection-agent-internal-records/d1.svg"
+    }
+  ]
 }

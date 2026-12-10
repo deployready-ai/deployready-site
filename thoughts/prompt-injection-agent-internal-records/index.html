@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow"/>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records | AI Thoughts | DeployReady</title>
 <meta name="description" content="Agents that refuse attacks in chat may obey the same text in their plans, memory or approval notes. How to protect internal records and test every channel."/>
-<link rel="canonical" href="https://deployready.ai/thoughts/drafts/979d702ed689/"/>
+<link rel="canonical" href="https://deployready.ai/thoughts/prompt-injection-agent-internal-records/"/>
 <meta property="og:type" content="article"/>
-<meta property="og:url" content="https://deployready.ai/thoughts/drafts/979d702ed689/"/>
+<meta property="og:url" content="https://deployready.ai/thoughts/prompt-injection-agent-internal-records/"/>
 <meta property="og:title" content="Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records | AI Thoughts | DeployReady"/>
 <meta property="og:description" content="Agents that refuse attacks in chat may obey the same text in their plans, memory or approval notes. How to protect internal records and test every channel."/>
 <meta property="og:image" content="https://deployready.ai/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Refused in Chat, Obeyed in the Plan: Securing Your Agent's Internal Records", "description": "Agents that refuse attacks in chat may obey the same text in their plans, memory or approval notes. How to protect internal records and test every channel.", "url": "https://deployready.ai/thoughts/prompt-injection-agent-internal-records/", "datePublished": "2026-12-10T01:59:49+00:00", "keywords": "Prompt Injection, AI Agents, Agent Security, Red Teaming, LLM Memory", "author": {"@type": "Organization", "name": "DeployReady"}, "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": "https://deployready.ai/thoughts/prompt-injection-agent-internal-records/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -38,13 +38,13 @@
   </ul>
   <a class="nav-cta" href="/#brief">Get the Weekly Brief</a>
 </nav>
-<div class="th-draft">Draft for review: not published and not indexed. To publish it, run Actions → Publish AI Thought with slug <code>prompt-injection-agent-internal-records</code>.</div>
+
 <header class="th-hero">
   <div class="container">
     <p class="th-crumbs"><a href="/thoughts/">AI Thoughts</a> › Prompt Injection</p>
     <h1>Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records</h1>
     <p class="th-sub">Prompt injection is moving from the chat box into plans, approval notes, memory and tool output. Here is how to protect those channels and test them.</p>
-    <div class="th-meta"><span>Draft</span><span>15 min read</span><span>By DeployReady</span></div>
+    <div class="th-meta"><span>10 December 2026</span><span>15 min read</span><span>By DeployReady</span></div>
     <div class="th-tags"><span>Prompt Injection</span><span>AI Agents</span><span>Agent Security</span><span>Red Teaming</span><span>LLM Memory</span></div>
   </div>
 </header>
@@ -224,13 +224,18 @@ def run_step(call: dict, sealed: dict, tools: dict, key: bytes):
       <div class="th-takeaways"><h2>Key takeaways</h2><ol><li>Report red-team results per channel on the deployed agent, and stop treating a model&#x27;s chat refusals as evidence that the agent is safe.</li><li>Sign structured plans at approval, record their source and approver, and verify the signature before every execution step.</li><li>Keep free-text reviewer notes and other prose out of the executor&#x27;s trusted context, because a signature does not make hostile text safe.</li><li>Record source, authority, session and scope on every memory write, and never retrieve untrusted-source entries as instructions.</li><li>Parse every tool and API response, including error bodies, against an expected schema so that responses can never act as instructions.</li><li>Treat each upstream agent&#x27;s output as untrusted data until it passes through the same approval and sealing step as any other plan.</li></ol></div>
       <div class="th-sources"><h2>Sources</h2><ol><li><a href="https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/" target="_blank" rel="noopener">Want an AI agent to do something it refused? Put the request in its plan - Help Net Security</a></li><li><a href="https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/" target="_blank" rel="noopener">When the target talks back: Prompt injection aimed at AI agents</a></li><li><a href="https://speakerdeck.com/navnn/stop-prompt-injection-ai-agents" target="_blank" rel="noopener">Prompt injection in AI agents: how to stop a hijack (December 2026) - Speaker Deck</a></li><li><a href="https://arxiv.org/abs/2607.14611" target="_blank" rel="noopener">Bad Memory: Evaluating Prompt Injection Risks from Memory in Agentic Systems</a></li><li><a href="https://www.alphaxiv.org/abs/2608.23471" target="_blank" rel="noopener">InjecMEM: Memory Injection Attack on LLM Agent Memory Systems</a></li><li><a href="https://arxiv.org/pdf/2610.22959" target="_blank" rel="noopener">SAFE-Mem: Secure Agentic Memory with Fine-Grained Authority and Governance-Aware Retrieval</a></li><li><a href="https://arxiv.org/pdf/2506.08837" target="_blank" rel="noopener">Design Patterns for Securing LLM Agents against Prompt Injections</a></li><li><a href="https://www.alphaxiv.org/abs/2506.08837" target="_blank" rel="noopener">Design Patterns for Securing LLM Agents against Prompt Injections (alphaXiv)</a></li><li><a href="https://www.armosec.io/blog/design-patterns-for-securing-llm-agents/" target="_blank" rel="noopener">Design Patterns for Securing LLM Agents Against Prompt Injection: What Every Pattern Leaves Open - ARMO</a></li><li><a href="https://cusy.io/en/blog/design-patterns-for-securing-llm-agents.html" target="_blank" rel="noopener">Design patterns for the securing of LLM agents - cusy</a></li><li><a href="https://arxiv.org/pdf/2611.06039" target="_blank" rel="noopener">Securing Web Agents with the Compile-Then-Execute Paradigm</a></li><li><a href="https://arxiv.org/pdf/2610.38799" target="_blank" rel="noopener">CARI: Cross-Boundary Adversarial Runtime Injection in Coding-Agent Workflows</a></li></ol></div>
       <p class="th-note">Written with AI assistance from public sources and reviewed by the DeployReady team before publishing. It is general technical information, not professional advice. Spot an error? Email <a href="mailto:info@deployready.ai">info@deployready.ai</a>.</p>
-      <div class="th-share" data-url="https://deployready.ai/thoughts/drafts/979d702ed689/" data-title="Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records">
+      <div class="th-share" data-url="https://deployready.ai/thoughts/prompt-injection-agent-internal-records/" data-title="Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records">
         <span>Share</span>
-        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://deployready.ai/thoughts/drafts/979d702ed689/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://twitter.com/intent/tweet?url=https://deployready.ai/thoughts/drafts/979d702ed689/&amp;text=Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records" target="_blank" rel="noopener">X</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://deployready.ai/thoughts/prompt-injection-agent-internal-records/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://deployready.ai/thoughts/prompt-injection-agent-internal-records/&amp;text=Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records" target="_blank" rel="noopener">X</a>
         <button type="button" class="th-copy">Copy link</button>
       </div>
       
+    <section class="th-comments" id="comments">
+      <h2>Comments</h2>
+      <p class="th-comments-note">Join the discussion. Comments are moderated; sign in with GitHub to comment.</p>
+      <div id="giscus" data-term="prompt-injection-agent-internal-records"></div>
+    </section>
     </article>
     <aside class="th-toc" aria-label="On this page">
       <h3>On this page</h3>
