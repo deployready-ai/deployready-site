@@ -12,7 +12,7 @@
 | `blueprints/` | Blueprints hub + 6 reference architectures (**generated**) |
 | `ask/` | Ask a question: free, no sign-up; email optional (**generated**). Questions arrive in the Web3Forms inbox |
 | `toolkits/` | Digital toolkit storefront |
-| `ship-it/` | AI Strategy Lab: three 7-decision tracks (student, professional, executive) (`assets/js/shipit.js`, `assets/css/shipit.css`) |
+| `ship-it/` | AI Strategy Lab: 5-question profiles (student, professional, executive) turned into personal guidance in the browser (`assets/js/shipit.js`, `assets/css/shipit.css`) |
 | `assessment.html` | Redirects the retired Readiness Meter to the AI Strategy Lab (`/ship-it/`) |
 | `assets/js/config.js` | **Site settings**: newsletter webhook, checkout URL, featured Radar banner |
 | `assets/js/site.js` | Nav, newsletter forms, checkout buttons |
