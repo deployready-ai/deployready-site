@@ -116,8 +116,29 @@
 .lab-own{background:none;border:0;color:#b91c1c;font:600 15px 'DM Sans',sans-serif;cursor:pointer;margin-left:6px;}
 .lab-privacy{font-size:13px;color:#888;margin-top:20px;line-height:1.6;}
 
+
+/* ask us directly */
+.lab-advice{background:#fff;border-top:1px solid #ebe8e3;padding:64px 0 72px;scroll-margin-top:70px;}
+.lab-advice-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start;}
+.lab-advice .eyebrow{color:#b91c1c;margin-bottom:10px;}
+.lab-advice-intro h2{font-size:36px;color:#0f1c2e;line-height:1.15;margin-bottom:14px;}
+.lab-advice-intro p{font-size:16px;color:#555;line-height:1.75;margin-bottom:16px;}
+.lab-advice-intro ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+.lab-advice-intro li{position:relative;padding-left:20px;font-size:15px;color:#333;line-height:1.55;}
+.lab-advice-intro li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:#b91c1c;}
+.lab-advice-note{font-size:13.5px !important;color:#888 !important;}
+.lab-advice-form,.lab-advice-done{background:#f9f8f7;}
+.lab-advice-form h3,.lab-advice-done h3{font-size:22px;color:#0f1c2e;}
+.lab-advice-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.lab-advice-done p{font-size:15px;color:#555;line-height:1.7;}
+.lab-advice-done a{color:#b91c1c;font-weight:600;text-decoration:none;}
+.lab-ask-link{display:inline-block;margin-top:18px;font-size:14.5px;font-weight:600;color:#b91c1c;text-decoration:none;}
+.lab-ask-link:hover{text-decoration:underline;}
+.si-next-steps .lab-ask-cta{margin-top:16px;padding-top:14px;border-top:1px solid #eee;font-size:14.5px;color:#555;}
+.si-next-steps .lab-ask-cta a{margin-left:4px;}
+
 @media print{
-  nav,footer,.page-hero,.waitlist,.si-share,.si-again,.si-next-steps,.lab-privacy,.si-challenge{display:none !important;}
+  nav,footer,.page-hero,.waitlist,.lab-advice,.si-share,.si-again,.si-next-steps,.lab-privacy,.si-challenge{display:none !important;}
   .si-section{padding:0;min-height:0;}
   .lab-plan{box-shadow:none;border:0;padding:0;}
   .si-recap{border:0;}
@@ -125,6 +146,10 @@
 
 @media(max-width:720px){
   .si-section{padding:28px 0 56px;}
+  .lab-advice{padding:44px 0 52px;}
+  .lab-advice-grid{grid-template-columns:1fr;gap:28px;}
+  .lab-advice-intro h2{font-size:28px;}
+  .lab-advice-row{grid-template-columns:1fr;}
   .si-tracks{grid-template-columns:1fr;}
   .si-card{padding:22px 18px;}
   .si-card h2{font-size:21px;}

@@ -63,6 +63,47 @@
   </div>
 </main>
 
+<section class="lab-advice" id="advice" aria-labelledby="adviceTitle">
+  <div class="container lab-advice-grid">
+    <div class="lab-advice-intro">
+      <span class="eyebrow">Ask us directly</span>
+      <h2 id="adviceTitle" class="display">Need advice for your situation?</h2>
+      <p>The Strategy Lab gives general guidance. If you have a specific question about your studies, your career move or your organisation’s AI plans, send it to us and we’ll reply by email.</p>
+      <ul>
+        <li>Students: which course, skills or first project to choose</li>
+        <li>Professionals: how to make a specific career move with AI</li>
+        <li>Leaders: a use case, a business case, a rollout or skilling plan</li>
+      </ul>
+      <p class="lab-advice-note">Free. Your email is only used to reply to you, unless you choose to get the Weekly Brief.</p>
+    </div>
+    <form class="ask-form lab-advice-form" id="adviceForm" novalidate>
+      <h3>Send your question</h3>
+      <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off"/></label>
+      <label>Your question
+        <textarea name="question" rows="6" required maxlength="3000" placeholder="e.g. I'm a finance analyst with 6 years' experience. Should I aim for AI product management or data science, and what should I learn first?"></textarea>
+        <span class="field-hint">Share as much context as you're comfortable with: your background, goal and timeline.</span></label>
+      <div class="lab-advice-row">
+        <label>Email
+          <input type="email" name="email" required autocomplete="email" placeholder="you@email.com"/></label>
+        <label><span>Name <span class="opt">(optional)</span></span>
+          <input type="text" name="name" autocomplete="name" maxlength="80"/></label>
+      </div>
+      <label>I'm a…
+        <select name="role"><option value="">Choose one</option><option value="Student">Student</option><option value="Professional">Professional</option><option value="Executive">Executive or business leader</option><option value="Other">Something else</option></select></label>
+      <label class="ask-optin lab-advice-plan" hidden><input type="checkbox" name="attach" checked/> <span>Include my Strategy Lab answers, so you can see my situation.</span></label>
+      <label class="ask-optin"><input type="checkbox" name="subscribe"/> <span>Also send me the free Weekly Brief: one plain-English AI email a week. Unsubscribe anytime.</span></label>
+      <button class="btn-primary ask-submit" type="submit">Send my question</button>
+      <p class="ask-msg" id="adviceMsg" role="status"></p>
+      <p class="ask-privacy">Replies are general information, not professional, legal, financial or career advice. Please don't include passwords, financial details or other sensitive personal information. See our <a href="/privacy-policy.html">privacy policy</a>.</p>
+    </form>
+    <div class="ask-done lab-advice-done" id="adviceDone" hidden tabindex="-1">
+      <h3>Question received.</h3>
+      <p id="adviceDoneText"></p>
+      <p><a href="/answers/">Browse the AI Answers library meanwhile →</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="waitlist" id="brief">
   <div class="container waitlist-grid">
     <div>

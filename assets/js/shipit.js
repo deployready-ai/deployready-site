@@ -276,7 +276,8 @@
   function sec(title, inner, cls) { return '<section class="lab-sec' + (cls ? ' ' + cls : '') + '"><h3>' + esc(title) + '</h3>' + inner + '</section>'; }
   function opt(q, v) { return q.options.filter(function (o) { return o.v === v; })[0]; }
 
-  var state;
+  var state, currentPlan = null;
+  var ROLE_FOR = { student: 'Student', professional: 'Professional', executive: 'Executive' };
 
   function render(html, focusSel) {
     root.innerHTML = html;
@@ -300,7 +301,8 @@
           '<strong>' + esc(t.tagline) + '</strong>' +
           '<span class="si-track-card">' + esc(t.card) + '</span>' +
           '<span class="si-track-go">Start →</span></button>';
-      }).join('') + '</div></div>', 'h2');
+      }).join('') + '</div>' +
+      '<a class="lab-ask-link" href="#advice">Have a specific question? Ask us directly →</a></div>', 'h2');
     root.querySelectorAll('.si-track').forEach(function (btn) {
       btn.addEventListener('click', function () { start(btn.dataset.track); });
     });
@@ -308,6 +310,7 @@
 
   function start(tk, answers) {
     state = { track: tk, i: 0, a: answers || {} };
+    adviceRole(tk);
     track('lab_start', { track: tk });
     question();
   }
@@ -521,6 +524,8 @@
   function result(shared) {
     var tk = state.track, t = TRACKS[tk], g = t.guide(state.a);
     var url = SITE + '?t=' + tk + '&p=' + encode(tk, state.a);
+    currentPlan = { track: t.label, title: g.title, url: url };
+    adviceKnowsPlan();
     if (!shared && history.replaceState) history.replaceState(null, '', '?t=' + tk + '&p=' + encode(tk, state.a));
     if (!shared) track('lab_complete', { track: tk });
 
@@ -537,7 +542,8 @@
       '<h2>' + esc(g.title) + '</h2><p>' + (g.leadHtml ? g.lead : esc(g.lead)) + '</p></div>' +
       '<div class="lab-plan">' + g.body + '</div>' +
       '<div class="si-next-steps"><h3>Keep learning</h3><div class="si-more">' + g.links.map(function (l) {
-        return '<a href="' + l[0] + '">' + esc(l[1]) + ' →</a>'; }).join('') + '</div></div>' +
+        return '<a href="' + l[0] + '">' + esc(l[1]) + ' →</a>'; }).join('') + '</div>' +
+      '<p class="lab-ask-cta">Want advice for your exact situation?<a href="#advice">Ask us directly, free →</a></p></div>' +
       '<details class="si-recap"><summary>Your answers</summary><ul class="lab-answers">' + summary + '</ul></details>' +
       '<div class="si-share"><span>Save or share your plan:</span>' +
       '<button type="button" class="si-share-btn" data-net="copy">Copy link</button>' +
@@ -569,6 +575,67 @@
     });
     var own = root.querySelector('.lab-own');
     if (own) own.addEventListener('click', intro);
+  }
+
+
+  // ── Ask us directly: custom questions, answered by email ──
+  var aForm = document.getElementById('adviceForm');
+  function adviceRole(tk) {
+    if (!aForm) return;
+    var sel = aForm.elements.role;
+    if (sel && !sel.dataset.touched && ROLE_FOR[tk]) sel.value = ROLE_FOR[tk];
+  }
+  function adviceKnowsPlan() {
+    if (!aForm) return;
+    adviceRole(state.track);
+    var row = aForm.querySelector('.lab-advice-plan');
+    if (row) row.hidden = false;
+  }
+  if (aForm) {
+    var C = window.DR_CONFIG || {};
+    var aMsg = document.getElementById('adviceMsg');
+    aForm.elements.role.addEventListener('change', function () { this.dataset.touched = '1'; });
+    aForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      aMsg.textContent = '';
+      var f = aForm.elements;
+      if (f.botcheck.checked) return;
+      var q = f.question.value.trim(), em = f.email.value.trim();
+      f.question.classList.remove('invalid'); f.email.classList.remove('invalid');
+      if (q.length < 10) { f.question.classList.add('invalid'); aMsg.textContent = 'Please type your question.'; f.question.focus(); return; }
+      if (!em || !f.email.checkValidity()) { f.email.classList.add('invalid'); aMsg.textContent = 'Please enter a valid email, so we can reply.'; f.email.focus(); return; }
+      var data = {
+        source: 'strategy-lab', question: q, email: em, name: f.name.value.trim(), role: f.role.value,
+        plan: currentPlan && f.attach.checked ? currentPlan.track + ' track · ' + currentPlan.title : '',
+        plan_link: currentPlan && f.attach.checked ? currentPlan.url : '',
+        page: location.pathname, submitted_at: new Date().toISOString()
+      };
+      var btn = aForm.querySelector('.ask-submit'), label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      var send = C.askIntakeEndpoint
+        ? fetch(C.askIntakeEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); })
+        : fetch('https://api.web3forms.com/submit', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(Object.assign({
+              access_key: C.web3formsKey,
+              subject: 'AI Strategy Lab question: ' + q.slice(0, 60) + (q.length > 60 ? '…' : ''),
+              from_name: 'DeployReady AI Strategy Lab', replyto: em
+            }, data))
+          }).then(function (r) { return r.json(); }).then(function (d) { if (!d.success) throw new Error(d.message); });
+      send.then(function () {
+        if (f.subscribe.checked && window.DR_subscribe) window.DR_subscribe(em, 'strategy-lab').catch(function () {});
+        track('lab_advice_sent', { role: data.role || 'none', with_plan: !!data.plan_link });
+        aForm.hidden = true;
+        var done = document.getElementById('adviceDone');
+        document.getElementById('adviceDoneText').textContent =
+          'Thanks' + (data.name ? ', ' + data.name : '') + '. We’ll reply to ' + em + '. If you don’t see our reply, check your spam folder for an email from DeployReady.';
+        done.hidden = false; done.focus();
+      }).catch(function () {
+        aMsg.textContent = 'Sorry, that didn’t send. Please try again, or email info@deployready.ai.';
+        btn.disabled = false; btn.textContent = label;
+      });
+    });
   }
 
   // Expose the data for tests.
