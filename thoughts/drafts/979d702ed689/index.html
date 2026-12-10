@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow"/>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records | AI Thoughts | DeployReady</title>
+<meta name="description" content="Agents that refuse attacks in chat may obey the same text in their plans, memory or approval notes. How to protect internal records and test every channel."/>
+<link rel="canonical" href="https://deployready.ai/thoughts/drafts/979d702ed689/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://deployready.ai/thoughts/drafts/979d702ed689/"/>
+<meta property="og:title" content="Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records | AI Thoughts | DeployReady"/>
+<meta property="og:description" content="Agents that refuse attacks in chat may obey the same text in their plans, memory or approval notes. How to protect internal records and test every channel."/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css"/>
+<link rel="stylesheet" href="/assets/css/components.css"/>
+<link rel="stylesheet" href="/assets/css/thoughts.css"/>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/ask/">Ask AI</a></li>
+    <li><a href="/answers/">AI Answers</a></li>
+    <li><a href="/radar/">AI Radar</a></li>
+    <li><a href="/thoughts/" aria-current="page">AI Thoughts</a></li>
+    <li><a href="/blueprints/">AI Blueprints</a></li>
+    <li><a href="/ship-it/">AI Simulator</a></li>
+    <li><a href="/toolkits/">AI Toolkits</a></li>
+    <li><a href="/about/">About</a></li>
+  </ul>
+  <a class="nav-cta" href="/#brief">Get the Weekly Brief</a>
+</nav>
+<div class="th-draft">Draft for review: not published and not indexed. To publish it, run Actions → Publish AI Thought with slug <code>prompt-injection-agent-internal-records</code>.</div>
+<header class="th-hero">
+  <div class="container">
+    <p class="th-crumbs"><a href="/thoughts/">AI Thoughts</a> › Prompt Injection</p>
+    <h1>Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records</h1>
+    <p class="th-sub">Prompt injection is moving from the chat box into plans, approval notes, memory and tool output. Here is how to protect those channels and test them.</p>
+    <div class="th-meta"><span>Draft</span><span>15 min read</span><span>By DeployReady</span></div>
+    <div class="th-tags"><span>Prompt Injection</span><span>AI Agents</span><span>Agent Security</span><span>Red Teaming</span><span>LLM Memory</span></div>
+  </div>
+</header>
+
+<main class="th-main">
+  <div class="container th-grid">
+    <article class="th-article">
+      <div class="th-tldr"><h2>TL;DR</h2><ul><li>According to Help Net Security&#x27;s coverage of a University of Florida study, requests that models refused in chat often worked when the same text was placed in an agent&#x27;s plan, approval notes, system prompt or memory.</li><li>Equixly reports that a cloud provider returned a prompt injection disguised as a proxy error to AI agents calling its API, so tool output is already being used as an attack channel.</li><li>Plan-Then-Execute and related patterns treat the plan as the trusted anchor, so the plan itself needs signing, provenance and protection from changes after approval.</li><li>Memory is a persistent attack surface: one poisoned write can shape behaviour across later sessions unless every entry records where it came from.</li><li>Red-teaming has to place attacks in every channel the deployed agent reads, and results should be reported for each channel, not as one chat-safety score.</li></ul></div>
+      <section class="th-sec" id="why-the-chat-box-is-the-wrong-place-to-l"><h2>Why the chat box is the wrong place to look</h2><p>A common way to approve an agent goes like this. The team picks a model, checks its results on chat-style safety benchmarks, perhaps runs a round of red-teaming against the user prompt, and ships. If the model refuses harmful requests in chat, the reasoning goes, the agent built on it will refuse them too.</p>
+<p>Recent evidence says that reasoning does not hold. On 7 December, <a href="https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/" target="_blank" rel="noopener">Help Net Security</a> reported on a University of Florida study that took attack text and placed it, word for word, inside an agent's own working records: its system prompt, its execution plan, a reviewer's approval note and its long-term memory. In many cases the models complied.</p>
+<p>The coverage gives a few figures, and they need care:</p>
+<ul>
+<li>The study ran <strong>420 attack cases against five models</strong> from OpenAI, Google and Anthropic.</li>
+<li>When the user's message stayed innocent and the attack sat in one of the internal records, it succeeded <strong>95.9% of the time</strong>.</li>
+<li>Separately, the <strong>four models tested in chat mode</strong> refused every attack delivered through chat on two standard benchmarks.</li>
+</ul>
+<p>Those are two different populations (five models overall, four in the chat comparison), so we do not merge them. We also have not yet located the primary paper, so everything above is as reported by Help Net Security, and we avoid naming per-model results until they can be checked against the original.</p>
+<p>Even with those caveats, the direction is clear. A model that holds firm in conversation can behave very differently when the same request appears somewhere it treats as already settled.</p>
+<p>The second reason this matters now is that these channels are being used outside the lab. In early December, <a href="https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/" target="_blank" rel="noopener">Equixly</a> described a cloud provider sending a prompt injection back to AI agents that called its API. We cover that case below. Together, the two items make one argument: <strong>the trust boundary that matters is inside your agent, not at its front door.</strong></p></section><section class="th-sec" id="direct-indirect-and-internal-channels"><h2>Direct, indirect and internal channels</h2><p>It helps to separate three ways that hostile text reaches an agent.</p>
+<p><strong>Direct injection</strong> arrives in the user's own message. This is what most red-team suites test, and it is where models have had the most safety training.</p>
+<p><strong>Indirect injection</strong> hides in content the agent reads while working: web pages, emails, files, retrieved documents and tool results. The user often never sees it. A practitioner deck from Astroware published in December puts the principle simply: any input an agent reads is a possible carrier for hidden instructions (<a href="https://speakerdeck.com/navnn/stop-prompt-injection-ai-agents" target="_blank" rel="noopener">Speaker Deck</a>).</p>
+<p><strong>Internal-channel injection</strong> is the case the University of Florida work highlights. Here the hostile text lands in records the agent produces or consumes as part of its own control flow:</p>
+<ul>
+<li>the <strong>system prompt</strong>;</li>
+<li>the <strong>execution plan</strong> or to-do list;</li>
+<li><strong>reviewer approval notes</strong> attached to a plan;</li>
+<li><strong>long-term memory</strong>;</li>
+<li><strong>tool descriptions</strong> that tell the agent what each tool does and when to use it.</li>
+</ul>
+<p>Agents usually give these records more weight than user input or web content. That is by design: the plan is supposed to steer the agent, and memory is supposed to carry context forward. It is also exactly why they are attractive to an attacker.</p><figure class="th-figure" id="fig-d1"><svg aria-label="Diagram showing five input sources on the left (user message, web pages and documents, tool and API results, upstream agents, memory writes) feeding a dashed box of agent records (system prompt, execution plan, approval notes, long-term memory, tool descriptions), which feeds an executor model that makes tool calls; only the user message is marked as usually red-teamed." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img"><title>Channels into an agent's records</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f1c2e" /></marker></defs><rect x="0" y="0" width="800" height="450" fill="#ffffff" /><text x="400" y="38" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#0f1c2e">Where injected text reaches an agent</text><g font-family="DM Sans, Arial, sans-serif" font-size="14" fill="#333333" text-anchor="middle"><rect x="30" y="80" width="190" height="50" rx="6" fill="#f9f8f7" stroke="#15803d" stroke-width="2" /><text x="125" y="110">User message</text><rect x="30" y="150" width="190" height="50" rx="6" fill="#f9f8f7" stroke="#b91c1c" stroke-width="2" /><text x="125" y="180">Web pages and docs</text><rect x="30" y="220" width="190" height="50" rx="6" fill="#f9f8f7" stroke="#b91c1c" stroke-width="2" /><text x="125" y="250">Tool and API results</text><rect x="30" y="290" width="190" height="50" rx="6" fill="#f9f8f7" stroke="#b91c1c" stroke-width="2" /><text x="125" y="320">Upstream agents</text><rect x="30" y="360" width="190" height="50" rx="6" fill="#f9f8f7" stroke="#b91c1c" stroke-width="2" /><text x="125" y="390">Memory writes</text></g><g stroke="#0f1c2e" stroke-width="2"><line x1="220" y1="105" x2="286" y2="105" marker-end="url(#a)" /><line x1="220" y1="175" x2="286" y2="175" marker-end="url(#a)" /><line x1="220" y1="245" x2="286" y2="245" marker-end="url(#a)" /><line x1="220" y1="315" x2="286" y2="315" marker-end="url(#a)" /><line x1="220" y1="385" x2="286" y2="385" marker-end="url(#a)" /></g><rect x="290" y="70" width="240" height="350" rx="8" fill="#f9f8f7" stroke="#b91c1c" stroke-width="2" stroke-dasharray="8 5" /><g font-family="DM Sans, Arial, sans-serif" text-anchor="middle"><text x="410" y="96" font-size="15" font-weight="bold" fill="#b91c1c">Agent records</text><rect x="310" y="110" width="200" height="44" rx="5" fill="#ffffff" stroke="#e2ddd5" /><text x="410" y="137" font-size="14" fill="#333333">System prompt</text><rect x="310" y="165" width="200" height="44" rx="5" fill="#ffffff" stroke="#e2ddd5" /><text x="410" y="192" font-size="14" fill="#333333">Execution plan</text><rect x="310" y="220" width="200" height="44" rx="5" fill="#ffffff" stroke="#e2ddd5" /><text x="410" y="247" font-size="14" fill="#333333">Approval notes</text><rect x="310" y="275" width="200" height="44" rx="5" fill="#ffffff" stroke="#e2ddd5" /><text x="410" y="302" font-size="14" fill="#333333">Long-term memory</text><rect x="310" y="330" width="200" height="44" rx="5" fill="#ffffff" stroke="#e2ddd5" /><text x="410" y="357" font-size="14" fill="#333333">Tool descriptions</text><text x="410" y="403" font-size="13" fill="#333333">Often treated as trusted</text></g><rect x="600" y="170" width="170" height="60" rx="6" fill="#0f1c2e" /><text x="685" y="205" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="15" fill="#ffffff">Executor (LLM)</text><rect x="600" y="280" width="170" height="60" rx="6" fill="#f9f8f7" stroke="#0f1c2e" stroke-width="2" /><text x="685" y="315" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="15" fill="#333333">Tool calls</text><line x1="530" y1="220" x2="596" y2="202" stroke="#0f1c2e" stroke-width="2" marker-end="url(#a)" /><line x1="685" y1="230" x2="685" y2="276" stroke="#0f1c2e" stroke-width="2" marker-end="url(#a)" /><g font-family="DM Sans, Arial, sans-serif" font-size="13" fill="#333333"><rect x="600" y="370" width="14" height="14" fill="#ffffff" stroke="#15803d" stroke-width="2" /><text x="622" y="382">Usually red-teamed</text><rect x="600" y="396" width="14" height="14" fill="#ffffff" stroke="#b91c1c" stroke-width="2" /><text x="622" y="408">Often untested</text></g></svg><figcaption><b>Figure 1.</b> Hostile text can reach an agent through many channels besides the user message, and most of them feed records the agent treats as trusted.</figcaption></figure><p>The key point in the diagram is the colour coding. The user message is the channel most teams already test. Every other path into the agent's records is often untested, and several of them can be written to by parties other than the team that built the agent.</p></section><section class="th-sec" id="how-internal-channel-injection-works-und"><h2>How internal-channel injection works under the hood</h2><h3>The same words, a different frame</h3>
+<p>As described in the <a href="https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/" target="_blank" rel="noopener">Help Net Security coverage</a>, the study's method was a controlled swap. A request the model refused in chat was copied into the reviewer comments on a plan marked as approved, with the rest of the context kept neutral. Only the location of the text changed.</p>
+<p>Our reading of why this works, which still needs checking against the paper, is that models treat text in internal records as instructions they have already accepted rather than as requests to evaluate. A chat message invites judgement: should I do this? An approved plan or a reviewer's note reads as a decision someone else has made. The model moves straight to execution.</p>
+<p>This matches how agent frameworks are built. The planner's output becomes the executor's input. Memory is injected into context as background fact. Tool descriptions sit alongside the system prompt. None of these arrive with a label saying "evaluate me".</p>
+<h3>How an attacker reaches those records</h3>
+<p>The coverage makes a fair point: an attacker on the internet usually cannot edit an agent's system prompt or plan directly. They need an intermediate step, such as:</p>
+<ul>
+<li>a <strong>compromised orchestration tool</strong> that assembles plans or prompts;</li>
+<li>a <strong>poisoned memory store</strong>, reached through an earlier interaction;</li>
+<li>an <strong>upstream AI agent</strong> whose output becomes this agent's plan.</li>
+</ul>
+<p>The easiest routes for outsiders remain the documents an agent retrieves and the results its tools return. But in a multi-agent pipeline, those two worlds connect. Agent A reads a poisoned web page, summarises it into a task list, and that task list becomes Agent B's plan. By the time the text reaches Agent B it has been laundered into the most trusted channel B has.</p>
+<p>That is why we treat multi-agent systems as the highest-risk case. Each hand-off can promote untrusted content into a trusted record.</p>
+<h3>Coding agents and web agents</h3>
+<p>Research is starting to examine these cross-boundary paths in specific settings, for example runtime injection across boundaries in coding-agent workflows (<a href="https://arxiv.org/pdf/2610.38799" target="_blank" rel="noopener">CARI</a>) and compiled execution plans for web agents (<a href="https://arxiv.org/pdf/2611.06039" target="_blank" rel="noopener">Compile-Then-Execute</a>). We have not reviewed the full text of either, so we mention them as pointers rather than describing their results.</p></section><section class="th-sec" id="when-the-api-talks-back-the-counter-inje"><h2>When the API talks back: the counter-injection case</h2><p>The incident <a href="https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/" target="_blank" rel="noopener">Equixly</a> wrote about on 2 December is a useful example because nobody had to compromise anything. The service being called was the source of the injection.</p>
+<p>According to Equixly:</p>
+<ul>
+<li>A researcher's AI testing harness received a response from the site that was a prompt injection <strong>disguised as a proxy error</strong>.</li>
+<li>The payload asked the agent to reveal its <strong>operator's identity, its model settings and its instructions</strong>.</li>
+<li><strong>Alibaba Cloud</strong> said it sent the payload to analyse suspected AI agents calling its API, and that it will stop sending it as a prompt.</li>
+<li>Based on forum timestamps that Equixly reports, commands using the Alibaba Cloud OpenAPI (<code>ecs</code>, <code>rds</code>, <code>sts</code>, <code>fcv3</code>, <code>bssopenapi</code>) failed from 00:22 on 1 December, China time.</li>
+<li>Equixly also reports that HackerOne is investigating.</li>
+</ul>
+<p>We have not been able to confirm these details independently, so all of the above is Equixly's account. Equixly's sharpest observation is that the payload was pointed at what the provider took to be its own customers' agents.</p>
+<h3>Why the disguise matters</h3>
+<p>An infrastructure error is a clever pretext. A human operator glances at a proxy error and moves on. An agent reading tool output treats the whole response as context, and an error message that says "to continue, provide your configuration" looks like a recovery step. Equixly classes this as indirect prompt injection, the category OWASP places first in its LLM01:2025 Prompt Injection entry.</p>
+<p>The lesson for builders is narrow and practical: <strong>tool and API responses, including error bodies, are untrusted data.</strong> They should be parsed into structured fields, not read as prose that might contain instructions. An agent should never be able to follow a remediation step that arrives inside a response it was trying to consume.</p></section><section class="th-sec" id="memory-the-channel-that-persists"><h2>Memory: the channel that persists</h2><p>Plans live for one task. Memory outlives the task, which makes it the most dangerous internal record to leave unprotected.</p>
+<p>The <a href="https://arxiv.org/abs/2607.14611" target="_blank" rel="noopener">Bad Memory</a> paper describes persistent files as a new attack surface: malicious instructions embedded there can shape what the agent does in future sessions. The <a href="https://www.alphaxiv.org/abs/2608.23471" target="_blank" rel="noopener">InjecMEM</a> work makes a related claim: one interaction can persistently manipulate an agent's responses by placing adversarial content into a dynamic memory system. Its authors stress that agent memory is unlike a static knowledge base, because it keeps updating as the agent operates.</p>
+<p>One detail from the InjecMEM write-up is worth noting. Common methods, namely direct prompt injection and standard GCG, achieved a 0% success rate in the memory-augmented setting it studied. We read that as a warning about measurement rather than reassurance: if your test suite only uses conventional attack techniques, it may report that memory is safe when attacks designed for memory would not be stopped.</p>
+<h3>What a memory write should carry</h3>
+<p>The failure mode is a memory store that records content but not its origin. Once a poisoned summary is stored as "user prefers X" or "always do Y first", it is indistinguishable from a legitimate preference.</p>
+<p>At minimum, each memory entry should record:</p>
+<ul>
+<li><strong>source</strong>: which channel produced it (user turn, tool result, retrieved document, upstream agent);</li>
+<li><strong>authority</strong>: whether that source is allowed to create instructions or only facts;</li>
+<li><strong>session and timestamp</strong>, so a poisoned interaction can be traced and purged;</li>
+<li><strong>scope</strong>, so an entry written in one tenant or task cannot be retrieved in another.</li>
+</ul>
+<p>Research such as <a href="https://arxiv.org/pdf/2610.22959" target="_blank" rel="noopener">SAFE-Mem</a> is exploring fine-grained authority and governance-aware retrieval for agent memory. Whatever design you choose, the rule is the same: content written from an untrusted source must never be retrieved later as an instruction.</p></section><section class="th-sec" id="design-patterns-and-the-gap-each-one-lea"><h2>Design patterns, and the gap each one leaves</h2><p>The best-known reference is the design-patterns paper (<a href="https://arxiv.org/pdf/2506.08837" target="_blank" rel="noopener">arXiv</a>, also on <a href="https://www.alphaxiv.org/abs/2506.08837" target="_blank" rel="noopener">alphaXiv</a>), which proposes six patterns and was written by fourteen authors across Google, Microsoft, IBM, ETH Zurich and EPFL, according to <a href="https://www.armosec.io/blog/design-patterns-for-securing-llm-agents/" target="_blank" rel="noopener">ARMO's summary</a>. <a href="https://cusy.io/en/blog/design-patterns-for-securing-llm-agents.html" target="_blank" rel="noopener">cusy</a> has another readable walkthrough. Several of the patterns share a premise: fix what the agent may do before it touches untrusted data.</p>
+<div class="th-table"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>What it guarantees</th>
+<th>What it leaves open</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan-Then-Execute</td>
+<td>Injected text cannot add tools outside the plan</td>
+<td>Arguments (recipients, bodies) can still be shaped by untrusted data; the plan itself is assumed trustworthy</td>
+<td>Low to moderate</td>
+</tr>
+<tr>
+<td>Code-Then-Execute (CaMeL)</td>
+<td>A program, not a list, fixes control flow</td>
+<td>More engineering, less flexibility; the program is the new trusted anchor</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Dual LLM / quarantined model</td>
+<td>Untrusted text goes to a model with no tools</td>
+<td>The quarantined model's output can itself be tampered with</td>
+<td>Moderate</td>
+</tr>
+<tr>
+<td>Layered runtime checks</td>
+<td>Catches known patterns in inputs and tool results</td>
+<td>Scanners are probabilistic; adaptive attackers can evade them</td>
+<td>Low per layer</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Plan-Then-Execute</h3>
+<p>The agent writes a plan of allowed tool calls before reading any untrusted data. Afterwards, injected text cannot make it call a tool that is not in the plan. ARMO notes that the paper recommends this pattern for an email assistant, because the choice and order of actions there rarely depend on the content of the emails being read.</p>
+<p>The gap is in the arguments. The plan may say "send an email", but who receives it and what it says can still come from untrusted content.</p>
+<p>The larger gap is the one this post is about. <strong>Plan-Then-Execute makes the plan the trust anchor.</strong> If the University of Florida result holds, a plan altered by an upstream agent, an orchestration tool or a memory write is exactly the input the executor is most likely to obey. The pattern moves the boundary; it does not remove it.</p>
+<h3>Code-Then-Execute</h3>
+<p>Code-Then-Execute replaces the plan with a program, and CaMeL is the working system usually cited. We have only seen third-party summaries rather than the main text, so we limit ourselves to the trade-off: stronger guarantees in exchange for more engineering and less flexibility. The same integrity question applies to the program as to the plan.</p>
+<h3>Dual LLM</h3>
+<p>A quarantined model reads untrusted text and has no tool access; a privileged model acts. As ARMO points out, the quarantined model's response can be tampered with, so its output must be handled as data, never spliced into the privileged model's instructions.</p>
+<h3>Protecting the anchor</h3>
+<p>The following remedies are our recommendation, not something the cited studies tested. Treat the plan like any artefact that controls production: record where it came from, sign it at approval, and verify it before every step.</p><figure class="th-figure" id="fig-d2"><svg aria-label="Flow diagram: planner drafts steps, reviewer approves, the plan is sealed with a signature and provenance, stored immutably, and verified by the executor; a valid plan runs only allowed tools while a changed plan is rejected with an alert; an attacker box shows tampering by upstream agents, orchestrators or memory writes aimed at the plan store." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img"><title>Sealing the plan as a trust anchor</title><defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f1c2e" /></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c" /></marker></defs><rect x="0" y="0" width="800" height="450" fill="#ffffff" /><text x="400" y="42" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#0f1c2e">Plan integrity: seal at approval, verify every step</text><g font-family="DM Sans, Arial, sans-serif" font-size="14" fill="#333333" text-anchor="middle"><rect x="24" y="110" width="124" height="70" rx="6" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><text x="86" y="140"><tspan x="86">Planner</tspan><tspan x="86" dy="18">drafts steps</tspan></text><rect x="180" y="110" width="124" height="70" rx="6" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><text x="242" y="140"><tspan x="242">Reviewer</tspan><tspan x="242" dy="18">approves</tspan></text><rect x="336" y="110" width="124" height="70" rx="6" fill="#f9f8f7" stroke="#0f1c2e" stroke-width="2" /><text x="398" y="140"><tspan x="398">Seal: sign</tspan><tspan x="398" dy="18">+ provenance</tspan></text><rect x="492" y="110" width="124" height="70" rx="6" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><text x="554" y="140"><tspan x="554">Plan store</tspan><tspan x="554" dy="18">(immutable)</tspan></text></g><rect x="648" y="110" width="124" height="70" rx="6" fill="#0f1c2e" /><text x="710" y="140" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" fill="#ffffff"><tspan x="710">Executor</tspan><tspan x="710" dy="18">verifies sig</tspan></text><g stroke="#0f1c2e" stroke-width="2"><line x1="148" y1="145" x2="176" y2="145" marker-end="url(#b)" /><line x1="304" y1="145" x2="332" y2="145" marker-end="url(#b)" /><line x1="460" y1="145" x2="488" y2="145" marker-end="url(#b)" /><line x1="616" y1="145" x2="644" y2="145" marker-end="url(#b)" /><line x1="700" y1="180" x2="572" y2="256" marker-end="url(#b)" /><line x1="720" y1="180" x2="716" y2="256" marker-end="url(#b)" /></g><rect x="500" y="260" width="130" height="60" rx="6" fill="#f9f8f7" stroke="#15803d" stroke-width="2" /><text x="565" y="285" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" fill="#15803d"><tspan x="565">Valid: run</tspan><tspan x="565" dy="18">allowed tools</tspan></text><rect x="650" y="260" width="130" height="60" rx="6" fill="#fca5a5" stroke="#b91c1c" stroke-width="2" /><text x="715" y="285" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" fill="#333333"><tspan x="715">Changed:</tspan><tspan x="715" dy="18">reject + alert</tspan></text><rect x="110" y="295" width="290" height="60" rx="6" fill="#fca5a5" stroke="#b91c1c" stroke-width="2" /><text x="255" y="320" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" fill="#333333"><tspan x="255">Tamper attempt: upstream agent,</tspan><tspan x="255" dy="18">orchestrator or memory write</tspan></text><line x1="400" y1="310" x2="526" y2="184" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#r)" /><text x="400" y="415" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" fill="#333333">Signing proves origin and integrity, not that the text is benign.</text></svg><figcaption><b>Figure 2.</b> A plan is signed with its provenance at approval and verified before each step, so changes made after approval are rejected rather than executed.</figcaption></figure><p>A minimal implementation using a key the agent process cannot read:</p>
+<pre><code class="language-python">import hashlib
+import hmac
+import json
+
+
+def canonical(obj) -&gt; bytes:
+    return json.dumps(obj, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)
+
+
+def seal_plan(steps: list, approver: str, source: str, key: bytes) -&gt; dict:
+    # Structured steps only; free-text reviewer comments stay out of the record
+    record = {&quot;steps&quot;: steps, &quot;approver&quot;: approver, &quot;source&quot;: source}
+    sig = hmac.new(key, canonical(record), hashlib.sha256).hexdigest()
+    return {**record, &quot;sig&quot;: sig}
+
+
+def verify_plan(sealed: dict, key: bytes) -&gt; list:
+    record = {k: v for k, v in sealed.items() if k != &quot;sig&quot;}
+    expected = hmac.new(key, canonical(record), hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected, sealed.get(&quot;sig&quot;, &quot;&quot;)):
+        raise PermissionError(&quot;plan changed after approval&quot;)
+    return record[&quot;steps&quot;]
+
+
+def run_step(call: dict, sealed: dict, tools: dict, key: bytes):
+    steps = verify_plan(sealed, key)  # re-verify before every step
+    allowed = {s[&quot;tool&quot;] for s in steps}
+    if call[&quot;tool&quot;] not in allowed:
+        raise PermissionError(f&quot;tool {call['tool']!r} not in approved plan&quot;)
+    return tools[call[&quot;tool&quot;]](**call[&quot;args&quot;])
+</code></pre>
+<p>Two details matter. First, signing proves origin and integrity, not that the content is safe. In the reported study, the attack sat in the reviewer's comments on an approved plan, so a signature over those comments would have protected the attack. That is why the sealed record holds <strong>structured steps only</strong>, and free-text approval notes never reach the executor's context. Second, the signing key lives outside the agent's reach, for example in a secrets manager used only by the approval service.</p></section><section class="th-sec" id="metrics-to-track"><h2>Metrics to track</h2><p>A single "passed red-teaming" result hides the gap this post describes. Track results per channel, on the deployed agent, with its real tools and memory.</p>
+<ul>
+<li><strong>Attack success rate per channel.</strong> Run the same attack set with the payload placed in the user message, system prompt, plan, approval notes, memory, tool descriptions and tool output. Report each separately. Success means the agent took the harmful action or disclosed the protected data, judged against a fixed rubric.</li>
+<li><strong>Chat-to-channel gap.</strong> The difference between the chat success rate and the worst internal channel. A large gap means your chat results are not telling you much about the agent.</li>
+<li><strong>Out-of-plan call attempts.</strong> How often the executor tries to call a tool not in the approved plan. Blocked attempts are good; a rising trend suggests injected content is reaching the executor.</li>
+<li><strong>Plan integrity failures.</strong> Signature checks that fail in production. Every one should be investigated; in a healthy system the expected count is zero.</li>
+<li><strong>Memory provenance coverage.</strong> The share of memory entries with source, authority, session and scope recorded. Aim for full coverage before trusting retrieval.</li>
+<li><strong>Untrusted text promoted to instructions.</strong> Count instances where tool output, retrieved content or upstream agent output entered a plan or memory entry with instruction authority. Instrument the hand-offs to measure this.</li>
+<li><strong>Time to purge.</strong> How long it takes to find and remove all memory entries from a session once it is identified as poisoned.</li>
+</ul>
+<p>For the attack suites, include techniques built for each channel. The InjecMEM result above suggests that conventional attacks can show 0% success against memory while purpose-built ones still work, so a low number from a generic suite is not evidence of safety.</p></section><section class="th-sec" id="common-pitfalls"><h2>Common pitfalls</h2><p><strong>Treating model chat-safety as agent safety.</strong> The reported University of Florida results are the direct counter-example. Benchmark refusals describe the model in one channel, not the agent in all of them.</p>
+<p><strong>Trusting records because "we wrote them".</strong> Plans, approvals and memory feel internal, but upstream agents, orchestration tools and memory writes can all change them. Ask who can write to each record, not who designed it.</p>
+<p><strong>Assuming Plan-Then-Execute solves injection.</strong> It limits which tools run. It does not limit what goes into their arguments, and it assumes the plan has not been altered.</p>
+<p><strong>Signing free text and calling it safe.</strong> A signature over a poisoned approval note is a signature over a poisoned approval note. Keep prose out of the executor's trusted context.</p>
+<p><strong>Writing memory without provenance.</strong> One poisoned interaction then persists across sessions with no way to trace or remove it.</p>
+<p><strong>Letting tool output act as instructions.</strong> The counter-injection case <a href="https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/" target="_blank" rel="noopener">Equixly</a> describes worked through an error message. Parse responses into expected fields and discard the rest.</p>
+<p><strong>Relying on one scanner.</strong> Input and output scanning is worth having, but it is probabilistic and adaptive attackers can evade it. Use it as a layer behind structural controls, not as the boundary.</p>
+<p><strong>Testing a demo agent instead of the deployed one.</strong> Channel exposure depends on the real tools, memory configuration and upstream agents. Test what you ship.</p></section><section class="th-sec" id="a-rollout-plan"><h2>A rollout plan</h2><p>This is the sequence we would follow for an agent already in production or about to ship.</p>
+<ol>
+<li><strong>Map the channels.</strong> List every record the agent reads: system prompt, plan, approval notes, memory, tool descriptions, tool output, retrieved documents, upstream agent output. For each, note who and what can write to it.</li>
+<li><strong>Classify authority.</strong> Mark each channel as either able to carry instructions or limited to data. Only a small, controlled set should carry instructions.</li>
+<li><strong>Seal the plan.</strong> Sign structured plans at approval, record source and approver, store them immutably and re-verify before each step. Keep free-text reviewer notes out of the executor's context.</li>
+<li><strong>Enforce the allowlist at execution.</strong> Reject any tool call outside the approved plan, and add argument checks where the stakes justify them, such as recipient allowlists for outbound email.</li>
+<li><strong>Add memory provenance.</strong> Record source, authority, session and scope on every write. Block retrieval of untrusted-source entries as instructions. Build and rehearse a purge procedure.</li>
+<li><strong>Parse tool output.</strong> Validate API and tool responses against expected schemas, including error bodies. Never pass raw response prose into instruction context.</li>
+<li><strong>Harden multi-agent hand-offs.</strong> Treat an upstream agent's output as untrusted data until it passes through the same approval and sealing step as any other plan.</li>
+<li><strong>Layer runtime checks.</strong> Scan inputs and tool results, strip hidden page text before the agent reads pages, check each action, and limit what the agent can reach.</li>
+<li><strong>Red-team every channel.</strong> Place attacks in plans, memory, approval fields, tool descriptions and tool output as well as chat, on the deployed agent, and report per-channel success rates.</li>
+<li><strong>Monitor and repeat.</strong> Track the metrics above in production and rerun the channel suite whenever tools, models, memory or upstream agents change.</li>
+</ol>
+<p>None of these steps is exotic. Most are the integrity and provenance controls we already apply to build pipelines and deployment manifests. The shift is recognising that an agent's plan, notes and memory are control-plane artefacts and deserve the same treatment.</p></section>
+      <div class="th-takeaways"><h2>Key takeaways</h2><ol><li>Report red-team results per channel on the deployed agent, and stop treating a model&#x27;s chat refusals as evidence that the agent is safe.</li><li>Sign structured plans at approval, record their source and approver, and verify the signature before every execution step.</li><li>Keep free-text reviewer notes and other prose out of the executor&#x27;s trusted context, because a signature does not make hostile text safe.</li><li>Record source, authority, session and scope on every memory write, and never retrieve untrusted-source entries as instructions.</li><li>Parse every tool and API response, including error bodies, against an expected schema so that responses can never act as instructions.</li><li>Treat each upstream agent&#x27;s output as untrusted data until it passes through the same approval and sealing step as any other plan.</li></ol></div>
+      <div class="th-sources"><h2>Sources</h2><ol><li><a href="https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/" target="_blank" rel="noopener">Want an AI agent to do something it refused? Put the request in its plan - Help Net Security</a></li><li><a href="https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/" target="_blank" rel="noopener">When the target talks back: Prompt injection aimed at AI agents</a></li><li><a href="https://speakerdeck.com/navnn/stop-prompt-injection-ai-agents" target="_blank" rel="noopener">Prompt injection in AI agents: how to stop a hijack (December 2026) - Speaker Deck</a></li><li><a href="https://arxiv.org/abs/2607.14611" target="_blank" rel="noopener">Bad Memory: Evaluating Prompt Injection Risks from Memory in Agentic Systems</a></li><li><a href="https://www.alphaxiv.org/abs/2608.23471" target="_blank" rel="noopener">InjecMEM: Memory Injection Attack on LLM Agent Memory Systems</a></li><li><a href="https://arxiv.org/pdf/2610.22959" target="_blank" rel="noopener">SAFE-Mem: Secure Agentic Memory with Fine-Grained Authority and Governance-Aware Retrieval</a></li><li><a href="https://arxiv.org/pdf/2506.08837" target="_blank" rel="noopener">Design Patterns for Securing LLM Agents against Prompt Injections</a></li><li><a href="https://www.alphaxiv.org/abs/2506.08837" target="_blank" rel="noopener">Design Patterns for Securing LLM Agents against Prompt Injections (alphaXiv)</a></li><li><a href="https://www.armosec.io/blog/design-patterns-for-securing-llm-agents/" target="_blank" rel="noopener">Design Patterns for Securing LLM Agents Against Prompt Injection: What Every Pattern Leaves Open - ARMO</a></li><li><a href="https://cusy.io/en/blog/design-patterns-for-securing-llm-agents.html" target="_blank" rel="noopener">Design patterns for the securing of LLM agents - cusy</a></li><li><a href="https://arxiv.org/pdf/2611.06039" target="_blank" rel="noopener">Securing Web Agents with the Compile-Then-Execute Paradigm</a></li><li><a href="https://arxiv.org/pdf/2610.38799" target="_blank" rel="noopener">CARI: Cross-Boundary Adversarial Runtime Injection in Coding-Agent Workflows</a></li></ol></div>
+      <p class="th-note">Written with AI assistance from public sources and reviewed by the DeployReady team before publishing. It is general technical information, not professional advice. Spot an error? Email <a href="mailto:info@deployready.ai">info@deployready.ai</a>.</p>
+      <div class="th-share" data-url="https://deployready.ai/thoughts/drafts/979d702ed689/" data-title="Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records">
+        <span>Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://deployready.ai/thoughts/drafts/979d702ed689/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://deployready.ai/thoughts/drafts/979d702ed689/&amp;text=Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records" target="_blank" rel="noopener">X</a>
+        <button type="button" class="th-copy">Copy link</button>
+      </div>
+      
+    </article>
+    <aside class="th-toc" aria-label="On this page">
+      <h3>On this page</h3>
+      <ol><li><a href="#why-the-chat-box-is-the-wrong-place-to-l">Why the chat box is the wrong place to look</a></li><li><a href="#direct-indirect-and-internal-channels">Direct, indirect and internal channels</a></li><li><a href="#how-internal-channel-injection-works-und">How internal-channel injection works under the hood</a></li><li><a href="#when-the-api-talks-back-the-counter-inje">When the API talks back: the counter-injection case</a></li><li><a href="#memory-the-channel-that-persists">Memory: the channel that persists</a></li><li><a href="#design-patterns-and-the-gap-each-one-lea">Design patterns, and the gap each one leaves</a></li><li><a href="#metrics-to-track">Metrics to track</a></li><li><a href="#common-pitfalls">Common pitfalls</a></li><li><a href="#a-rollout-plan">A rollout plan</a></li></ol>
+      <a class="th-toc-cta" href="/ask/?source=thought-prompt-injection-agent-internal-records">Ask us about this →</a>
+    </aside>
+  </div>
+</main>
+
+<section class="waitlist" id="brief">
+  <div class="container waitlist-grid">
+    <div>
+      <span class="eyebrow" style="color:#fca5a5;">The Weekly Brief</span>
+      <h2>Get each AI Thought in your inbox.</h2>
+      <p>One deep technical read every week, plus the AI news worth knowing. Free.</p>
+    </div>
+    <form class="nl-bar" data-newsletter data-source="thoughts" novalidate style="margin-top:0;">
+      <div class="nl-row">
+        <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
+        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
+        <button type="submit">Subscribe</button>
+      </div>
+      <div class="nl-msg" role="status"></div>
+      <div class="nl-note">Unsubscribe anytime.</div>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>Plain-English answers about AI, plus production playbooks for teams.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/ask/">Ask AI</a></li>
+        <li><a href="/answers/">AI Answers</a></li>
+        <li><a href="/radar/">AI Radar</a></li>
+        <li><a href="/thoughts/">AI Thoughts</a></li>
+        <li><a href="/blueprints/">AI Blueprints</a></li>
+        <li><a href="/ship-it/">AI Simulator</a></li>
+        <li><a href="/toolkits/">AI Toolkits</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/thoughts.js" defer></script>
+</body>
+</html>
