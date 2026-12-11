@@ -165,3 +165,19 @@ html body .footer-nav a,html body footer .footer-contact a{color:var(--lt-ink-2)
 html body .footer-nav a:hover,html body footer .footer-contact a:hover{color:var(--lt-ink);}
 @media(min-width:961px){html body .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1fr;}}
 html body .hero-human a{color:var(--lt-teal);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+
+/* Who's behind it (homepage + About) */
+.cred{padding:56px 0;background:#f3efe7;border-top:1px solid #e3ddd2;border-bottom:1px solid #e3ddd2;scroll-margin-top:80px;}
+.cred-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start;}
+.cred-kicker{display:block;font-size:13px;font-weight:600;color:#0f766e;margin-bottom:10px;}
+.cred h2{font-size:34px;line-height:1.18;color:#1c2530;margin-bottom:14px;max-width:620px;}
+.cred-head p{font-size:16px;line-height:1.75;color:#3d4650;max-width:620px;margin-bottom:12px;}
+.cred-link{display:inline-block;margin-top:6px;font-weight:600;color:#0f766e;text-decoration:underline;text-underline-offset:3px;}
+.cred-points{list-style:none;display:flex;flex-direction:column;}
+.cred-points li{padding:16px 0;border-top:1px solid #ddd5c8;}
+.cred-points li:last-child{border-bottom:1px solid #ddd5c8;}
+.cred-points strong{display:block;font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#1c2530;margin-bottom:4px;}
+.cred-points span{font-size:15px;line-height:1.6;color:#4b5563;}
+.cred-note{grid-column:1/-1;font-size:12.5px;color:#7a7f87;margin-top:-12px;}
+.cred-about{background:#faf7f2;}
+@media(max-width:860px){.cred-grid{grid-template-columns:1fr;gap:24px;}.cred h2{font-size:27px;}.cred-note{margin-top:0;}}
