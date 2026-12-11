@@ -529,13 +529,14 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta name="theme-color" content="#0f1c2e"/>
+<link rel="stylesheet" href="/assets/css/light.css"/>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
   <a href="/" class="nav-logo-link" style="display:flex;flex-direction:column;line-height:1;gap:6px;" aria-label="DeployReady home">
-    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+    <span class="nav-logo"><span style="color:#1c2530;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
   </a>
   <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
@@ -801,7 +802,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
     <div class="footer-grid">
       <div class="footer-brand">
         <div style="display:flex;flex-direction:column;line-height:1;gap:6px;">
-    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+    <span class="nav-logo"><span style="color:#1c2530;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
   </div>
         <p style="margin-top:12px;">Plain-English answers about AI, plus production playbooks for teams.</p>
       </div>
@@ -822,14 +823,12 @@ a.nav-cta{text-decoration:none;display:inline-block;}
         <h4>Contact</h4>
         <a href="mailto:info@deployready.ai">info@deployready.ai</a>
       </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:24px;">
-      <div>
-        <h4 style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Legal</h4>
-        <ul style="list-style:none;padding:0;">
-          <li style="margin-bottom:6px;"><a href="privacy-policy.html" style="font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;">Privacy Policy</a></li>
-          <li style="margin-bottom:6px;"><a href="terms-of-service.html" style="font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;">Terms of Service</a></li>
-          <li><a href="cookie-policy.html" style="font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;">Cookie Policy</a></li>
+      <div class="footer-nav">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="/terms-of-service.html">Terms of Service</a></li>
+          <li><a href="/cookie-policy.html">Cookie Policy</a></li>
         </ul>
       </div>
     </div>
@@ -908,7 +907,6 @@ function toggleFaq(i){ const el=document.getElementById('faq'+i); el.classList.t
 <script src="/assets/js/home-news.js" defer></script>
 <script src="/assets/js/home-hooks.js" defer></script>
 <script src="/assets/js/home-lesson.js" defer></script>
-<script src="/assets/js/hero-canvas.js" defer></script>
 
 </body>
 </html>

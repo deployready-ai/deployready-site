@@ -101,6 +101,7 @@ def head(title, desc, path, schema=None, og_type="website", extra=""):
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/brand.css"/>
 <link rel="stylesheet" href="/assets/css/components.css"/>
+<link rel="stylesheet" href="/assets/css/light.css"/>
 </head>
 <body>
 """
@@ -112,7 +113,7 @@ def nav(active=""):
         return f'<li><a href="{href}"{cur}>{label}</a></li>'
     return f"""<nav>
   <a href="/" class="nav-logo-link" aria-label="DeployReady home">
-    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+    <span class="nav-logo"><span style="color:#1c2530;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
   </a>
   <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
@@ -135,7 +136,7 @@ def footer(scripts=""):
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#1c2530;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
         <p>Plain-English answers about AI, plus production playbooks for teams.</p>
       </div>
       <div><h4>Explore</h4><ul>
@@ -205,7 +206,7 @@ def ask_card(params="", heading="Got a question about AI? Ask our experts."):
   <div class="ask-card-main">
     <span class="ask-badge">Free · Ask DeployReady</span>
     <h2 class="display">{heading}</h2>
-    <p>Careers, studying, tools or your business: ask anything about AI. We answer the most useful questions in plain English and publish them, anonymised, in the Answers library.</p>
+    <p>Careers, studying, tools or your business: ask anything about AI. A real person reads your question and replies to you by email, in plain English.</p>
     <ul class="ask-checks">{items}</ul>
   </div>
   <div class="ask-card-price">
@@ -360,7 +361,7 @@ def page_detail(b):
       <a class="bp-convert-card alt" href="/ask/?blueprint={b['slug']}">
         <span class="bp-convert-label">Free · Weekly Brief</span>
         <h3>Ask DeployReady</h3>
-        <p>Stuck on your version of this architecture? Send your question. We answer the most useful ones in depth, anonymised, every week.</p>
+        <p>Stuck on your version of this architecture? Send your question and one of our experts will reply to you by email.</p>
         <span class="bp-convert-cta">Ask a question →</span>
       </a>
     </aside>
@@ -569,7 +570,7 @@ def page_answer(a):
     <aside class="ans-side">
       <div class="ans-ask">
         <h3>Have a different question?</h3>
-        <p>Ask us anything about AI. It's free, and we answer the most useful questions here.</p>
+        <p>Ask our experts anything about AI. It's free, and a real person replies to you by email.</p>
         <a class="btn-primary" href="/ask/?source=answer-{a['slug']}">Ask your question</a>
       </div>
       <div class="ans-related">

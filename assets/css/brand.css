@@ -475,3 +475,6 @@ tbody tr:last-child td{border-bottom:0;}
 
 /* sharp corners everywhere (circles keep 50%) */
 input,textarea,select,button{border-radius:0;}
+
+/* breadcrumbs are <nav> too: keep them in the page, not fixed over the menu bar */
+nav.crumbs{position:static;height:auto;padding:0;background:none;border:0;backdrop-filter:none;justify-content:flex-start;z-index:auto;}
