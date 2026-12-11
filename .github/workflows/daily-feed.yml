@@ -1,10 +1,11 @@
 name: Daily AI Radar
 
-# Runs every day at 11:00 UTC (4:30 pm IST). You can also run it by hand:
+# Runs every day at about 11:17 UTC (4:47 pm IST). You can also run it by hand:
 # Actions -> Daily AI Radar -> Run workflow.
+# Not on the hour: GitHub delays or drops many scheduled runs set for :00.
 on:
   schedule:
-    - cron: "0 11 * * *"
+    - cron: "17 11 * * *"
   workflow_dispatch:
     inputs:
       max_articles:
