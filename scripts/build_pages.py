@@ -118,10 +118,10 @@ def nav(active=""):
   <ul class="nav-links">
     {li('/ask/', 'Ask an Expert', 'ask')}
     {li('/answers/', 'Answers', 'answers')}
-    {li('/radar/', 'Daily News', 'radar')}
+    {li('/radar/', 'Daily AI News', 'radar')}
     {li('/thoughts/', 'Deep Dives', 'thoughts')}
-    {li('/blueprints/', 'Build Guides', 'blueprints')}
-    {li('/ship-it/', 'Your AI Plan', 'shipit')}
+    {li('/blueprints/', 'AI Blueprints', 'blueprints')}
+    {li('/ship-it/', 'Your AI Strategy Lab', 'shipit')}
     {li('/toolkits/', 'Toolkit', 'toolkits')}
     {li('/about/', 'About Us', 'about')}
   </ul>
@@ -141,10 +141,10 @@ def footer(scripts=""):
       <div><h4>Explore</h4><ul>
         <li><a href="/ask/">Ask an Expert</a></li>
         <li><a href="/answers/">Answers</a></li>
-        <li><a href="/radar/">Daily News</a></li>
+        <li><a href="/radar/">Daily AI News</a></li>
         <li><a href="/thoughts/">Deep Dives</a></li>
-        <li><a href="/blueprints/">Build Guides</a></li>
-        <li><a href="/ship-it/">Your AI Plan</a></li>
+        <li><a href="/blueprints/">AI Blueprints</a></li>
+        <li><a href="/ship-it/">Your AI Strategy Lab</a></li>
         <li><a href="/toolkits/">Toolkit</a></li>
       </ul></div>
       <div><h4>Company</h4><ul>
@@ -717,7 +717,7 @@ def page_404():
     <ul class="nf-links">
       <li><a href="/">Home</a> · questions, news and a 60-second AI challenge</li>
       <li><a href="/answers/">Answers</a> · plain-English answers to real questions</li>
-      <li><a href="/radar/">Daily News</a> · the AI news worth knowing</li>
+      <li><a href="/radar/">Daily AI News</a> · the AI news worth knowing</li>
       <li><a href="/thoughts/">Deep Dives</a> · one deep technical read twice a month</li>
       <li><a href="/ask/">Ask an Expert</a> · ask our experts anything about AI</li>
     </ul>

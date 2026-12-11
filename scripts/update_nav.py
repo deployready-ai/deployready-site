@@ -8,8 +8,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NAV = [("/ask/", "Ask an Expert"), ("/answers/", "Answers"), ("/radar/", "Daily News"), ("/thoughts/", "Deep Dives"), ("/blueprints/", "Build Guides"), ("/ship-it/", "Your AI Plan"), ("/toolkits/", "Toolkit"), ("/about/", "About Us")]
-FOOTER_LABELS = {"/ask/": "Ask an Expert", "/answers/": "Answers", "/radar/": "Daily News", "/thoughts/": "Deep Dives", "/blueprints/": "Build Guides", "/ship-it/": "Your AI Plan", "/toolkits/": "Toolkit"}
+NAV = [("/ask/", "Ask an Expert"), ("/answers/", "Answers"), ("/radar/", "Daily AI News"), ("/thoughts/", "Deep Dives"), ("/blueprints/", "AI Blueprints"), ("/ship-it/", "Your AI Strategy Lab"), ("/toolkits/", "Toolkit"), ("/about/", "About Us")]
+FOOTER_LABELS = {"/ask/": "Ask an Expert", "/answers/": "Answers", "/radar/": "Daily AI News", "/thoughts/": "Deep Dives", "/blueprints/": "AI Blueprints", "/ship-it/": "Your AI Strategy Lab", "/toolkits/": "Toolkit"}
 NAV_UL = re.compile(r'(<ul class="nav-links"[^>]*>)(.*?)(\s*</ul>)', re.S)
 FOOTER = re.compile(r"<footer.*?</footer>", re.S)
 
