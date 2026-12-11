@@ -559,7 +559,7 @@ def page_post(p: dict):
     page += BP.nav("thoughts") + f"""{banner}
 <header class="th-hero">
   <div class="container">
-    <p class="th-crumbs"><a href="/thoughts/">AI Thoughts</a> › {e(p['tags'][0] if p['tags'] else 'Article')}</p>
+    <p class="th-crumbs"><a href="/thoughts/">Deep Dives</a> › {e(p['tags'][0] if p['tags'] else 'Article')}</p>
     <h1>{e(p['title'])}</h1>
     <p class="th-sub">{e(p['subtitle'])}</p>
     <div class="th-meta"><span>{fmt_date(p.get('published'))}</span><span>{minutes} min read</span><span>By DeployReady</span></div>
@@ -692,7 +692,7 @@ def page_hub(published: list[dict]):
     page = page.replace("</head>", '<link rel="stylesheet" href="/assets/css/thoughts.css"/>\n</head>')
     page += BP.nav("thoughts") + f"""<header class="page-hero">
   <div class="container">
-    <span class="eyebrow">AI Thoughts</span>
+    <span class="eyebrow">Deep Dives · AI Thoughts</span>
     <h1>One deep technical read on AI, twice a month.</h1>
     <p>What teams building with AI are wrestling with right now, explained properly: data governance, cost, context rot, latency, evaluation and more. With diagrams, code and sources.</p>
   </div>
@@ -780,8 +780,8 @@ def home_latest(p: dict | None):
         block = f"""<section class="home-thought" id="ai-thoughts">
   <div class="container">
     <div class="today-head">
-      <div><span class="eyebrow">AI Thoughts · this week's deep dive</span><h2 class="display">One technical read worth your time.</h2></div>
-      <a class="today-all" href="/thoughts/">All AI Thoughts →</a>
+      <div><span class="eyebrow">Deep Dives · the latest read</span><h2 class="display">One technical read worth your time.</h2></div>
+      <a class="today-all" href="/thoughts/">All deep dives →</a>
     </div>
     <a class="ht-card" href="/thoughts/{p['slug']}/">
       <div class="ht-img">{img}</div>

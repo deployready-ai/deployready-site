@@ -1,10 +1,10 @@
 name: Daily AI Radar
 
-# Manual only for now: Actions -> Daily AI Radar -> Run workflow.
-# To run daily again, add back under "on:":
-#   schedule:
-#     - cron: "0 11 * * *"   # 11:00 UTC every day
+# Runs every day at 11:00 UTC (4:30 pm IST). You can also run it by hand:
+# Actions -> Daily AI Radar -> Run workflow.
 on:
+  schedule:
+    - cron: "0 11 * * *"
   workflow_dispatch:
     inputs:
       max_articles:

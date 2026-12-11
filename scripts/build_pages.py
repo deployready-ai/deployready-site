@@ -116,14 +116,14 @@ def nav(active=""):
   </a>
   <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
-    {li('/ask/', 'Ask AI', 'ask')}
-    {li('/answers/', 'AI Answers', 'answers')}
-    {li('/radar/', 'AI Radar', 'radar')}
-    {li('/thoughts/', 'AI Thoughts', 'thoughts')}
-    {li('/blueprints/', 'AI Blueprints', 'blueprints')}
-    {li('/ship-it/', 'AI Strategy Lab', 'shipit')}
-    {li('/toolkits/', 'AI Toolkits', 'toolkits')}
-    {li('/about/', 'About', 'about')}
+    {li('/ask/', 'Ask an Expert', 'ask')}
+    {li('/answers/', 'Answers', 'answers')}
+    {li('/radar/', 'Daily News', 'radar')}
+    {li('/thoughts/', 'Deep Dives', 'thoughts')}
+    {li('/blueprints/', 'Build Guides', 'blueprints')}
+    {li('/ship-it/', 'Your AI Plan', 'shipit')}
+    {li('/toolkits/', 'Toolkit', 'toolkits')}
+    {li('/about/', 'About Us', 'about')}
   </ul>
   <a class="nav-cta" href="/#brief">Get the Weekly Brief</a>
 </nav>
@@ -139,13 +139,13 @@ def footer(scripts=""):
         <p>Plain-English answers about AI, plus production playbooks for teams.</p>
       </div>
       <div><h4>Explore</h4><ul>
-        <li><a href="/ask/">Ask AI</a></li>
-        <li><a href="/answers/">AI Answers</a></li>
-        <li><a href="/radar/">AI Radar</a></li>
-        <li><a href="/thoughts/">AI Thoughts</a></li>
-        <li><a href="/blueprints/">AI Blueprints</a></li>
-        <li><a href="/ship-it/">AI Strategy Lab</a></li>
-        <li><a href="/toolkits/">AI Toolkits</a></li>
+        <li><a href="/ask/">Ask an Expert</a></li>
+        <li><a href="/answers/">Answers</a></li>
+        <li><a href="/radar/">Daily News</a></li>
+        <li><a href="/thoughts/">Deep Dives</a></li>
+        <li><a href="/blueprints/">Build Guides</a></li>
+        <li><a href="/ship-it/">Your AI Plan</a></li>
+        <li><a href="/toolkits/">Toolkit</a></li>
       </ul></div>
       <div><h4>Company</h4><ul>
         <li><a href="/about/">About</a></li>
@@ -198,7 +198,7 @@ def hub_card(b):
 </article>"""
 
 
-def ask_card(params="", heading="Got a question about AI? Ask us."):
+def ask_card(params="", heading="Got a question about AI? Ask our experts."):
     items = "".join(f"<li>{d}</li>" for d in ASK_DELIVERABLES)
     href = "/ask/" + (f"?{params}" if params else "")
     return f"""<div class="ask-card">
@@ -389,8 +389,8 @@ def page_ask():
     body = f"""<header class="page-hero ask-hero">
   <div class="container">
     <span class="ask-badge">Free · No sign-up needed</span>
-    <h1>Got a question about AI? <em>Ask it here.</em></h1>
-    <p class="lede">Careers, studying, tools or your business: ask anything about AI. We answer the most useful questions in plain English and publish them in our free Answers library.</p>
+    <h1>Got a question about AI? <em>Ask our experts.</em></h1>
+    <p class="lede">Careers, studying, tools or your business: ask anything about AI. Real people who work with AI every day read every question, not a chatbot, and answer the most useful ones in plain English in our free Answers library and the Weekly Brief.</p>
   </div>
 </header>
 
@@ -405,7 +405,7 @@ def page_ask():
         <h3>How it works</h3>
         <ol class="ask-steps">
           <li><strong>Ask your question.</strong> One or two sentences is enough.</li>
-          <li><strong>We read every question.</strong> We pick the ones that will help the most people.</li>
+          <li><strong>Our experts read every question.</strong> A person, not a chatbot, picks the ones that will help the most people.</li>
           <li><strong>Read the answer.</strong> It's published, anonymised, in the Answers library and the Weekly Brief.</li>
         </ol>
         <h3>People also read</h3>
@@ -716,10 +716,10 @@ def page_404():
   <div class="container" style="max-width:820px;">
     <ul class="nf-links">
       <li><a href="/">Home</a> · questions, news and a 60-second AI challenge</li>
-      <li><a href="/answers/">AI Answers</a> · plain-English answers to real questions</li>
-      <li><a href="/radar/">AI Radar</a> · the AI news worth knowing</li>
-      <li><a href="/thoughts/">AI Thoughts</a> · one deep technical read every week</li>
-      <li><a href="/ask/">Ask AI</a> · ask us anything about AI</li>
+      <li><a href="/answers/">Answers</a> · plain-English answers to real questions</li>
+      <li><a href="/radar/">Daily News</a> · the AI news worth knowing</li>
+      <li><a href="/thoughts/">Deep Dives</a> · one deep technical read twice a month</li>
+      <li><a href="/ask/">Ask an Expert</a> · ask our experts anything about AI</li>
     </ul>
   </div>
 </main>
