@@ -1,7 +1,298 @@
 {
-  "updated": "2026-12-09T23:32:28+00:00",
-  "count": 32,
+  "updated": "2026-12-11T19:55:42+00:00",
+  "count": 50,
   "items": [
+    {
+      "id": "b981da76d36a",
+      "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+      "source": "The Verge",
+      "published": "2026-12-11T19:00:00+00:00",
+      "news": {
+        "score": 8,
+        "category": "Model Launches",
+        "takeaways": [
+          "OpenAI released GPT-6.3 Astra, a more efficient flagship model that handles video and audio directly instead of converting them to images and transcripts first.",
+          "This means AI can better pick up on things like a speaker's tone and how sounds line up with on-screen action, which makes it more useful for creative and media work."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "d3b3949e6ff9",
+      "title": "Why dim software factories are the way forward",
+      "url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
+      "source": "MIT Technology Review",
+      "published": "2026-12-11T18:23:07+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise teams should stop relying on line-by-line human review as the main control once agents generate large volumes of code, and build quality checks into the pipeline instead.",
+          "Design a dim software factory with people accountable at key stages and automated quality gates elsewhere, and watch for reviewers deferring to AI suggestions even when those suggestions are wrong."
+        ]
+      }
+    },
+    {
+      "id": "4763bfe7d1fa",
+      "title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-11T16:12:47+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "AWS has previewed Claude Managed Agents on Amazon Bedrock, a managed service that runs the loop where an AI model repeatedly calls tools to complete a multi-step task. Developers no longer have to build and maintain that plumbing themselves.",
+          "For everyday readers this means companies can deploy longer-running AI assistants that take actions across tools more easily, though it is still a preview and early in its rollout."
+        ]
+      },
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Before piloting this preview, map which parts of your agent loop, sandboxing and session state you would hand to a managed service, and confirm where tool execution and stored history will live.",
+          "Validate AWS-side controls, data retention and deletion of session history and memory against your compliance requirements before moving any agent from pilot to production."
+        ]
+      }
+    },
+    {
+      "id": "dd771960aa9c",
+      "title": "Easing power grid congestion",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "source": "Google DeepMind",
+      "published": "2026-12-11T14:59:34+00:00",
+      "news": {
+        "score": 7,
+        "category": "Fixes & Breakthroughs",
+        "takeaways": [
+          "Google DeepMind has introduced CANOS-PST and CANOS-Switch, tools that help grid operators relieve power grid congestion within milliseconds. They are AI-driven methods for managing electricity flow on crowded transmission lines.",
+          "Electricity grids that become overloaded can lead to outages or costly rerouting, so faster congestion relief can help keep power flowing more reliably. It's a practical example of AI supporting critical infrastructure."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Enterprise teams running real-time infrastructure optimisation should evaluate whether millisecond-scale control decisions fit within their existing operational and safety validation processes. Confirm latency requirements before scoping any pilot.",
+          "Treat grid-style AI tools as safety-critical systems, with clear fallback procedures, monitoring, and human override paths before relying on automated control recommendations in production."
+        ]
+      }
+    },
+    {
+      "id": "e9e709dd7903",
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "source": "OpenAI",
+      "published": "2026-12-11T00:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "Mozilla says an AI model named GPT-6 Cyber helped its team find 146 bugs in the Firefox browser during roughly three weeks of testing.",
+          "This shows AI can speed up finding security flaws in widely used software, and human engineers still check the findings and approve fixes before users receive them."
+        ]
+      },
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Treat AI-assisted vulnerability discovery as a triage input: have engineers validate each finding and review every fix before release, as Mozilla's engineers did.",
+          "Measure your own results by tracking how many findings are confirmed and how long review takes, so you can judge whether AI security scanning fits your release process."
+        ]
+      }
+    },
+    {
+      "id": "347d71f1c41d",
+      "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+      "url": "https://huggingface.co/blog/hf-s3ream",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-11T00:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Evaluate streaming transfer from Amazon S3 to Hugging Face Buckets for moving petabyte-scale datasets without full local staging. Confirm throughput, cost and failure recovery in a pilot before committing to a migration path.",
+          "Check egress charges and data governance controls on both sides, since moving data across cloud platforms affects cost and access policies. Read the full post for details, as the summary was unavailable."
+        ]
+      }
+    },
+    {
+      "id": "a3d134d1bc04",
+      "title": "How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-10T22:29:27+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Scope the agent to read-only tools that reuse existing APIs and access controls, so it returns sourced answers without new write-level risk. Verify that it inherits each user's permissions.",
+          "Plan for multi-tenant data isolation and multi-region operation early, since the architecture moved from a custom Lambda layer to a managed agent runtime as usage matured."
+        ]
+      }
+    },
+    {
+      "id": "8d1d48ee03e4",
+      "title": "Build conversational voice agents on WebRTC with Amazon IVS",
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-10T21:29:28+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Evaluate WebRTC versus WebSocket transport for voice agents, since UDP-based delivery avoids the stalls caused by TCP head-of-line blocking under packet loss.",
+          "Measure end-to-end audio latency and interruption handling across real user networks before committing, rather than relying on the model's speed alone."
+        ]
+      }
+    },
+    {
+      "id": "35717aeeb710",
+      "title": "How Databox built personalization into Genie with Amazon Bedrock AgentCore Memory",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-10T20:12:17+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Consider a managed memory service with per-user isolation when your AI assistant must retain business context across sessions without custom memory infrastructure.",
+          "Load relevant stored memory before the agent starts a conversation, and verify that each user's memory stays scoped to their own workspace."
+        ]
+      }
+    },
+    {
+      "id": "af1207ad2425",
+      "title": "Track agent failures with continuous insights in Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-10T19:11:01+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise teams running agents in production should use stable failure tracking to measure whether each prompt, tool, or model change increases or decreases a given failure type across releases. Watch for insights that reappear or grow after changes.",
+          "Set up continuous evaluation so new failure clusters surface automatically, and review root-cause and suggested-fix outputs before sign-off. Confirm that the trace-to-insight flow meets your data residency and governance requirements."
+        ]
+      }
+    },
+    {
+      "id": "a53e8e7f73d0",
+      "title": "Gemini Notebook upgrade promises 93% fewer hallucinations",
+      "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/",
+      "source": "Ars Technica",
+      "published": "2026-12-10T17:25:57+00:00",
+      "news": {
+        "score": 7,
+        "category": "Fixes & Breakthroughs",
+        "takeaways": [
+          "Google moved its Gemini Notebook research tool onto the newer Gemini 4 models, which it says cut hallucinations, or made-up answers, by 93 percent in its internal test. Citation accuracy also rose 21 percent by Google's measure.",
+          "For everyday users, this suggests research summaries and source-backed answers may be more trustworthy, though the figures come from Google's own benchmark and should be checked independently."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "6437dd862207",
+      "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
+      "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-10T17:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Teams maintaining OptiX-based rendering or ray-tracing code should consider adding mock-based unit tests for API calls and data structures, so changes made by AI coding agents are caught before GPU runs.",
+          "Check that test suites cover structure contents and API call sequences, since the source notes these errors otherwise stay hidden until GPU work begins."
+        ]
+      }
+    },
+    {
+      "id": "a89af57cf2dd",
+      "title": "New updates to SynthID Detector",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "source": "Google AI",
+      "published": "2026-12-10T17:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Google has updated its SynthID Detector tool so it can also check C2PA Content Credentials, which are labels recording where a piece of content came from, and has launched a Verify AI API for checking content automatically.",
+          "This matters to everyday readers because it gives them more ways to tell whether an image, video or other content was made or edited by AI, helping limit confusion and misinformation."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise teams handling AI-generated content should evaluate whether C2PA Content Credentials and SynthID checks can be integrated into their content verification and provenance workflows.",
+          "Assess the new Verify AI API for automated provenance checks, and confirm its coverage, reliability and data handling meet your internal governance requirements before adoption."
+        ]
+      }
+    },
+    {
+      "id": "bc75fa071059",
+      "title": "Search Live adds new visual responses for your voice conversations.",
+      "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+      "source": "Google AI",
+      "published": "2026-12-10T17:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Google Search Live now shows visual results, such as images and cards, alongside spoken answers when you talk to Search. It lets you get richer help while speaking instead of only hearing responses.",
+          "For everyday users, this makes voice search more useful for tasks where pictures or layouts help, like comparing options or following steps. The article gives few details beyond this announcement."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "309d0c9ecfc1",
+      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "source": "Google DeepMind",
+      "published": "2026-12-10T13:59:25+00:00",
+      "news": {
+        "score": 7,
+        "category": "Fixes & Breakthroughs",
+        "takeaways": [
+          "Google DeepMind introduced AlphaFold Kinome, which uses predicted 3D protein structures to map how kinases, proteins that pass signals inside cells, connect across six species. It is a research tool for biology rather than a consumer product.",
+          "This matters to everyday readers because understanding cell signalling helps scientists study diseases and find new drug targets more quickly."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "27d1cb96a513",
+      "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "source": "Anthropic",
+      "published": "2026-12-10T00:00:00+00:00",
+      "news": {
+        "score": 8,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "Anthropic raised its assessment of catastrophic misalignment risk from its newest model from very low to low, and rated automated AI research risk as uncertain. The change reflects the model's greater capability rather than a specific incident.",
+          "For everyday readers, this shows a leading AI developer saying its own confidence in safety is falling as models get more powerful. It signals that AI risk evaluation is becoming harder, not easier."
+        ]
+      },
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Re-run risk evaluations when a model is substantially more capable, since earlier assessments may no longer hold. Document where judgments are subjective and what mitigations address them.",
+          "Treat model weight and key asset security as a gating control for any automated AI development pipeline. Check whether your vendors can withstand well-resourced threat actors before relying on their models."
+        ]
+      }
+    },
     {
       "id": "ec8b3cc9d965",
       "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
@@ -477,6 +768,22 @@
       }
     },
     {
+      "id": "3fb704e1c445",
+      "title": "How to Validate an AI Factory Software Stack Ahead of Hardware Delivery",
+      "url": "https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-03T17:56:44+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Before GPU hardware arrives, consider validating your AI infrastructure software stack in a simulated environment to find integration issues early. This can shorten the time from delivery to production readiness.",
+          "Watch for the full guide and check whether the Mokka and DSX Air tooling fits your platform's stack and validation requirements before committing to a rollout timeline."
+        ]
+      }
+    },
+    {
       "id": "26893f6c6a0f",
       "title": "Fine-tuning an open model on our docs agent's traces",
       "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
@@ -489,6 +796,22 @@
         "takeaways": [
           "Before replacing a hosted model, compare a fine-tuned open model against it on your own evaluation benchmark, weighing the quality gap against the reported cost savings.",
           "Check the pipeline that turns production traces into training data for quality filtering, privacy review and ongoing monitoring after the fine-tuned model goes live."
+        ]
+      }
+    },
+    {
+      "id": "b2feafecc37d",
+      "title": "Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo",
+      "url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-03T15:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Enterprises running robotics or autonomous vehicle fleets should evaluate whether a reasoning-based navigation model can be extended to their own embodiment types before building custom stacks.",
+          "Teams should plan for validating navigation behaviour across new domains such as warehouses and factories, since the source describes an extension rather than measured production outcomes."
         ]
       }
     },
