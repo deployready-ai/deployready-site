@@ -478,3 +478,26 @@ input,textarea,select,button{border-radius:0;}
 
 /* breadcrumbs are <nav> too: keep them in the page, not fixed over the menu bar */
 nav.crumbs{position:static;height:auto;padding:0;background:none;border:0;backdrop-filter:none;justify-content:flex-start;z-index:auto;}
+
+/* Ask page: free vs premium, and the 1-to-1 session request */
+.ask-tiers{padding:40px 0 0;}
+.tier-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.tier{background:#fff;border:1px solid #ebe8e3;padding:28px 30px;display:flex;flex-direction:column;gap:12px;}
+.tier-premium{background:#eaf2ed;border-color:#cfd9d2;}
+.tier-tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#b91c1c;}
+.tier-premium .tier-tag,.session .tier-tag{color:#0f766e;}
+.tier h2{font-size:26px;color:#1c2530;line-height:1.2;}
+.tier p{font-size:15.5px;color:#4b5563;line-height:1.7;}
+.tier .ask-checks{grid-template-columns:1fr;margin:4px 0 8px;}
+.tier-btn{align-self:flex-start;margin-top:auto;}
+.session{padding:56px 0;background:#f3efe7;border-top:1px solid #e3ddd2;border-bottom:1px solid #e3ddd2;scroll-margin-top:80px;}
+.session-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:28px;align-items:start;}
+.session-info h2{font-size:32px;color:#1c2530;margin:8px 0 12px;line-height:1.2;}
+.session-info > p{font-size:15.5px;color:#4b5563;line-height:1.75;}
+.session-info h3{font-size:18px;color:#1c2530;margin:24px 0 12px;}
+.session-fine{font-size:13px;color:#6b7280;margin-top:18px;}
+.session-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+#ask{scroll-margin-top:80px;}
+@media(max-width:860px){
+  .tier-grid,.session-grid,.session-two{grid-template-columns:1fr;}
+}

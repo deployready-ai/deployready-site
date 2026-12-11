@@ -389,13 +389,34 @@ def page_ask():
               "url": f"{SITE}/ask/", "publisher": {"@type": "Organization", "name": "DeployReady"}}
     body = f"""<header class="page-hero ask-hero">
   <div class="container">
-    <span class="ask-badge">Free · No sign-up needed</span>
+    <span class="ask-badge">Free questions · Paid 1-to-1 sessions</span>
     <h1>Got a question about AI? <em>Ask our experts.</em></h1>
     <p class="lede">Careers, studying, tools or your business: ask anything about AI. Real people who work with AI every day, not a chatbot, read your question and reply to you by email in plain English.</p>
   </div>
 </header>
 
-<main class="ask-body">
+<section class="ask-tiers" aria-label="Ways to get help">
+  <div class="container">
+    <div class="tier-grid">
+      <div class="tier">
+        <span class="tier-tag">Free</span>
+        <h2>Ask a question</h2>
+        <p>Send us your question and a real person replies by email, in plain English.</p>
+        <ul class="ask-checks light"><li>Careers, studying, tools or your business</li><li>A written reply to your email</li><li>No sign-up, no payment</li></ul>
+        <a class="btn-outline tier-btn" href="#ask">Ask your question</a>
+      </div>
+      <div class="tier tier-premium">
+        <span class="tier-tag">Premium · 1-to-1</span>
+        <h2>Book a session with an expert</h2>
+        <p>Talk your situation through on a video call and leave with a clear plan. A small fee, quoted for your case before you commit.</p>
+        <ul class="ask-checks light"><li>A video call at a time that suits you, in India or abroad</li><li>Focused on you: a career move, a learning plan or AI in your business</li><li>Price agreed up front, paid only when you book</li></ul>
+        <a class="btn-primary tier-btn" href="#session">Request a session</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="ask-body" id="ask">
   <div class="container">
     <div class="ask-context" id="askContext" hidden></div>
     <div class="ask-grid">
@@ -441,16 +462,62 @@ def page_ask():
   </div>
 </main>
 
+<section class="session" id="session">
+  <div class="container session-grid">
+    <div class="session-info">
+      <span class="tier-tag">Premium · 1-to-1</span>
+      <h2>Request a 1-to-1 session</h2>
+      <p>Tell us what you'd like help with. We'll reply by email with what we suggest, how long the call should be and the price for your case. If you're happy, you pick a time and pay when you book. Nothing is charged before that.</p>
+      <h3>How it works</h3>
+      <ol class="ask-steps">
+        <li><strong>Tell us your situation.</strong> A few lines is enough.</li>
+        <li><strong>Get a quote by email.</strong> Suggested length, price and what we'll cover.</li>
+        <li><strong>Book and pay.</strong> Pick a time that suits you; payment is taken securely when you book.</li>
+        <li><strong>Talk it through.</strong> A video call with one of our experts.</li>
+      </ol>
+      <p class="session-fine">Sessions are general guidance, not legal, financial, medical or formal career advice.</p>
+    </div>
+
+    <form class="ask-form session-form" id="sessionForm" novalidate>
+      <h2>Your request</h2>
+      <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off"/></label>
+      <label>What would you like help with?
+        <textarea name="need" rows="5" required maxlength="3000" placeholder="e.g. I'm a finance analyst with 6 years' experience. I want to move into an AI role and don't know where to start."></textarea></label>
+      <label>I'm a… <span class="opt">(optional)</span>
+        <select name="role">{roles}</select></label>
+      <label>How long do you think you need?
+        <select name="duration"><option>Not sure, please suggest</option><option>About 30 minutes</option><option>About 60 minutes</option></select></label>
+      <div class="session-two">
+        <label>Name
+          <input type="text" name="name" autocomplete="name" required maxlength="120"/></label>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" required placeholder="you@email.com"/></label>
+      </div>
+      <label>Country or time zone <span class="opt">(optional)</span>
+        <input type="text" name="timezone" maxlength="80" placeholder="e.g. India (IST)"/></label>
+      <button class="btn-primary ask-submit" type="submit">Request my quote</button>
+      <p class="ask-msg" id="sessionMsg" role="status"></p>
+      <p class="ask-privacy">We use these details only to reply about your session. We never publish or share them.</p>
+    </form>
+    <div class="ask-done" id="sessionDone" hidden>
+      <h2>Request received.</h2>
+      <p id="sessionDoneText"></p>
+    </div>
+  </div>
+</section>
+
 <section class="tk-faq">
   <div class="container">
     <h2>Questions</h2>
     <dl>
-      <dt>Is it really free?</dt>
-      <dd>Yes. There's no payment and no sign-up. We reply to you by email, and when a question could help others too, we may also publish the answer, anonymised.</dd>
+      <dt>Is asking a question really free?</dt>
+      <dd>Yes. There's no payment and no sign-up. We reply to you by email, and when a question could help others too, we may also publish the answer, anonymised. Only 1-to-1 sessions are paid.</dd>
       <dt>What can I ask?</dt>
       <dd>Anything about AI: careers and skills, studying, choosing tools, using AI in your business, safety and privacy. We can't give personal medical, legal or financial advice.</dd>
       <dt>Will every question be answered?</dt>
       <dd>Yes. A real person reads every question and replies to the email you give us. If a question is outside what we can help with, such as personal medical, legal or financial advice, we'll tell you and point you somewhere better.</dd>
+      <dt>What does a 1-to-1 session cost?</dt>
+      <dd>It depends on what you need, so we quote each case. Tell us your situation and we'll email you a price and suggested length before you commit. You pay only when you book a time.</dd>
       <dt>Will my name be published?</dt>
       <dd>No. We remove names and anything identifying before publishing. We use your email only to reply to you, and to send the Weekly Brief if you ask for it. We never publish or share it.</dd>
     </dl>
@@ -458,7 +525,8 @@ def page_ask():
 </section>
 """
     scripts = (f"<script>window.DR_BLUEPRINT_TITLES={json.dumps(titles, ensure_ascii=False)};</script>\n"
-               '<script src="/assets/js/ask.js" defer></script>\n')
+               '<script src="/assets/js/ask.js" defer></script>\n'
+               '<script src="/assets/js/session.js" defer></script>\n')
     title = "Ask a Question About AI: Free, Plain-English Answers | DeployReady"
     desc = "Ask anything about AI: careers, skills, studying, tools or your small business. A real person replies to you by email in plain English, free and with no sign-up."
     write("ask/index.html", head(title, desc, "/ask/", schema) + nav("ask") + body + footer(scripts))
