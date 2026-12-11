@@ -1,7 +1,7 @@
 // DeployReady: "Ask a question" intake.
 // 1. Prefills the question from ?q= (the homepage hero box) and validates it (300-word limit).
 // 2. Sends the question to config.askIntakeEndpoint, or to the Web3Forms inbox.
-// 3. Email is optional. If given and the visitor ticked the opt-in, also subscribes them to the Weekly Brief.
+// 3. Email is required (we reply by email). If the visitor ticked the opt-in, also subscribes them to the Weekly Brief.
 (function () {
   var C = window.DR_CONFIG || {};
   var MAX_WORDS = 300;
@@ -77,13 +77,13 @@
       question.focus(); return;
     }
     var mail = email.value.trim();
-    if (mail && !email.checkValidity()) {
+    if (!mail) {
+      email.classList.add('invalid'); msg.textContent = 'Please add your email so we can reply to you.'; email.focus(); return;
+    }
+    if (!email.checkValidity()) {
       email.classList.add('invalid'); msg.textContent = 'That email address doesn’t look right.'; email.focus(); return;
     }
     var subscribe = form.elements.subscribe.checked;
-    if (subscribe && !mail) {
-      email.classList.add('invalid'); msg.textContent = 'Add your email to get the Weekly Brief, or untick the box.'; email.focus(); return;
-    }
 
     var data = {
       question: question.value.trim(),
@@ -104,11 +104,8 @@
       if (subscribe && window.DR_subscribe) window.DR_subscribe(mail, 'ask').catch(function () {});
       form.hidden = true;
       document.getElementById('askDoneText').innerHTML =
-        'Thanks for asking. We read every question and answer the most useful ones in plain English. ' +
-        (mail
-          ? 'If we answer yours, we’ll email <strong>' + esc(mail) + '</strong> when it’s published.'
-          : 'Check the Answers library over the coming weeks to see if yours has been answered.') +
-        ' We can’t reply to every question individually.';
+        'Thanks for asking. One of our experts will read your question and reply to <strong>' + esc(mail) +
+        '</strong> in plain English. Keep an eye on your inbox, and your spam folder just in case.';
       document.getElementById('askDone').hidden = false;
     }).catch(function () {
       btn.disabled = false; btn.innerHTML = label;

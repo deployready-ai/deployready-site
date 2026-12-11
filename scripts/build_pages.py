@@ -30,7 +30,7 @@ ASK_DELIVERABLES = [
     "Plain-English answers, no jargon",
     "Anonymised: we never publish your name",
     "Free, with no sign-up needed",
-    "Optional email when your answer is live",
+    "A personal reply, sent to your email",
 ]
 DISCLAIMER = ("Answers are general information for educational purposes only. They are not professional, "
               "legal, financial, medical or career advice.")
@@ -390,7 +390,7 @@ def page_ask():
   <div class="container">
     <span class="ask-badge">Free · No sign-up needed</span>
     <h1>Got a question about AI? <em>Ask our experts.</em></h1>
-    <p class="lede">Careers, studying, tools or your business: ask anything about AI. Real people who work with AI every day read every question, not a chatbot, and answer the most useful ones in plain English in our free Answers library and the Weekly Brief.</p>
+    <p class="lede">Careers, studying, tools or your business: ask anything about AI. Real people who work with AI every day, not a chatbot, read your question and reply to you by email in plain English.</p>
   </div>
 </header>
 
@@ -405,8 +405,8 @@ def page_ask():
         <h3>How it works</h3>
         <ol class="ask-steps">
           <li><strong>Ask your question.</strong> One or two sentences is enough.</li>
-          <li><strong>Our experts read every question.</strong> A person, not a chatbot, picks the ones that will help the most people.</li>
-          <li><strong>Read the answer.</strong> It's published, anonymised, in the Answers library and the Weekly Brief.</li>
+          <li><strong>An expert reads it.</strong> A real person, not a chatbot, writes your answer.</li>
+          <li><strong>Get your reply by email.</strong> Questions that could help others may also appear, anonymised, in the Answers library and the Weekly Brief.</li>
         </ol>
         <h3>People also read</h3>
         <ul class="ask-popular">{popular}</ul>
@@ -421,9 +421,9 @@ def page_ask():
           <span class="word-count" id="wordCount" aria-live="polite">0 / 300 words</span></label>
         <label>I'm a… <span class="opt">(optional)</span>
           <select name="role">{roles}</select></label>
-        <label>Email <span class="opt">(optional)</span>
-          <input type="email" name="email" autocomplete="email" placeholder="you@email.com"/>
-          <span class="field-hint">Add it if you'd like us to tell you when your answer is published.</span></label>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" placeholder="you@email.com" required/>
+          <span class="field-hint">We'll send our reply here. We never publish or share your email.</span></label>
         <label class="ask-optin"><input type="checkbox" name="subscribe"/> <span>Also send me the free Weekly Brief: one plain-English AI email a week. Unsubscribe anytime.</span></label>
         <button class="btn-primary ask-submit" type="submit">Send my question</button>
         <p class="ask-msg" id="askMsg" role="status"></p>
@@ -445,13 +445,13 @@ def page_ask():
     <h2>Questions</h2>
     <dl>
       <dt>Is it really free?</dt>
-      <dd>Yes. There's no payment and no sign-up. We answer questions in public because one good answer helps many people with the same question.</dd>
+      <dd>Yes. There's no payment and no sign-up. We reply to you by email, and when a question could help others too, we may also publish the answer, anonymised.</dd>
       <dt>What can I ask?</dt>
       <dd>Anything about AI: careers and skills, studying, choosing tools, using AI in your business, safety and privacy. We can't give personal medical, legal or financial advice.</dd>
       <dt>Will every question be answered?</dt>
-      <dd>We read every question, but we can't answer each one individually. We answer the questions that will help the most people, and common themes shape what we write next.</dd>
+      <dd>Yes. A real person reads every question and replies to the email you give us. If a question is outside what we can help with, such as personal medical, legal or financial advice, we'll tell you and point you somewhere better.</dd>
       <dt>Will my name be published?</dt>
-      <dd>No. We remove names and anything identifying before publishing. Your email is optional and only used to tell you when your answer is live, or to send the Weekly Brief if you ask for it.</dd>
+      <dd>No. We remove names and anything identifying before publishing. We use your email only to reply to you, and to send the Weekly Brief if you ask for it. We never publish or share it.</dd>
     </dl>
   </div>
 </section>
@@ -459,7 +459,7 @@ def page_ask():
     scripts = (f"<script>window.DR_BLUEPRINT_TITLES={json.dumps(titles, ensure_ascii=False)};</script>\n"
                '<script src="/assets/js/ask.js" defer></script>\n')
     title = "Ask a Question About AI: Free, Plain-English Answers | DeployReady"
-    desc = "Ask anything about AI: careers, skills, studying, tools or your small business. We answer the most useful questions in plain English, free and with no sign-up."
+    desc = "Ask anything about AI: careers, skills, studying, tools or your small business. A real person replies to you by email in plain English, free and with no sign-up."
     write("ask/index.html", head(title, desc, "/ask/", schema) + nav("ask") + body + footer(scripts))
 
 
