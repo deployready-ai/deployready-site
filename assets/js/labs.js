@@ -30,8 +30,13 @@
   filters.forEach(function (b) {
     b.addEventListener('click', function () {
       filters.forEach(function (x) { x.classList.toggle('is-on', x === b); });
-      document.querySelectorAll('#labGrid .lab-card').forEach(function (card) {
-        card.hidden = !!b.dataset.aud && card.dataset.aud !== b.dataset.aud;
+      document.querySelectorAll('.lab-group').forEach(function (group) {
+        var shown = 0;
+        group.querySelectorAll('.lab-card').forEach(function (card) {
+          card.hidden = !!b.dataset.aud && card.dataset.aud !== b.dataset.aud;
+          if (!card.hidden) shown++;
+        });
+        group.hidden = !shown;
       });
     });
   });

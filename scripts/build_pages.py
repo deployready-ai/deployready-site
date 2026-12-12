@@ -545,17 +545,54 @@ def page_ask():
 
 def lab_card(l, home=False):
     href = f"/labs/#lab-{l['slug']}" if home else "#reserve"
-    btn = "See this lab →" if home else "Reserve a spot"
+    ready = l["status"] == "ready"
+    btn = "See this lab →" if home else ("Reserve a spot" if ready else "Get first place")
     attrs = "" if home else f' data-lab="{e(l["slug"])}"'
-    return f"""      <article class="lab-card" id="{'' if home else 'lab-' + l['slug']}" data-aud="{e(l['audience'])}">
-        <span class="lab-aud">{e(l['audience'])}</span>
+    return f"""      <article class="lab-card{'' if ready else ' lab-card-coming'}" id="{'' if home else 'lab-' + l['slug']}" data-aud="{e(l['audience'])}">
+        <div class="lab-tags"><span class="lab-aud">{e(l['audience'])}</span><span class="lab-status lab-{l['status']}">{'Sandbox ready' if ready else 'Coming soon'}</span></div>
         <h3>{e(l['title'])}</h3>
         <p>{e(l['summary'])}</p>
+        {lab_flow(l, "lab-flow lab-flow-sm")}
         <p class="lab-leave"><strong>You leave with:</strong> {e(l['leave'])}</p>
         <div class="lab-meta"><span>{l['minutes']} minutes</span><span>{e(l['level'])}</span></div>
         <a class="lab-btn" href="{href}"{attrs}>{btn}</a>
       </article>
 """.replace(' id=""', '')
+
+
+def lab_flow(l, cls="lab-flow"):
+    if not l.get("flow"):
+        return ""
+    f = l["flow"]
+    items = "".join(f'<b><span>{e(x)}</span><i aria-hidden="true">→</i></b>' for x in f[:-1]) + f'<b><span class="lf-end">{e(f[-1])}</span></b>'
+    return f'<div class="{cls}" aria-label="What you build: {e(" then ".join(l["flow"]))}">{items}</div>'
+
+
+def lab_poster(l, n):
+    steps = "".join(f"<li>{e(x)}</li>" for x in l["steps"])
+    skills = "".join(f"<span>{e(x)}</span>" for x in l["skills"])
+    return f"""      <article class="lab-card lab-poster" id="lab-{l['slug']}" data-aud="{e(l['audience'])}">
+        <div class="lp-main">
+          <div class="lp-top"><span class="lp-num">Lab {n:02d}</span><span class="lab-aud">{e(l['audience'])}</span><span class="lab-status lab-ready">Sandbox ready</span></div>
+          <h3>{e(l['title'])}</h3>
+          <p class="lp-sum">{e(l['summary'])}</p>
+          <p class="lp-label">What you'll build</p>
+          {lab_flow(l)}
+          <p class="lp-used"><strong>Used in the real world:</strong> {e(l['used_in'])}</p>
+        </div>
+        <div class="lp-side">
+          <p class="lp-label">In {l['minutes']} minutes you will</p>
+          <ol class="lp-steps">{steps}</ol>
+          <p class="lp-label">Skills for your CV</p>
+          <div class="lp-skills">{skills}</div>
+          <p class="lab-leave"><strong>You leave with:</strong> {e(l['leave'])}</p>
+          <div class="lp-foot">
+            <div class="lab-meta"><span>{l['minutes']} minutes</span><span>{e(l['level'])}</span><span>Live, small group</span></div>
+            <a class="lab-btn" href="#reserve" data-lab="{e(l['slug'])}">Reserve a spot</a>
+          </div>
+        </div>
+      </article>
+"""
 
 
 def home_labs():
@@ -565,12 +602,12 @@ def home_labs():
       <div>
         <span class="labs-kicker">New · DeployReady Labs · Early access</span>
         <h2 class="display">Learn one AI skill in 90 minutes. <em>Leave with something that works.</em></h2>
-        <p>No 30-day courses. Pick a hands-on lab, practise in a ready-to-use workspace with an expert guiding you, and use what you built the next day.</p>
+        <p>No 30-day courses. Build a real AI project, such as a chatbot that answers from your documents or a team of research agents, in a cloud workspace that opens in your browser, with an expert guiding you.</p>
       </div>
       <ol class="labs-steps">
         <li><span><strong>Pick a lab</strong> or ask for any topic</span></li>
-        <li><span><strong>Practise</strong> in a ready workspace, nothing to install</span></li>
-        <li><span><strong>Leave with</strong> a working result you can show</span></li>
+        <li><span><strong>Build</strong> in a browser workspace, nothing to install</span></li>
+        <li><span><strong>Leave with</strong> a working project you can show</span></li>
       </ol>
     </div>
     <div class="lab-grid">
@@ -586,15 +623,19 @@ def page_labs():
     roles = '<option value="">Prefer not to say</option>' + "".join(f"<option>{e(o)}</option>" for o in ROLES)
     filt = '<button type="button" class="lab-filter is-on" data-aud="">All</button>' + "".join(
         f'<button type="button" class="lab-filter" data-aud="{e(a)}">{e(a)}</button>' for a in L.AUDIENCES)
-    cards = "".join(lab_card(l) for l in L.LABS)
-    options = "".join(f'<option value="{e(l["slug"])}">{e(l["title"])}</option>' for l in L.LABS)
+    ready = [l for l in L.LABS if l["status"] == "ready"]
+    coming = [l for l in L.LABS if l["status"] != "ready"]
+    cards_ready = "".join(lab_poster(l, i) for i, l in enumerate(ready, 1))
+    cards_coming = "".join(lab_card(l) for l in coming)
+    opt = lambda ls: "".join(f'<option value="{e(l["slug"])}">{e(l["title"])}</option>' for l in ls)
+    options = f'<optgroup label="Build labs: sandbox ready">{opt(ready)}</optgroup><optgroup label="No-code labs: coming soon">{opt(coming)}</optgroup>'
     schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "DeployReady Labs: hands-on AI lessons",
               "url": f"{SITE}/labs/", "publisher": {"@type": "Organization", "name": "DeployReady"}}
     body = f"""<header class="page-hero labs-hero">
   <div class="container">
     <span class="ask-badge">New · Early access</span>
     <h1>Learn one AI skill in 90 minutes. <em>Leave with something that works.</em></h1>
-    <p class="lede">No long courses and no theory for its own sake. Each lab is a short, hands-on session in a ready-to-use workspace, guided by an expert, that ends with something you can use at work, in your studies or in your business the next day.</p>
+    <p class="lede">No long courses and no theory for its own sake. In each lab you build a real AI project, such as an agent, a document chatbot or a data checker, in a cloud workspace that opens in your browser, with an expert guiding you. You leave with working code in your own project space that you can keep, show and build on.</p>
     <div class="labs-hero-cta">
       <a class="btn-primary" href="#catalogue">Browse the labs</a>
       <a class="btn-outline" href="#request">Ask for a lab on any topic</a>
@@ -607,8 +648,8 @@ def page_labs():
     <h2 id="howTitle">How a lab works</h2>
     <ol class="labs-how-grid">
       <li><span>1</span><strong>Pick a lab, or ask for one</strong><p>Choose from the catalogue below, or tell us what you want to learn and we'll build a lab around it.</p></li>
-      <li><span>2</span><strong>Practise in a ready workspace</strong><p>Everything is set up for you. Nothing to install and no accounts to create. You do the task yourself, with an expert on hand.</p></li>
-      <li><span>3</span><strong>Leave with a working result</strong><p>Something you built and can reuse: a tool, a template or a project you can show, plus a one-page summary of the steps.</p></li>
+      <li><span>2</span><strong>Get your personal lab</strong><p>Once you sign up, we set up your own lab and email you access. It opens in the browser, ready to run, with nothing to install. You build, change and test it yourself, with an expert on hand.</p></li>
+      <li><span>3</span><strong>Leave with a working project</strong><p>Your code stays in your own project space, so you can show it to employers or clients and keep improving it, plus a one-page summary of the steps.</p></li>
     </ol>
   </div>
 </section>
@@ -619,8 +660,16 @@ def page_labs():
       <h2>The labs</h2>
       <div class="lab-filters" role="group" aria-label="Show labs for">{filt}</div>
     </div>
-    <div class="lab-grid lab-grid-full" id="labGrid">
-{cards}    </div>
+    <div class="lab-group" id="labGroupReady">
+      <h3 class="lab-group-title">Build labs <span>Sandbox ready · real AI projects with code</span></h3>
+      <div class="lab-posters">
+{cards_ready}      </div>
+    </div>
+    <div class="lab-group" id="labGroupComing">
+      <h3 class="lab-group-title">No-code labs <span>Coming soon · reserve to get first place</span></h3>
+      <div class="lab-grid lab-grid-full">
+{cards_coming}      </div>
+    </div>
     <div class="labs-request-door">
       <div>
         <h3>Can't see what you need?</h3>
@@ -637,12 +686,12 @@ def page_labs():
     <div class="session-info">
       <span class="tier-tag">Early access</span>
       <h2>Reserve a spot, or ask for a lab</h2>
-      <p>Labs are starting in small groups, online. Reserve a spot and we'll email you the next date, the price and how to join. You pay only when you confirm your place. Nothing is charged now.</p>
+      <p>Labs run live online in small groups. Reserve a spot and we'll email you the next date and the price. When you confirm, we set up your personal lab and send you access. Nothing is charged now.</p>
       <h3>What you get</h3>
       <ul class="ask-checks light">
         <li>A live, small-group lab online, guided by an expert</li>
-        <li>A ready-to-use workspace: nothing to install</li>
-        <li>The finished result and a one-page summary to keep</li>
+        <li>Your own browser workspace: nothing to install</li>
+        <li>The working project to keep, and a one-page summary</li>
         <li>A small, fixed price, confirmed by email before you pay</li>
       </ul>
       <p class="session-fine">Prefer to learn one-to-one, or need it for your team? Say so in the form and we'll suggest options.</p>
@@ -683,9 +732,11 @@ def page_labs():
       <dt>Is this a course?</dt>
       <dd>No. Each lab is a single session of 60 to 90 minutes with one clear result. Take one lab, or several in any order.</dd>
       <dt>Do I need to know how to code?</dt>
-      <dd>Most labs need no coding at all. Each lab shows its level, so you know before you reserve.</dd>
+      <dd>For the build labs, some Python helps, and each lab shows its level. Beginners are welcome on the labs marked "Beginner Python is enough". The no-code labs, coming soon, need no coding at all.</dd>
       <dt>What do I need?</dt>
-      <dd>A laptop and an internet connection. The practice workspace is set up for you, so there's nothing to install.</dd>
+      <dd>A laptop, a modern browser and a free GitHub account. Your workspace opens in the browser with the project ready to run, so there's nothing to install.</dd>
+      <dt>Do I need to pay for an AI tool or API key?</dt>
+      <dd>No. Every build lab runs in a built-in practice mode, so it works without any paid AI account. If you have your own API key, you can plug it in to see live AI answers.</dd>
       <dt>How much does a lab cost?</dt>
       <dd>A small, fixed price per lab. We confirm it by email with the date before you commit, and you pay only when you confirm your place.</dd>
       <dt>Who teaches the labs?</dt>

@@ -48,7 +48,7 @@
   <div class="container">
     <span class="ask-badge">New · Early access</span>
     <h1>Learn one AI skill in 90 minutes. <em>Leave with something that works.</em></h1>
-    <p class="lede">No long courses and no theory for its own sake. Each lab is a short, hands-on session in a ready-to-use workspace, guided by an expert, that ends with something you can use at work, in your studies or in your business the next day.</p>
+    <p class="lede">No long courses and no theory for its own sake. In each lab you build a real AI project, such as an agent, a document chatbot or a data checker, in a cloud workspace that opens in your browser, with an expert guiding you. You leave with working code in your own project space that you can keep, show and build on.</p>
     <div class="labs-hero-cta">
       <a class="btn-primary" href="#catalogue">Browse the labs</a>
       <a class="btn-outline" href="#request">Ask for a lab on any topic</a>
@@ -61,8 +61,8 @@
     <h2 id="howTitle">How a lab works</h2>
     <ol class="labs-how-grid">
       <li><span>1</span><strong>Pick a lab, or ask for one</strong><p>Choose from the catalogue below, or tell us what you want to learn and we'll build a lab around it.</p></li>
-      <li><span>2</span><strong>Practise in a ready workspace</strong><p>Everything is set up for you. Nothing to install and no accounts to create. You do the task yourself, with an expert on hand.</p></li>
-      <li><span>3</span><strong>Leave with a working result</strong><p>Something you built and can reuse: a tool, a template or a project you can show, plus a one-page summary of the steps.</p></li>
+      <li><span>2</span><strong>Get your personal lab</strong><p>Once you sign up, we set up your own lab and email you access. It opens in the browser, ready to run, with nothing to install. You build, change and test it yourself, with an expert on hand.</p></li>
+      <li><span>3</span><strong>Leave with a working project</strong><p>Your code stays in your own project space, so you can show it to employers or clients and keep improving it, plus a one-page summary of the steps.</p></li>
     </ol>
   </div>
 </section>
@@ -73,79 +73,165 @@
       <h2>The labs</h2>
       <div class="lab-filters" role="group" aria-label="Show labs for"><button type="button" class="lab-filter is-on" data-aud="">All</button><button type="button" class="lab-filter" data-aud="Students">Students</button><button type="button" class="lab-filter" data-aud="Professionals">Professionals</button><button type="button" class="lab-filter" data-aud="Small business">Small business</button></div>
     </div>
-    <div class="lab-grid lab-grid-full" id="labGrid">
-      <article class="lab-card" id="lab-study-assistant" data-aud="Students">
-        <span class="lab-aud">Students</span>
+    <div class="lab-group" id="labGroupReady">
+      <h3 class="lab-group-title">Build labs <span>Sandbox ready · real AI projects with code</span></h3>
+      <div class="lab-posters">
+      <article class="lab-card lab-poster" id="lab-research-assistant" data-aud="Students">
+        <div class="lp-main">
+          <div class="lp-top"><span class="lp-num">Lab 01</span><span class="lab-aud">Students</span><span class="lab-status lab-ready">Sandbox ready</span></div>
+          <h3>Build a team of AI agents that researches any topic for you</h3>
+          <p class="lp-sum">Run a planner, a researcher and a summariser agent that work together, then change how they plan and see the report improve.</p>
+          <p class="lp-label">What you'll build</p>
+          <div class="lab-flow" aria-label="What you build: Your topic then Planner agent then Researcher agent then Summariser agent then Report with sources"><b><span>Your topic</span><i aria-hidden="true">→</i></b><b><span>Planner agent</span><i aria-hidden="true">→</i></b><b><span>Researcher agent</span><i aria-hidden="true">→</i></b><b><span>Summariser agent</span><i aria-hidden="true">→</i></b><b><span class="lf-end">Report with sources</span></b></div>
+          <p class="lp-used"><strong>Used in the real world:</strong> Consulting research, academic assistants, competitive intelligence</p>
+        </div>
+        <div class="lp-side">
+          <p class="lp-label">In 90 minutes you will</p>
+          <ol class="lp-steps"><li>Run the agent team on a topic of your choice</li><li>Watch each agent&#x27;s reasoning step by step</li><li>Add a new specialist agent, such as pros and cons or risks</li><li>Test it and export your report</li></ol>
+          <p class="lp-label">Skills for your CV</p>
+          <div class="lp-skills"><span>Multi-agent design</span><span>LangChain</span><span>FastAPI</span><span>Streamlit</span><span>Testing</span></div>
+          <p class="lab-leave"><strong>You leave with:</strong> A working multi-agent research assistant you can keep, with sources in every report</p>
+          <div class="lp-foot">
+            <div class="lab-meta"><span>90 minutes</span><span>Beginner Python is enough</span><span>Live, small group</span></div>
+            <a class="lab-btn" href="#reserve" data-lab="research-assistant">Reserve a spot</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab-card lab-poster" id="lab-finance-advisor" data-aud="Students">
+        <div class="lp-main">
+          <div class="lp-top"><span class="lp-num">Lab 02</span><span class="lab-aud">Students</span><span class="lab-status lab-ready">Sandbox ready</span></div>
+          <h3>Build an AI money coach that turns spending data into advice</h3>
+          <p class="lp-sum">Load sample transactions, run an AI agent that remembers the conversation, and tune its advice in a simple dashboard.</p>
+          <p class="lp-label">What you'll build</p>
+          <div class="lab-flow" aria-label="What you build: Transactions then Spending insights then AI advisor with memory then Savings plan"><b><span>Transactions</span><i aria-hidden="true">→</i></b><b><span>Spending insights</span><i aria-hidden="true">→</i></b><b><span>AI advisor with memory</span><i aria-hidden="true">→</i></b><b><span class="lf-end">Savings plan</span></b></div>
+          <p class="lp-used"><strong>Used in the real world:</strong> Banking apps, fintech coaching, wealth management tools</p>
+        </div>
+        <div class="lp-side">
+          <p class="lp-label">In 90 minutes you will</p>
+          <ol class="lp-steps"><li>Load sample bank transactions</li><li>Ask the advisor real money questions</li><li>Change its advice rules and prompts</li><li>See the results live in a dashboard</li></ol>
+          <p class="lp-label">Skills for your CV</p>
+          <div class="lp-skills"><span>AI agents with memory</span><span>LangChain</span><span>FastAPI</span><span>Streamlit</span><span>SQLite</span></div>
+          <p class="lab-leave"><strong>You leave with:</strong> A personal finance agent with an API and dashboard you can show in interviews</p>
+          <div class="lp-foot">
+            <div class="lab-meta"><span>90 minutes</span><span>Beginner Python is enough</span><span>Live, small group</span></div>
+            <a class="lab-btn" href="#reserve" data-lab="finance-advisor">Reserve a spot</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab-card lab-poster" id="lab-support-chatbot" data-aud="Professionals">
+        <div class="lp-main">
+          <div class="lp-top"><span class="lp-num">Lab 03</span><span class="lab-aud">Professionals</span><span class="lab-status lab-ready">Sandbox ready</span></div>
+          <h3>Build a support chatbot that answers from your own documents</h3>
+          <p class="lp-sum">Feed policy PDFs to a retrieval (RAG) chatbot that answers with citations, then add a new document and watch its answers change.</p>
+          <p class="lp-label">What you'll build</p>
+          <div class="lab-flow" aria-label="What you build: Policy PDFs then Smart search then AI answer then Citations"><b><span>Policy PDFs</span><i aria-hidden="true">→</i></b><b><span>Smart search</span><i aria-hidden="true">→</i></b><b><span>AI answer</span><i aria-hidden="true">→</i></b><b><span class="lf-end">Citations</span></b></div>
+          <p class="lp-used"><strong>Used in the real world:</strong> Customer support, HR policy bots, insurance and compliance desks</p>
+        </div>
+        <div class="lp-side">
+          <p class="lp-label">In 90 minutes you will</p>
+          <ol class="lp-steps"><li>Load real support documents into the chatbot</li><li>Ask customer questions and check the cited sources</li><li>Add a new policy document and watch answers update</li><li>Tune how it searches and test response speed</li></ol>
+          <p class="lp-label">Skills for your CV</p>
+          <div class="lp-skills"><span>RAG</span><span>Vector search</span><span>LangChain</span><span>FastAPI</span><span>Testing</span></div>
+          <p class="lab-leave"><strong>You leave with:</strong> A working document-answering chatbot with citations, and the know-how to point it at your own files</p>
+          <div class="lp-foot">
+            <div class="lab-meta"><span>90 minutes</span><span>Some Python helpful</span><span>Live, small group</span></div>
+            <a class="lab-btn" href="#reserve" data-lab="support-chatbot">Reserve a spot</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab-card lab-poster" id="lab-data-quality-agent" data-aud="Professionals">
+        <div class="lp-main">
+          <div class="lp-top"><span class="lp-num">Lab 04</span><span class="lab-aud">Professionals</span><span class="lab-status lab-ready">Sandbox ready</span></div>
+          <h3>Build an AI agent that checks your data before anyone trusts it</h3>
+          <p class="lp-sum">Catch missing values, duplicates and outliers in a dataset automatically, and get a plain-English report of what to fix.</p>
+          <p class="lp-label">What you'll build</p>
+          <div class="lab-flow" aria-label="What you build: Your dataset then Quality checks then Outlier detection then Plain-English report"><b><span>Your dataset</span><i aria-hidden="true">→</i></b><b><span>Quality checks</span><i aria-hidden="true">→</i></b><b><span>Outlier detection</span><i aria-hidden="true">→</i></b><b><span class="lf-end">Plain-English report</span></b></div>
+          <p class="lp-used"><strong>Used in the real world:</strong> Analytics teams, data pipelines, finance and healthcare reporting</p>
+        </div>
+        <div class="lp-side">
+          <p class="lp-label">In 90 minutes you will</p>
+          <ol class="lp-steps"><li>Run the agent on a sample dataset</li><li>Explore missing values and outliers visually</li><li>Write your own quality rule</li><li>Get an AI-written report of what to fix</li></ol>
+          <p class="lp-label">Skills for your CV</p>
+          <div class="lp-skills"><span>Data validation</span><span>Pandas</span><span>Anomaly detection</span><span>LangChain</span><span>FastAPI</span></div>
+          <p class="lab-leave"><strong>You leave with:</strong> A data quality agent that produces a written report, ready to use on your own spreadsheets</p>
+          <div class="lp-foot">
+            <div class="lab-meta"><span>90 minutes</span><span>Some Python helpful</span><span>Live, small group</span></div>
+            <a class="lab-btn" href="#reserve" data-lab="data-quality-agent">Reserve a spot</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab-card lab-poster" id="lab-code-reviewer" data-aud="Professionals">
+        <div class="lp-main">
+          <div class="lp-top"><span class="lp-num">Lab 05</span><span class="lab-aud">Professionals</span><span class="lab-status lab-ready">Sandbox ready</span></div>
+          <h3>Build an AI code reviewer that flags issues before your team does</h3>
+          <p class="lp-sum">Run an AI reviewer on real code, get structured findings with severity and fixes, and tune what it checks.</p>
+          <p class="lp-label">What you'll build</p>
+          <div class="lab-flow" aria-label="What you build: Your code then Rule checks then AI review then Fixes by severity"><b><span>Your code</span><i aria-hidden="true">→</i></b><b><span>Rule checks</span><i aria-hidden="true">→</i></b><b><span>AI review</span><i aria-hidden="true">→</i></b><b><span class="lf-end">Fixes by severity</span></b></div>
+          <p class="lp-used"><strong>Used in the real world:</strong> Software teams, CI/CD quality gates, developer training</p>
+        </div>
+        <div class="lp-side">
+          <p class="lp-label">In 90 minutes you will</p>
+          <ol class="lp-steps"><li>Send code to the reviewer and read its findings</li><li>Explore past reviews in a dashboard</li><li>Change what it focuses on, such as speed or style</li><li>Switch between AI providers and compare</li></ol>
+          <p class="lp-label">Skills for your CV</p>
+          <div class="lp-skills"><span>AI code review</span><span>Prompt design</span><span>LangChain</span><span>FastAPI</span><span>Testing</span></div>
+          <p class="lab-leave"><strong>You leave with:</strong> A working code review agent with a history dashboard, ready to plug into your workflow</p>
+          <div class="lp-foot">
+            <div class="lab-meta"><span>90 minutes</span><span>Comfortable with Python</span><span>Live, small group</span></div>
+            <a class="lab-btn" href="#reserve" data-lab="code-reviewer">Reserve a spot</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+    <div class="lab-group" id="labGroupComing">
+      <h3 class="lab-group-title">No-code labs <span>Coming soon · reserve to get first place</span></h3>
+      <div class="lab-grid lab-grid-full">
+      <article class="lab-card lab-card-coming" id="lab-study-assistant" data-aud="Students">
+        <div class="lab-tags"><span class="lab-aud">Students</span><span class="lab-status lab-coming">Coming soon</span></div>
         <h3>Turn your lecture notes into a personal study assistant</h3>
         <p>Feed AI your own notes and get summaries, flashcards and practice questions that match your course, without it making things up.</p>
+        
         <p class="lab-leave"><strong>You leave with:</strong> A reusable study workflow and a practice quiz for your next exam</p>
         <div class="lab-meta"><span>60 minutes</span><span>No coding needed</span></div>
-        <a class="lab-btn" href="#reserve" data-lab="study-assistant">Reserve a spot</a>
+        <a class="lab-btn" href="#reserve" data-lab="study-assistant">Get first place</a>
       </article>
-      <article class="lab-card" id="lab-portfolio-project" data-aud="Students">
-        <span class="lab-aud">Students</span>
-        <h3>Build an AI portfolio project you can show employers</h3>
-        <p>Take a public dataset, use AI to analyse it and publish a short write-up with charts that shows how you think.</p>
-        <p class="lab-leave"><strong>You leave with:</strong> A finished project page you can link from your CV and LinkedIn</p>
-        <div class="lab-meta"><span>90 minutes</span><span>Beginner friendly</span></div>
-        <a class="lab-btn" href="#reserve" data-lab="portfolio-project">Reserve a spot</a>
-      </article>
-      <article class="lab-card" id="lab-interview-coach" data-aud="Students">
-        <span class="lab-aud">Students</span>
-        <h3>Practise for your next interview with an AI coach</h3>
-        <p>Set up AI to play the interviewer for a real job ad, ask the hard questions and give you honest feedback on your answers.</p>
-        <p class="lab-leave"><strong>You leave with:</strong> A reusable interview-practice prompt and stronger answers to your top 10 questions</p>
-        <div class="lab-meta"><span>60 minutes</span><span>No coding needed</span></div>
-        <a class="lab-btn" href="#reserve" data-lab="interview-coach">Reserve a spot</a>
-      </article>
-      <article class="lab-card" id="lab-meeting-to-actions" data-aud="Professionals">
-        <span class="lab-aud">Professionals</span>
+      <article class="lab-card lab-card-coming" id="lab-meeting-to-actions" data-aud="Professionals">
+        <div class="lab-tags"><span class="lab-aud">Professionals</span><span class="lab-status lab-coming">Coming soon</span></div>
         <h3>Turn any meeting into clear action points in two minutes</h3>
         <p>Build a prompt you can reuse every day that turns notes or a transcript into decisions, owners and deadlines.</p>
+        
         <p class="lab-leave"><strong>You leave with:</strong> A tested prompt template for your role, ready to use on Monday</p>
         <div class="lab-meta"><span>60 minutes</span><span>No coding needed</span></div>
-        <a class="lab-btn" href="#reserve" data-lab="meeting-to-actions">Reserve a spot</a>
+        <a class="lab-btn" href="#reserve" data-lab="meeting-to-actions">Get first place</a>
       </article>
-      <article class="lab-card" id="lab-spreadsheet-analysis" data-aud="Professionals">
-        <span class="lab-aud">Professionals</span>
-        <h3>Analyse a spreadsheet with AI and brief your manager</h3>
-        <p>Clean messy data, find what matters and turn it into a chart and a three-line summary, checking the AI&#x27;s work as you go.</p>
-        <p class="lab-leave"><strong>You leave with:</strong> A chart and summary from a real dataset, plus the steps to repeat it</p>
-        <div class="lab-meta"><span>90 minutes</span><span>Comfortable with spreadsheets</span></div>
-        <a class="lab-btn" href="#reserve" data-lab="spreadsheet-analysis">Reserve a spot</a>
-      </article>
-      <article class="lab-card" id="lab-first-ai-agent" data-aud="Professionals">
-        <span class="lab-aud">Professionals</span>
-        <h3>Build your first AI agent that researches and reports for you</h3>
-        <p>Set up a small agent that searches a topic, reads the results and sends you a short summary, and learn where agents go wrong.</p>
-        <p class="lab-leave"><strong>You leave with:</strong> A working research agent and a checklist for using agents safely</p>
-        <div class="lab-meta"><span>90 minutes</span><span>No coding needed</span></div>
-        <a class="lab-btn" href="#reserve" data-lab="first-ai-agent">Reserve a spot</a>
-      </article>
-      <article class="lab-card" id="lab-faq-assistant" data-aud="Small business">
-        <span class="lab-aud">Small business</span>
+      <article class="lab-card lab-card-coming" id="lab-faq-assistant" data-aud="Small business">
+        <div class="lab-tags"><span class="lab-aud">Small business</span><span class="lab-status lab-coming">Coming soon</span></div>
         <h3>Set up an AI assistant that answers your customers&#x27; questions</h3>
         <p>Give AI your prices, policies and FAQs, and get an assistant that answers customers accurately and knows when to hand over to you.</p>
+        
         <p class="lab-leave"><strong>You leave with:</strong> A tested customer FAQ assistant built on your own information</p>
         <div class="lab-meta"><span>90 minutes</span><span>No coding needed</span></div>
-        <a class="lab-btn" href="#reserve" data-lab="faq-assistant">Reserve a spot</a>
+        <a class="lab-btn" href="#reserve" data-lab="faq-assistant">Get first place</a>
       </article>
-      <article class="lab-card" id="lab-content-month" data-aud="Small business">
-        <span class="lab-aud">Small business</span>
+      <article class="lab-card lab-card-coming" id="lab-content-month" data-aud="Small business">
+        <div class="lab-tags"><span class="lab-aud">Small business</span><span class="lab-status lab-coming">Coming soon</span></div>
         <h3>Plan a month of social posts in your own voice in one hour</h3>
         <p>Teach AI how your business sounds, then produce a month of posts and captions you would actually publish.</p>
+        
         <p class="lab-leave"><strong>You leave with:</strong> A 30-day content calendar and a brand-voice prompt to reuse</p>
         <div class="lab-meta"><span>60 minutes</span><span>No coding needed</span></div>
-        <a class="lab-btn" href="#reserve" data-lab="content-month">Reserve a spot</a>
+        <a class="lab-btn" href="#reserve" data-lab="content-month">Get first place</a>
       </article>
-      <article class="lab-card" id="lab-automate-admin" data-aud="Small business">
-        <span class="lab-aud">Small business</span>
+      <article class="lab-card lab-card-coming" id="lab-automate-admin" data-aud="Small business">
+        <div class="lab-tags"><span class="lab-aud">Small business</span><span class="lab-status lab-coming">Coming soon</span></div>
         <h3>Automate one repetitive admin task you do every week</h3>
         <p>Pick a chore such as invoice reminders, order emails or booking confirmations, and connect AI and simple tools so it runs on its own.</p>
+        
         <p class="lab-leave"><strong>You leave with:</strong> One working automation saving you time every week, and a list of what to automate next</p>
         <div class="lab-meta"><span>90 minutes</span><span>No coding needed</span></div>
-        <a class="lab-btn" href="#reserve" data-lab="automate-admin">Reserve a spot</a>
+        <a class="lab-btn" href="#reserve" data-lab="automate-admin">Get first place</a>
       </article>
+      </div>
     </div>
     <div class="labs-request-door">
       <div>
@@ -163,12 +249,12 @@
     <div class="session-info">
       <span class="tier-tag">Early access</span>
       <h2>Reserve a spot, or ask for a lab</h2>
-      <p>Labs are starting in small groups, online. Reserve a spot and we'll email you the next date, the price and how to join. You pay only when you confirm your place. Nothing is charged now.</p>
+      <p>Labs run live online in small groups. Reserve a spot and we'll email you the next date and the price. When you confirm, we set up your personal lab and send you access. Nothing is charged now.</p>
       <h3>What you get</h3>
       <ul class="ask-checks light">
         <li>A live, small-group lab online, guided by an expert</li>
-        <li>A ready-to-use workspace: nothing to install</li>
-        <li>The finished result and a one-page summary to keep</li>
+        <li>Your own browser workspace: nothing to install</li>
+        <li>The working project to keep, and a one-page summary</li>
         <li>A small, fixed price, confirmed by email before you pay</li>
       </ul>
       <p class="session-fine">Prefer to learn one-to-one, or need it for your team? Say so in the form and we'll suggest options.</p>
@@ -178,7 +264,7 @@
       <h2>Your place</h2>
       <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off"/></label>
       <label>Which lab?
-        <select name="lab" required><option value="">Choose a lab…</option><option value="study-assistant">Turn your lecture notes into a personal study assistant</option><option value="portfolio-project">Build an AI portfolio project you can show employers</option><option value="interview-coach">Practise for your next interview with an AI coach</option><option value="meeting-to-actions">Turn any meeting into clear action points in two minutes</option><option value="spreadsheet-analysis">Analyse a spreadsheet with AI and brief your manager</option><option value="first-ai-agent">Build your first AI agent that researches and reports for you</option><option value="faq-assistant">Set up an AI assistant that answers your customers&#x27; questions</option><option value="content-month">Plan a month of social posts in your own voice in one hour</option><option value="automate-admin">Automate one repetitive admin task you do every week</option><option value="other">Something else: I'll describe it below</option></select></label>
+        <select name="lab" required><option value="">Choose a lab…</option><optgroup label="Build labs: sandbox ready"><option value="research-assistant">Build a team of AI agents that researches any topic for you</option><option value="finance-advisor">Build an AI money coach that turns spending data into advice</option><option value="support-chatbot">Build a support chatbot that answers from your own documents</option><option value="data-quality-agent">Build an AI agent that checks your data before anyone trusts it</option><option value="code-reviewer">Build an AI code reviewer that flags issues before your team does</option></optgroup><optgroup label="No-code labs: coming soon"><option value="study-assistant">Turn your lecture notes into a personal study assistant</option><option value="meeting-to-actions">Turn any meeting into clear action points in two minutes</option><option value="faq-assistant">Set up an AI assistant that answers your customers&#x27; questions</option><option value="content-month">Plan a month of social posts in your own voice in one hour</option><option value="automate-admin">Automate one repetitive admin task you do every week</option></optgroup><option value="other">Something else: I'll describe it below</option></select></label>
       <label id="labGoalLabel">What do you want to be able to do? <span class="opt" id="labGoalOpt">(optional)</span>
         <textarea name="goal" rows="4" maxlength="3000" placeholder="e.g. I want to use AI to prepare client reports faster in my accounting job."></textarea></label>
       <label>I'm a… <span class="opt">(optional)</span>
@@ -209,9 +295,11 @@
       <dt>Is this a course?</dt>
       <dd>No. Each lab is a single session of 60 to 90 minutes with one clear result. Take one lab, or several in any order.</dd>
       <dt>Do I need to know how to code?</dt>
-      <dd>Most labs need no coding at all. Each lab shows its level, so you know before you reserve.</dd>
+      <dd>For the build labs, some Python helps, and each lab shows its level. Beginners are welcome on the labs marked "Beginner Python is enough". The no-code labs, coming soon, need no coding at all.</dd>
       <dt>What do I need?</dt>
-      <dd>A laptop and an internet connection. The practice workspace is set up for you, so there's nothing to install.</dd>
+      <dd>A laptop, a modern browser and a free GitHub account. Your workspace opens in the browser with the project ready to run, so there's nothing to install.</dd>
+      <dt>Do I need to pay for an AI tool or API key?</dt>
+      <dd>No. Every build lab runs in a built-in practice mode, so it works without any paid AI account. If you have your own API key, you can plug it in to see live AI answers.</dd>
       <dt>How much does a lab cost?</dt>
       <dd>A small, fixed price per lab. We confirm it by email with the date before you commit, and you pay only when you confirm your place.</dd>
       <dt>Who teaches the labs?</dt>
