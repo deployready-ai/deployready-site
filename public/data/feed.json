@@ -1,7 +1,69 @@
 {
-  "updated": "2026-12-11T19:55:42+00:00",
-  "count": 50,
+  "updated": "2026-12-12T03:59:13+00:00",
+  "count": 64,
   "items": [
+    {
+      "id": "1c8aad50fffc",
+      "title": "Google’s SynthID Detector is checking for C2PA metadata now",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+      "source": "The Verge",
+      "published": "2026-12-11T23:13:05+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Google's SynthID Detector can now also check for C2PA content credentials, which record who made a file and which tools were used. This helps flag more AI-generated or AI-edited images and videos.",
+          "Readers can better judge whether a photo or video was made or altered by AI, which matters as synthetic media becomes harder to spot by eye."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise teams handling media should check whether their content pipelines preserve C2PA credentials and SynthID watermarks, since these provide provenance signals for AI-generated or edited assets.",
+          "Verify which of your tools and cameras support C2PA metadata, as coverage across vendors is uneven and gaps will limit how reliably you can trace media origin."
+        ]
+      }
+    },
+    {
+      "id": "611cdd5f0a05",
+      "title": "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
+      "url": "https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-11T22:35:56+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "ROI & Strategy",
+        "takeaways": [
+          "Enterprise retail teams should evaluate whether a retailer-owned assistant grounded in their own catalog, procedures and brand voice fits their channel strategy alongside third-party agents.",
+          "Before scaling, check how the assistant handles concurrent shopper load and measure its effect on personalization and basket size against defined baseline metrics."
+        ]
+      }
+    },
+    {
+      "id": "a0beaac744c1",
+      "title": "Introducing GPT‑6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "source": "OpenAI",
+      "published": "2026-12-11T19:00:00+00:00",
+      "news": {
+        "score": 9,
+        "category": "Model Launches",
+        "takeaways": [
+          "OpenAI has announced GPT-6.3 Astra, a new flagship AI model aimed at the most demanding tasks. The article itself gives few specifics beyond that positioning.",
+          "For everyday readers, a flagship release signals where the most capable AI tools are heading, so it is worth watching for practical capabilities once details are published."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Enterprise AI leaders should evaluate GPT-6.3 Astra against their hardest production workloads once technical details and pricing are available. Benchmark it on your own data before changing any platform decisions.",
+          "Review model-version dependencies and plan a controlled migration path, including regression testing and cost comparisons, so a new flagship can be adopted without disrupting current deployments."
+        ]
+      }
+    },
     {
       "id": "b981da76d36a",
       "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
@@ -184,6 +246,22 @@
       }
     },
     {
+      "id": "9a54030e7cf3",
+      "title": "Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context",
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-10T18:52:09+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Opt in to the Glue Data Catalog integration for SageMaker AI and verify that lineage from source data through training to endpoints is captured for your models.",
+          "Use the catalog's lineage and business metadata to answer risk and audit questions about which data trained a model and who approved it before sign-off."
+        ]
+      }
+    },
+    {
       "id": "a53e8e7f73d0",
       "title": "Gemini Notebook upgrade promises 93% fewer hallucinations",
       "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/",
@@ -198,6 +276,38 @@
         ]
       },
       "teams": null
+    },
+    {
+      "id": "617c5fe85343",
+      "title": "Accelerate data preparation with the Amazon SageMaker AI optimizer",
+      "url": "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-10T17:09:29+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Evaluate whether an agent-generated, model-labeled training dataset meets your quality bar by checking samples against human review before fine-tuning.",
+          "Filter out low-confidence generated records and track label quality across subcategories to catch gaps before they reach production."
+        ]
+      }
+    },
+    {
+      "id": "9e7c3f17fae9",
+      "title": "From approval to enforcement: How Hyland and AWS built AI agent governance with AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-10T17:02:23+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Issue each agent version a signed record naming its version, permitted tools and approver, and check it on every call before the agent starts and before each tool use.",
+          "Place authorization checks outside the agent's own code and confirm that stopping a version or letting its approval expire immediately blocks new calls."
+        ]
+      }
     },
     {
       "id": "6437dd862207",
@@ -255,6 +365,22 @@
       "teams": null
     },
     {
+      "id": "b080b2e53935",
+      "title": "How GUESS builds shoppable looks with Amazon Bedrock",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-10T16:52:43+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Split the workflow into separate stages for intent parsing, deterministic retrieval and filtering, and model-based curation so each can be inspected, tested and swapped independently. Keep a structured search plan as the contract between stages.",
+          "Configure and evaluate the model for each generative stage separately, since a smaller model may suffice for constrained selection. Validate that every recommended product exists in the live catalog before display."
+        ]
+      }
+    },
+    {
       "id": "309d0c9ecfc1",
       "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
       "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
@@ -266,6 +392,22 @@
         "takeaways": [
           "Google DeepMind introduced AlphaFold Kinome, which uses predicted 3D protein structures to map how kinases, proteins that pass signals inside cells, connect across six species. It is a research tool for biology rather than a consumer product.",
           "This matters to everyday readers because understanding cell signalling helps scientists study diseases and find new drug targets more quickly."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "f21ee4ef23ad",
+      "title": "Reconstructing molecular structures with AI",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "source": "OpenAI",
+      "published": "2026-12-10T08:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Fixes & Breakthroughs",
+        "takeaways": [
+          "OpenAI and Ligo Biosciences released CryoAnalysisBench, a set of 100 tasks testing AI on cryo-EM, a method for imaging molecules, and an OpenAI model matched expert results on some simpler structures. Cryo-EM is a technique scientists use to see molecular shapes.",
+          "This suggests AI could speed up the work of determining how biological molecules are built, which matters for drug discovery and medical research, though it currently handles only some cases well."
         ]
       },
       "teams": null
@@ -658,6 +800,22 @@
       }
     },
     {
+      "id": "0b2eba8cf081",
+      "title": "Unify multi-service authentication for AI agents with AgentCore Gateway",
+      "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-07T16:54:18+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Map each backend integration to one of three auth strategies (user OAuth, machine-to-machine OAuth, or IAM signing) before connecting it, so access scopes are deliberate and auditable.",
+          "Confirm the gateway's MCP protocol version and inbound token validation setup, and centralize credential expiry tracking in the gateway rather than in agent code."
+        ]
+      }
+    },
+    {
       "id": "779e4d3c7eb9",
       "title": "OpenAI’s chief scientist: “We must establish a stopping point”",
       "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/",
@@ -732,6 +890,22 @@
         "takeaways": [
           "Consider adding a telemetry-based utilization metric to GPU fleet dashboards, since it can be collected across large fleets without writing a FLOPs formula for each model.",
           "Before using any proxy metric for capacity planning or cost decisions, check it against a reference measure such as MFU, and review the validation results in the full post."
+        ]
+      }
+    },
+    {
+      "id": "6c7d117aaa8b",
+      "title": "Sierra completes 3 months of work in 2 days with Codex",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "source": "OpenAI",
+      "published": "2026-12-04T00:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Consider how a coding agent like Codex could be used to build an internal AI platform that employees access for search, meeting preparation and code shipping, and scope the first use case narrowly.",
+          "Before accepting the reported speed gains, measure your own build time, quality and adoption against a baseline, since the vendor-published customer story provides no independent metrics."
         ]
       }
     },
@@ -816,6 +990,22 @@
       }
     },
     {
+      "id": "cf4c73d79350",
+      "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+      "url": "https://openai.com/business/customer-stories/intuit",
+      "source": "OpenAI",
+      "published": "2026-12-03T14:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise security leaders should evaluate whether AI-driven investigation and remediation can be scoped to their own systems, with clear human approval steps before automated fixes are applied.",
+          "Watch how the NightFalcon approach handles audit trails and accountability, since these are key requirements for adopting automated security workflows in regulated environments."
+        ]
+      }
+    },
+    {
       "id": "5bb94bf72327",
       "title": "Building for two complementary modes of AI work",
       "url": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/",
@@ -828,6 +1018,54 @@
         "takeaways": [
           "Classify each workflow as advisory or action-taking before deployment, and set separate success criteria, guardrails and correction paths for each mode.",
           "Scope the data an agent can access to what the task needs, and check that permissions are enforced and that expired access is revoked automatically rather than waiting on manual steps."
+        ]
+      }
+    },
+    {
+      "id": "ec02305e0a9f",
+      "title": "How we measure alignment",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "source": "OpenAI",
+      "published": "2026-12-03T12:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Combine static evaluations, production monitoring and adversarial audits rather than relying on one method, and document what each can and cannot detect before signing off on a deployment.",
+          "Plan for the gaps each method leaves, such as tests that miss behaviour emerging only in live use, by setting ongoing monitoring and escalation thresholds after launch."
+        ]
+      }
+    },
+    {
+      "id": "2f48306cefe0",
+      "title": "Google reveals Gemini 4 Live and Gemini 4 Live Translate with a major speed boost",
+      "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
+      "source": "Ars Technica",
+      "published": "2026-12-02T19:21:36+00:00",
+      "news": {
+        "score": 8,
+        "category": "Model Launches",
+        "takeaways": [
+          "Google has announced Gemini 4 Live and Gemini 4 Live Translate, upgraded audio models replacing its earlier voice versions across its products. Gemini 4 Live responds more than three times faster than its predecessor.",
+          "Faster voice replies make conversations with AI feel more natural and responsive. Google says these models also aim to balance speed with accuracy, which has been a weakness of voice assistants."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "1892b127ca8e",
+      "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+      "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-02T15:06:47+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Evaluate AI systems in every language they will serve in production, since English-only benchmark results may overstate performance for other languages.",
+          "Add language-specific test sets to pre-deployment evaluation and monitoring so that quality gaps are measured and signed off before rollout."
         ]
       }
     },
