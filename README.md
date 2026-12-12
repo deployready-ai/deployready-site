@@ -90,6 +90,8 @@ Generated pages get titles (60 chars max, with hand-written overrides in `SEO_TI
 
 ## Local preview
 
+CSS and JS links carry a version tag (`light.css?v=1a2b3c4d`) so browsers never use a stale copy. `build_pages.py` and `thoughts.py build` add it automatically; after editing a CSS/JS file by hand, run `python3 scripts/stamp_assets.py`.
+
 ```bash
 python3 -m http.server 8000   # then open http://localhost:8000
 ```

@@ -742,6 +742,8 @@ def build():
              json.dumps({"items": index}, indent=2, ensure_ascii=False) + "\n")
     rss(published)
     home_latest(published[0] if published else None)
+    from stamp_assets import stamp  # version tags on CSS/JS links, so browsers fetch fresh copies
+    stamp()
     BP.sitemap()
 
 

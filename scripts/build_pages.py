@@ -1111,6 +1111,8 @@ def main():
     page_404()
     update_home()
     sitemap()
+    from stamp_assets import stamp  # version tags on CSS/JS links, so browsers fetch fresh copies
+    print(f"  stamped asset versions in {stamp()} pages")
     print("Done.")
 
 

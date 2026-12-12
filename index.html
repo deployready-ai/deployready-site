@@ -103,7 +103,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/css/components.css"/>
+<link rel="stylesheet" href="/assets/css/components.css?v=55edb1b3"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
@@ -529,7 +529,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta name="theme-color" content="#0f1c2e"/>
-<link rel="stylesheet" href="/assets/css/light.css"/>
+<link rel="stylesheet" href="/assets/css/light.css?v=d660d5e7"/>
 </head>
 <body>
 
@@ -1002,12 +1002,12 @@ const faqs = [
 document.getElementById('faqList').innerHTML = faqs.map((f,i)=>`<div class="faq-item" id="faq${i}"><div class="faq-question" onclick="toggleFaq(${i})"><h3>${f.q}</h3><div class="faq-toggle">+</div></div><div class="faq-answer"><p>${f.a}</p></div></div>`).join('');
 function toggleFaq(i){ const el=document.getElementById('faq'+i); el.classList.toggle('open'); }
 </script>
-<script src="/assets/js/config.js"></script>
-<script src="/assets/js/site.js" defer></script>
-<script src="/assets/js/home-news.js" defer></script>
-<script src="/assets/js/share-menu.js" defer></script>
-<script src="/assets/js/home-hooks.js" defer></script>
-<script src="/assets/js/home-lesson.js" defer></script>
+<script src="/assets/js/config.js?v=8ce81eef"></script>
+<script src="/assets/js/site.js?v=4aa9876f" defer></script>
+<script src="/assets/js/home-news.js?v=c2c1ab1f" defer></script>
+<script src="/assets/js/share-menu.js?v=93a1da80" defer></script>
+<script src="/assets/js/home-hooks.js?v=66a57816" defer></script>
+<script src="/assets/js/home-lesson.js?v=4c826a88" defer></script>
 
 </body>
 </html>
