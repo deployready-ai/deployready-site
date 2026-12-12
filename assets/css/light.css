@@ -439,3 +439,21 @@ html body .hero .hero-cred a{white-space:nowrap;}
   html body .hero .hero-cred a{margin-left:4px;}
 }
 #credTitle{scroll-margin-top:110px;}
+
+/* News cards: Share button (assets/js/share-menu.js) */
+.news-share{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #cfd9d2;color:#0f766e;font:600 12.5px 'DM Sans',sans-serif;padding:5px 11px;cursor:pointer;white-space:nowrap;}
+.news-share::before{content:"";width:13px;height:13px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13'/%3E%3C/svg%3E") center/contain no-repeat;}
+.news-share:hover,.news-share[aria-expanded="true"]{background:#0f766e;border-color:#0f766e;color:#fff;}
+.card-foot{position:relative;gap:10px;flex-wrap:wrap;}
+.card-foot-r{display:inline-flex;align-items:center;gap:12px;}
+.card.is-shared{outline:2px solid #0f766e;outline-offset:3px;box-shadow:0 0 0 8px rgba(15,118,110,.08);}
+html body .card-foot .share-menu,html body .hn-item .share-menu,html body .today-card .share-menu{left:auto !important;right:0;}
+/* homepage hero news: link + share button in one card */
+html body .hero .hn-item{position:relative;padding:0;gap:0;}
+.hero .hn-link{display:flex;flex-direction:column;gap:6px;padding:14px 16px 8px;text-decoration:none;color:inherit;flex:1;}
+.hero .hn-item .news-share{align-self:flex-start;margin:0 16px 12px;}
+/* homepage "More AI news" cards */
+.today-card{position:relative;}
+.today-link-wrap{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;flex:1;}
+.today-card .news-share{align-self:flex-start;margin-top:4px;}
+html body .hero .hn-item .share-menu{top:auto !important;bottom:46px;}

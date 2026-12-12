@@ -28,6 +28,11 @@
     if (days < 7) return days + ' days ago';
     return fmtDate(iso);
   }
+  function shareBtn(it) {
+    if (!window.drStoryLink) return '';
+    return '<button type="button" class="news-share" data-share-title="' + esc(it.title) + '" data-share-url="' +
+      esc(window.drStoryLink(it.url)) + '" aria-label="Share this story">Share</button>';
+  }
   function byDate(a, b) { return (b.published || '').localeCompare(a.published || ''); }
 
   fetch(C.feedUrl || '/public/data/feed.json', { cache: 'no-cache' })
@@ -40,9 +45,10 @@
       var newest = news.slice(0, 3);
       if (hero && heroList) {
         heroList.innerHTML = newest.map(function (it) {
-          return '<a class="hn-item" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+          return '<div class="hn-item">' +
+            '<a class="hn-link" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
             '<span class="hn-meta">' + esc(it.news.category) + ' · ' + esc(it.source) + ' · ' + esc(ago(it.published)) + '</span>' +
-            '<span class="hn-title">' + esc(it.title) + '</span></a>';
+            '<span class="hn-title">' + esc(it.title) + '</span></a>' + shareBtn(it) + '</div>';
         }).join('');
         hero.hidden = false;
       }
@@ -55,11 +61,12 @@
         var top = rest.slice(0, 3);
         if (!top.length) return;
         grid.innerHTML = top.map(function (it) {
-          return '<a class="today-card" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+          return '<div class="today-card">' +
+            '<a class="today-link-wrap" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
             '<span class="today-meta">' + esc(it.news.category) + ' · ' + esc(it.source) + ' · ' + fmtDate(it.published) + '</span>' +
             '<h3>' + esc(it.title) + '</h3>' +
             '<p>' + esc((it.news.takeaways || [])[1] || (it.news.takeaways || [])[0] || '') + '</p>' +
-            '<span class="today-link">Read at ' + esc(it.source) + ' ↗</span></a>';
+            '<span class="today-link">Read at ' + esc(it.source) + ' ↗</span></a>' + shareBtn(it) + '</div>';
         }).join('');
         sec.hidden = false;
       }

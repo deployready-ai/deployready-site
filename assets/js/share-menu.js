@@ -14,6 +14,23 @@
 
   function enc(s) { return encodeURIComponent(s); }
 
+  // A stable short id for a news story, and a link to it on the Daily AI News page.
+  window.drStoryId = function (url) {
+    var h = 0;
+    for (var i = 0; i < String(url).length; i++) h = (h * 31 + String(url).charCodeAt(i)) | 0;
+    return 's-' + (h >>> 0).toString(36);
+  };
+  window.drStoryLink = function (url) { return 'https://deployready.ai/radar/#' + window.drStoryId(url); };
+
+  // Any button with data-share-title / data-share-url opens the menu (used by news cards built in JS).
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button[data-share-url]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    window.drShare(b, { title: b.dataset.shareTitle, text: b.dataset.shareTitle + ' (explained in plain English on DeployReady)',
+                        url: b.dataset.shareUrl, event: 'news' });
+  });
+
   window.drShare = function (btn, o) {
     if (open && open.btn === btn) { close(); return; }
     close();
