@@ -543,23 +543,6 @@ def page_ask():
 
 # ─────────────────────────────────────────────────────────────── labs ──
 
-def lab_card(l, home=False):
-    href = f"/labs/#lab-{l['slug']}" if home else "#reserve"
-    ready = l["status"] == "ready"
-    btn = "See this lab →" if home else ("Reserve a spot" if ready else "Get first place")
-    attrs = "" if home else f' data-lab="{e(l["slug"])}"'
-    return f"""      <article class="lab-card{'' if ready else ' lab-card-coming'}" id="{'' if home else 'lab-' + l['slug']}" data-aud="{e(l['audience'])}">
-        <div class="lab-tags"><span class="lab-aud">{e(l['audience'])}</span><span class="lab-status lab-{l['status']}">{'Sandbox ready' if ready else 'Coming soon'}</span></div>
-        <h3>{e(l['title'])}</h3>
-        <p>{e(l['summary'])}</p>
-        {lab_flow(l, "lab-flow lab-flow-sm")}
-        <p class="lab-leave"><strong>You leave with:</strong> {e(l['leave'])}</p>
-        <div class="lab-meta"><span>{l['minutes']} minutes</span><span>{e(l['level'])}</span></div>
-        <a class="lab-btn" href="{href}"{attrs}>{btn}</a>
-      </article>
-""".replace(' id=""', '')
-
-
 def lab_flow(l, cls="lab-flow"):
     if not l.get("flow"):
         return ""
@@ -595,27 +578,99 @@ def lab_poster(l, n):
 """
 
 
-def home_labs():
-    cards = "".join(lab_card(l, home=True) for l in L.LABS if l["home"])
-    return f"""  <div class="container">
-    <div class="labs-flyer-head">
-      <div>
-        <span class="labs-kicker">New · DeployReady Labs · Early access</span>
-        <h2 class="display">Learn one AI skill in 90 minutes. <em>Leave with something that works.</em></h2>
-        <p>No 30-day courses. Build a real AI project, such as a chatbot that answers from your documents or a team of research agents, in a cloud workspace that opens in your browser, with an expert guiding you.</p>
+LAB_ICONS = {
+    "chat": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    "research": '<circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5.5 5.5"/><path d="M7.5 10h5M10 7.5v5"/>',
+    "data": '<rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M9 9v11"/><path d="m13 15 2 2 4-4"/>',
+    "shop": '<path d="M4 9h16l-1 11H5z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/>',
+    "finance": '<path d="m3 17 5-5 4 4 8-8"/><path d="M15 8h5v5"/>',
+    "code": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+    "book": '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
+    "list": '<path d="M10 6h10M10 12h10M10 18h10"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
+    "calendar": '<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    "bolt": '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+}
+
+
+def lab_icon(l):
+    return (f'<svg class="lt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{LAB_ICONS[l["icon"]]}</svg>')
+
+
+def lab_tile(l, href=None, small=False):
+    """A colourful clickable tile. On /labs/ it opens the lab's details; on the homepage it links there."""
+    ready = l["status"] == "ready"
+    link = href or f"#lab-{l['slug']}"
+    badge = "Sandbox ready" if ready else "Coming soon"
+    return f"""      <a class="lab-tile lt-{l['theme']}{' lab-tile-sm' if small else ''}" href="{link}" data-open="{e(l['slug'])}" data-aud="{e(l['audience'])}">
+        <div class="lt-head">{lab_icon(l)}<span class="lt-badge{'' if ready else ' lt-soon'}">{badge}</span></div>
+        <span class="lt-aud">{e(l['audience'])}</span>
+        <h3>{e(l['title'])}</h3>
+        <p>{e(l['tagline'])}</p>
+        <div class="lt-foot"><span>{l['minutes']} min · {e(l['level'])}</span><em>{'View lab' if not small else 'Explore'} →</em></div>
+      </a>
+"""
+
+
+def lab_detail(l):
+    """Full details, shown in a pop-up when a tile or row is opened."""
+    if l["status"] == "ready":
+        n = ready_labs().index(l) + 1
+        return lab_poster(l, n)
+    return f"""      <article class="lab-card lab-poster lab-poster-soon" data-aud="{e(l['audience'])}">
+        <div class="lp-main">
+          <div class="lp-top"><span class="lab-aud">{e(l['audience'])}</span><span class="lab-status lab-coming">Coming soon</span></div>
+          <h3>{e(l['title'])}</h3>
+          <p class="lp-sum">{e(l['summary'])}</p>
+        </div>
+        <div class="lp-side">
+          <p class="lab-leave"><strong>You'll leave with:</strong> {e(l['leave'])}</p>
+          <p class="lp-sum">This lab is being prepared. Reserve now to get first place and an early-access price.</p>
+          <div class="lp-foot">
+            <div class="lab-meta"><span>{l['minutes']} minutes</span><span>{e(l['level'])}</span></div>
+            <a class="lab-btn" href="#reserve" data-lab="{e(l['slug'])}">Get first place</a>
+          </div>
+        </div>
+      </article>
+"""
+
+
+def lab_row(l):
+    ready = l["status"] == "ready"
+    return f"""      <div class="lab-row" data-aud="{e(l['audience'])}">
+        <span class="lr-icon lt-{l['theme']}">{lab_icon(l)}</span>
+        <div class="lr-text"><strong>{e(l['title'])}</strong><span>{e(l['audience'])} · {l['minutes']} min · {e(l['level'])}</span></div>
+        <span class="lab-status {'lab-ready' if ready else 'lab-coming'}">{'Sandbox ready' if ready else 'Coming soon'}</span>
+        <a class="lr-btn" href="#lab-{l['slug']}" data-open="{e(l['slug'])}">Details</a>
       </div>
-      <ol class="labs-steps">
-        <li><span><strong>Pick a lab</strong> or ask for any topic</span></li>
-        <li><span><strong>Build</strong> in a browser workspace, nothing to install</span></li>
-        <li><span><strong>Leave with</strong> a working project you can show</span></li>
-      </ol>
+"""
+
+
+def ready_labs():
+    """Sandbox-ready labs, numbered in tile order (Lab 01 is the first tile)."""
+    return sorted((l for l in L.LABS if l["status"] == "ready"), key=lambda l: l.get("tile") or 99)
+
+
+def featured_labs():
+    return sorted((l for l in L.LABS if l.get("tile")), key=lambda l: l["tile"])
+
+
+def home_labs():
+    tiles = "".join(lab_tile(l, href=f"/labs/#lab-{l['slug']}", small=True) for l in featured_labs()[:4])
+    n_ready = sum(l["status"] == "ready" for l in L.LABS)
+    return f"""  <div class="container labs-teaser-grid">
+    <div class="labs-teaser-copy">
+      <span class="labs-pill"><i></i>New · DeployReady Labs</span>
+      <h2 class="display">Build a real AI project in 90 minutes.</h2>
+      <p>Chatbots, AI agents, data checkers. Build one yourself in a ready-made workspace with an expert guiding you, and keep it for your CV or your business. No long courses, nothing to install.</p>
+      <ul class="labs-teaser-points"><li>{n_ready} labs ready now</li><li>Live, small groups</li><li>Keep what you build</li></ul>
+      <div class="labs-teaser-cta">
+        <a class="btn-primary" href="/labs/">Explore the labs</a>
+        <a class="labs-teaser-link" href="/labs/#request">or ask for any topic →</a>
+      </div>
     </div>
-    <div class="lab-grid">
-{cards}    </div>
-    <div class="labs-flyer-cta">
-      <a class="btn-primary" href="/labs/">See all labs</a>
-      <a class="labs-request-link" href="/labs/#request">Want something else? Tell us what you want to learn →</a>
-    </div>
+    <div class="labs-teaser-tiles">
+{tiles}    </div>
   </div>"""
 
 
@@ -623,63 +678,69 @@ def page_labs():
     roles = '<option value="">Prefer not to say</option>' + "".join(f"<option>{e(o)}</option>" for o in ROLES)
     filt = '<button type="button" class="lab-filter is-on" data-aud="">All</button>' + "".join(
         f'<button type="button" class="lab-filter" data-aud="{e(a)}">{e(a)}</button>' for a in L.AUDIENCES)
-    ready = [l for l in L.LABS if l["status"] == "ready"]
+    ready = ready_labs()
     coming = [l for l in L.LABS if l["status"] != "ready"]
-    cards_ready = "".join(lab_poster(l, i) for i, l in enumerate(ready, 1))
-    cards_coming = "".join(lab_card(l) for l in coming)
+    tiles = "".join(lab_tile(l) for l in featured_labs())
+    rows = "".join(lab_row(l) for l in ready + coming)
+    details = "".join(f'<template id="tpl-{l["slug"]}">\n{lab_detail(l)}</template>\n' for l in L.LABS)
     opt = lambda ls: "".join(f'<option value="{e(l["slug"])}">{e(l["title"])}</option>' for l in ls)
     options = f'<optgroup label="Build labs: sandbox ready">{opt(ready)}</optgroup><optgroup label="No-code labs: coming soon">{opt(coming)}</optgroup>'
     schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "DeployReady Labs: hands-on AI lessons",
               "url": f"{SITE}/labs/", "publisher": {"@type": "Organization", "name": "DeployReady"}}
-    body = f"""<header class="page-hero labs-hero">
+    body = f"""<header class="labs-hero2">
   <div class="container">
-    <span class="ask-badge">New · Early access</span>
-    <h1>Learn one AI skill in 90 minutes. <em>Leave with something that works.</em></h1>
-    <p class="lede">No long courses and no theory for its own sake. In each lab you build a real AI project, such as an agent, a document chatbot or a data checker, in a cloud workspace that opens in your browser, with an expert guiding you. You leave with working code in your own project space that you can keep, show and build on.</p>
-    <div class="labs-hero-cta">
-      <a class="btn-primary" href="#catalogue">Browse the labs</a>
-      <a class="btn-outline" href="#request">Ask for a lab on any topic</a>
-    </div>
+    <span class="labs-pill"><i></i>New · Early access</span>
+    <h1>Build a real AI project <em>in 90 minutes.</em></h1>
+    <p class="lede">Hands-on labs for students, professionals and small business owners. Pick a lab, build it yourself in a ready-made workspace with an expert guiding you, and keep what you make.</p>
+    <ul class="labs-hero-stats">
+      <li><strong>90 min</strong><span>one sitting, one result</span></li>
+      <li><strong>0 installs</strong><span>opens in your browser</span></li>
+      <li><strong>Live expert</strong><span>small groups</span></li>
+      <li><strong>Yours to keep</strong><span>for your CV or business</span></li>
+    </ul>
   </div>
 </header>
+
+<main class="labs-body" id="catalogue">
+  <div class="container">
+    <div class="labs-sec-head">
+      <div><span class="labs-kicker">Most popular</span><h2>Pick a lab and start building</h2></div>
+      <a class="labs-browse-link" href="#browse" data-browse>Browse all {len(L.LABS)} labs →</a>
+    </div>
+    <div class="lab-tiles">
+{tiles}    </div>
+    <div class="labs-browse-cta">
+      <button type="button" class="btn-outline" data-browse aria-controls="browse" aria-expanded="false">Browse all {len(L.LABS)} labs</button>
+      <a class="labs-request-link" href="#request" data-lab="other">Can't see what you need? Ask for a lab →</a>
+    </div>
+
+    <section class="labs-browse" id="browse" hidden aria-labelledby="browseTitle">
+      <div class="labs-cat-head">
+        <h2 id="browseTitle">All labs</h2>
+        <div class="lab-filters" role="group" aria-label="Show labs for">{filt}</div>
+      </div>
+      <div class="lab-rows">
+{rows}      </div>
+    </section>
+  </div>
+</main>
 
 <section class="labs-how" aria-labelledby="howTitle">
   <div class="container">
     <h2 id="howTitle">How a lab works</h2>
     <ol class="labs-how-grid">
-      <li><span>1</span><strong>Pick a lab, or ask for one</strong><p>Choose from the catalogue below, or tell us what you want to learn and we'll build a lab around it.</p></li>
-      <li><span>2</span><strong>Get your personal lab</strong><p>Once you sign up, we set up your own lab and email you access. It opens in the browser, ready to run, with nothing to install. You build, change and test it yourself, with an expert on hand.</p></li>
-      <li><span>3</span><strong>Leave with a working project</strong><p>Your code stays in your own project space, so you can show it to employers or clients and keep improving it, plus a one-page summary of the steps.</p></li>
+      <li><span>1</span><strong>Pick a lab, or ask for one</strong><p>Choose a lab above, or tell us what you want to learn and we'll build a lab around it.</p></li>
+      <li><span>2</span><strong>Get your personal lab</strong><p>Once you sign up, we set up your own lab and email you access. It opens in the browser, ready to run, with nothing to install.</p></li>
+      <li><span>3</span><strong>Build it, keep it</strong><p>You build, change and test it yourself with an expert on hand, and keep the working project plus a one-page summary.</p></li>
     </ol>
   </div>
 </section>
 
-<main class="labs-body" id="catalogue">
-  <div class="container">
-    <div class="labs-cat-head">
-      <h2>The labs</h2>
-      <div class="lab-filters" role="group" aria-label="Show labs for">{filt}</div>
-    </div>
-    <div class="lab-group" id="labGroupReady">
-      <h3 class="lab-group-title">Build labs <span>Sandbox ready · real AI projects with code</span></h3>
-      <div class="lab-posters">
-{cards_ready}      </div>
-    </div>
-    <div class="lab-group" id="labGroupComing">
-      <h3 class="lab-group-title">No-code labs <span>Coming soon · reserve to get first place</span></h3>
-      <div class="lab-grid lab-grid-full">
-{cards_coming}      </div>
-    </div>
-    <div class="labs-request-door">
-      <div>
-        <h3>Can't see what you need?</h3>
-        <p>Tell us what you want to learn. If others want it too, it becomes the next lab, and you get first place.</p>
-      </div>
-      <a class="btn-outline" href="#request" data-lab="other">Ask for a lab</a>
-    </div>
-  </div>
-</main>
-
+<dialog class="lab-dialog" id="labDialog" aria-label="Lab details">
+  <button type="button" class="lab-dialog-close" aria-label="Close">×</button>
+  <div class="lab-dialog-body" id="labDialogBody"></div>
+</dialog>
+{details}
 <section class="session labs-form-sec" id="reserve">
   <span class="anchor" id="request"></span>
   <div class="container session-grid">
@@ -749,9 +810,8 @@ def page_labs():
 """
     scripts = '<script src="/assets/js/labs.js" defer></script>\n'
     title = "DeployReady Labs: Learn an AI Skill in 90 Minutes"
-    desc = "Short, hands-on AI labs for students, professionals and small business owners. Practise in a ready workspace with an expert and leave with something that works."
+    desc = "Hands-on AI labs for students, professionals and small business owners. Build a real AI project in 90 minutes with an expert, nothing to install, and keep it."
     write("labs/index.html", head(title, desc, "/labs/", schema) + nav("labs") + body + footer(scripts))
-
 
 
 # ──────────────────────────────────────────────────────────────── answers ──

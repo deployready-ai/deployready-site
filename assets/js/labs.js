@@ -1,4 +1,5 @@
-// DeployReady Labs (/labs/): audience filter, "Reserve a spot" buttons and the reserve / request form.
+// DeployReady Labs (/labs/): lab tiles and details pop-up, "Browse all" list with audience filter,
+// "Reserve a spot" buttons and the reserve / request form.
 // Sends each reservation or lab request to the Web3Forms inbox. You reply by email with the date,
 // price and payment link.
 (function () {
@@ -25,21 +26,46 @@
   }
   f.lab.addEventListener('change', syncGoal);
 
-  // Audience filter.
+  // Audience filter (in "Browse all").
   var filters = document.querySelectorAll('.lab-filter');
   filters.forEach(function (b) {
     b.addEventListener('click', function () {
       filters.forEach(function (x) { x.classList.toggle('is-on', x === b); });
-      document.querySelectorAll('.lab-group').forEach(function (group) {
-        var shown = 0;
-        group.querySelectorAll('.lab-card').forEach(function (card) {
-          card.hidden = !!b.dataset.aud && card.dataset.aud !== b.dataset.aud;
-          if (!card.hidden) shown++;
-        });
-        group.hidden = !shown;
+      document.querySelectorAll('.lab-row').forEach(function (row) {
+        row.hidden = !!b.dataset.aud && row.dataset.aud !== b.dataset.aud;
       });
     });
   });
+
+  // "Browse all labs" reveals the full list.
+  var browse = document.getElementById('browse');
+  function openBrowse(scroll) {
+    if (!browse) return;
+    browse.hidden = false;
+    document.querySelectorAll('button[data-browse]').forEach(function (x) { x.setAttribute('aria-expanded', 'true'); x.hidden = true; });
+    if (scroll && browse.scrollIntoView) browse.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Lab details pop-up (tiles and "Details" buttons).
+  var dlg = document.getElementById('labDialog');
+  var dlgBody = document.getElementById('labDialogBody');
+  function openLab(slug) {
+    var tpl = document.getElementById('tpl-' + slug);
+    if (!tpl || !dlg) return false;
+    dlgBody.innerHTML = '';
+    dlgBody.appendChild(tpl.content.cloneNode(true));
+    if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+    if (window.gtag) window.gtag('event', 'lab_view', { lab: slug });
+    return true;
+  }
+  function closeLab() {
+    if (!dlg) return;
+    if (typeof dlg.close === 'function' && dlg.open) dlg.close(); else dlg.removeAttribute('open');
+  }
+  if (dlg) {
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeLab(); });
+    dlg.querySelector('.lab-dialog-close').addEventListener('click', closeLab);
+  }
 
   // "Reserve a spot" / "Ask for a lab" pre-select the lab in the form.
   function pick(slug) {
@@ -47,13 +73,32 @@
     f.lab.value = slug;
     syncGoal();
   }
-  document.querySelectorAll('[data-lab]').forEach(function (a) {
-    a.addEventListener('click', function () { pick(a.dataset.lab); });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-open],[data-lab],[data-browse]');
+    if (!t) return;
+    if (t.hasAttribute('data-browse')) { e.preventDefault(); openBrowse(true); return; }
+    if (t.hasAttribute('data-open')) {
+      if (openLab(t.dataset.open)) { e.preventDefault(); history.replaceState(null, '', '#lab-' + t.dataset.open); }
+      return;
+    }
+    pick(t.dataset.lab);
+    if (dlg && dlg.contains(t)) {
+      e.preventDefault(); closeLab();
+      var r = document.getElementById('reserve'); if (r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
+
   var q = new URLSearchParams(location.search).get('lab');
   if (q) pick(q);
-  if (location.hash === '#request') pick('other');
-  window.addEventListener('hashchange', function () { if (location.hash === '#request') pick('other'); });
+  function fromHash() {
+    var h = location.hash;
+    if (h === '#request') pick('other');
+    else if (h === '#browse') openBrowse(true);
+    else if (h.indexOf('#lab-') === 0) openLab(h.slice(5));
+  }
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
 
   try {
     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;

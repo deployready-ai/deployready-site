@@ -15,7 +15,11 @@ Edit this list to change the catalogue, then run: python3 scripts/build_pages.py
   leave     what they leave with
   minutes   length of the guided lab
   level     plain-English entry level
-  home      True to feature it on the homepage (keep exactly one per audience)
+  icon      tile icon: chat, research, data, shop, finance, code, book, list, calendar, bolt
+  tagline   one short line for the tile
+  tile      1-6 = shown as a featured tile on /labs/ in that order (1-4 also on the homepage teaser); None = only in "Browse all"
+  theme     tile colour: teal, ink, forest, wine, slate, plum
+  home      (unused, kept for reference)
 """
 
 AUDIENCES = ["Students", "Professionals", "Small business"]
@@ -24,6 +28,10 @@ LABS = [
     # ── Build labs: ready in the sandbox ──
     {
         "slug": "research-assistant",
+        "icon": "research",
+        "tagline": "Agents that plan, search and write the report",
+        "tile": 2,
+        "theme": "ink",
         "status": "ready",
         "audience": "Students",
         "title": "Build a team of AI agents that researches any topic for you",
@@ -39,6 +47,10 @@ LABS = [
     },
     {
         "slug": "finance-advisor",
+        "icon": "finance",
+        "tagline": "Turn spending data into a savings plan",
+        "tile": 5,
+        "theme": "slate",
         "status": "ready",
         "audience": "Students",
         "title": "Build an AI money coach that turns spending data into advice",
@@ -54,6 +66,10 @@ LABS = [
     },
     {
         "slug": "support-chatbot",
+        "icon": "chat",
+        "tagline": "Your PDFs in, answers with sources out",
+        "tile": 1,
+        "theme": "teal",
         "status": "ready",
         "audience": "Professionals",
         "title": "Build a support chatbot that answers from your own documents",
@@ -69,6 +85,10 @@ LABS = [
     },
     {
         "slug": "data-quality-agent",
+        "icon": "data",
+        "tagline": "Spots gaps, duplicates and outliers for you",
+        "tile": 3,
+        "theme": "forest",
         "status": "ready",
         "audience": "Professionals",
         "title": "Build an AI agent that checks your data before anyone trusts it",
@@ -84,6 +104,10 @@ LABS = [
     },
     {
         "slug": "code-reviewer",
+        "icon": "code",
+        "tagline": "Find bugs and fixes before your team does",
+        "tile": 6,
+        "theme": "plum",
         "status": "ready",
         "audience": "Professionals",
         "title": "Build an AI code reviewer that flags issues before your team does",
@@ -100,6 +124,10 @@ LABS = [
     # ── No-code labs: coming soon (reserve to get first place) ──
     {
         "slug": "study-assistant",
+        "icon": "book",
+        "tagline": "Notes in, flashcards and quizzes out",
+        "tile": None,
+        "theme": "teal",
         "status": "coming",
         "audience": "Students",
         "title": "Turn your lecture notes into a personal study assistant",
@@ -111,6 +139,10 @@ LABS = [
     },
     {
         "slug": "meeting-to-actions",
+        "icon": "list",
+        "tagline": "Decisions, owners and deadlines in two minutes",
+        "tile": None,
+        "theme": "ink",
         "status": "coming",
         "audience": "Professionals",
         "title": "Turn any meeting into clear action points in two minutes",
@@ -122,6 +154,10 @@ LABS = [
     },
     {
         "slug": "faq-assistant",
+        "icon": "shop",
+        "tagline": "Answers your customers 24/7 from your own info",
+        "tile": 4,
+        "theme": "wine",
         "status": "coming",
         "audience": "Small business",
         "title": "Set up an AI assistant that answers your customers' questions",
@@ -133,6 +169,10 @@ LABS = [
     },
     {
         "slug": "content-month",
+        "icon": "calendar",
+        "tagline": "A month of posts in your own voice",
+        "tile": None,
+        "theme": "wine",
         "status": "coming",
         "audience": "Small business",
         "title": "Plan a month of social posts in your own voice in one hour",
@@ -144,6 +184,10 @@ LABS = [
     },
     {
         "slug": "automate-admin",
+        "icon": "bolt",
+        "tagline": "Put one weekly chore on autopilot",
+        "tile": None,
+        "theme": "forest",
         "status": "coming",
         "audience": "Small business",
         "title": "Automate one repetitive admin task you do every week",
