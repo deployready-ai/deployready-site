@@ -33,6 +33,7 @@
   <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
     <li><a href="/ask/" aria-current="page">Ask an Expert</a></li>
+    <li><a href="/labs/">Labs</a></li>
     <li><a href="/answers/">Answers</a></li>
     <li><a href="/radar/">Daily AI News</a></li>
     <li><a href="/thoughts/">Deep Dives</a></li>
@@ -112,7 +113,13 @@
       <div class="ask-done" id="askDone" hidden>
         <h2>Question received.</h2>
         <p id="askDoneText"></p>
-        <p><a href="/answers/">Browse the Answers library →</a></p>
+        <div class="ask-done-brief" id="askDoneBrief">
+          <h3>While you wait: get the Weekly AI Brief</h3>
+          <p>One email a week: the AI changes that matter to you, explained in five minutes. Free, unsubscribe anytime.</p>
+          <button type="button" class="btn-primary" id="askDoneSub">Yes, send it to me</button>
+          <p class="ask-msg" id="askDoneSubMsg" role="status"></p>
+        </div>
+        <p><a href="/answers/">Browse the Answers library →</a> · <a href="/labs/">Learn by doing in a 90-minute lab →</a></p>
       </div>
     </div>
   </div>
@@ -188,6 +195,7 @@
       </div>
       <div><h4>Explore</h4><ul>
         <li><a href="/ask/">Ask an Expert</a></li>
+        <li><a href="/labs/">Labs</a></li>
         <li><a href="/answers/">Answers</a></li>
         <li><a href="/radar/">Daily AI News</a></li>
         <li><a href="/thoughts/">Deep Dives</a></li>

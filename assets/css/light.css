@@ -188,3 +188,78 @@ html body .share-menu.share-menu { position: absolute; z-index: 30; top: 100%; l
 html body .share-menu.share-menu a, html body .share-menu.share-menu button { display: block; text-align: left; background: none; border: 0; padding: 10px 16px; font: 500 14px 'DM Sans', sans-serif; color: #1c2530; text-decoration: none; cursor: pointer; white-space: nowrap; }
 html body .share-menu.share-menu a:hover, html body .share-menu.share-menu button:hover { background: #eaf2ed; color: #0f766e; }
 html body .hooks .lesson, html body .hooks .mf { overflow: visible; }
+
+/* ── Weekly Brief strip (homepage, under the hero) ── */
+.brief-strip{background:#fff;border-top:1px solid #e3ddd2;border-bottom:1px solid #e3ddd2;padding:26px 0;}
+.brief-strip-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;}
+.brief-strip h2{font-family:'Playfair Display',serif;font-size:24px;color:#1c2530;margin-bottom:4px;}
+.brief-strip p{font-size:15.5px;color:#4b5563;line-height:1.6;}
+html body .brief-strip .nl-bar{margin-top:0;max-width:none;}
+html body .brief-strip .nl-row button{background:#b91c1c;}
+html body .brief-strip .nl-row button:hover:not(:disabled){background:#991b1b;}
+.brief-strip .nl-note{font-size:12.5px;margin-top:6px;}
+
+/* ── Labs: shared cards ── */
+.lab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.lab-card{background:#fff;border:1px solid #e3ddd2;padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:96px;}
+.lab-card[hidden]{display:none;}
+.lab-card:target{outline:2px solid #0f766e;outline-offset:2px;}
+.lab-aud{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:#0f766e;background:#eaf2ed;padding:4px 8px;}
+.lab-card h3{font-family:'Playfair Display',serif;font-size:20px;line-height:1.3;color:#1c2530;}
+.lab-card p{font-size:14.5px;line-height:1.65;color:#4b5563;}
+.lab-card .lab-leave{color:#1c2530;background:#faf7f2;border-left:3px solid #0f766e;padding:8px 10px;}
+.lab-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#6b7280;margin-top:auto;padding-top:4px;}
+.lab-meta span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#b91c1c;margin-right:6px;vertical-align:middle;}
+.lab-btn{align-self:flex-start;font:600 14px 'DM Sans',sans-serif;color:#fff;background:#0f766e;padding:9px 16px;text-decoration:none;}
+.lab-btn:hover{background:#115e59;}
+
+/* ── Labs flyer (homepage) ── */
+.labs-flyer{padding:64px 0;background:linear-gradient(160deg,#eaf2ed 0%,#faf7f2 60%,#f7ede7 100%);border-bottom:1px solid #e3ddd2;scroll-margin-top:80px;}
+.labs-flyer-head{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;margin-bottom:28px;}
+.labs-kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#b91c1c;margin-bottom:12px;}
+.labs-flyer h2{font-size:38px;line-height:1.15;color:#1c2530;margin-bottom:14px;}
+.labs-flyer h2 em,.labs-hero h1 em{color:#0f766e;font-style:italic;}
+.labs-flyer-head p{font-size:16.5px;line-height:1.7;color:#3d4650;max-width:600px;}
+.labs-steps{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px;}
+.labs-steps li{counter-increment:s;display:flex;gap:12px;align-items:center;font-size:15px;color:#3d4650;background:rgba(255,255,255,.7);border:1px solid #e3ddd2;padding:10px 14px;}
+.labs-steps li::before{content:counter(s);font:700 14px 'DM Sans',sans-serif;color:#fff;background:#1c2530;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;}
+.labs-steps strong{color:#1c2530;}
+.labs-flyer-cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:26px;}
+.labs-request-link{font-weight:600;color:#0f766e;text-decoration:underline;text-underline-offset:3px;}
+
+/* ── Labs page ── */
+.labs-hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;}
+.labs-how{padding:48px 0 8px;}
+.labs-how h2,.labs-cat-head h2{font-family:'Playfair Display',serif;font-size:30px;color:#1c2530;margin-bottom:20px;}
+.labs-how-grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.labs-how-grid li{background:#fff;border:1px solid #e3ddd2;padding:22px;}
+.labs-how-grid span{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:#0f766e;color:#fff;font-weight:700;margin-bottom:10px;}
+.labs-how-grid strong{display:block;font-size:17px;color:#1c2530;margin-bottom:6px;}
+.labs-how-grid p{font-size:14.5px;line-height:1.65;color:#4b5563;}
+.labs-body{padding:40px 0 56px;scroll-margin-top:80px;}
+.labs-cat-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px;}
+.lab-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.lab-filter{background:#fff;border:1px solid #d9d3c7;padding:7px 14px;font:600 13.5px 'DM Sans',sans-serif;color:#3d4650;cursor:pointer;}
+.lab-filter.is-on{background:#1c2530;border-color:#1c2530;color:#fff;}
+.labs-request-door{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:#eaf2ed;border:1px solid #cfd9d2;padding:22px 26px;}
+.labs-request-door h3{font-family:'Playfair Display',serif;font-size:22px;color:#1c2530;margin-bottom:4px;}
+.labs-request-door p{font-size:15px;color:#4b5563;max-width:620px;}
+.labs-form-sec{position:relative;}
+.labs-form-sec .anchor{position:absolute;top:-80px;}
+.labs-form-sec select{max-width:100%;}
+
+/* ── Ask: signup after sending a question ── */
+.ask-done-brief{background:#eaf2ed;border:1px solid #cfd9d2;padding:18px 20px;margin:18px 0;}
+.ask-done-brief h3{font-size:17px;color:#1c2530;margin-bottom:6px;}
+.ask-done-brief p{font-size:14.5px;color:#4b5563;margin-bottom:12px;}
+.ask-done-brief .ask-msg{margin:10px 0 0;}
+.ask-msg.ok{color:#15803d;}
+
+@media (max-width:900px){
+  .brief-strip-grid,.labs-flyer-head{grid-template-columns:1fr;gap:18px;}
+  .lab-grid,.labs-how-grid{grid-template-columns:1fr;}
+  .labs-flyer h2{font-size:30px;}
+}
+@media (min-width:901px) and (max-width:1100px){
+  .lab-grid{grid-template-columns:repeat(2,1fr);}
+}

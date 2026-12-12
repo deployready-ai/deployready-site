@@ -602,7 +602,7 @@ def page_post(p: dict):
       <div class="nl-row">
         <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
         <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
-        <button type="submit">Subscribe</button>
+        <button type="submit">Get the Weekly Brief</button>
       </div>
       <div class="nl-msg" role="status"></div>
       <div class="nl-note">Unsubscribe anytime.</div>
@@ -714,7 +714,7 @@ def page_hub(published: list[dict]):
       <div class="nl-row">
         <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
         <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
-        <button type="submit">Subscribe</button>
+        <button type="submit">Get the Weekly Brief</button>
       </div>
       <div class="nl-msg" role="status"></div>
       <div class="nl-note">Unsubscribe anytime.</div>

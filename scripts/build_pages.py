@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from blueprints_data import BLUEPRINTS, CATEGORIES, STAGES, UPDATED  # noqa: E402
 import answers_data as A  # noqa: E402
+import labs_data as L  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://deployready.ai"
@@ -118,6 +119,7 @@ def nav(active=""):
   <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
     {li('/ask/', 'Ask an Expert', 'ask')}
+    {li('/labs/', 'Labs', 'labs')}
     {li('/answers/', 'Answers', 'answers')}
     {li('/radar/', 'Daily AI News', 'radar')}
     {li('/thoughts/', 'Deep Dives', 'thoughts')}
@@ -141,6 +143,7 @@ def footer(scripts=""):
       </div>
       <div><h4>Explore</h4><ul>
         <li><a href="/ask/">Ask an Expert</a></li>
+        <li><a href="/labs/">Labs</a></li>
         <li><a href="/answers/">Answers</a></li>
         <li><a href="/radar/">Daily AI News</a></li>
         <li><a href="/thoughts/">Deep Dives</a></li>
@@ -456,7 +459,13 @@ def page_ask():
       <div class="ask-done" id="askDone" hidden>
         <h2>Question received.</h2>
         <p id="askDoneText"></p>
-        <p><a href="/answers/">Browse the Answers library →</a></p>
+        <div class="ask-done-brief" id="askDoneBrief">
+          <h3>While you wait: get the Weekly AI Brief</h3>
+          <p>One email a week: the AI changes that matter to you, explained in five minutes. Free, unsubscribe anytime.</p>
+          <button type="button" class="btn-primary" id="askDoneSub">Yes, send it to me</button>
+          <p class="ask-msg" id="askDoneSubMsg" role="status"></p>
+        </div>
+        <p><a href="/answers/">Browse the Answers library →</a> · <a href="/labs/">Learn by doing in a 90-minute lab →</a></p>
       </div>
     </div>
   </div>
@@ -530,6 +539,168 @@ def page_ask():
     title = "Ask a Question About AI: Free, Plain-English Answers | DeployReady"
     desc = "Ask anything about AI: careers, skills, studying, tools or your small business. A real person replies to you by email in plain English, free and with no sign-up."
     write("ask/index.html", head(title, desc, "/ask/", schema) + nav("ask") + body + footer(scripts))
+
+
+# ─────────────────────────────────────────────────────────────── labs ──
+
+def lab_card(l, home=False):
+    href = f"/labs/#lab-{l['slug']}" if home else "#reserve"
+    btn = "See this lab →" if home else "Reserve a spot"
+    attrs = "" if home else f' data-lab="{e(l["slug"])}"'
+    return f"""      <article class="lab-card" id="{'' if home else 'lab-' + l['slug']}" data-aud="{e(l['audience'])}">
+        <span class="lab-aud">{e(l['audience'])}</span>
+        <h3>{e(l['title'])}</h3>
+        <p>{e(l['summary'])}</p>
+        <p class="lab-leave"><strong>You leave with:</strong> {e(l['leave'])}</p>
+        <div class="lab-meta"><span>{l['minutes']} minutes</span><span>{e(l['level'])}</span></div>
+        <a class="lab-btn" href="{href}"{attrs}>{btn}</a>
+      </article>
+""".replace(' id=""', '')
+
+
+def home_labs():
+    cards = "".join(lab_card(l, home=True) for l in L.LABS if l["home"])
+    return f"""  <div class="container">
+    <div class="labs-flyer-head">
+      <div>
+        <span class="labs-kicker">New · DeployReady Labs · Early access</span>
+        <h2 class="display">Learn one AI skill in 90 minutes. <em>Leave with something that works.</em></h2>
+        <p>No 30-day courses. Pick a hands-on lab, practise in a ready-to-use workspace with an expert guiding you, and use what you built the next day.</p>
+      </div>
+      <ol class="labs-steps">
+        <li><span><strong>Pick a lab</strong> or ask for any topic</span></li>
+        <li><span><strong>Practise</strong> in a ready workspace, nothing to install</span></li>
+        <li><span><strong>Leave with</strong> a working result you can show</span></li>
+      </ol>
+    </div>
+    <div class="lab-grid">
+{cards}    </div>
+    <div class="labs-flyer-cta">
+      <a class="btn-primary" href="/labs/">See all labs</a>
+      <a class="labs-request-link" href="/labs/#request">Want something else? Tell us what you want to learn →</a>
+    </div>
+  </div>"""
+
+
+def page_labs():
+    roles = '<option value="">Prefer not to say</option>' + "".join(f"<option>{e(o)}</option>" for o in ROLES)
+    filt = '<button type="button" class="lab-filter is-on" data-aud="">All</button>' + "".join(
+        f'<button type="button" class="lab-filter" data-aud="{e(a)}">{e(a)}</button>' for a in L.AUDIENCES)
+    cards = "".join(lab_card(l) for l in L.LABS)
+    options = "".join(f'<option value="{e(l["slug"])}">{e(l["title"])}</option>' for l in L.LABS)
+    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "DeployReady Labs: hands-on AI lessons",
+              "url": f"{SITE}/labs/", "publisher": {"@type": "Organization", "name": "DeployReady"}}
+    body = f"""<header class="page-hero labs-hero">
+  <div class="container">
+    <span class="ask-badge">New · Early access</span>
+    <h1>Learn one AI skill in 90 minutes. <em>Leave with something that works.</em></h1>
+    <p class="lede">No long courses and no theory for its own sake. Each lab is a short, hands-on session in a ready-to-use workspace, guided by an expert, that ends with something you can use at work, in your studies or in your business the next day.</p>
+    <div class="labs-hero-cta">
+      <a class="btn-primary" href="#catalogue">Browse the labs</a>
+      <a class="btn-outline" href="#request">Ask for a lab on any topic</a>
+    </div>
+  </div>
+</header>
+
+<section class="labs-how" aria-labelledby="howTitle">
+  <div class="container">
+    <h2 id="howTitle">How a lab works</h2>
+    <ol class="labs-how-grid">
+      <li><span>1</span><strong>Pick a lab, or ask for one</strong><p>Choose from the catalogue below, or tell us what you want to learn and we'll build a lab around it.</p></li>
+      <li><span>2</span><strong>Practise in a ready workspace</strong><p>Everything is set up for you. Nothing to install and no accounts to create. You do the task yourself, with an expert on hand.</p></li>
+      <li><span>3</span><strong>Leave with a working result</strong><p>Something you built and can reuse: a tool, a template or a project you can show, plus a one-page summary of the steps.</p></li>
+    </ol>
+  </div>
+</section>
+
+<main class="labs-body" id="catalogue">
+  <div class="container">
+    <div class="labs-cat-head">
+      <h2>The labs</h2>
+      <div class="lab-filters" role="group" aria-label="Show labs for">{filt}</div>
+    </div>
+    <div class="lab-grid lab-grid-full" id="labGrid">
+{cards}    </div>
+    <div class="labs-request-door">
+      <div>
+        <h3>Can't see what you need?</h3>
+        <p>Tell us what you want to learn. If others want it too, it becomes the next lab, and you get first place.</p>
+      </div>
+      <a class="btn-outline" href="#request" data-lab="other">Ask for a lab</a>
+    </div>
+  </div>
+</main>
+
+<section class="session labs-form-sec" id="reserve">
+  <span class="anchor" id="request"></span>
+  <div class="container session-grid">
+    <div class="session-info">
+      <span class="tier-tag">Early access</span>
+      <h2>Reserve a spot, or ask for a lab</h2>
+      <p>Labs are starting in small groups, online. Reserve a spot and we'll email you the next date, the price and how to join. You pay only when you confirm your place. Nothing is charged now.</p>
+      <h3>What you get</h3>
+      <ul class="ask-checks light">
+        <li>A live, small-group lab online, guided by an expert</li>
+        <li>A ready-to-use workspace: nothing to install</li>
+        <li>The finished result and a one-page summary to keep</li>
+        <li>A small, fixed price, confirmed by email before you pay</li>
+      </ul>
+      <p class="session-fine">Prefer to learn one-to-one, or need it for your team? Say so in the form and we'll suggest options.</p>
+    </div>
+
+    <form class="ask-form session-form" id="labForm" novalidate>
+      <h2>Your place</h2>
+      <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off"/></label>
+      <label>Which lab?
+        <select name="lab" required><option value="">Choose a lab…</option>{options}<option value="other">Something else: I'll describe it below</option></select></label>
+      <label id="labGoalLabel">What do you want to be able to do? <span class="opt" id="labGoalOpt">(optional)</span>
+        <textarea name="goal" rows="4" maxlength="3000" placeholder="e.g. I want to use AI to prepare client reports faster in my accounting job."></textarea></label>
+      <label>I'm a… <span class="opt">(optional)</span>
+        <select name="role">{roles}</select></label>
+      <div class="session-two">
+        <label>Name
+          <input type="text" name="name" autocomplete="name" required maxlength="120"/></label>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" required placeholder="you@email.com"/></label>
+      </div>
+      <label>Country or time zone <span class="opt">(optional)</span>
+        <input type="text" name="timezone" maxlength="80" placeholder="e.g. India (IST)"/></label>
+      <button class="btn-primary ask-submit" type="submit">Reserve my spot</button>
+      <p class="ask-msg" id="labMsg" role="status"></p>
+      <p class="ask-privacy">We use these details only to contact you about labs. We never publish or share them.</p>
+    </form>
+    <div class="ask-done" id="labDone" hidden>
+      <h2>You're on the list.</h2>
+      <p id="labDoneText"></p>
+    </div>
+  </div>
+</section>
+
+<section class="tk-faq">
+  <div class="container">
+    <h2>Questions</h2>
+    <dl>
+      <dt>Is this a course?</dt>
+      <dd>No. Each lab is a single session of 60 to 90 minutes with one clear result. Take one lab, or several in any order.</dd>
+      <dt>Do I need to know how to code?</dt>
+      <dd>Most labs need no coding at all. Each lab shows its level, so you know before you reserve.</dd>
+      <dt>What do I need?</dt>
+      <dd>A laptop and an internet connection. The practice workspace is set up for you, so there's nothing to install.</dd>
+      <dt>How much does a lab cost?</dt>
+      <dd>A small, fixed price per lab. We confirm it by email with the date before you commit, and you pay only when you confirm your place.</dd>
+      <dt>Who teaches the labs?</dt>
+      <dd>The same people who answer your questions: former McKinsey consultants and practitioners with deep industry experience. <a href="/about/#team">More about us</a>.</dd>
+      <dt>Can I ask for a lab that isn't listed?</dt>
+      <dd>Yes. Choose "Something else" in the form and describe what you want to learn. We build new labs from these requests.</dd>
+    </dl>
+  </div>
+</section>
+"""
+    scripts = '<script src="/assets/js/labs.js" defer></script>\n'
+    title = "DeployReady Labs: Learn an AI Skill in 90 Minutes"
+    desc = "Short, hands-on AI labs for students, professionals and small business owners. Practise in a ready workspace with an expert and leave with something that works."
+    write("labs/index.html", head(title, desc, "/labs/", schema) + nav("labs") + body + footer(scripts))
+
 
 
 # ──────────────────────────────────────────────────────────────── answers ──
@@ -661,7 +832,7 @@ def page_answer(a):
       <div class="nl-row">
         <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
         <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
-        <button type="submit">Subscribe</button>
+        <button type="submit">Get the Weekly Brief</button>
       </div>
       <div class="nl-msg" role="status"></div>
       <div class="nl-note">Unsubscribe anytime.</div>
@@ -740,6 +911,7 @@ def update_home():
     p = ROOT / "index.html"
     t = p.read_text(encoding="utf-8")
     t = inject(t, "ANSWERS", home_answers())
+    t = inject(t, "LABS", home_labs())
     p.write_text(t, encoding="utf-8")
     print("  updated index.html (answers)")
 
@@ -763,7 +935,7 @@ def last_modified(url):
 
 
 def sitemap():
-    urls = ["/", "/answers/"] + [f"/answers/{a['slug']}/" for a in A.ANSWERS] + ["/ask/", "/radar/", "/blueprints/"] + [f"/blueprints/{b['slug']}/" for b in BLUEPRINTS] + [
+    urls = ["/", "/answers/"] + [f"/answers/{a['slug']}/" for a in A.ANSWERS] + ["/ask/", "/labs/", "/radar/", "/blueprints/"] + [f"/blueprints/{b['slug']}/" for b in BLUEPRINTS] + [
         "/ship-it/", "/toolkits/", "/about/"]
     thoughts_dir = ROOT / "content" / "thoughts"
     posts = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(thoughts_dir.glob("*.json"))] if thoughts_dir.exists() else []
@@ -789,6 +961,7 @@ def page_404():
       <li><a href="/radar/">Daily AI News</a> · the AI news worth knowing</li>
       <li><a href="/thoughts/">Deep Dives</a> · one deep technical read twice a month</li>
       <li><a href="/ask/">Ask an Expert</a> · ask our experts anything about AI</li>
+      <li><a href="/labs/">Labs</a> · learn one AI skill in 90 minutes</li>
     </ul>
   </div>
 </main>
@@ -807,6 +980,7 @@ def main():
         assert a["audience"] in A.AUDIENCES, a["slug"]
         assert all(r in ANS for r in a["related"]), a["slug"]
     assert all(x in ANS for x in A.HOME_FEATURED)
+    assert all(l["audience"] in L.AUDIENCES for l in L.LABS)
     print("Building pages…")
     page_answers_hub()
     for a in A.ANSWERS:
@@ -815,6 +989,7 @@ def main():
     for b in BLUEPRINTS:
         page_detail(b)
     page_ask()
+    page_labs()
     page_404()
     update_home()
     sitemap()

@@ -107,6 +107,22 @@
         'Thanks for asking. One of our experts will read your question and reply to <strong>' + esc(mail) +
         '</strong> in plain English. Keep an eye on your inbox, and your spam folder just in case.';
       document.getElementById('askDone').hidden = false;
+      // One-click Weekly Brief signup with the email we already have (hidden if they ticked the opt-in).
+      var box = document.getElementById('askDoneBrief'), sub = document.getElementById('askDoneSub');
+      if (box && (subscribe || !window.DR_subscribe)) box.hidden = true;
+      else if (sub) sub.addEventListener('click', function () {
+        var out = document.getElementById('askDoneSubMsg');
+        sub.disabled = true; sub.textContent = 'Subscribing…';
+        window.DR_subscribe(mail, 'ask-done').then(function () {
+          if (window.gtag) window.gtag('event', 'newsletter_signup', { source: 'ask-done' });
+          sub.hidden = true;
+          out.className = 'ask-msg ok';
+          out.textContent = 'Done. Check your inbox for a confirmation email from us.';
+        }, function () {
+          sub.disabled = false; sub.textContent = 'Yes, send it to me';
+          out.textContent = 'That didn’t work. Please try again in a moment.';
+        });
+      });
     }).catch(function () {
       btn.disabled = false; btn.innerHTML = label;
       msg.textContent = 'Something went wrong sending your question. Please try again, or email info@deployready.ai.';
