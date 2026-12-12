@@ -421,3 +421,21 @@ html body .brief-strip .nl-row button:hover:not(:disabled){background:#991b1b;}
   html body > nav .nav-links{gap:10px !important;}
   html body > nav .nav-links a{font-size:12.5px !important;}
 }
+
+/* Homepage hero: credibility line, visible without scrolling */
+.hero-cred{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:-4px auto 18px;padding:9px 16px;background:#fff;border:1px solid #d5e3db;box-shadow:0 4px 14px rgba(28,37,48,.06);font-size:15px;color:#3d4650;}
+.hero-cred strong{color:#1c2530;}
+.hero-cred-mark{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#0f766e;color:#fff;font-size:12px;font-weight:700;}
+.hero-cred a{color:#0f766e;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+@media (max-width:520px){.hero-cred{font-size:13.5px;padding:8px 12px;text-align:left;justify-content:flex-start;}}
+html body .hero .hero-cred{display:flex;width:fit-content;max-width:100%;flex-wrap:nowrap;margin-left:auto;margin-right:auto;}
+html body .hero .hero-cred > *{display:inline;margin:0;}
+html body .hero .hero-cred > .hero-cred-mark{display:inline-flex;flex:none;}
+html body .hero .hero-cred a{white-space:nowrap;}
+@media (max-width:520px){html body .hero .hero-cred{flex-wrap:wrap;}}
+@media (max-width:520px){
+  html body .hero .hero-cred{display:block;text-align:center;line-height:1.55;}
+  html body .hero .hero-cred > .hero-cred-mark{display:inline-flex;vertical-align:-4px;margin-right:6px;}
+  html body .hero .hero-cred a{margin-left:4px;}
+}
+#credTitle{scroll-margin-top:110px;}
