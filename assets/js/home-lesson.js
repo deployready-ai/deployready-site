@@ -250,13 +250,7 @@
     var url = 'https://deployready.ai/?lesson=' + slug(l.t) + '#lesson';
     var text = 'AI lesson of the day: ' + l.t + '. ' + l.one;
     if (window.gtag) window.gtag('event', 'lesson_share', { term: l.t });
-    if (navigator.share) { navigator.share({ title: l.t + ' explained simply', text: text, url: url }).catch(function () {}); return; }
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text + ' ' + url).then(function () {
-        btn.textContent = 'Link copied';
-        setTimeout(function () { btn.textContent = 'Share this lesson'; }, 2200);
-      });
-    }
+    if (window.drShare) window.drShare(btn, { title: l.t + ' explained simply', text: text, url: url, event: 'lesson' });
   });
 
   window.__lessons = { LESSONS: LESSONS, slug: slug };

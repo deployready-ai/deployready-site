@@ -267,14 +267,7 @@
       var url = location.origin + '/#myth-or-fact';
       var text = 'I got ' + score + '/' + QUIZ.length + ' on today’s AI myth-or-fact challenge. Can you beat me?';
       var btn = this;
-      if (navigator.share) {
-        navigator.share({ title: 'AI: myth or fact?', text: text, url: url }).catch(function () {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(text + ' ' + url).then(function () {
-          btn.textContent = 'Link copied!';
-          setTimeout(function () { btn.textContent = 'Challenge a friend'; }, 2200);
-        });
-      }
+      if (window.drShare) window.drShare(btn, { title: 'AI: myth or fact?', text: text, url: url, event: 'myth-or-fact' });
     });
 
     show();
