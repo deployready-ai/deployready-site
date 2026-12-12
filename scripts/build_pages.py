@@ -119,7 +119,7 @@ def nav(active=""):
   <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
     {li('/ask/', 'Ask an Expert', 'ask')}
-    {li('/labs/', 'Labs', 'labs')}
+    {li('/labs/', 'Learn by Doing', 'labs')}
     {li('/answers/', 'Answers', 'answers')}
     {li('/radar/', 'Daily AI News', 'radar')}
     {li('/thoughts/', 'Deep Dives', 'thoughts')}
@@ -143,7 +143,7 @@ def footer(scripts=""):
       </div>
       <div><h4>Explore</h4><ul>
         <li><a href="/ask/">Ask an Expert</a></li>
-        <li><a href="/labs/">Labs</a></li>
+        <li><a href="/labs/">Learn by Doing</a></li>
         <li><a href="/answers/">Answers</a></li>
         <li><a href="/radar/">Daily AI News</a></li>
         <li><a href="/thoughts/">Deep Dives</a></li>
@@ -664,7 +664,7 @@ def home_labs():
     return f"""  <div class="container">
     <div class="labs-teaser-copy">
       <div>
-        <span class="labs-pill"><i></i>New · DeployReady Labs</span>
+        <span class="labs-pill"><i></i>New · Learn by Doing</span>
         <h2 class="display">Build a real AI project in 90 minutes.</h2>
         <p>Chatbots, AI agents, data checkers. Build one yourself in a ready-made workspace with an expert guiding you, and keep it for your CV or your business. No long courses, nothing to install.</p>
       </div>
@@ -692,11 +692,11 @@ def page_labs():
     details = "".join(f'<template id="tpl-{l["slug"]}">\n{lab_detail(l)}</template>\n' for l in L.LABS)
     opt = lambda ls: "".join(f'<option value="{e(l["slug"])}">{e(l["title"])}</option>' for l in ls)
     options = f'<optgroup label="Build labs: sandbox ready">{opt(ready)}</optgroup><optgroup label="No-code labs: coming soon">{opt(coming)}</optgroup>'
-    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "DeployReady Labs: hands-on AI lessons",
+    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Learn by Doing: hands-on AI labs from DeployReady",
               "url": f"{SITE}/labs/", "publisher": {"@type": "Organization", "name": "DeployReady"}}
     body = f"""<header class="labs-hero2">
   <div class="container">
-    <span class="labs-pill"><i></i>New · Early access</span>
+    <span class="labs-pill"><i></i>Learn by Doing · Early access</span>
     <h1>Build a real AI project <em>in 90 minutes.</em></h1>
     <p class="lede">Hands-on labs for students, professionals and small business owners. Pick a lab, build it yourself in a ready-made workspace with an expert guiding you, and keep what you make.</p>
     <ul class="labs-hero-stats">
@@ -816,7 +816,7 @@ def page_labs():
 </section>
 """
     scripts = '<script src="/assets/js/labs.js" defer></script>\n'
-    title = "DeployReady Labs: Learn an AI Skill in 90 Minutes"
+    title = "Learn by Doing: Build a Real AI Project in 90 Minutes"
     desc = "Hands-on AI labs for students, professionals and small business owners. Build a real AI project in 90 minutes with an expert, nothing to install, and keep it."
     write("labs/index.html", head(title, desc, "/labs/", schema) + nav("labs") + body + footer(scripts))
 
@@ -1079,7 +1079,7 @@ def page_404():
       <li><a href="/radar/">Daily AI News</a> · the AI news worth knowing</li>
       <li><a href="/thoughts/">Deep Dives</a> · one deep technical read twice a month</li>
       <li><a href="/ask/">Ask an Expert</a> · ask our experts anything about AI</li>
-      <li><a href="/labs/">Labs</a> · learn one AI skill in 90 minutes</li>
+      <li><a href="/labs/">Learn by Doing</a> · build a real AI project in 90 minutes</li>
     </ul>
   </div>
 </main>

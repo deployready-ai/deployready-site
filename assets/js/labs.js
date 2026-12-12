@@ -1,4 +1,4 @@
-// DeployReady Labs (/labs/): lab tiles and details pop-up, "Browse all" list with audience filter,
+// Learn by Doing (/labs/): lab tiles and details pop-up, "Browse all" list with audience filter,
 // "Reserve a spot" buttons and the reserve / request form.
 // Sends each reservation or lab request to the Web3Forms inbox. You reply by email with the date,
 // price and payment link.
@@ -150,7 +150,7 @@
           body: JSON.stringify(Object.assign({
             access_key: C.web3formsKey,
             subject: (lab === 'other' ? 'Lab request' : 'Lab reservation') + ': ' + name + ' – ' + labTitle,
-            from_name: 'DeployReady Labs',
+            from_name: 'DeployReady Learn by Doing',
             replyto: mail
           }, data))
         }).then(function (r) { return r.json(); }).then(function (d) { if (!d.success) throw new Error(d.message); });

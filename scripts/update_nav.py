@@ -8,8 +8,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NAV = [("/ask/", "Ask an Expert"), ("/labs/", "Labs"), ("/answers/", "Answers"), ("/radar/", "Daily AI News"), ("/thoughts/", "Deep Dives"), ("/blueprints/", "AI Blueprints"), ("/ship-it/", "Your AI Strategy Lab"), ("/toolkits/", "Toolkit"), ("/about/", "About Us")]
-FOOTER_LABELS = {"/ask/": "Ask an Expert", "/answers/": "Answers", "/radar/": "Daily AI News", "/thoughts/": "Deep Dives", "/blueprints/": "AI Blueprints", "/ship-it/": "Your AI Strategy Lab", "/toolkits/": "Toolkit"}
+NAV = [("/ask/", "Ask an Expert"), ("/labs/", "Learn by Doing"), ("/answers/", "Answers"), ("/radar/", "Daily AI News"), ("/thoughts/", "Deep Dives"), ("/blueprints/", "AI Blueprints"), ("/ship-it/", "Your AI Strategy Lab"), ("/toolkits/", "Toolkit"), ("/about/", "About Us")]
+FOOTER_LABELS = {"/ask/": "Ask an Expert", "/labs/": "Learn by Doing", "/answers/": "Answers", "/radar/": "Daily AI News", "/thoughts/": "Deep Dives", "/blueprints/": "AI Blueprints", "/ship-it/": "Your AI Strategy Lab", "/toolkits/": "Toolkit"}
 NAV_UL = re.compile(r'(<ul class="nav-links"[^>]*>)(.*?)(\s*</ul>)', re.S)
 FOOTER = re.compile(r"<footer.*?</footer>", re.S)
 
@@ -31,7 +31,7 @@ def fix_footer(m):
         block = re.sub(rf'(<a href="{re.escape(h)}"[^>]*>)[^<]*(</a>)', rf"\g<1>{label}\g<2>", block)
     if 'href="/labs/"' not in block:
         block = re.sub(r'(\s*)(<li><a href="/ask/"[^>]*>[^<]*</a></li>)',
-                       r'\1\2\1<li><a href="/labs/">Labs</a></li>', block, count=1)
+                       r'\1\2\1<li><a href="/labs/">Learn by Doing</a></li>', block, count=1)
     if 'href="/thoughts/"' not in block:
         block = re.sub(r'(\s*)(<li><a href="/radar/"[^>]*>[^<]*</a></li>)',
                        r'\1\2\1<li><a href="/thoughts/">Deep Dives</a></li>', block, count=1)

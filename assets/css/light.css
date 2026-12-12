@@ -406,3 +406,18 @@ html body .brief-strip .nl-row button:hover:not(:disabled){background:#991b1b;}
   .lab-row .lr-btn{grid-column:2;justify-self:start;}
   .lab-dialog-close{top:6px;right:6px;}
 }
+
+/* Menu with "Learn by Doing": keep one tidy line on laptop widths */
+@media (min-width:1241px) and (max-width:1380px){
+  html body > nav .nav-links{gap:15px !important;}
+  html body > nav .nav-links a{font-size:13px !important;}
+  html body > nav .nav-cta{padding:8px 13px !important;font-size:13px !important;}
+}
+@media (min-width:961px) and (max-width:1240px){
+  html body > nav .nav-links{gap:13px !important;}
+  html body > nav .nav-links a{font-size:13px !important;}
+}
+@media (min-width:961px) and (max-width:1080px){
+  html body > nav .nav-links{gap:10px !important;}
+  html body > nav .nav-links a{font-size:12.5px !important;}
+}

@@ -1,4 +1,4 @@
-"""DeployReady Labs: short, hands-on AI lessons that end with something that works.
+"""Learn by Doing (/labs/): short, hands-on AI lessons that end with something that works.
 
 Edit this list to change the catalogue, then run: python3 scripts/build_pages.py
   slug      used in links (/labs/#lab-<slug>) and in the reserve form
