@@ -597,17 +597,20 @@ def lab_icon(l):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{LAB_ICONS[l["icon"]]}</svg>')
 
 
-def lab_tile(l, href=None, small=False):
-    """A colourful clickable tile. On /labs/ it opens the lab's details; on the homepage it links there."""
+def lab_tile(l, href=None):
+    """One lab as a box: coloured icon panel on the left, details on the right. Shown two per row on the
+    homepage and on /labs/. On /labs/ it opens the lab's details; on the homepage it links there."""
     ready = l["status"] == "ready"
     link = href or f"#lab-{l['slug']}"
     badge = "Sandbox ready" if ready else "Coming soon"
-    return f"""      <a class="lab-tile lt-{l['theme']}{' lab-tile-sm' if small else ''}" href="{link}" data-open="{e(l['slug'])}" data-aud="{e(l['audience'])}">
-        <div class="lt-head">{lab_icon(l)}<span class="lt-badge{'' if ready else ' lt-soon'}">{badge}</span></div>
-        <span class="lt-aud">{e(l['audience'])}</span>
-        <h3>{e(l['title'])}</h3>
-        <p>{e(l['tagline'])}</p>
-        <div class="lt-foot"><span>{l['minutes']} min · {e(l['level'])}</span><em>{'View lab' if not small else 'Explore'} →</em></div>
+    return f"""      <a class="lab-box" href="{link}" data-open="{e(l['slug'])}" data-aud="{e(l['audience'])}">
+        <span class="lb-side lt-{l['theme']}">{lab_icon(l)}</span>
+        <span class="lb-body">
+          <span class="lb-tags"><span class="lab-aud">{e(l['audience'])}</span><span class="lab-status {'lab-ready' if ready else 'lab-coming'}">{badge}</span></span>
+          <strong class="lb-title">{e(l['title'])}</strong>
+          <span class="lb-tag">{e(l['tagline'])}</span>
+          <span class="lb-foot"><span>{l['minutes']} min · {e(l['level'])}</span><em>View lab →</em></span>
+        </span>
       </a>
 """
 
@@ -656,20 +659,24 @@ def featured_labs():
 
 
 def home_labs():
-    tiles = "".join(lab_tile(l, href=f"/labs/#lab-{l['slug']}", small=True) for l in featured_labs()[:4])
+    tiles = "".join(lab_tile(l, href=f"/labs/#lab-{l['slug']}") for l in featured_labs()[:4])
     n_ready = sum(l["status"] == "ready" for l in L.LABS)
-    return f"""  <div class="container labs-teaser-grid">
+    return f"""  <div class="container">
     <div class="labs-teaser-copy">
-      <span class="labs-pill"><i></i>New · DeployReady Labs</span>
-      <h2 class="display">Build a real AI project in 90 minutes.</h2>
-      <p>Chatbots, AI agents, data checkers. Build one yourself in a ready-made workspace with an expert guiding you, and keep it for your CV or your business. No long courses, nothing to install.</p>
-      <ul class="labs-teaser-points"><li>{n_ready} labs ready now</li><li>Live, small groups</li><li>Keep what you build</li></ul>
-      <div class="labs-teaser-cta">
-        <a class="btn-primary" href="/labs/">Explore the labs</a>
-        <a class="labs-teaser-link" href="/labs/#request">or ask for any topic →</a>
+      <div>
+        <span class="labs-pill"><i></i>New · DeployReady Labs</span>
+        <h2 class="display">Build a real AI project in 90 minutes.</h2>
+        <p>Chatbots, AI agents, data checkers. Build one yourself in a ready-made workspace with an expert guiding you, and keep it for your CV or your business. No long courses, nothing to install.</p>
+      </div>
+      <div class="labs-teaser-side">
+        <ul class="labs-teaser-points"><li>{n_ready} labs ready now</li><li>Live, small groups</li><li>Keep what you build</li></ul>
+        <div class="labs-teaser-cta">
+          <a class="btn-primary" href="/labs/">Explore all labs</a>
+          <a class="labs-teaser-link" href="/labs/#request">or ask for any topic →</a>
+        </div>
       </div>
     </div>
-    <div class="labs-teaser-tiles">
+    <div class="lab-boxes">
 {tiles}    </div>
   </div>"""
 
@@ -707,7 +714,7 @@ def page_labs():
       <div><span class="labs-kicker">Most popular</span><h2>Pick a lab and start building</h2></div>
       <a class="labs-browse-link" href="#browse" data-browse>Browse all {len(L.LABS)} labs →</a>
     </div>
-    <div class="lab-tiles">
+    <div class="lab-boxes">
 {tiles}    </div>
     <div class="labs-browse-cta">
       <button type="button" class="btn-outline" data-browse aria-controls="browse" aria-expanded="false">Browse all {len(L.LABS)} labs</button>
