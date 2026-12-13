@@ -7,14 +7,12 @@
       label: 'Top AI News',
       cats: ['Model Launches', 'Tools & Features', 'Problems & Risks', 'Fixes & Breakthroughs', 'Society & Impact'],
       take: 'In plain English',
-      scoreTitle: 'How important this is for everyone to know, scored 1–10',
       empty: 'The first edition of Top AI News is on its way.'
     },
     teams: {
       label: 'For teams',
       cats: ['Governance & Risk', 'Architecture', 'Agents in Production', 'ROI & Strategy'],
       take: 'DeployReady Take',
-      scoreTitle: 'Enterprise deployment relevance, scored 1–10',
       empty: 'The first edition for teams is on its way.'
     }
   };
@@ -103,7 +101,6 @@
       takes.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="card-foot"><a href="' + esc(url) + '" target="_blank" rel="noopener">Read the full story at ' + esc(it.source) + ' ↗</a>' +
       '<span class="card-foot-r">' +
-      (p.score ? '<span class="score" title="' + esc(V.scoreTitle) + '">' + (state.view === 'news' ? 'Importance ' : 'Relevance ') + esc(p.score) + '/10</span>' : '') +
       (window.drStoryLink ? '<button type="button" class="news-share" data-share-title="' + esc(it.title) + '" data-share-url="' + esc(window.drStoryLink(it.url)) + '">Share</button>' : '') +
       '</span></div></article>';
   }
