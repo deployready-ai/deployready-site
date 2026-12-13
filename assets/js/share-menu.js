@@ -71,11 +71,26 @@
     });
     btn.setAttribute('aria-expanded', 'true');
     btn.insertAdjacentElement('afterend', menu);
-    menu.style.top = (btn.offsetTop + btn.offsetHeight) + 'px';
-    menu.style.left = btn.offsetLeft + 'px';
+    if (btn.closest('[data-share-fixed]')) {
+      // Inside a sideways scroller (the hero news carousel) the menu would be clipped,
+      // so place it against the screen instead, above the button when there is room.
+      var r = btn.getBoundingClientRect();
+      menu.classList.add('is-fixed');
+      var h = menu.offsetHeight, w = menu.offsetWidth;
+      var top = r.top - h - 6 >= 8 ? r.top - h - 6 : r.bottom + 6;
+      menu.style.top = top + 'px';
+      menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
+    } else {
+      menu.style.top = (btn.offsetTop + btn.offsetHeight) + 'px';
+      menu.style.left = btn.offsetLeft + 'px';
+    }
     open = { btn: btn, menu: menu };
   };
 
+  // A screen-placed menu would drift away from its button, so close it on scroll.
+  document.addEventListener('scroll', function () {
+    if (open && open.menu.classList.contains('is-fixed')) close();
+  }, true);
   document.addEventListener('click', function (e) {
     if (open && !open.menu.contains(e.target) && e.target !== open.btn) close();
   });

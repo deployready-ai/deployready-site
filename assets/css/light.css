@@ -548,3 +548,59 @@ html body .kit-pop .nl-row button{width:100%;}
   .hero-kit{padding:14px 14px 10px;}
   html body .hero .hero-kit-lead{font-size:14px;}
 }
+
+/* ═════════ Homepage hero: context → challenges → ask ═════════ */
+html body .hero h1.display{font-size:clamp(34px,4.4vw,56px);line-height:1.1;max-width:980px;margin-left:auto;margin-right:auto;}
+html body .hero .hero-lede{font-size:18.5px;max-width:640px;margin-top:14px;}
+.hero-pains{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1040px;margin:26px auto 0;text-align:left;}
+.hero-pain{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #e3ddd2;border-top:3px solid #b91c1c;padding:16px 18px 14px;cursor:pointer;font:inherit;color:inherit;text-align:left;box-shadow:0 6px 18px rgba(28,37,48,.06);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;}
+.hero-pain:nth-child(2){border-top-color:#0f766e;}
+.hero-pain:nth-child(3){border-top-color:#1c2530;}
+.hero-pain:hover,.hero-pain:focus-visible{transform:translateY(-3px);box-shadow:0 14px 28px rgba(28,37,48,.12);}
+.hero-pain.is-picked{border-color:#0f766e;box-shadow:0 0 0 2px #0f766e;}
+.hp-who{font:700 11.5px 'DM Sans',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#6b7280;}
+.hero-pain strong{font-family:'Playfair Display',serif;font-size:18px;line-height:1.3;color:#1c2530;font-weight:600;}
+.hp-why{font-size:14px;line-height:1.5;color:#4b5563;}
+.hp-go{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:700;color:#0f766e;}
+.hero-answer{max-width:780px;margin:30px auto 0;}
+html body .hero .hero-answer-title{font-family:'Playfair Display',serif;font-size:26px;line-height:1.25;color:#1c2530;margin-bottom:12px;}
+html body .hero .hero-answer-title em{color:#0f766e;font-style:italic;}
+html body .hero .hero-answer .hero-cred{margin:0 auto 14px;}
+html body .hero .hero-answer-note{font-size:14px;color:#6b7280;margin:10px auto 0;}
+@media (max-width:900px){
+  .hero-pains{grid-template-columns:1fr;gap:10px;}
+  .hero-pain{padding:12px 14px;}
+  .hero-pain strong{font-size:16.5px;}
+  .hp-why{display:none;}
+  .hp-go{padding-top:2px;}
+  html body .hero .hero-answer-title{font-size:21px;}
+}
+html body .hero .hero-answer .hero-cred{margin-bottom:20px !important;}
+
+/* ═════════ Homepage hero: news carousel (assets/js/home-news.js) ═════════ */
+html body .hero .hero-news{max-width:1040px;}
+.hero .hn-ctrls{display:flex;align-items:center;gap:8px;}
+.hero .hn-ctrls a{margin-right:6px;}
+.hero .hn-nav{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #d9d3c7;color:#1c2530;font:400 22px/1 'DM Sans',sans-serif;cursor:pointer;padding:0 0 3px;transition:background .15s,color .15s;}
+.hero .hn-nav:hover:not(:disabled){background:#0f766e;border-color:#0f766e;color:#fff;}
+.hero .hn-nav:disabled{opacity:.35;cursor:default;}
+html body .hero .hn-list.hn-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 2px 6px;outline:none;}
+.hero .hn-track::-webkit-scrollbar{display:none;}
+html body .hero .hn-track .hn-item{flex:0 0 calc((100% - 24px) / 3);scroll-snap-align:start;}
+html body .hero .hn-track .hn-item:hover{transform:none;}
+.hero .hn-track:focus-visible{box-shadow:0 0 0 2px #0f766e;}
+.hero .hn-dots{display:flex;justify-content:center;gap:6px;margin-top:8px;}
+.hero .hn-dots i{width:7px;height:7px;border-radius:50%;background:#d9d3c7;transition:background .2s,width .2s;}
+.hero .hn-dots i.on{background:#0f766e;width:18px;border-radius:4px;}
+html body .share-menu.share-menu.is-fixed{position:fixed;margin-top:0;bottom:auto !important;right:auto !important;}
+@media (max-width:900px){
+  html body .hero .hn-track .hn-item{flex-basis:calc((100% - 12px) / 2);}
+}
+@media (max-width:600px){
+  html body .hero .hn-track .hn-item{flex-basis:84%;}
+  .hero .hn-ctrls a{font-size:12.5px;}
+  .hero .hn-nav{width:30px;height:30px;}
+}
+/* The carousel is wide inside; keep the hero column at the screen width. */
+html body .hero .hero-grid > div{min-width:0;max-width:100%;}
+html body .hero .hero-news{width:100%;}
