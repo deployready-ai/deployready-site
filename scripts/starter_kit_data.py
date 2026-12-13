@@ -1,12 +1,19 @@
-"""The free AI Starter Kit (/starter-kit/): the reward for joining the Weekly AI Brief.
+"""The free AI Starter Kit: the reward for joining the Weekly AI Brief.
 
-30 ready-to-use prompts, 10 per audience. Each has a title, when to use it, and the prompt itself.
+Each reader gets only the kit for their situation: /starter-kit/students/, /starter-kit/professionals/
+or /starter-kit/business/ (10 prompts each). /starter-kit/ is where Kit sends new subscribers after they
+confirm: it opens the kit they picked when they signed up, or asks which one is theirs.
+Each prompt has a title, when to use it, and the prompt itself.
+The homepage teaser (assets/js/kit-pick.js) shows one sample prompt per kit: keep it in step with these.
 Words in [square brackets] are for the reader to fill in. Rebuild with: python3 scripts/build_pages.py
 """
 
 SECTIONS = [
     {
         "id": "students",
+        "who": "Student",
+        "kit": "student kit",
+        "icon": "🎓",
         "title": "For students and learners",
         "intro": "Study smarter and plan your career, without letting AI do the thinking for you.",
         "prompts": [
@@ -34,6 +41,9 @@ SECTIONS = [
     },
     {
         "id": "professionals",
+        "who": "Professional",
+        "kit": "professional kit",
+        "icon": "💼",
         "title": "For working professionals",
         "intro": "Save time on everyday work and stay ahead in your career.",
         "prompts": [
@@ -61,6 +71,9 @@ SECTIONS = [
     },
     {
         "id": "business",
+        "who": "Small business owner",
+        "kit": "business kit",
+        "icon": "🏪",
         "title": "For small business owners",
         "intro": "Get more done with less time and money, without the hype.",
         "prompts": [

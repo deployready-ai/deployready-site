@@ -55,9 +55,16 @@ Behind a TLS-inspecting proxy, point `SSL_CERT_FILE` at your CA bundle.
 
 ## Free AI Starter Kit (/starter-kit/)
 
-The reward for joining the Weekly AI Brief: 30 prompts, edited in `scripts/starter_kit_data.py` and built by
-`build_pages.py`. The page is `noindex` and not in the sitemap. Delivery is set up in Kit: after a subscriber
-confirms, Kit sends them to https://deployready.ai/starter-kit/ (form settings → Incentive / confirmation).
+The reward for joining the Weekly AI Brief. Each reader gets only the kit for their situation: 10 prompts at
+`/starter-kit/students/`, `/starter-kit/professionals/` or `/starter-kit/business/`, edited in
+`scripts/starter_kit_data.py` and built by `build_pages.py`. The pages are `noindex` and not in the sitemap.
+
+Readers pick their kit when they sign up ("Which kit is yours?", or by clicking a hero challenge card),
+handled by `assets/js/kit-pick.js` and saved in the browser. Delivery is set up in Kit: after a subscriber
+confirms, Kit sends them to https://deployready.ai/starter-kit/ (form settings → Incentive / confirmation),
+which opens the kit they picked, or asks which one is theirs if they confirm on another device.
+To tag subscribers by kit in Kit, create three tags and put their ids in `kitAudienceTags` in `assets/js/config.js`.
+
 The homepage asks for it in the hero, in the Starter Kit strip, at the end of the page, and once in a small
 pop-up (desktop) or bottom bar (phones), handled by `assets/js/home-kit.js`.
 

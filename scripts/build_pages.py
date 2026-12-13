@@ -824,53 +824,7 @@ def page_labs():
 
 # ──────────────────────────────────────────────────────────── starter kit ──
 
-def page_starter_kit():
-    """The free AI Starter Kit, sent to new Weekly Brief subscribers. Not in the sitemap and not indexed."""
-    toc = "".join(f'<a href="#{s["id"]}">{e(s["title"])}</a>' for s in K.SECTIONS)
-    secs = ""
-    n = 0
-    for sec in K.SECTIONS:
-        cards = ""
-        for title, when, prompt in sec["prompts"]:
-            n += 1
-            cards += f"""        <article class="kit-prompt">
-          <div class="kit-prompt-head"><span class="kit-num">{n:02d}</span><div><h3>{e(title)}</h3><p>{e(when)}</p></div></div>
-          <pre class="kit-text">{e(prompt)}</pre>
-          <button type="button" class="kit-copy">Copy prompt</button>
-        </article>
-"""
-        secs += f"""  <section class="kit-sec" id="{sec['id']}">
-    <h2>{e(sec['title'])}</h2>
-    <p class="kit-sec-intro">{e(sec['intro'])}</p>
-    <div class="kit-grid">
-{cards}    </div>
-  </section>
-"""
-    tips = "".join(f"<li>{e(t)}</li>" for t in K.TIPS)
-    body = f"""<header class="labs-hero2 kit-hero">
-  <div class="container">
-    <span class="labs-pill"><i></i>Your free AI Starter Kit</span>
-    <h1>30 ready-to-use AI prompts <em>for your studies, job or business.</em></h1>
-    <p class="lede">Copy a prompt, fill in the [square brackets] with your details, and paste it into ChatGPT, Claude, Gemini or any AI assistant. Each one is written by our experts to get a useful answer first time.</p>
-    <div class="kit-toc" role="navigation" aria-label="Sections">{toc}</div>
-  </div>
-</header>
-
-<main class="kit-body">
-  <div class="container">
-    <aside class="kit-tips">
-      <h2>4 rules for better answers</h2>
-      <ol>{tips}</ol>
-    </aside>
-{secs}    <section class="kit-next">
-      <h2>Want help with something specific?</h2>
-      <p>Ask our experts any question about AI and get a personal reply by email, free. Or build a real AI project in 90 minutes.</p>
-      <div class="labs-hero-cta"><a class="btn-primary" href="/ask/">Ask an expert</a><a class="btn-outline" href="/labs/">Learn by Doing</a></div>
-    </section>
-  </div>
-</main>
-"""
-    script = """<script>
+KIT_COPY_SCRIPT = """<script>
 document.querySelectorAll('.kit-copy').forEach(function (b) {
   b.addEventListener('click', function () {
     var t = b.parentNode.querySelector('.kit-text').textContent;
@@ -880,10 +834,97 @@ document.querySelectorAll('.kit-copy').forEach(function (b) {
 });
 </script>
 """
-    title = "Your Free AI Starter Kit: 30 Ready-to-Use Prompts | DeployReady"
-    desc = "30 ready-to-use AI prompts for students, professionals and small business owners, from DeployReady."
-    write("starter-kit/index.html", head(title, desc, "/starter-kit/", extra='<meta name="robots" content="noindex"/>\n')
-          + nav() + body + footer(script))
+
+KIT_NOINDEX = '<meta name="robots" content="noindex"/>\n'
+
+
+def page_starter_kit():
+    """The free AI Starter Kit, one page per audience, sent to new Weekly Brief subscribers.
+    /starter-kit/ (the page Kit redirects to after confirming) opens the kit the reader picked at
+    signup (localStorage dr_kit_audience), or asks which kit is theirs. None are in the sitemap or indexed."""
+    tips = "".join(f"<li>{e(t)}</li>" for t in K.TIPS)
+    for sec in K.SECTIONS:
+        cards = ""
+        for n, (title, when, prompt) in enumerate(sec["prompts"], 1):
+            cards += f"""        <article class="kit-prompt">
+          <div class="kit-prompt-head"><span class="kit-num">{n:02d}</span><div><h3>{e(title)}</h3><p>{e(when)}</p></div></div>
+          <pre class="kit-text">{e(prompt)}</pre>
+          <button type="button" class="kit-copy">Copy prompt</button>
+        </article>
+"""
+        n = len(sec["prompts"])
+        body = f"""<header class="labs-hero2 kit-hero">
+  <div class="container">
+    <span class="labs-pill"><i></i>Your free AI Starter Kit · {e(sec['who'])}</span>
+    <h1>{n} ready-to-use AI prompts <em>{e(sec['title'][0].lower() + sec['title'][1:])}.</em></h1>
+    <p class="lede">{e(sec['intro'])} Copy a prompt, fill in the [square brackets] with your details, and paste it into ChatGPT, Claude, Gemini or any AI assistant.</p>
+  </div>
+</header>
+
+<main class="kit-body">
+  <div class="container">
+    <aside class="kit-tips">
+      <h2>4 rules for better answers</h2>
+      <ol>{tips}</ol>
+    </aside>
+  <section class="kit-sec" id="{sec['id']}">
+    <h2>Your {n} prompts</h2>
+    <div class="kit-grid">
+{cards}    </div>
+  </section>
+    <section class="kit-next">
+      <h2>Want help with something specific?</h2>
+      <p>Ask our experts any question about AI and get a personal reply by email, free. Or build a real AI project in 90 minutes.</p>
+      <div class="labs-hero-cta"><a class="btn-primary" href="/ask/">Ask an expert</a><a class="btn-outline" href="/labs/">Learn by Doing</a></div>
+      <p class="kit-switch">Picked the wrong kit? <a href="/starter-kit/?choose">Choose another</a></p>
+    </section>
+  </div>
+</main>
+"""
+        remember = ("<script>try{localStorage.setItem('dr_kit_audience','" + sec["id"] + "')}catch(e){}</script>\n")
+        title = f"Your Free AI Starter Kit ({sec['who']}): {n} Ready-to-Use Prompts | DeployReady"
+        desc = f"{n} ready-to-use AI prompts {sec['title'][0].lower() + sec['title'][1:]}, from DeployReady."
+        write(f"starter-kit/{sec['id']}/index.html", head(title, desc, f"/starter-kit/{sec['id']}/", extra=KIT_NOINDEX)
+              + nav() + body + footer(KIT_COPY_SCRIPT + remember))
+
+    # The chooser: where Kit sends new subscribers.
+    opts = "".join(
+        f"""      <a class="kit-choice" href="/starter-kit/{s['id']}/" data-aud="{s['id']}">
+        <span class="kc-ico" aria-hidden="true">{s['icon']}</span>
+        <strong>I'm a {e(s['who'].lower() if s['who'] != 'Small business owner' else 'small business owner')}</strong>
+        <span class="kc-eg">{e(s['prompts'][1][0])} · {e(s['prompts'][3][0])} · and {len(s['prompts']) - 2} more</span>
+        <span class="kc-go">Open my kit →</span>
+      </a>
+""" for s in K.SECTIONS)
+    body = f"""<header class="labs-hero2 kit-hero">
+  <div class="container">
+    <span class="labs-pill"><i></i>Your free AI Starter Kit</span>
+    <h1>Welcome to the Weekly AI Brief. <em>Which kit is yours?</em></h1>
+    <p class="lede">Each kit has 10 ready-to-use AI prompts written for your situation. Pick yours to open it.</p>
+  </div>
+</header>
+
+<main class="kit-body">
+  <div class="container">
+    <div class="kit-choices">
+{opts}    </div>
+  </div>
+</main>
+"""
+    router = """<script>
+(function () {
+  if (/[?&]choose/.test(location.search)) return;
+  var a; try { a = localStorage.getItem('dr_kit_audience'); } catch (e) {}
+  if (a && /^(students|professionals|business)$/.test(a)) location.replace('/starter-kit/' + a + '/');
+})();
+document.querySelectorAll('.kit-choice').forEach(function (c) {
+  c.addEventListener('click', function () { try { localStorage.setItem('dr_kit_audience', c.dataset.aud); } catch (e) {} });
+});
+</script>
+"""
+    write("starter-kit/index.html", head("Your Free AI Starter Kit | DeployReady",
+          "Free AI Starter Kits from DeployReady: ready-to-use AI prompts for students, professionals and small business owners.",
+          "/starter-kit/", extra=KIT_NOINDEX) + nav() + body + footer(router))
 
 
 # ──────────────────────────────────────────────────────────────── answers ──
