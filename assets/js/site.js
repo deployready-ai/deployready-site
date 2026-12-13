@@ -34,13 +34,9 @@
     }).then(function (r) { return r.json(); }).then(function (d) { if (!d.success) throw new Error(d.message); });
   }
 
-  function kitAudience() { try { return localStorage.getItem('dr_kit_audience') || ''; } catch (e) { return ''; } }
-
   function toKit(email, source) {
     var body = new FormData();
     body.append('email_address', email);
-    var tag = (C.kitAudienceTags || {})[kitAudience()];
-    if (tag) body.append('tags[]', tag);
     return fetch(C.kitFormAction, { method: 'POST', headers: { Accept: 'application/json' }, body: body })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -54,8 +50,7 @@
     var page = location.pathname;
     if (C.kitFormAction) {
       return toKit(email, source).catch(function () {
-        var note = 'Kit unavailable: add to Kit by hand' + (kitAudience() ? ', ' + kitAudience() + ' kit' : '');
-        return toInbox(email, source, page, note).then(function () { return 'inbox'; });
+        return toInbox(email, source, page, 'Kit unavailable: add to Kit by hand').then(function () { return 'inbox'; });
       });
     }
     if (C.newsletterEndpoint) {
@@ -85,14 +80,13 @@
         if (msg) {
           msg.classList.add('ok');
           msg.textContent = where === 'kit' && C.kitDoubleOptIn !== false
-            ? 'Almost done: check your inbox and click the link to confirm. Your free AI Starter Kit comes straight after.' +
-              ({ students: ' (student kit)', professionals: ' (professional kit)', business: ' (business kit)' }[kitAudience()] || '')
+            ? 'Almost done: check your inbox and click the link to confirm. Your free AI Starter Kit comes straight after.'
             : (form.dataset.success || "You're in. The next Weekly Brief is on its way.");
         }
         input.value = ''; input.disabled = true; btn.textContent = 'Subscribed ✓';
         try { localStorage.setItem('dr_subscribed', '1'); } catch (e2) {}
         document.dispatchEvent(new CustomEvent('dr:subscribed'));
-        if (window.gtag) window.gtag('event', 'newsletter_signup', { source: form.dataset.source || 'site', kit: kitAudience() || 'none' });
+        if (window.gtag) window.gtag('event', 'newsletter_signup', { source: form.dataset.source || 'site' });
       }).catch(function () {
         if (msg) msg.textContent = 'Something went wrong. Please try again.';
         btn.disabled = false; btn.textContent = label;

@@ -19,10 +19,6 @@ window.DR_CONFIG = {
   // Match your Kit form's "double opt-in" setting (recommended on): it changes the success
   // message from "check your inbox to confirm" to "you're subscribed".
   kitDoubleOptIn: true,
-  // Optional: tag new subscribers with the kit they picked (student / professional / business),
-  // so you can send each group its own emails. In Kit, create three tags, then paste each
-  // tag's id (the number in its URL) here. Leave empty to skip tagging.
-  kitAudienceTags: { students: "", professionals: "", business: "" },
 
   // Toolkit is "coming soon". At launch: paste a Stripe Payment Link or LemonSqueezy URL
   // here, and put data-checkout back on the toolkit buttons (see site.js).

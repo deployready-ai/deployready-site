@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/brand.css?v=b30ab9fd"/>
 <link rel="stylesheet" href="/assets/css/components.css?v=55edb1b3"/>
-<link rel="stylesheet" href="/assets/css/light.css?v=194f6096"/>
+<link rel="stylesheet" href="/assets/css/light.css?v=06556d3f"/>
 </head>
 <body>
 <nav>
@@ -48,7 +48,7 @@
   <div class="container">
     <span class="labs-pill"><i></i>Your free AI Starter Kit</span>
     <h1>Welcome to the Weekly AI Brief. <em>Which kit is yours?</em></h1>
-    <p class="lede">Each kit has 10 ready-to-use AI prompts written for your situation. Pick yours to open it.</p>
+    <p class="lede">Each kit has 10 ready-to-use AI prompts written for your situation. Pick yours to open it, and bookmark it for later.</p>
   </div>
 </header>
 
@@ -106,17 +106,7 @@
     <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
   </div>
 </footer>
-<script src="/assets/js/config.js?v=1345b9e2"></script>
-<script src="/assets/js/site.js?v=48ce5f15" defer></script>
-<script>
-(function () {
-  if (/[?&]choose/.test(location.search)) return;
-  var a; try { a = localStorage.getItem('dr_kit_audience'); } catch (e) {}
-  if (a && /^(students|professionals|business)$/.test(a)) location.replace('/starter-kit/' + a + '/');
-})();
-document.querySelectorAll('.kit-choice').forEach(function (c) {
-  c.addEventListener('click', function () { try { localStorage.setItem('dr_kit_audience', c.dataset.aud); } catch (e) {} });
-});
-</script>
+<script src="/assets/js/config.js?v=8ce81eef"></script>
+<script src="/assets/js/site.js?v=a8778a28" defer></script>
 </body>
 </html>

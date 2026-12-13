@@ -605,40 +605,10 @@ html body .share-menu.share-menu.is-fixed{position:fixed;margin-top:0;bottom:aut
 html body .hero .hero-grid > div{min-width:0;max-width:100%;}
 html body .hero .hero-news{width:100%;}
 
-/* ═════════ Starter Kit teaser: what's inside + sample prompt ═════════ */
-.kit-inside{list-style:none;display:flex;flex-direction:column;gap:7px;margin:4px 0 12px;padding:0;}
-.kit-inside li{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.45;color:#4b5563;}
-.kit-inside .ki-ico{font-size:16px;line-height:1.2;}
-.kit-inside strong{display:block;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#1c2530;}
-.kit-sample{position:relative;background:#f4f8f6;border:1px solid #d5e3db;border-left:3px solid #0f766e;padding:10px 12px 9px;margin-bottom:12px;}
-.ks-label{display:block;font:700 10.5px 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#0f766e;margin-bottom:5px;}
-html body .kit-sample .ks-text{font:italic 400 13.5px/1.5 'DM Sans',sans-serif;color:#1c2530;margin:0;max-height:4.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);}
-.ks-text mark{background:#fde68a;color:inherit;padding:0 2px;font-style:normal;}
-.ks-more{display:block;font-size:12.5px;font-weight:700;color:#b91c1c;margin-top:2px;}
-html body .kit-pop p.kit-pop-note{font-size:12.5px;margin-bottom:10px;color:#6b7280;}
-html body .kit-pop{padding-top:18px;}
-html body .kit-pop h2{margin-bottom:10px;}
-html body .kit-strip .kit-sample{max-width:560px;margin:4px 0 14px;}
-html body .kit-strip .kit-sample .ks-text{font-size:15px;}
-.kit-strip-list li{line-height:1.5;}
 .hero-kit-peek{color:#0f766e;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;}
 html body .kit-pop{max-height:calc(100vh - 48px);overflow-y:auto;}
 
-/* ═════════ Starter Kit: "Which kit is yours?" (assets/js/kit-pick.js) ═════════ */
-.kit-pick-q{font:700 12.5px 'DM Sans',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#1c2530;margin:2px 0 8px;}
-.kit-pick-q span{font-weight:500;text-transform:none;letter-spacing:0;color:#6b7280;margin-left:4px;}
-.kit-pick{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
-.kit-pick button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid #e3ddd2;padding:9px 12px;font:400 13px/1.45 'DM Sans',sans-serif;color:#4b5563;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s;}
-.kit-pick button:hover{border-color:#0f766e;}
-.kit-pick button strong{display:block;font-size:14px;color:#1c2530;margin-bottom:1px;}
-.kit-pick button.is-on{border-color:#0f766e;background:#f4f8f6;box-shadow:inset 3px 0 0 #0f766e;}
-.kit-pick button.is-on strong::after{content:" ✓";color:#0f766e;}
-.kit-pick .ki-ico{font-size:18px;line-height:1.3;}
-html body .kit-strip .kit-pick{max-width:560px;}
-html body .kit-strip .kit-pick button{font-size:14px;padding:11px 14px;}
-html body .kit-strip .kit-pick button strong{font-size:15.5px;}
-.kit-sample[hidden]{display:none;}
-/* Kit pages */
+/* ═════════ Starter Kit pages: chooser + per-audience kits ═════════ */
 .kit-switch{margin-top:18px;font-size:14px;color:#6b7280;}
 .kit-switch a{color:#0f766e;font-weight:600;}
 .kit-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:10px 0 30px;}

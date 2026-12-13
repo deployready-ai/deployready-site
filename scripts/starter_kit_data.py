@@ -2,9 +2,8 @@
 
 Each reader gets only the kit for their situation: /starter-kit/students/, /starter-kit/professionals/
 or /starter-kit/business/ (10 prompts each). /starter-kit/ is where Kit sends new subscribers after they
-confirm: it opens the kit they picked when they signed up, or asks which one is theirs.
+confirm: it asks which kit is theirs.
 Each prompt has a title, when to use it, and the prompt itself.
-The homepage teaser (assets/js/kit-pick.js) shows one sample prompt per kit: keep it in step with these.
 Words in [square brackets] are for the reader to fill in. Rebuild with: python3 scripts/build_pages.py
 """
 

@@ -472,7 +472,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta name="theme-color" content="#0f1c2e"/>
-<link rel="stylesheet" href="/assets/css/light.css?v=194f6096"/>
+<link rel="stylesheet" href="/assets/css/light.css?v=06556d3f"/>
 </head>
 <body>
 
@@ -509,19 +509,19 @@ a.nav-cta{text-decoration:none;display:inline-block;}
         <h1 class="display">AI is changing how you study, work and do business.<br/><em>Where do you start?</em></h1>
         <p class="hero-lede" style="margin-left:auto;margin-right:auto;">New tools every week, a lot of hype, and no one to ask what actually matters for you. Sound familiar?</p>
         <div class="hero-pains" role="list">
-          <button type="button" class="hero-pain" role="listitem" data-aud="students" data-q="I'm a student. Which AI skills should I learn to get hired, and where do I start?">
+          <button type="button" class="hero-pain" role="listitem" data-q="I'm a student. Which AI skills should I learn to get hired, and where do I start?">
             <span class="hp-who">Students</span>
             <strong>"Which AI skills will actually get me hired?"</strong>
             <span class="hp-why">Courses everywhere, but no clear path from study to a job.</span>
             <span class="hp-go">Ask this →</span>
           </button>
-          <button type="button" class="hero-pain" role="listitem" data-aud="professionals" data-q="Will AI change my job, and how do I keep up without wasting time on every new tool?">
+          <button type="button" class="hero-pain" role="listitem" data-q="Will AI change my job, and how do I keep up without wasting time on every new tool?">
             <span class="hp-who">Professionals</span>
             <strong>"Will AI change my job, and how do I keep up?"</strong>
             <span class="hp-why">No time to test every tool, and unsure what's safe to use at work.</span>
             <span class="hp-go">Ask this →</span>
           </button>
-          <button type="button" class="hero-pain" role="listitem" data-aud="business" data-q="I run a small business. Where can AI save me time and money first, on a small budget?">
+          <button type="button" class="hero-pain" role="listitem" data-q="I run a small business. Where can AI save me time and money first, on a small budget?">
             <span class="hp-who">Small business owners</span>
             <strong>"Where can AI save me time and money?"</strong>
             <span class="hp-why">Tight budget, no tech team, and every vendor claims to be the answer.</span>
@@ -646,20 +646,14 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 <!-- STARTER KIT + WEEKLY BRIEF (preview filled from the news feed by assets/js/home-news.js) -->
 <section class="kit-strip" id="brief-kit" aria-labelledby="kitStripTitle">
   <div class="container kit-strip-grid">
-    <div class="kit-strip-copy" data-kit-scope>
+    <div class="kit-strip-copy">
       <span class="kit-strip-kicker">Free when you join the Weekly AI Brief</span>
       <h2 id="kitStripTitle" class="display">Your AI Starter Kit: 10 prompts made for you.</h2>
-      <p class="kit-pick-q">Which kit is yours? <span>Pick one to see a sample.</span></p>
-      <div class="kit-pick" role="radiogroup" aria-label="Which kit is yours?">
-        <button type="button" role="radio" aria-checked="false" data-aud="students"><span class="ki-ico" aria-hidden="true">🎓</span><span><strong>I'm a student</strong> Turn notes into a quiz · Rehearse an interview</span></button>
-        <button type="button" role="radio" aria-checked="false" data-aud="professionals"><span class="ki-ico" aria-hidden="true">💼</span><span><strong>I'm a professional</strong> Meeting notes to actions · Write a clear email</span></button>
-        <button type="button" role="radio" aria-checked="false" data-aud="business"><span class="ki-ico" aria-hidden="true">🏪</span><span><strong>I run a small business</strong> Reply to a bad review · Price a new service</span></button>
-      </div>
-      <div class="kit-sample" hidden>
-        <span class="ks-label"></span>
-        <p class="ks-text"></p>
-        <span class="ks-more">+ 9 more like this, ready to copy</span>
-      </div>
+      <ul class="kit-strip-list">
+        <li><strong>Students:</strong> Turn notes into a quiz, Make a revision plan, Rehearse an interview…</li>
+        <li><strong>Professionals:</strong> Meeting notes to actions, Write a clear email, Find what to automate…</li>
+        <li><strong>Small business:</strong> Reply to a bad review, Plan a month of posts, Price a new service…</li>
+      </ul>
       <p>Then one short email a week: the AI news that matters to you, one useful tool and one question answered by our experts. Five minutes to read.</p>
       <form class="nl-bar" data-newsletter data-source="kit-strip" novalidate>
         <div class="nl-row">
@@ -825,22 +819,11 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 </section>
 
 <!-- SECOND CHANCE: free kit (shown once by assets/js/home-kit.js) -->
-<aside class="kit-pop" id="kitPop" hidden aria-labelledby="kitPopTitle" data-kit-scope>
+<aside class="kit-pop" id="kitPop" hidden aria-labelledby="kitPopTitle">
   <button type="button" class="kit-pop-x" data-kit-close aria-label="Close">×</button>
   <span class="kit-pop-kicker">A free gift for you</span>
   <h2 id="kitPopTitle">Get 10 AI prompts made for your situation, free.</h2>
-  <p class="kit-pick-q">Which kit is yours?</p>
-  <div class="kit-pick" role="radiogroup" aria-label="Which kit is yours?">
-    <button type="button" role="radio" aria-checked="false" data-aud="students"><span class="ki-ico" aria-hidden="true">🎓</span><span><strong>I'm a student</strong> Turn notes into a quiz · Rehearse an interview</span></button>
-    <button type="button" role="radio" aria-checked="false" data-aud="professionals"><span class="ki-ico" aria-hidden="true">💼</span><span><strong>I'm a professional</strong> Meeting notes to actions · Write a clear email</span></button>
-    <button type="button" role="radio" aria-checked="false" data-aud="business"><span class="ki-ico" aria-hidden="true">🏪</span><span><strong>I run a small business</strong> Reply to a bad review · Price a new service</span></button>
-  </div>
-  <div class="kit-sample" hidden>
-    <span class="ks-label"></span>
-    <p class="ks-text"></p>
-    <span class="ks-more">+ 9 more like this, ready to copy</span>
-  </div>
-  <p class="kit-pop-note">Works in ChatGPT, Claude, Gemini or Copilot. Plus one short email a week. Unsubscribe anytime.</p>
+  <p>For your studies, job or business: you pick yours after you confirm. Plus one short email a week. Unsubscribe anytime.</p>
   <form class="nl-bar" data-newsletter data-source="kit-popup" novalidate>
     <div class="nl-row">
       <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
@@ -896,13 +879,13 @@ a.nav-cta{text-decoration:none;display:inline-block;}
   </div>
 </footer>
 
-<script src="/assets/js/config.js?v=1345b9e2"></script>
-<script src="/assets/js/site.js?v=48ce5f15" defer></script>
+<script src="/assets/js/config.js?v=8ce81eef"></script>
+<script src="/assets/js/site.js?v=a8778a28" defer></script>
 <script src="/assets/js/home-news.js?v=2c8be802" defer></script>
 <script src="/assets/js/share-menu.js?v=90117793" defer></script>
 <script src="/assets/js/home-hooks.js?v=66a57816" defer></script>
 <script src="/assets/js/home-kit.js?v=f270dba9" defer></script>
-<script src="/assets/js/kit-pick.js?v=099786b7" defer></script>
+<script src="/assets/js/home-hero.js?v=544bbef4" defer></script>
 <script src="/assets/js/home-lesson.js?v=4c826a88" defer></script>
 
 </body>
