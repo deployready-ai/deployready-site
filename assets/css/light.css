@@ -619,3 +619,16 @@ html body .kit-pop{max-height:calc(100vh - 48px);overflow-y:auto;}
 .kit-choice .kc-eg{font-size:14.5px;line-height:1.5;}
 .kit-choice .kc-go{margin-top:auto;padding-top:6px;font-weight:700;color:#0f766e;}
 @media (max-width:900px){.kit-choices{grid-template-columns:1fr;}}
+
+/* Hero challenge cards: pain points + how we help */
+html body .hero .hero-lede strong{color:#1c2530;font-weight:700;}
+.hp-pains{list-style:none;margin:4px 0 2px;padding:0;display:flex;flex-direction:column;gap:6px;}
+.hp-pains li{position:relative;padding-left:20px;font-size:14px;line-height:1.45;color:#4b5563;}
+.hp-pains li::before{content:"✕";position:absolute;left:0;top:1px;font-size:11px;font-weight:700;color:#b91c1c;}
+.hp-help{margin-top:8px;padding-top:10px;border-top:1px dashed #e3ddd2;font-size:14px;line-height:1.45;color:#1c2530;}
+.hp-help b{color:#0f766e;}
+@media (max-width:900px){
+  .hp-pains li{font-size:13.5px;}
+  .hp-help{font-size:13.5px;}
+}
+.hero-pain .hp-help{margin-top:auto;} .hero-pain .hp-pains{margin-bottom:12px;} .hero-pain .hp-go{margin-top:0;}
