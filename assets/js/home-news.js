@@ -1,6 +1,7 @@
 // DeployReady: AI Radar news on the homepage.
 //  - Hero: the 3 newest Top AI News headlines ("New in AI this week").
-//  - "More AI news" section: the 3 most important of the other recent stories.
+//  - Starter Kit strip: the same 3 headlines as a preview of the Weekly AI Brief.
+//  - "More AI news" section (if present): the 3 most important of the other recent stories.
 // Both stay hidden until the feed has items.
 (function () {
   var C = window.DR_CONFIG || {};
@@ -43,6 +44,10 @@
       if (!news.length) return;
 
       var newest = news.slice(0, 3);
+
+      // Weekly Brief preview (Starter Kit strip): this week's real headlines.
+      var prev = document.getElementById('briefPreview');
+      if (prev) prev.innerHTML = newest.map(function (it) { return '<li>' + esc(it.title) + '</li>'; }).join('');
       if (hero && heroList) {
         heroList.innerHTML = newest.map(function (it) {
           return '<div class="hn-item">' +

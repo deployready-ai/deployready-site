@@ -39,63 +39,10 @@
    "@type": "WebSite",
    "name": "DeployReady",
    "url": "https://deployready.ai",
-   "description": "Plain-English answers about AI for everyone, plus production playbooks for teams.",
+   "description": "Plain-English answers about AI from real experts, hands-on AI labs and the AI news worth knowing.",
    "publisher": {
     "@id": "https://deployready.ai/#org"
    }
-  },
-  {
-   "@type": "FAQPage",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "What is DeployReady?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "DeployReady is an independent, vendor-neutral place to get plain-English answers about AI. Students, job seekers, professionals and small business owners can ask any question about AI and read practical answers in the free Answers library. For teams building with AI, it also publishes production blueprints, and the AI Strategy Lab helps students, professionals and leaders plan their next steps with AI. The AI Radar curates the AI news everyone should know, and the homepage has a 60-second AI myth-or-fact challenge, an AI word of the day and an AI lesson of the day that explains one concept simply, with an everyday example."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Who is it written for?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Anyone with a practical question about AI: students and learners, job seekers and working professionals, and small business owners. The blueprints and the executive track of the AI Strategy Lab are written for teams taking AI into production at work."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How is the AI Radar curated?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "An automated pipeline checks AI labs, engineering blogs and technology news, from OpenAI, Google DeepMind and Anthropic to The Verge, TechCrunch and MIT Technology Review. An AI model scores each story for how important it is for everyone to know, and how relevant it is to teams deploying AI, and keeps only the strongest AI and technology stories. Each gets a short plain-English summary and a link to the original. The summaries are AI-generated, so read the original before acting on it."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What is the AI Strategy Lab?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A free planning tool with three tracks. Answer 5 quick questions and get personal guidance. Students get a matching AI role, a learning roadmap and portfolio ideas. Professionals get their skills gap, a 90-day plan and how big their next career move is. Executives get a playbook for their current adoption stage, from finding use cases to rollout, plus fixes for their blockers. No sign-up, and your answers stay in your browser."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What is in the DeployReady AI Toolkit?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "AI governance policy templates, an LLM vendor evaluation matrix, a CFO-ready ROI calculator, and reference architecture diagrams, ready to adapt to your organisation. It is coming soon: join the launch list to hear first."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Are you affiliated with any AI vendor?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. DeployReady holds no vendor relationships and takes no referral fees for its recommendations. Any paid placement on the site, such as a sponsored resource on the Radar, is clearly labelled as sponsored."
-     }
-    }
-   ]
   }
  ]
 }
@@ -279,10 +226,6 @@ h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15;}
 .impl-tab-panel.act{display:block;}
 .impl-panel-heading{padding:16px 0 12px;}
 .impl-panel-heading h3{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;line-height:1.35;color:#ffffff;}
-
-
-
-
 
 .readiness{background:#0f1c2e;padding:64px 0;}
 .readiness-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
@@ -529,7 +472,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta name="theme-color" content="#0f1c2e"/>
-<link rel="stylesheet" href="/assets/css/light.css?v=6b5ae8e3"/>
+<link rel="stylesheet" href="/assets/css/light.css?v=7f3ec0d4"/>
 </head>
 <body>
 
@@ -550,7 +493,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
     <li><a href="/toolkits/">Toolkit</a></li>
     <li><a href="/about/">About Us</a></li>
   </ul>
-  <a class="nav-cta" href="#brief">Get the Weekly Brief</a>
+  <a class="nav-cta" href="#kit">Free AI Starter Kit</a>
 </nav>
 
 <!-- 1. HERO -->
@@ -562,21 +505,27 @@ a.nav-cta{text-decoration:none;display:inline-block;}
   <div class="container">
     <div class="hero-grid">
       <div>
-        <span class="hero-badge">Free · Answered by people, not a chatbot</span>
+        <span class="hero-badge">Free · Real experts, not a chatbot</span>
         <h1 class="display">Got a question about AI?<br/><em>Ask our experts.</em></h1>
         <p class="hero-cred"><span class="hero-cred-mark" aria-hidden="true">✓</span><span><strong>Built by former McKinsey consultants</strong> and deep industry experts.</span> <a href="#credTitle">Who we are</a></p>
-        <p style="margin-left:auto;margin-right:auto;">Send us your question and our experts, including former McKinsey consultants who work with AI every day, will reply to you by email, in plain English. For students, professionals and small business owners. Free, no sign-up.</p>
+        <p class="hero-lede" style="margin-left:auto;margin-right:auto;">Ask any question about AI and a real expert replies to you by email, in plain English. Free, no sign-up.</p>
         <form class="hero-ask" action="/ask/" method="get" role="search">
           <label for="heroQ" class="sr-only">Your question about AI</label>
           <input id="heroQ" type="text" name="q" maxlength="300" placeholder="e.g. Which AI skills should I learn to stay employable?" autocomplete="off"/>
           <input type="hidden" name="source" value="hero"/>
           <button type="submit">Ask an expert</button>
         </form>
-        <p class="hero-human">A real person reads every question and replies to you by email. Want to talk it through? <a href="/ask/#session">Book a 1-to-1 session</a></p>
-        <div class="hero-popular"><span>Already answered:</span>
-          <a href="/answers/will-ai-take-my-job/">Will AI take my job?</a>
-          <a href="/answers/learn-ai-with-no-coding/">Learn AI with no coding</a>
-          <a href="/answers/ai-for-small-business/">AI for my small business</a>
+        <div class="hero-kit" id="kit">
+          <p class="hero-kit-lead"><span class="hero-kit-gift" aria-hidden="true">🎁</span><span><strong>Not ready to ask?</strong> Get our free <strong>AI Starter Kit</strong>: 30 ready-to-use prompts for your studies, job or business.</span></p>
+          <form class="nl-bar hero-kit-form" data-newsletter data-source="hero-kit" novalidate>
+            <div class="nl-row">
+              <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
+              <input type="email" name="email" placeholder="you@email.com" required aria-label="Email for the free AI Starter Kit" autocomplete="email"/>
+              <button type="submit">Send me the free kit</button>
+            </div>
+            <div class="nl-msg" role="status"></div>
+            <div class="nl-note">Comes with the Weekly AI Brief. Free, unsubscribe anytime.</div>
+          </form>
         </div>
         <div class="hero-news" id="heroNews" hidden>
           <div class="hn-head"><span class="hn-badge"><i></i>New in AI this week</span><a href="/radar/">All AI news →</a></div>
@@ -595,6 +544,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
       <h2 id="credTitle" class="display">Built by former McKinsey consultants and deep industry experts.</h2>
       <p>The people behind DeployReady include former McKinsey &amp; Company consultants and practitioners with years of hands-on industry experience. The same structured thinking they brought to leadership teams now goes into every answer and every 1-to-1 session, in plain English.</p>
       <a class="cred-link" href="/about/#team">More about who we are</a>
+      <p class="cred-session">Prefer to talk it through? <a href="/ask/#session">Book a 1-to-1 session with an expert</a></p>
     </div>
     <ul class="cred-points">
       <li><strong>Consulting-grade thinking</strong><span>Clear, structured advice that starts from your goal, not from the latest tool.</span></li>
@@ -665,26 +615,46 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 <!-- LABS:END -->
 </section>
 
-<!-- WEEKLY BRIEF STRIP -->
-<section class="brief-strip" aria-labelledby="briefStripTitle">
-  <div class="container brief-strip-grid">
-    <div>
-      <h2 id="briefStripTitle">The Weekly AI Brief</h2>
-      <p>One email a week: the AI changes that matter to you, explained in five minutes. Free.</p>
+<!-- STARTER KIT + WEEKLY BRIEF (preview filled from the news feed by assets/js/home-news.js) -->
+<section class="kit-strip" id="brief-kit" aria-labelledby="kitStripTitle">
+  <div class="container kit-strip-grid">
+    <div class="kit-strip-copy">
+      <span class="kit-strip-kicker">Free when you join the Weekly AI Brief</span>
+      <h2 id="kitStripTitle" class="display">Your AI Starter Kit: 30 prompts that just work.</h2>
+      <ul class="kit-strip-list">
+        <li><strong>10 for students:</strong> revise, check sources, plan your career</li>
+        <li><strong>10 for professionals:</strong> emails, meetings, data, your next move</li>
+        <li><strong>10 for small business:</strong> customers, social posts, pricing</li>
+      </ul>
+      <p>Then one short email a week: the AI news that matters to you, one useful tool and one question answered by our experts. Five minutes to read.</p>
+      <form class="nl-bar" data-newsletter data-source="kit-strip" novalidate>
+        <div class="nl-row">
+          <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
+          <input type="email" name="email" placeholder="you@email.com" required aria-label="Email for the free AI Starter Kit" autocomplete="email"/>
+          <button type="submit">Send me the free kit</button>
+        </div>
+        <div class="nl-msg" role="status"></div>
+        <div class="nl-note">Free · One email a week · Unsubscribe anytime</div>
+      </form>
     </div>
-    <form class="nl-bar" data-newsletter data-source="home-strip" novalidate>
-      <div class="nl-row">
-        <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
-        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
-        <button type="submit">Get the Weekly Brief</button>
+    <div class="brief-preview" aria-label="What a Weekly AI Brief looks like">
+      <div class="bp-head"><span class="bp-dot"></span><span class="bp-dot"></span><span class="bp-dot"></span><span class="bp-from">The Weekly AI Brief · preview</span></div>
+      <div class="bp-mail">
+        <p class="bp-hi">Hi there, here's what mattered in AI this week:</p>
+        <p class="bp-label">This week in AI</p>
+        <ol class="bp-news" id="briefPreview">
+          <li>A new AI model you can try for free, and what it's good at</li>
+          <li>A change to an AI tool you probably use at work</li>
+          <li>A risk to watch, and how to protect yourself</li>
+        </ol>
+        <p class="bp-label">Tool of the week</p>
+        <p class="bp-item">One free AI tool that saves time, and how to use it in 5 minutes.</p>
+        <p class="bp-label">Your question, answered</p>
+        <p class="bp-item">One real reader question, answered in plain English by our experts.</p>
       </div>
-      <div class="nl-msg" role="status"></div>
-      <div class="nl-note">Free · One email a week · Unsubscribe anytime</div>
-    </form>
+    </div>
   </div>
 </section>
-
-
 
 <!-- MYTH OR FACT + AI WORD OF THE DAY (assets/js/home-hooks.js) -->
 <section class="hooks" id="myth-or-fact">
@@ -802,93 +772,16 @@ a.nav-cta{text-decoration:none;display:inline-block;}
   </div>
 </section>
 
-
-<!-- TODAY IN AI (filled from the AI Radar feed by assets/js/home-news.js; hidden until there are items) -->
-<section class="today-ai home-sec" id="today-in-ai" hidden>
-  <div class="container">
-    <div class="today-head">
-      <div><span class="eyebrow">More AI news</span><h2 class="display">The AI news worth knowing.</h2></div>
-      <a class="today-all" href="/radar/">See all AI news →</a>
-    </div>
-    <div class="today-grid" id="todayGrid"></div>
-  </div>
-</section>
-
-<!-- LATEST AI THOUGHT (written by scripts/thoughts.py build) -->
-<!-- THOUGHT:START -->
-<section class="home-thought" id="ai-thoughts">
-  <div class="container">
-    <div class="today-head">
-      <div><span class="eyebrow">Deep Dives · the latest read</span><h2 class="display">One technical read worth your time.</h2></div>
-      <a class="today-all" href="/thoughts/">All deep dives →</a>
-    </div>
-    <a class="ht-card" href="/thoughts/prompt-injection-agent-internal-records/">
-      <div class="ht-img"><img src="/thoughts/prompt-injection-agent-internal-records/d1.svg" alt="" loading="lazy"/></div>
-      <div class="ht-body">
-        <span class="ht-meta">10 December 2026 · 15 min read · Prompt Injection · AI Agents · Agent Security</span>
-        <h3>Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records</h3>
-        <p>Prompt injection is moving from the chat box into plans, approval notes, memory and tool output. Here is how to protect those channels and test them.</p>
-        <span class="ht-link">Read the deep dive →</span>
-      </div>
-    </a>
-  </div>
-</section>
-<!-- THOUGHT:END -->
-
-<!-- FOR TEAMS: one compact band -->
-<section class="teams-band" id="teams">
-  <div class="container">
-    <div class="tb-head">
-      <span class="eyebrow">For builders &amp; teams</span>
-      <h2 class="display">Taking AI to production at work?</h2>
-      <p>Most AI pilots never make it to production. These are for the people trying to change that.</p>
-    </div>
-    <div class="tb-grid">
-      <a class="tb-card tb-feature" href="/ship-it/" id="strategy-lab">
-        <span class="tb-tag">Free · 5 questions · Personal plan</span>
-        <h3 class="display">AI Strategy Lab: build your AI plan</h3>
-        <p>Answer 5 questions as a student, professional or leader. Get a career roadmap, a skills-gap plan or an adoption playbook for your stage.</p>
-        <div class="tb-tracks" aria-hidden="true"><span>Student</span><span>Professional</span><span>Executive</span></div>
-        <span class="tb-link">Choose your track →</span>
-      </a>
-      <a class="tb-card" href="/blueprints/" id="blueprints">
-        <span class="tb-tag">6 reference architectures</span>
-        <h3 class="display">Production blueprints</h3>
-        <p>How real AI systems are built to survive production: multi-agent orchestration, voice agents, RAG with citation checks, AI gateways and more.</p>
-        <span class="tb-link">Explore the blueprints →</span>
-      </a>
-      <a class="tb-card" href="/toolkits/" id="toolkits">
-        <span class="tb-tag">Coming soon</span>
-        <h3 class="display">The DeployReady AI Toolkit</h3>
-        <p>Governance policy templates, a vendor evaluation matrix, an ROI calculator and architecture diagrams, ready to adapt.</p>
-        <span class="tb-link">Join the launch list →</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- 8. FAQs -->
-<section id="faq">
-  <div class="container faq-cols">
-    <div class="faq-header">
-      <span class="eyebrow">Frequently asked</span>
-      <h2 class="display">About DeployReady.</h2>
-      <p>Still curious? <a href="/about/">Read more about us</a> or <a href="/ask/?source=faq">ask a question</a>.</p>
-    </div>
-    <div class="faq-list" id="faqList"></div>
-  </div>
-</section>
-
 <!-- 9. CLOSING CTA: NEWSLETTER -->
 <section class="closing-cta" id="brief">
   <div class="container">
-    <h2 class="display">Get the Weekly Brief.</h2>
-    <p>One email a week: the AI changes that matter to you, explained in five minutes, plus new answers and useful tools. Free.</p>
+    <h2 class="display">Get your free AI Starter Kit.</h2>
+    <p>30 ready-to-use prompts today, then one short email a week with the AI news that matters to you. Free.</p>
     <form class="nl-bar" data-newsletter data-source="closing" novalidate>
           <div class="nl-row">
             <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
             <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
-            <button type="submit">Get the Weekly Brief</button>
+            <button type="submit">Send me the free kit</button>
           </div>
           <div class="nl-msg" role="status"></div>
           <div class="nl-note">Free · One email a week · Unsubscribe anytime</div>
@@ -896,6 +789,26 @@ a.nav-cta{text-decoration:none;display:inline-block;}
     <div class="closing-alt"><a href="/ask/?source=closing">Or ask your own question about AI</a></div>
   </div>
 </section>
+
+<!-- SECOND CHANCE: free kit (shown once by assets/js/home-kit.js) -->
+<aside class="kit-pop" id="kitPop" hidden aria-labelledby="kitPopTitle">
+  <button type="button" class="kit-pop-x" data-kit-close aria-label="Close">×</button>
+  <span class="kit-pop-kicker">A free gift for you</span>
+  <h2 id="kitPopTitle">Get 30 AI prompts that just work, free.</h2>
+  <p>Our AI Starter Kit for your studies, job or business, plus one short email a week. Unsubscribe anytime.</p>
+  <form class="nl-bar" data-newsletter data-source="kit-popup" novalidate>
+    <div class="nl-row">
+      <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
+      <input type="email" name="email" placeholder="you@email.com" required aria-label="Email for the free AI Starter Kit" autocomplete="email"/>
+      <button type="submit">Send me the kit</button>
+    </div>
+    <div class="nl-msg" role="status"></div>
+  </form>
+</aside>
+<div class="kit-bar" id="kitBar" hidden>
+  <a href="#brief-kit" class="kit-bar-link"><span aria-hidden="true">🎁</span> <strong>Free AI Starter Kit:</strong> 30 ready-to-use prompts</a>
+  <button type="button" class="kit-bar-x" data-kit-close aria-label="Close">×</button>
+</div>
 
 <!-- 10. FOOTER -->
 <footer>
@@ -938,77 +851,12 @@ a.nav-cta{text-decoration:none;display:inline-block;}
   </div>
 </footer>
 
-<script>
-// ── Utilities ──
-function scrollTo(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
-
-// ── SVG Icons (inline) ──
-function icoSVG(paths){ return `<svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">${paths}</svg>`; }
-const icons = {
-  readiness: `<rect x="3" y="22" width="5" height="11" rx="1" stroke="#b91c1c" stroke-width="1.5"/><rect x="10.5" y="16" width="5" height="17" rx="1" stroke="#b91c1c" stroke-width="1.5"/><rect x="18" y="10" width="5" height="23" rx="1" stroke="#b91c1c" stroke-width="1.5"/><rect x="25.5" y="4" width="5" height="29" rx="1" stroke="#b91c1c" stroke-width="1.5"/><path d="M3 19 L8 15 L13 10 L18 7 L26 4" stroke="#b91c1c" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 2"/><circle cx="26" cy="4" r="2" fill="#b91c1c"/>`,
-  valuelens: `<circle cx="15" cy="15" r="10" stroke="#b91c1c" stroke-width="1.5"/><line x1="22.5" y1="22.5" x2="32" y2="32" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/><line x1="15" y1="9" x2="15" y2="21" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="9" y1="15" x2="21" y2="15" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>`,
-  usecaseiq: `<rect x="3" y="3" width="30" height="30" rx="2" stroke="#b91c1c" stroke-width="1.5"/><line x1="3" y1="12" x2="33" y2="12" stroke="#b91c1c" stroke-width="1.2"/><polyline points="10,21 15,26 26,15" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
-  blueprint: `<rect x="4" y="4" width="28" height="28" rx="2" stroke="#b91c1c" stroke-width="1.5"/><line x1="4" y1="13" x2="32" y2="13" stroke="#b91c1c" stroke-width="0.9" stroke-dasharray="2 2"/><line x1="4" y1="23" x2="32" y2="23" stroke="#b91c1c" stroke-width="0.9" stroke-dasharray="2 2"/><line x1="13" y1="4" x2="13" y2="32" stroke="#b91c1c" stroke-width="0.9" stroke-dasharray="2 2"/><line x1="23" y1="4" x2="23" y2="32" stroke="#b91c1c" stroke-width="0.9" stroke-dasharray="2 2"/><rect x="14" y="14" width="8" height="8" rx="1" stroke="#b91c1c" stroke-width="1.8"/>`,
-  rapidpilot: `<path d="M18 4C18 4 28 8 28 18C28 22.5 25.5 26 22 28L18 33L14 28C10.5 26 8 22.5 8 18C8 8 18 4 18 4Z" stroke="#b91c1c" stroke-width="1.5" stroke-linejoin="round"/><circle cx="18" cy="18" r="3.5" stroke="#b91c1c" stroke-width="1.5"/><line x1="18" y1="14.5" x2="18" y2="9" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>`,
-  deployiq: `<rect x="3" y="22" width="30" height="11" rx="2" stroke="#b91c1c" stroke-width="1.5"/><line x1="10" y1="22" x2="10" y2="15" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="18" y1="22" x2="18" y2="9" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="26" y1="22" x2="26" y2="15" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13.5" r="2" stroke="#b91c1c" stroke-width="1.5"/><circle cx="18" cy="7.5" r="2" stroke="#b91c1c" stroke-width="1.5"/><circle cx="26" cy="13.5" r="2" stroke="#b91c1c" stroke-width="1.5"/>`,
-  trustguard: `<path d="M18 3L5 8.5V18C5 25.2 10.8 31.5 18 33C25.2 31.5 31 25.2 31 18V8.5L18 3Z" stroke="#b91c1c" stroke-width="1.5" stroke-linejoin="round"/><polyline points="12,18 16,22 24,14" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
-  scalex: `<polyline points="3,29 10,19 17,23 24,11 33,7" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="7" r="2.5" fill="#b91c1c"/><line x1="3" y1="33" x2="33" y2="33" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="3" y1="33" x2="3" y2="5" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>`,
-  barchart: `<rect x="3" y="22" width="7" height="13" rx="1" stroke="#b91c1c" stroke-width="1.5"/><rect x="13" y="14" width="7" height="21" rx="1" stroke="#b91c1c" stroke-width="1.5"/><rect x="23" y="7" width="7" height="28" rx="1" stroke="#b91c1c" stroke-width="1.5"/><path d="M3 18 L10 13 L16 8 L23 5" stroke="#b91c1c" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 2"/><circle cx="23" cy="5" r="2" fill="#b91c1c"/>`,
-  globe: `<circle cx="19" cy="19" r="14" stroke="#b91c1c" stroke-width="1.5"/><ellipse cx="19" cy="19" rx="6" ry="14" stroke="#b91c1c" stroke-width="1.5"/><line x1="5" y1="19" x2="33" y2="19" stroke="#b91c1c" stroke-width="1.5"/><path d="M7 12h24M7 26h24" stroke="#b91c1c" stroke-width="1.1" stroke-dasharray="2 2"/>`,
-  loop: `<path d="M7 19A12 12 0 0 1 31 13" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><path d="M31 19A12 12 0 0 1 7 25" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><polyline points="27,9 31,13 27,17" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="11,21 7,25 11,29" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
-  target: `<circle cx="19" cy="19" r="14" stroke="#b91c1c" stroke-width="1.5"/><circle cx="19" cy="19" r="9" stroke="#b91c1c" stroke-width="1.5"/><circle cx="19" cy="19" r="4" stroke="#b91c1c" stroke-width="1.5"/><circle cx="19" cy="19" r="1.5" fill="#b91c1c"/><line x1="19" y1="3" x2="19" y2="7" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="19" y1="31" x2="19" y2="35" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="3" y1="19" x2="7" y2="19" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="31" y1="19" x2="35" y2="19" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>`
-};
-function ico(key,c='#b91c1c',s=24){ return `<svg width="${s}" height="${s}" viewBox="0 0 36 36" fill="none">${icons[key].replace(/stroke="#b91c1c"/g,`stroke="${c}"`).replace(/fill="#b91c1c"/g,`fill="${c}"`)}</svg>`; }
-
-// ── Data ──
-
-
-
-
-
-const faqs = [
- {
-  "q": "What is DeployReady?",
-  "a": "DeployReady is an independent, vendor-neutral place to get plain-English answers about AI. Students, job seekers, professionals and small business owners can ask any question about AI and read practical answers in the free Answers library. For teams building with AI, it also publishes production blueprints, and the AI Strategy Lab helps students, professionals and leaders plan their next steps with AI. The AI Radar curates the AI news everyone should know, and the homepage has a 60-second AI myth-or-fact challenge, an AI word of the day and an AI lesson of the day that explains one concept simply, with an everyday example."
- },
- {
-  "q": "Who is it written for?",
-  "a": "Anyone with a practical question about AI: students and learners, job seekers and working professionals, and small business owners. The blueprints and the executive track of the AI Strategy Lab are written for teams taking AI into production at work."
- },
- {
-  "q": "How is the AI Radar curated?",
-  "a": "An automated pipeline checks AI labs, engineering blogs and technology news, from OpenAI, Google DeepMind and Anthropic to The Verge, TechCrunch and MIT Technology Review. An AI model scores each story for how important it is for everyone to know, and how relevant it is to teams deploying AI, and keeps only the strongest AI and technology stories. Each gets a short plain-English summary and a link to the original. The summaries are AI-generated, so read the original before acting on it."
- },
- {
-  "q": "What is the AI Strategy Lab?",
-  "a": "A free planning tool with three tracks. Answer 5 quick questions and get personal guidance. Students get a matching AI role, a learning roadmap and portfolio ideas. Professionals get their skills gap, a 90-day plan and how big their next career move is. Executives get a playbook for their current adoption stage, from finding use cases to rollout, plus fixes for their blockers. No sign-up, and your answers stay in your browser."
- },
- {
-  "q": "What is in the DeployReady AI Toolkit?",
-  "a": "AI governance policy templates, an LLM vendor evaluation matrix, a CFO-ready ROI calculator, and reference architecture diagrams, ready to adapt to your organisation. It is coming soon: join the launch list to hear first."
- },
- {
-  "q": "Are you affiliated with any AI vendor?",
-  "a": "No. DeployReady holds no vendor relationships and takes no referral fees for its recommendations. Any paid placement on the site, such as a sponsored resource on the Radar, is clearly labelled as sponsored."
- }
-];
-
-
-
-
-
-
-
-
-// ── FAQs ──
-document.getElementById('faqList').innerHTML = faqs.map((f,i)=>`<div class="faq-item" id="faq${i}"><div class="faq-question" onclick="toggleFaq(${i})"><h3>${f.q}</h3><div class="faq-toggle">+</div></div><div class="faq-answer"><p>${f.a}</p></div></div>`).join('');
-function toggleFaq(i){ const el=document.getElementById('faq'+i); el.classList.toggle('open'); }
-</script>
 <script src="/assets/js/config.js?v=8ce81eef"></script>
-<script src="/assets/js/site.js?v=4aa9876f" defer></script>
-<script src="/assets/js/home-news.js?v=b33aef09" defer></script>
+<script src="/assets/js/site.js?v=a8778a28" defer></script>
+<script src="/assets/js/home-news.js?v=a8781b61" defer></script>
 <script src="/assets/js/share-menu.js?v=d10b48e3" defer></script>
 <script src="/assets/js/home-hooks.js?v=66a57816" defer></script>
+<script src="/assets/js/home-kit.js?v=f270dba9" defer></script>
 <script src="/assets/js/home-lesson.js?v=4c826a88" defer></script>
 
 </body>

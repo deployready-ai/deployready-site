@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from blueprints_data import BLUEPRINTS, CATEGORIES, STAGES, UPDATED  # noqa: E402
 import answers_data as A  # noqa: E402
 import labs_data as L  # noqa: E402
+import starter_kit_data as K  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://deployready.ai"
@@ -128,7 +129,7 @@ def nav(active=""):
     {li('/toolkits/', 'Toolkit', 'toolkits')}
     {li('/about/', 'About Us', 'about')}
   </ul>
-  <a class="nav-cta" href="/#brief">Get the Weekly Brief</a>
+  <a class="nav-cta" href="/#kit">Free AI Starter Kit</a>
 </nav>
 """
 
@@ -821,6 +822,70 @@ def page_labs():
     write("labs/index.html", head(title, desc, "/labs/", schema) + nav("labs") + body + footer(scripts))
 
 
+# ──────────────────────────────────────────────────────────── starter kit ──
+
+def page_starter_kit():
+    """The free AI Starter Kit, sent to new Weekly Brief subscribers. Not in the sitemap and not indexed."""
+    toc = "".join(f'<a href="#{s["id"]}">{e(s["title"])}</a>' for s in K.SECTIONS)
+    secs = ""
+    n = 0
+    for sec in K.SECTIONS:
+        cards = ""
+        for title, when, prompt in sec["prompts"]:
+            n += 1
+            cards += f"""        <article class="kit-prompt">
+          <div class="kit-prompt-head"><span class="kit-num">{n:02d}</span><div><h3>{e(title)}</h3><p>{e(when)}</p></div></div>
+          <pre class="kit-text">{e(prompt)}</pre>
+          <button type="button" class="kit-copy">Copy prompt</button>
+        </article>
+"""
+        secs += f"""  <section class="kit-sec" id="{sec['id']}">
+    <h2>{e(sec['title'])}</h2>
+    <p class="kit-sec-intro">{e(sec['intro'])}</p>
+    <div class="kit-grid">
+{cards}    </div>
+  </section>
+"""
+    tips = "".join(f"<li>{e(t)}</li>" for t in K.TIPS)
+    body = f"""<header class="labs-hero2 kit-hero">
+  <div class="container">
+    <span class="labs-pill"><i></i>Your free AI Starter Kit</span>
+    <h1>30 ready-to-use AI prompts <em>for your studies, job or business.</em></h1>
+    <p class="lede">Copy a prompt, fill in the [square brackets] with your details, and paste it into ChatGPT, Claude, Gemini or any AI assistant. Each one is written by our experts to get a useful answer first time.</p>
+    <div class="kit-toc" role="navigation" aria-label="Sections">{toc}</div>
+  </div>
+</header>
+
+<main class="kit-body">
+  <div class="container">
+    <aside class="kit-tips">
+      <h2>4 rules for better answers</h2>
+      <ol>{tips}</ol>
+    </aside>
+{secs}    <section class="kit-next">
+      <h2>Want help with something specific?</h2>
+      <p>Ask our experts any question about AI and get a personal reply by email, free. Or build a real AI project in 90 minutes.</p>
+      <div class="labs-hero-cta"><a class="btn-primary" href="/ask/">Ask an expert</a><a class="btn-outline" href="/labs/">Learn by Doing</a></div>
+    </section>
+  </div>
+</main>
+"""
+    script = """<script>
+document.querySelectorAll('.kit-copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('.kit-text').textContent;
+    var done = function () { b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = 'Copy prompt'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { b.textContent = 'Select and copy the text'; });
+  });
+});
+</script>
+"""
+    title = "Your Free AI Starter Kit: 30 Ready-to-Use Prompts | DeployReady"
+    desc = "30 ready-to-use AI prompts for students, professionals and small business owners, from DeployReady."
+    write("starter-kit/index.html", head(title, desc, "/starter-kit/", extra='<meta name="robots" content="noindex"/>\n')
+          + nav() + body + footer(script))
+
+
 # ──────────────────────────────────────────────────────────────── answers ──
 
 ANS = {a["slug"]: a for a in A.ANSWERS}
@@ -1108,6 +1173,7 @@ def main():
         page_detail(b)
     page_ask()
     page_labs()
+    page_starter_kit()
     page_404()
     update_home()
     sitemap()

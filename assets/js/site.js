@@ -80,10 +80,12 @@
         if (msg) {
           msg.classList.add('ok');
           msg.textContent = where === 'kit' && C.kitDoubleOptIn !== false
-            ? 'Almost done: check your inbox and click the link to confirm your subscription.'
+            ? 'Almost done: check your inbox and click the link to confirm. Your free AI Starter Kit comes straight after.'
             : (form.dataset.success || "You're in. The next Weekly Brief is on its way.");
         }
         input.value = ''; input.disabled = true; btn.textContent = 'Subscribed ✓';
+        try { localStorage.setItem('dr_subscribed', '1'); } catch (e2) {}
+        document.dispatchEvent(new CustomEvent('dr:subscribed'));
         if (window.gtag) window.gtag('event', 'newsletter_signup', { source: form.dataset.source || 'site' });
       }).catch(function () {
         if (msg) msg.textContent = 'Something went wrong. Please try again.';
