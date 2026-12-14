@@ -660,25 +660,14 @@ def featured_labs():
 
 
 def home_labs():
-    tiles = "".join(lab_tile(l, href=f"/labs/#lab-{l['slug']}") for l in featured_labs()[:4])
+    """A slim one-line Learn by Doing banner on the homepage (the full catalogue is on /labs/)."""
     n_ready = sum(l["status"] == "ready" for l in L.LABS)
     return f"""  <div class="container">
-    <div class="labs-teaser-copy">
-      <div>
-        <span class="labs-pill"><i></i>New · Learn by Doing</span>
-        <h2 class="display">Build a real AI project in 90 minutes.</h2>
-        <p>Chatbots, AI agents, data checkers. Build one yourself in a ready-made workspace with an expert guiding you, and keep it for your CV or your business. No long courses, nothing to install.</p>
-      </div>
-      <div class="labs-teaser-side">
-        <ul class="labs-teaser-points"><li>{n_ready} labs ready now</li><li>Live, small groups</li><li>Keep what you build</li></ul>
-        <div class="labs-teaser-cta">
-          <a class="btn-primary" href="/labs/">Explore all labs</a>
-          <a class="labs-teaser-link" href="/labs/#request">or ask for any topic →</a>
-        </div>
-      </div>
-    </div>
-    <div class="lab-boxes">
-{tiles}    </div>
+    <a class="labs-band" href="/labs/">
+      <span class="labs-band-pill">New · Learn by Doing</span>
+      <span class="labs-band-text"><strong>Build a real AI project in 90 minutes</strong>, with an expert guiding you. {n_ready} labs ready now.</span>
+      <span class="labs-band-go">Explore labs →</span>
+    </a>
   </div>"""
 
 

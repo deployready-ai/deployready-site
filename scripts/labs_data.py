@@ -17,7 +17,7 @@ Edit this list to change the catalogue, then run: python3 scripts/build_pages.py
   level     plain-English entry level
   icon      tile icon: chat, research, data, shop, finance, code, book, list, calendar, bolt
   tagline   one short line for the tile
-  tile      1-6 = shown as a featured tile on /labs/ in that order (1-4 also on the homepage teaser); None = only in "Browse all"
+  tile      1-6 = shown as a featured tile on /labs/ in that order None = only in "Browse all"
   theme     tile colour: teal, ink, forest, wine, slate, plum
   home      (unused, kept for reference)
 """

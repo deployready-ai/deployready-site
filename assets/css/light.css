@@ -600,3 +600,13 @@ html body .hero .hero-context strong{color:#1c2530;}
 /* "Free · Real experts, not a chatbot", under the question box */
 html body .hero .hero-free-note{font-size:13.5px;font-style:italic;color:#6b7280;margin:10px auto 0;text-align:center;letter-spacing:.2px;}
 html body .hero h1.display{margin-left:auto;margin-right:auto;}
+
+/* Homepage: slim Learn by Doing banner */
+.labs-band-wrap{padding:28px 0;}
+.labs-band{display:flex;align-items:center;gap:18px;background:#1c2530;color:#e5e7eb;padding:16px 22px;text-decoration:none;border-left:4px solid #b91c1c;transition:background .15s;}
+.labs-band:hover{background:#243040;}
+.labs-band-pill{flex:none;font:700 11px 'DM Sans',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:#b91c1c;padding:5px 9px;}
+.labs-band-text{flex:1;font-size:15.5px;line-height:1.5;}
+.labs-band-text strong{color:#fff;}
+.labs-band-go{flex:none;font-weight:700;color:#5eead4;white-space:nowrap;}
+@media (max-width:700px){.labs-band{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px;}.labs-band-text{font-size:14.5px;}}
