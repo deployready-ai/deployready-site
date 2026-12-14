@@ -686,7 +686,7 @@ def page_hub(published: list[dict]):
     </div>"""
     schema = {"@context": "https://schema.org", "@type": "Blog", "name": "AI Thoughts by DeployReady",
               "url": f"{SITE}/thoughts/", "publisher": {"@type": "Organization", "name": "DeployReady"}}
-    page = BP.head("AI Thoughts | Technical Deep Dives on AI | DeployReady",
+    page = BP.head("AI Deep Dives: Technical Reads on Building AI | DeployReady",
                    "An in-depth technical read twice a month on building and running AI: data governance, cost, context, latency, evaluation and more.",
                    "/thoughts/", schema, extra='<link rel="alternate" type="application/rss+xml" title="AI Thoughts by DeployReady" href="/thoughts/feed.xml"/>\n')
     page = page.replace("</head>", '<link rel="stylesheet" href="/assets/css/thoughts.css"/>\n</head>')

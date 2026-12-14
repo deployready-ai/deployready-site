@@ -19,8 +19,10 @@ ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>\n'
 META = {  # page: (title, description)
     "about/index.html": ("About DeployReady | AI Information to Help You Reach Your Goals",
                          "DeployReady is an independent, vendor-neutral source of plain-English AI information that helps students, professionals and small business owners reach their goals."),
-    "radar/index.html": ("AI Radar: The AI News Worth Knowing | DeployReady",
-                         "The AI news worth knowing: model launches, new tools, problems and fixes, each explained in plain English, plus a feed for teams deploying AI."),
+    "index.html": ("DeployReady: Free AI Answers from Real Experts",
+                   "Ask former McKinsey consultants and industry experts anything about AI: careers, skills, tools or your business. Free, plain-English replies by email."),
+    "radar/index.html": ("Daily AI News, Explained in Plain English | DeployReady",
+                         "Today's AI news from OpenAI, Google, Anthropic and more, with each story explained simply: what happened and why it matters to you. Updated every day."),
     "ship-it/index.html": ("AI Strategy Lab: Your Personal AI Plan | DeployReady",
                            "Answer 5 questions and get personal AI guidance: a career roadmap for students, a skills-gap plan for professionals, an adoption playbook for leaders."),
     "toolkits/index.html": ("The DeployReady AI Toolkit (Coming Soon) | DeployReady",

@@ -52,6 +52,27 @@ SEO_TITLES = {
     "/answers/which-ai-assistant-should-i-use/": "Which AI Assistant Should I Use? ChatGPT vs Claude vs Gemini",
     "/blueprints/agentic-rag-self-correcting/": "Agentic RAG with Self-Correcting Retrieval | DeployReady",
     "/answers/ai-chatbot-for-small-business/": "Should My Small Business Use an AI Chatbot? | DeployReady",
+    "/answers/use-ai-at-work-safely/": "Is It Safe to Use ChatGPT at Work? Risks for Company Data",
+    "/ask/": "Ask an AI Expert a Question, Free | DeployReady",
+    "/blueprints/": "AI Architecture Blueprints for Production | DeployReady",
+}
+
+
+# Search-result descriptions written for Google, where the page's own summary would be cut off.
+SEO_DESCS = {
+    "/answers/will-ai-take-my-job/": "For most people, AI will change their job before it replaces it. Which jobs are most at risk, and simple ways to protect your career now.",
+    "/answers/ai-skills-employers-want/": "Most employers don't want AI engineers. They want people who use AI well in their role. The AI skills they look for, and how to show you have them.",
+    "/answers/use-ai-for-resume-and-job-search/": "Use AI as an editor and coach, not a ghostwriter. How to tailor your resume to each job, prepare for interviews and stand out to recruiters.",
+    "/answers/use-ai-at-work-safely/": "Yes, if you follow your employer's rules and keep confidential data out of consumer tools. What's risky, what's safe and how to protect company information.",
+    "/answers/learn-ai-with-no-coding/": "Start by using AI, not studying it. A simple step-by-step path to learn AI with no coding background, starting with a few weeks of real tasks.",
+    "/answers/students-use-ai-without-cheating/": "Use AI to help you learn, not to do the work you're assessed on. What's usually allowed, what counts as cheating and smart ways to study with AI.",
+    "/answers/is-ai-a-good-career/": "AI skills are in demand, but \"AI career\" covers many jobs. The main roles, from deeply technical to business-facing, and how to choose your path.",
+    "/answers/ai-for-small-business/": "The most useful ways a small business can use AI today, from emails and social posts to answering customer questions, and where to start first.",
+    "/answers/what-to-automate-first-small-business/": "Automate tasks that are frequent, repetitive, easy to check and low-risk. How to pick your first AI automation, and the mistakes to watch for.",
+    "/answers/ai-chatbot-for-small-business/": "An AI chatbot helps if you get lots of repetitive questions. When it's worth it for a small business, what it can't do and when to hand over to a person.",
+    "/answers/which-ai-assistant-should-i-use/": "ChatGPT, Claude, Gemini or Copilot? The best AI assistant depends on what you do most and the tools you already use. A plain-English guide to choosing.",
+    "/answers/can-i-trust-ai-answers/": "AI can invent facts, quotes and sources that sound convincing. How to spot when AI is wrong, and quick checks before you rely on an answer.",
+    "/ask/": "Ask anything about AI and a real expert replies by email in plain English. Careers, studying, tools or your business. Free, no sign-up.",
 }
 
 
@@ -81,7 +102,7 @@ def clip_desc(text, limit=155):
 
 
 def head(title, desc, path, schema=None, og_type="website", extra=""):
-    title, desc = SEO_TITLES.get(path) or seo_title(title), clip_desc(desc)
+    title, desc = SEO_TITLES.get(path) or seo_title(title), SEO_DESCS.get(path) or clip_desc(desc)
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n' if schema else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
