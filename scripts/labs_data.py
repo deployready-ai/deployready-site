@@ -13,7 +13,7 @@ Edit this list to change the catalogue, then run: python3 scripts/build_pages.py
   audience  one of AUDIENCES
   title     the outcome, written as what the learner builds
   leave     what they leave with
-  minutes   length of the guided lab
+  minutes   rough length of the guided lab, for our own planning (not shown on the site)
   level     plain-English entry level
   icon      tile icon: chat, research, data, shop, finance, code, book, list, calendar, bolt
   tagline   one short line for the tile
@@ -140,12 +140,12 @@ LABS = [
     {
         "slug": "meeting-to-actions",
         "icon": "list",
-        "tagline": "Decisions, owners and deadlines in two minutes",
+        "tagline": "Decisions, owners and deadlines from every meeting",
         "tile": None,
         "theme": "ink",
         "status": "coming",
         "audience": "Professionals",
-        "title": "Turn any meeting into clear action points in two minutes",
+        "title": "Turn any meeting into clear decisions and action points",
         "summary": "Build a prompt you can reuse every day that turns notes or a transcript into decisions, owners and deadlines.",
         "leave": "A tested prompt template for your role, ready to use on Monday",
         "minutes": 60,
@@ -175,7 +175,7 @@ LABS = [
         "theme": "wine",
         "status": "coming",
         "audience": "Small business",
-        "title": "Plan a month of social posts in your own voice in one hour",
+        "title": "Plan a month of social posts in your own voice",
         "summary": "Teach AI how your business sounds, then produce a month of posts and captions you would actually publish.",
         "leave": "A 30-day content calendar and a brand-voice prompt to reuse",
         "minutes": 60,

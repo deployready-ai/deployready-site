@@ -632,3 +632,26 @@ html body .home-bp h2{font-size:32px;line-height:1.2;color:#1c2530;margin-top:8p
 @media (max-width:900px){.hbp-grid{grid-template-columns:1fr;}html body .home-bp h2{font-size:25px;}.home-bp{padding:44px 0 50px;}}
 /* Starter Kit pop-up on phones (opened from the strip or the bottom bar) */
 @media (max-width:600px){.kit-pop{left:12px;right:12px;bottom:12px;width:auto;}}
+
+/* ═════════ Learn by Doing + Starter Kit pages: light theme, like every other page ═════════ */
+html body .labs-hero2{background:linear-gradient(120deg,var(--lt-sage) 0%,var(--lt-cream-2) 55%,var(--lt-blush) 100%);color:var(--lt-ink);border-bottom:1px solid var(--lt-rule);}
+html body .labs-hero2::before{display:none;}
+html body .labs-hero2 h1{color:var(--lt-ink);}
+html body .labs-hero2 h1 em{color:var(--lt-teal);}
+html body .labs-hero2 .lede{color:#4b5563;}
+html body .labs-hero2 .labs-pill{background:#fff;color:#b91c1c;border:1px solid #f0c9c9;}
+html body .labs-hero2 .labs-pill i{background:#b91c1c;}
+html body .labs-hero-stats{border-color:var(--lt-rule);background:rgba(255,255,255,.7);}
+html body .labs-hero-stats li{border-right-color:var(--lt-rule);}
+html body .labs-hero-stats strong{color:var(--lt-ink);}
+html body .labs-hero-stats span{color:#6b7280;}
+html body .labs-hero2 .kit-toc a{color:var(--lt-ink);border-color:var(--lt-rule);background:#fff;}
+/* Lab icon panels: soft tints with a coloured icon instead of dark blocks */
+html body .lt-teal{background:#e3f0ec;color:#0f766e;}
+html body .lt-ink{background:#e7ebf0;color:#1c2530;}
+html body .lt-forest{background:#e6efe8;color:#3f6b4e;}
+html body .lt-wine{background:#f7e6e6;color:#b91c1c;}
+html body .lt-slate{background:#eaedf2;color:#475569;}
+html body .lt-plum{background:#f2e7ef;color:#6b3a5b;}
+html body .lb-side .lt-icon{background:#fff;color:inherit;box-shadow:0 2px 8px rgba(28,37,48,.08);}
+html body .lr-icon .lt-icon{color:inherit;}

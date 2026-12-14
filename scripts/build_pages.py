@@ -487,7 +487,7 @@ def page_ask():
           <button type="button" class="btn-primary" id="askDoneSub">Yes, send it to me</button>
           <p class="ask-msg" id="askDoneSubMsg" role="status"></p>
         </div>
-        <p><a href="/answers/">Browse the Answers library →</a> · <a href="/labs/">Learn by doing in a 90-minute lab →</a></p>
+        <p><a href="/answers/">Browse the Answers library →</a> · <a href="/labs/">Learn by doing in a hands-on lab →</a></p>
       </div>
     </div>
   </div>
@@ -586,13 +586,13 @@ def lab_poster(l, n):
           <p class="lp-used"><strong>Used in the real world:</strong> {e(l['used_in'])}</p>
         </div>
         <div class="lp-side">
-          <p class="lp-label">In {l['minutes']} minutes you will</p>
+          <p class="lp-label">In this lab you will</p>
           <ol class="lp-steps">{steps}</ol>
           <p class="lp-label">Skills for your CV</p>
           <div class="lp-skills">{skills}</div>
           <p class="lab-leave"><strong>You leave with:</strong> {e(l['leave'])}</p>
           <div class="lp-foot">
-            <div class="lab-meta"><span>{l['minutes']} minutes</span><span>{e(l['level'])}</span><span>Live, small group</span></div>
+            <div class="lab-meta"><span>{e(l['level'])}</span><span>Live, small group</span></div>
             <a class="lab-btn" href="#reserve" data-lab="{e(l['slug'])}">Reserve a spot</a>
           </div>
         </div>
@@ -631,7 +631,7 @@ def lab_tile(l, href=None):
           <span class="lb-tags"><span class="lab-aud">{e(l['audience'])}</span><span class="lab-status {'lab-ready' if ready else 'lab-coming'}">{badge}</span></span>
           <strong class="lb-title">{e(l['title'])}</strong>
           <span class="lb-tag">{e(l['tagline'])}</span>
-          <span class="lb-foot"><span>{l['minutes']} min · {e(l['level'])}</span><em>View lab →</em></span>
+          <span class="lb-foot"><span>{e(l['level'])}</span><em>View lab →</em></span>
         </span>
       </a>
 """
@@ -652,7 +652,7 @@ def lab_detail(l):
           <p class="lab-leave"><strong>You'll leave with:</strong> {e(l['leave'])}</p>
           <p class="lp-sum">This lab is being prepared. Reserve now to get first place and an early-access price.</p>
           <div class="lp-foot">
-            <div class="lab-meta"><span>{l['minutes']} minutes</span><span>{e(l['level'])}</span></div>
+            <div class="lab-meta"><span>{e(l['level'])}</span></div>
             <a class="lab-btn" href="#reserve" data-lab="{e(l['slug'])}">Get first place</a>
           </div>
         </div>
@@ -664,7 +664,7 @@ def lab_row(l):
     ready = l["status"] == "ready"
     return f"""      <div class="lab-row" data-aud="{e(l['audience'])}">
         <span class="lr-icon lt-{l['theme']}">{lab_icon(l)}</span>
-        <div class="lr-text"><strong>{e(l['title'])}</strong><span>{e(l['audience'])} · {l['minutes']} min · {e(l['level'])}</span></div>
+        <div class="lr-text"><strong>{e(l['title'])}</strong><span>{e(l['audience'])} · {e(l['level'])}</span></div>
         <span class="lab-status {'lab-ready' if ready else 'lab-coming'}">{'Sandbox ready' if ready else 'Coming soon'}</span>
         <a class="lr-btn" href="#lab-{l['slug']}" data-open="{e(l['slug'])}">Details</a>
       </div>
@@ -686,7 +686,7 @@ def home_labs():
     return f"""  <div class="container">
     <a class="labs-band" href="/labs/">
       <span class="labs-band-pill">New · Learn by Doing</span>
-      <span class="labs-band-text"><strong>Build a real AI project in 90 minutes</strong>, with an expert guiding you. {n_ready} labs ready now.</span>
+      <span class="labs-band-text"><strong>Learn AI by building a real project</strong>, step by step, with an expert guiding you. {n_ready} labs ready now.</span>
       <span class="labs-band-go">Explore labs →</span>
     </a>
   </div>"""
@@ -708,10 +708,10 @@ def page_labs():
     body = f"""<header class="labs-hero2">
   <div class="container">
     <span class="labs-pill"><i></i>Learn by Doing · Early access</span>
-    <h1>Build a real AI project <em>in 90 minutes.</em></h1>
+    <h1>Learn AI by building <em>a real project.</em></h1>
     <p class="lede">Hands-on labs for students, professionals and small business owners. Pick a lab, build it yourself in a ready-made workspace with an expert guiding you, and keep what you make.</p>
     <ul class="labs-hero-stats">
-      <li><strong>90 min</strong><span>one sitting, one result</span></li>
+      <li><strong>Hands-on</strong><span>you build it yourself</span></li>
       <li><strong>0 installs</strong><span>opens in your browser</span></li>
       <li><strong>Live expert</strong><span>small groups</span></li>
       <li><strong>Yours to keep</strong><span>for your CV or business</span></li>
@@ -809,7 +809,7 @@ def page_labs():
     <h2>Questions</h2>
     <dl>
       <dt>Is this a course?</dt>
-      <dd>No. Each lab is a single session of 60 to 90 minutes with one clear result. Take one lab, or several in any order.</dd>
+      <dd>No. Each lab is a short, focused, hands-on session built around one clear result. How long it takes depends on your experience, and we'll agree the timing with you before you start. Take one lab, or several in any order.</dd>
       <dt>Do I need to know how to code?</dt>
       <dd>For the build labs, some Python helps, and each lab shows its level. Beginners are welcome on the labs marked "Beginner Python is enough". The no-code labs, coming soon, need no coding at all.</dd>
       <dt>What do I need?</dt>
@@ -827,8 +827,8 @@ def page_labs():
 </section>
 """
     scripts = '<script src="/assets/js/labs.js" defer></script>\n'
-    title = "Learn by Doing: Build a Real AI Project in 90 Minutes"
-    desc = "Hands-on AI labs for students, professionals and small business owners. Build a real AI project in 90 minutes with an expert, nothing to install, and keep it."
+    title = "Learn by Doing: Hands-On AI Labs with an Expert | DeployReady"
+    desc = "Hands-on AI labs for students, professionals and small business owners. Build a real AI project step by step with an expert, nothing to install, and keep it."
     write("labs/index.html", head(title, desc, "/labs/", schema) + nav("labs") + body + footer(scripts))
 
 
@@ -884,7 +884,7 @@ def page_starter_kit():
   </section>
     <section class="kit-next">
       <h2>Want help with something specific?</h2>
-      <p>Ask our experts any question about AI and get a personal reply by email, free. Or build a real AI project in 90 minutes.</p>
+      <p>Ask our experts any question about AI and get a personal reply by email, free. Or learn by building a real AI project, hands-on with an expert.</p>
       <div class="labs-hero-cta"><a class="btn-primary" href="/ask/">Ask an expert</a><a class="btn-outline" href="/labs/">Learn by Doing</a></div>
       <p class="kit-switch">Picked the wrong kit? <a href="/starter-kit/">Choose another</a></p>
     </section>
@@ -1190,7 +1190,7 @@ def page_404():
       <li><a href="/radar/">Daily AI News</a> · the AI news worth knowing</li>
       <li><a href="/thoughts/">Deep Dives</a> · one deep technical read twice a month</li>
       <li><a href="/ask/">Ask an Expert</a> · ask our experts anything about AI</li>
-      <li><a href="/labs/">Learn by Doing</a> · build a real AI project in 90 minutes</li>
+      <li><a href="/labs/">Learn by Doing</a> · build a real AI project, hands-on with an expert</li>
     </ul>
   </div>
 </main>
