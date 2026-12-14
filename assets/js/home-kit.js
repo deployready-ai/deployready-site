@@ -1,6 +1,7 @@
 // DeployReady homepage: a gentle second chance to get the free AI Starter Kit.
-//  - Desktop (wider than 900px): a small box slides in at the bottom right once the visitor has
-//    scrolled halfway down the page or spent 40 seconds on it.
+//  - Desktop (wider than 900px): a small box slides in at the bottom right after 12 seconds or
+//    once the visitor has scrolled a quarter of the page. The menu's "Free AI Starter Kit"
+//    button opens it straight away.
 //  - Phones: a slim bar at the bottom appears after scrolling past the hero.
 // Shown at most once every 14 days, never to people who have subscribed, and easy to close.
 (function () {
@@ -10,9 +11,9 @@
 
   var KEY = 'dr_kit_prompt_closed', DAYS = 14;
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-  if (store('dr_subscribed')) return;
+  // Subscribed, or closed it recently: no automatic pop-up (the menu button still opens it).
   var closedAt = Number(store(KEY) || 0);
-  if (closedAt && Date.now() - closedAt < DAYS * 864e5) return;
+  var quiet = !!store('dr_subscribed') || (closedAt && Date.now() - closedAt < DAYS * 864e5);
 
   var desktop = window.matchMedia ? window.matchMedia('(min-width: 901px)').matches : true;
   var shown = false, el = desktop ? pop : bar;
@@ -39,6 +40,20 @@
   // Phones: tapping the bar takes them to the kit form, then the bar goes away for this visit.
   bar.querySelector('.kit-bar-link').addEventListener('click', function () { hide(false); });
 
+  // The menu's "Free AI Starter Kit" button: on desktop, open the pop-up here instead of jumping down.
+  document.querySelectorAll('a[href="/#kit"], a[href="#kit"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!desktop) return;
+      e.preventDefault();
+      shown = false;
+      show('menu');
+      var input = pop.querySelector('input[type=email]');
+      if (input && !input.disabled) setTimeout(function () { input.focus(); }, 260);
+    });
+  });
+  if (desktop && location.hash === '#kit') show('link');
+  if (quiet) return;
+
   // Don't interrupt someone typing in a form.
   function busy() {
     var a = document.activeElement;
@@ -46,7 +61,7 @@
   }
 
   if (desktop) {
-    setTimeout(function () { if (!busy()) show('time'); }, 40000);
+    setTimeout(function () { if (!busy()) show('time'); }, 12000);
   }
   var hero = document.getElementById('hero');
   window.addEventListener('scroll', function () {
@@ -54,7 +69,7 @@
     var y = window.scrollY || window.pageYOffset;
     if (desktop) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0 && y / max > 0.5 && !busy()) show('scroll');
+      if (max > 0 && y / max > 0.25 && !busy()) show('scroll');
     } else if (hero && y > hero.offsetHeight) {
       show('scroll');
     }

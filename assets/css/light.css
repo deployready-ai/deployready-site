@@ -592,7 +592,7 @@ html body .kit-pop{max-height:calc(100vh - 48px);overflow-y:auto;}
 @media (max-width:900px){.kit-choices{grid-template-columns:1fr;}}
 
 /* Homepage hero: the problems we solve, above the headline */
-.hero-context{max-width:840px;margin:0 auto 22px;}
+.hero-context{max-width:880px;margin:0 auto 22px;}
 html body .hero .hero-context p{margin:0 auto;max-width:none;font-size:17px;line-height:1.7;color:#4b5563;text-align:center;}
 html body .hero .hero-context strong{color:#1c2530;}
 .hero-context mark{background:linear-gradient(transparent 60%,#fde68a 60%);color:#1c2530;padding:0 1px;}

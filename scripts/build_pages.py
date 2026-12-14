@@ -1122,7 +1122,6 @@ def home_answers():
 def update_home():
     p = ROOT / "index.html"
     t = p.read_text(encoding="utf-8")
-    t = inject(t, "ANSWERS", home_answers())
     t = inject(t, "LABS", home_labs())
     p.write_text(t, encoding="utf-8")
     print("  updated index.html (answers)")
