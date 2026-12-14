@@ -6,7 +6,7 @@ window.DR_CONFIG = {
   // and any 2xx response counts as success. While it's empty, signups go to the
   // Web3Forms inbox below, so nothing is lost before your email platform is set up.
   newsletterEndpoint: "",
-  web3formsKey: "741af212-2431-4266-86ff-fc5e9ce5e65a",
+  web3formsKey: "e15c815a-d4bf-4528-b820-4335aeb9feab",
 
   // Kit (ConvertKit) newsletter list. In Kit: Grow → Landing Pages & Forms → your form →
   // Publish → HTML, and copy the form's action URL, which looks like
