@@ -20,7 +20,7 @@ META = {  # page: (title, description)
     "about/index.html": ("About DeployReady | AI Information to Help You Reach Your Goals",
                          "DeployReady is an independent, vendor-neutral source of plain-English AI information that helps students, professionals and small business owners reach their goals."),
     "index.html": ("DeployReady: Free AI Answers from Real Experts",
-                   "Ask former McKinsey consultants and industry experts anything about AI: careers, skills, tools or your business. Free, plain-English replies by email."),
+                   "Ask experienced consultants and AI practitioners anything about AI: careers, skills, tools or your business. Free, plain-English replies by email."),
     "radar/index.html": ("Daily AI News, Explained in Plain English | DeployReady",
                          "Today's AI news from OpenAI, Google, Anthropic and more, with each story explained simply: what happened and why it matters to you. Updated every day."),
     "ship-it/index.html": ("AI Strategy Lab: Your Personal AI Plan | DeployReady",
