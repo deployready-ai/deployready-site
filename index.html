@@ -472,7 +472,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta name="theme-color" content="#0f1c2e"/>
-<link rel="stylesheet" href="/assets/css/light.css?v=b8ad872d"/>
+<link rel="stylesheet" href="/assets/css/light.css?v=8e337326"/>
 </head>
 <body>
 
@@ -505,16 +505,8 @@ a.nav-cta{text-decoration:none;display:inline-block;}
   <div class="container">
     <div class="hero-grid">
       <div>
-        <!-- Problem statement: three ways to show it, for review on local (?ctx=a|b|c). Keep one before publishing. -->
-        <div class="hero-context ctx-a" data-ctx="a">
-          <p>AI is moving fast, and most of what you read is hype. <strong>Students</strong> are told to learn "AI skills", but no one says which ones will actually get them hired. <strong>Professionals</strong> are expected to keep up with a new tool every week, without knowing what's safe to use at work. <strong>Small business owners</strong> hear every vendor promise savings, with no one honest to ask what's really worth it.</p>
-        </div>
-        <div class="hero-context ctx-b" data-ctx="b">
-          <span class="ctx-kicker">Sound familiar?</span>
-          <p><strong>Students</strong> are told to learn "AI skills", but no one says which ones will actually get them hired. <strong>Professionals</strong> are expected to keep up with a new tool every week, without knowing what's safe to use at work. <strong>Small business owners</strong> hear every vendor promise savings, with no one honest to ask what's really worth it. <em>That's why we're here.</em></p>
-        </div>
-        <div class="hero-context ctx-c" data-ctx="c">
-          <p>AI is changing how we study, work and run a business, and the hype makes it hard to know what matters. <mark>Students</mark> are told to learn "AI skills", but no one says which ones will actually get them hired. <mark>Professionals</mark> are expected to keep up with a new tool every week, without knowing what's safe to use at work. <mark>Small business owners</mark> hear every vendor promise savings, with no one honest to ask what's really worth it.</p>
+        <div class="hero-context">
+          <p>AI is moving fast, and most of what you read is hype. <strong>Students</strong> are told to learn "AI skills", but no one says <mark>which ones will actually get them hired</mark>. <strong>Professionals</strong> need to <mark>keep their skills relevant</mark> and <mark>choose the right tools and technology</mark> for their work, while something new arrives every week. <strong>Business owners</strong> face it all at once: <mark>where to adopt AI</mark>, how to <mark>get from a pilot to production</mark>, and how to <mark>reskill their teams</mark>, with no one honest to ask what's really worth it.</p>
         </div>
         <h1 class="display">Got a question about AI?<br/><em>Ask our experts.</em></h1>
         <p class="hero-cred"><span class="hero-cred-mark" aria-hidden="true">✓</span><span><strong>Built by former McKinsey consultants</strong> and deep industry experts.</span> <a href="#credTitle">Who we are</a></p>
@@ -874,19 +866,5 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 <script src="/assets/js/home-kit.js?v=f270dba9" defer></script>
 <script src="/assets/js/home-lesson.js?v=4c826a88" defer></script>
 
-<script>
-// Review helper for the hero problem statement: ?ctx=a|b|c picks the option; the switcher shows on localhost only.
-(function () {
-  var m = /[?&]ctx=([abc])/.exec(location.search), pick = m ? m[1] : 'a';
-  document.querySelectorAll('.hero-context[data-ctx]').forEach(function (el) { el.hidden = el.dataset.ctx !== pick; });
-  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
-  var bar = document.createElement('div');
-  bar.className = 'ctx-switch';
-  bar.innerHTML = 'Problem text: ' + ['a', 'b', 'c'].map(function (k) {
-    return '<a href="?ctx=' + k + '"' + (k === pick ? ' class="on"' : '') + '>Option ' + k.toUpperCase() + '</a>';
-  }).join('');
-  document.body.appendChild(bar);
-})();
-</script>
 </body>
 </html>
