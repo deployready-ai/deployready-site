@@ -610,3 +610,6 @@ html body .hero h1.display{margin-left:auto;margin-right:auto;}
 .labs-band-text strong{color:#fff;}
 .labs-band-go{flex:none;font-weight:700;color:#5eead4;white-space:nowrap;}
 @media (max-width:700px){.labs-band{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px;}.labs-band-text{font-size:14.5px;}}
+/* Hero: free Starter Kit strip (same look as the Learn by Doing banner, teal accent) */
+html body .hero .kit-band{margin:26px auto 0;max-width:1040px;text-align:left;border-left-color:#0f766e;}
+html body .hero .kit-band .labs-band-pill{background:#0f766e;}
