@@ -827,7 +827,7 @@ def page_labs():
 </section>
 """
     scripts = '<script src="/assets/js/labs.js" defer></script>\n'
-    title = "Learn by Doing: Hands-On AI Labs with an Expert | DeployReady"
+    title = "Learn by Doing: Hands-On AI Labs with an Expert"
     desc = "Hands-on AI labs for students, professionals and small business owners. Build a real AI project step by step with an expert, nothing to install, and keep it."
     write("labs/index.html", head(title, desc, "/labs/", schema) + nav("labs") + body + footer(scripts))
 
