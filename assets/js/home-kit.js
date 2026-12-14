@@ -1,7 +1,7 @@
 // DeployReady homepage: a gentle second chance to get the free AI Starter Kit.
 //  - Desktop (wider than 900px): a small box slides in at the bottom right after 12 seconds or
-//    once the visitor has scrolled a quarter of the page. The menu's "Free AI Starter Kit"
-//    button opens it straight away.
+//    once the visitor has scrolled a quarter of the page.
+//  - Any "Get the kit" link (menu button, hero strip, phone bar) opens the pop-up straight away.
 //  - Phones: a slim bar at the bottom appears after scrolling past the hero.
 // Shown at most once every 14 days, never to people who have subscribed, and easy to close.
 (function () {
@@ -37,21 +37,22 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && shown) hide(true); });
   // Subscribed anywhere on the page: thank them briefly, then get out of the way.
   document.addEventListener('dr:subscribed', function () { if (shown) setTimeout(function () { hide(true); }, 2500); });
-  // Phones: tapping the bar takes them to the kit form, then the bar goes away for this visit.
-  bar.querySelector('.kit-bar-link').addEventListener('click', function () { hide(false); });
 
-  // The menu's "Free AI Starter Kit" button: on desktop, open the pop-up here instead of jumping down.
+  // "Get the kit" links (menu button, hero strip, phone bar) open the pop-up, on phones too.
+  function openPop(why) {
+    if (el === bar && !bar.hidden) { bar.classList.remove('is-in'); bar.hidden = true; }
+    el = pop; shown = false;
+    show(why);
+  }
   document.querySelectorAll('a[href="/#kit"], a[href="#kit"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      if (!desktop) return;
       e.preventDefault();
-      shown = false;
-      show('menu');
+      openPop(a.classList.contains('kit-bar-link') ? 'bar' : 'menu');
       var input = pop.querySelector('input[type=email]');
       if (input && !input.disabled) setTimeout(function () { input.focus(); }, 260);
     });
   });
-  if (desktop && location.hash === '#kit') show('link');
+  if (location.hash === '#kit') openPop('link');
   if (quiet) return;
 
   // Don't interrupt someone typing in a form.

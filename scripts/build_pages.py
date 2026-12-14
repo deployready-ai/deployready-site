@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://deployready.ai"
 e = html.escape
 BY_SLUG = {b["slug"]: b for b in BLUEPRINTS}
-HOME_FEATURED = ["supervisor-worker-multi-agent", "streaming-voice-agent", "agentic-rag-self-correcting"]
+HOME_FEATURED = ["agentic-rag-self-correcting", "mcp-enterprise-tool-gateway", "supervisor-worker-multi-agent"]
 
 ROLES = ["Student or learner", "Job seeker or working professional", "Small business owner", "Something else"]
 
@@ -1049,20 +1049,27 @@ def page_answer(a):
 # ──────────────────────────────────────────────────── homepage injection ──
 
 def home_blueprints():
+    """Three AI Blueprint tiles for the bottom of the homepage (all blueprints are on /blueprints/)."""
     cards = ""
     for slug in HOME_FEATURED:
         b = BY_SLUG[slug]
-        cards += f"""      <a class="bp-card" href="/blueprints/{b['slug']}/">
-        <div class="bp-sector">{e(b['category'])}</div>
-        <div class="bp-badges">{badges(b, dark=True)}</div>
-        <h3 class="display">{e(b['title'])}</h3>
+        cards += f"""      <a class="hbp-card" href="/blueprints/{b['slug']}/">
+        <span class="hbp-cat">{e(b['category'])}</span>
+        <h3>{e(b['title'])}</h3>
         <p>{e(b['summary'].split('. ')[0].rstrip('.'))}.</p>
-        <span class="bp-link">View Reference Architecture</span>
+        <span class="hbp-meta">{e(b['complexity'])} · ⏱ {e(b['sla'])}</span>
+        <span class="hbp-go">View the architecture →</span>
       </a>
 """
-    return f"""<div class="bp-grid">
+    return f"""  <div class="container">
+    <div class="hbp-head">
+      <div><span class="hbp-kicker">AI Blueprints · for teams building AI</span>
+      <h2 class="display">Production-ready AI architectures, explained.</h2></div>
+      <a class="hbp-all" href="/blueprints/">Explore all {len(BLUEPRINTS)} blueprints →</a>
+    </div>
+    <div class="hbp-grid">
 {cards}    </div>
-    <div class="bp-footer"><a href="/blueprints/">Explore all {len(BLUEPRINTS)} blueprints</a></div>"""
+  </div>"""
 
 
 def inject(text, name, block):
@@ -1112,6 +1119,7 @@ def update_home():
     p = ROOT / "index.html"
     t = p.read_text(encoding="utf-8")
     t = inject(t, "LABS", home_labs())
+    t = inject(t, "BLUEPRINTS", home_blueprints())
     p.write_text(t, encoding="utf-8")
     print("  updated index.html (answers)")
 

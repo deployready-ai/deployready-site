@@ -613,3 +613,22 @@ html body .hero h1.display{margin-left:auto;margin-right:auto;}
 /* Hero: free Starter Kit strip (same look as the Learn by Doing banner, teal accent) */
 html body .hero .kit-band{margin:26px auto 0;max-width:1040px;text-align:left;border-left-color:#0f766e;}
 html body .hero .kit-band .labs-band-pill{background:#0f766e;}
+
+/* ═════════ Homepage: three AI Blueprint tiles ═════════ */
+.home-bp{padding:60px 0 70px;background:#faf7f2;border-top:1px solid #e3ddd2;}
+.hbp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px;flex-wrap:wrap;}
+.hbp-kicker{font:700 12px 'DM Sans',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#0f766e;}
+html body .home-bp h2{font-size:32px;line-height:1.2;color:#1c2530;margin-top:8px;}
+.hbp-all{font-weight:700;color:#0f766e;text-decoration:none;white-space:nowrap;}
+.hbp-all:hover{text-decoration:underline;}
+.hbp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.hbp-card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #e3ddd2;border-top:3px solid #1c2530;padding:20px 20px 18px;text-decoration:none;color:#4b5563;transition:transform .15s,box-shadow .15s;}
+.hbp-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(28,37,48,.1);}
+.hbp-cat{font:700 11px 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#6b7280;}
+.hbp-card h3{font-family:'Playfair Display',serif;font-size:20px;line-height:1.3;color:#1c2530;}
+.hbp-card p{font-size:14.5px;line-height:1.55;}
+.hbp-meta{font-size:12.5px;color:#6b7280;margin-top:auto;padding-top:6px;}
+.hbp-go{font-weight:700;font-size:14px;color:#0f766e;}
+@media (max-width:900px){.hbp-grid{grid-template-columns:1fr;}html body .home-bp h2{font-size:25px;}.home-bp{padding:44px 0 50px;}}
+/* Starter Kit pop-up on phones (opened from the strip or the bottom bar) */
+@media (max-width:600px){.kit-pop{left:12px;right:12px;bottom:12px;width:auto;}}
