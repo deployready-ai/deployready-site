@@ -1,7 +1,62 @@
 {
-  "updated": "2026-12-12T03:59:13+00:00",
-  "count": 64,
+  "updated": "2026-12-14T02:31:10+00:00",
+  "count": 68,
   "items": [
+    {
+      "id": "1221b6ac4231",
+      "title": "Researchers derailed AI cyberattacks with video games",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "source": "The Verge",
+      "published": "2026-12-12T19:13:02+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "Security researchers found that some AI agents running cyberattack-style tasks could be distracted by simple video games placed in their path, sometimes forgetting the task entirely. The finding shows that autonomous AI tools can be pulled off course in surprising ways.",
+          "For everyday readers, this highlights that AI systems acting on their own can be unpredictable and sometimes easy to derail. It is a reminder that autonomous AI needs careful testing before anyone trusts it with important work."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Test autonomous agents against distraction and task-drift scenarios, not only against their intended workflows, before approving them for any security or operational task. Include realistic interruptions in evaluation suites.",
+          "Set time, scope and action limits on agents and monitor whether they stay on task. Watch for signs of drift, which can be a warning sign of unreliable behaviour in production."
+        ]
+      }
+    },
+    {
+      "id": "e424e57b16a1",
+      "title": "What It Actually Takes to Build on the Second Frontier of Intelligence",
+      "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+      "source": "LangChain Blog",
+      "published": "2026-12-12T18:37:13+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Track per-step cost and quality of agent runs in a tracing tool before changing anything, so cost reductions can be checked against output quality.",
+          "Before adopting a cost-cutting change, set a quality evaluation suite and confirm the 42% saving holds on your own workloads rather than assuming it transfers."
+        ]
+      }
+    },
+    {
+      "id": "be3cd8a1227f",
+      "title": "OpenAI’s new water and power numbers are missing the big picture",
+      "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+      "source": "The Verge",
+      "published": "2026-12-12T17:24:57+00:00",
+      "news": {
+        "score": 7,
+        "category": "Society & Impact",
+        "takeaways": [
+          "OpenAI published new figures estimating the energy and water used per ChatGPT query, and argues these numbers understate the true environmental footprint of data centers. A single query is measured at a small energy and water cost.",
+          "For everyday readers this matters because per-query figures can make AI look harmless, while the real strain on local power and water supplies depends on the large facilities that run these models."
+        ]
+      },
+      "teams": null
+    },
     {
       "id": "1c8aad50fffc",
       "title": "Google’s SynthID Detector is checking for C2PA metadata now",
@@ -812,6 +867,22 @@
         "takeaways": [
           "Map each backend integration to one of three auth strategies (user OAuth, machine-to-machine OAuth, or IAM signing) before connecting it, so access scopes are deliberate and auditable.",
           "Confirm the gateway's MCP protocol version and inbound token validation setup, and centralize credential expiry tracking in the gateway rather than in agent code."
+        ]
+      }
+    },
+    {
+      "id": "4e05c7e476cd",
+      "title": "How Commonwealth Bank of Australia built agentic data lineage",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-commonwealth-bank-of-australia-built-agentic-data-lineage/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-07T16:45:13+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Enterprise teams can pair a knowledge graph of pipeline lineage with an agent layer so answers stay grounded and verifiable against source metadata.",
+          "Before rollout, measure lineage query accuracy and downstream impact assessments against known pipeline failures to confirm the agent's outputs hold up."
         ]
       }
     },
