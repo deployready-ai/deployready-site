@@ -1,7 +1,263 @@
 {
-  "updated": "2026-12-14T02:31:10+00:00",
-  "count": 68,
+  "updated": "2026-12-15T08:43:59+00:00",
+  "count": 80,
   "items": [
+    {
+      "id": "fa8da8c1ab80",
+      "title": "Polly is generally available everywhere you work in LangSmith",
+      "url": "https://www.langchain.com/blog/polly-langsmith-ga",
+      "source": "LangChain Blog",
+      "published": "2026-12-14T23:07:01+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Teams running agents in LangSmith can evaluate whether Polly's trace debugging and evaluator writing fit their existing evaluation and sign-off process before relying on it. Verify outputs against your own test sets.",
+          "Check whether Polly's availability across LangSmith surfaces changes your access controls, data handling, or audit requirements for traces and experiment data."
+        ]
+      }
+    },
+    {
+      "id": "1a264db7eb18",
+      "title": "The Runtime Behind Production Deep Agents",
+      "url": "https://www.langchain.com/blog/runtime-behind-production-deep-agents",
+      "source": "LangChain Blog",
+      "published": "2026-12-14T22:34:15+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Evaluate whether your agent platform provides durable execution, persistent memory, human-in-the-loop checkpoints and observability before moving long-horizon agents from pilot to production.",
+          "Treat the runtime layer as a separate engineering concern, and confirm your deployment path covers state recovery, approval gates and tracing rather than relying on the model alone."
+        ]
+      }
+    },
+    {
+      "id": "ba43b2b285fe",
+      "title": "How we build evals for Deep Agents",
+      "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
+      "source": "LangChain Blog",
+      "published": "2026-12-14T22:34:15+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Define evals around the specific behaviours your agents must exhibit in production, and curate test data that reflects real workflows rather than generic benchmarks. Treat the metric definitions as a sign-off artifact.",
+          "Run these targeted evals on every change to prompts, tools or models, and track results over time so regressions in agent accuracy are caught before deployment."
+        ]
+      }
+    },
+    {
+      "id": "093ef056e04b",
+      "title": "Agent Evaluation Readiness Checklist",
+      "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
+      "source": "LangChain Blog",
+      "published": "2026-12-14T22:34:15+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Before sign-off, build a dataset of representative agent tasks and define grader criteria so offline evaluation results can be compared across releases. Track agent failures systematically before deciding readiness.",
+          "Plan online evaluation and monitoring alongside offline tests, since production behaviour can diverge from the test set and needs ongoing review."
+        ]
+      }
+    },
+    {
+      "id": "69939fd402df",
+      "title": "From pilot to production: What it takes to deploy AWS Quick at enterprise scale",
+      "url": "https://aws.amazon.com/blogs/machine-learning/from-pilot-to-production-what-it-takes-to-deploy-aws-quick-at-enterprise-scale/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-14T20:02:11+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Before scaling a pilot, write standing rules for data access and who controls it, so each new team follows the same decisions instead of ad hoc approvals.",
+          "Plan the rollout across governance, system integration, user enablement and measurement together, revisiting each one as every new team or use case comes on board."
+        ]
+      }
+    },
+    {
+      "id": "34a2aa26c804",
+      "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+      "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+      "source": "TechCrunch",
+      "published": "2026-12-14T19:38:11+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "OpenAI has launched Skydive, a tool that lets people control their computer by speaking directly to its AI models, with a focus on high speed.",
+          "This could make computers easier and faster to use for people who prefer talking over typing or clicking, though details are limited in the available text."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "a88f38f77d6d",
+      "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
+      "source": "The Verge",
+      "published": "2026-12-14T19:00:00+00:00",
+      "news": {
+        "score": 8,
+        "category": "Tools & Features",
+        "takeaways": [
+          "OpenAI has added a faster computer-control mode called Skydive to ChatGPT's macOS app, letting it click through apps, edit files and work in browsers. OpenAI says it runs about 17 times faster than its earlier capability.",
+          "For everyday users, this means ChatGPT could handle multi-step computer tasks much more quickly, though the claims come from OpenAI and should be tested before relying on them."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "886889efae63",
+      "title": "re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands",
+      "url": "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-14T18:44:07+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise AI leaders should inventory which teams, accounts and models generate AI spend, since the post notes most organizations cannot see where AI money goes.",
+          "Review the new Amazon Bedrock Gateway controls, noting it is in gated preview, to assess centralized identity-linked governance and spend caps before scaling agent deployments."
+        ]
+      }
+    },
+    {
+      "id": "6766033d8d60",
+      "title": "Apple’s iOS 27.3 update expands Siri AI",
+      "url": "https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability",
+      "source": "The Verge",
+      "published": "2026-12-14T18:32:19+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Apple released iOS 27.3, which lets its Siri AI assistant take more actions inside built-in apps like Messages, Mail, Music, Photos and Calendar rather than only answering questions.",
+          "For everyday iPhone users, this means voice requests can complete tasks across their own apps, making the assistant more useful day to day."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "d84290cc0bf0",
+      "title": "The AI clone economy",
+      "url": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/",
+      "source": "MIT Technology Review",
+      "published": "2026-12-14T18:07:49+00:00",
+      "news": {
+        "score": 7,
+        "category": "Society & Impact",
+        "takeaways": [
+          "Startup Brox pays doctors to be interviewed so it can build AI 'clones' that pharmaceutical companies query for market research instead of interviewing the physicians directly. The clones reportedly match real doctors' answers about 87% of the time, according to the company's internal study.",
+          "This shows AI is being used to simulate people's opinions and buying behavior for sale to businesses, raising questions about how predictable and commercially valuable our preferences really are."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "250fe17bbcbb",
+      "title": "Meet Skydive",
+      "url": "https://openai.com/index/meet-skydive",
+      "source": "OpenAI",
+      "published": "2026-12-14T18:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "OpenAI has introduced Skydive, a feature that lets ChatGPT view your Mac screen in real time and carry out actions on it while you give typed or spoken instructions. It can be steered as it works.",
+          "For everyday users this means ChatGPT can handle computer tasks directly rather than only answering questions, though it also means giving an AI access to what happens on your machine."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "6b47347d51fb",
+      "title": "Is insurance the answer?",
+      "url": "https://openai.com/index/is-insurance-the-answer",
+      "source": "OpenAI",
+      "published": "2026-12-14T18:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise AI leaders should consider how independent assessments of agent risk could feed into insurance pricing and internal risk sign-off processes.",
+          "Watch for emerging standards in third-party evaluation of agent control and containment, and map which of your agent deployments would need such assessment."
+        ]
+      }
+    },
+    {
+      "id": "d6ede1bb534f",
+      "title": "The free Gemini Agent begins rolling out in Gemini app today",
+      "url": "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today/",
+      "source": "Ars Technica",
+      "published": "2026-12-14T17:00:04+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Google is launching Gemini Agent, a conversational assistant that can work across apps and perform multi-step tasks, starting in the US, Canada, Australia and South Korea. It follows an earlier, more limited attempt called Spark.",
+          "For everyday users this means an AI that can handle several connected tasks for you, drawing on the Google services you already use, though its usefulness depends on how well it integrates with your personal data."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "4069a3dc00da",
+      "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
+      "url": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-14T17:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Evaluate whether agent-driven search over solver configurations and heuristics can shorten optimization tuning cycles in your planning or scheduling workloads. Benchmark results against your current solver baseline before adoption.",
+          "Track how reusable discovered algorithms are versioned, validated and documented, since generated heuristics need the same review and regression testing as other production code."
+        ]
+      }
+    },
+    {
+      "id": "beb531d9ede5",
+      "title": "Gemini AI is getting a Muse-like agentic makeover",
+      "url": "https://www.theverge.com/tech/1055733/google-gemini-ai-agent",
+      "source": "The Verge",
+      "published": "2026-12-14T17:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Google is revamping Gemini with an agent-style interface in a new Agent tab, positioning it to compete with Meta's Muse and other AI agents. It follows an earlier agent called Spark, now renamed Tasks and made free.",
+          "For everyday users this signals that major AI assistants are moving from answering questions toward proactively carrying out tasks on their behalf, which could change how people use them day to day."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "763f7b94f118",
+      "title": "Preserving human understanding in the age of superintelligence",
+      "url": "https://openai.com/index/preserving-human-understanding",
+      "source": "OpenAI",
+      "published": "2026-12-14T12:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Society & Impact",
+        "takeaways": [
+          "OpenAI describes its approach to keeping AI research guided by humans as systems become more capable, and states it will not pursue fully autonomous recursive self-improvement, where AI upgrades itself without human involvement.",
+          "This matters to everyday readers because it signals how a leading AI lab intends to limit the risk of AI development moving beyond human understanding and control."
+        ]
+      },
+      "teams": null
+    },
     {
       "id": "1221b6ac4231",
       "title": "Researchers derailed AI cyberattacks with video games",
@@ -1123,70 +1379,6 @@
         ]
       },
       "teams": null
-    },
-    {
-      "id": "1892b127ca8e",
-      "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
-      "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
-      "source": "Hugging Face Blog",
-      "published": "2026-12-02T15:06:47+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Evaluate AI systems in every language they will serve in production, since English-only benchmark results may overstate performance for other languages.",
-          "Add language-specific test sets to pre-deployment evaluation and monitoring so that quality gaps are measured and signed off before rollout."
-        ]
-      }
-    },
-    {
-      "id": "276e5717eafe",
-      "title": "Joint statement on transition to post-quantum cryptography",
-      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
-      "source": "Anthropic",
-      "published": "2026-12-02T00:00:00+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Inventory where cryptographic algorithms are used across your AI platforms, vendors and data pipelines, and identify which ones need migration to NIST post-quantum standards. Prioritise systems holding long-lived sensitive data.",
-          "Ask AI vendors for their post-quantum migration timelines and written commitments, and add these to third-party risk reviews and contract requirements. Track progress as part of your security roadmap."
-        ]
-      }
-    },
-    {
-      "id": "32f300015a90",
-      "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
-      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
-      "source": "Google DeepMind",
-      "published": "2026-12-01T17:01:46+00:00",
-      "news": {
-        "score": 7,
-        "category": "Model Launches",
-        "takeaways": [
-          "Google DeepMind has introduced CellGemma, an AI model designed to predict how cells respond, with cancer research as the stated goal.",
-          "Faster computer predictions of cell behaviour could help scientists narrow down experiments before costly lab work, potentially speeding up cancer research."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "22a8b089e671",
-      "title": "Building the next cognitive network",
-      "url": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/",
-      "source": "MIT Technology Review",
-      "published": "2026-12-01T15:00:00+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Agents in Production",
-        "takeaways": [
-          "Add cognitive-level checks to multi-agent pipelines, since operational metrics can stay green while the collective outcome is wrong, as the reported trip-planning test showed.",
-          "Before agents act, document objectives, constraints and success criteria explicitly, and test whether disagreements between agents are surfaced rather than hidden behind apparent consensus."
-        ]
-      }
     }
   ]
 }
