@@ -720,3 +720,10 @@ html body .arch-ic .ic{display:block;}
 /* Homepage blueprint tiles: "New" badge; draft review banner */
 html body .hbp-new{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--lt-red);color:#fff;font-size:10.5px;letter-spacing:.8px;vertical-align:1px;}
 html body .bp-draft-banner{background:#fef3c7;color:#78350f;text-align:center;font:600 14px 'DM Sans',sans-serif;padding:10px 16px;border-bottom:1px solid #fcd34d;}
+
+/* Deep Dive hero on the light theme: date, reading time and tags were white-on-cream */
+html body .th-crumbs{color:#6b7280 !important;}
+html body .th-crumbs a{color:var(--lt-red) !important;}
+html body .th-meta{color:#4b5563 !important;}
+html body .th-meta span+span::before{color:#9ca3af !important;}
+html body .th-tags span{color:var(--lt-red) !important;border-color:rgba(185,28,28,.35) !important;}

@@ -7,6 +7,18 @@
   <description>One in-depth technical read on building and running AI, twice a month.</description>
   <language>en</language>
   <item>
+    <title>AI Data Security: What Can Safely Go Into an LLM?</title>
+    <link>https://deployready.ai/thoughts/ai-data-security-llm-framework/</link>
+    <guid isPermaLink="true">https://deployready.ai/thoughts/ai-data-security-llm-framework/</guid>
+    <pubDate>Tue, 15 Dec 2026 21:00:00 +0000</pubDate>
+    <description>A six-tier framework for deciding which data reaches a language model, what gets masked, what gets blocked, and how to check what comes back.</description>
+    <category>AI Data Security</category>
+    <category>Data Governance</category>
+    <category>PII</category>
+    <category>LLM Privacy</category>
+    <category>AI Architecture</category>
+  </item>
+  <item>
     <title>Refused in Chat, Obeyed in the Plan: Securing Your Agent&#x27;s Internal Records</title>
     <link>https://deployready.ai/thoughts/prompt-injection-agent-internal-records/</link>
     <guid isPermaLink="true">https://deployready.ai/thoughts/prompt-injection-agent-internal-records/</guid>

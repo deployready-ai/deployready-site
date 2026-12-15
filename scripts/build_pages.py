@@ -59,6 +59,7 @@ SEO_TITLES = {
     "/answers/use-ai-at-work-safely/": "Is It Safe to Use ChatGPT at Work? Risks for Company Data",
     "/ask/": "Ask an AI Expert a Question, Free | DeployReady",
     "/blueprints/": "AI Architecture Blueprints for Production | DeployReady",
+    "/thoughts/ai-data-security-llm-framework/": "AI Data Security: What Can Safely Go Into an LLM?",
 }
 
 
