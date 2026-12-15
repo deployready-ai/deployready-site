@@ -1,0 +1,107 @@
+name: AI Blueprint - draft (twice a week)
+
+# Every Monday and Thursday, Claude takes the next topic from content/blueprints-backlog.json,
+# researches it (official docs, current framework APIs, real production problems) and writes a
+# Blueprint draft. The draft goes to an unlisted, noindex URL, and an issue with the link is opened
+# for review. Nothing is published until someone runs "Publish AI Blueprint".
+on:
+  schedule:
+    - cron: "30 6 * * 1,4"   # Monday and Thursday, 06:30 UTC
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional topic (leave empty to take the next one from the backlog)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ai-blueprint
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - name: Skip until the API key is configured
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::ANTHROPIC_API_KEY secret is not set; skipping."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        if: env.HAS_KEY == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        if: env.HAS_KEY == 'true'
+        run: pip install -r scripts/requirements.txt
+
+      - name: Research and write the draft
+        id: gen
+        if: env.HAS_KEY == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BLUEPRINT_BUDGET_USD: ${{ vars.BLUEPRINT_BUDGET_USD }}
+          BLUEPRINT_MODEL: ${{ vars.BLUEPRINT_MODEL }}
+          BLUEPRINT_RESEARCH_MODEL: ${{ vars.BLUEPRINT_RESEARCH_MODEL }}
+          TOPIC: ${{ inputs.topic }}
+        run: python scripts/blueprint_writer.py generate --topic "$TOPIC"
+
+      - name: Commit the draft
+        if: env.HAS_KEY == 'true'
+        env:
+          TITLE: ${{ steps.gen.outputs.title }}
+        run: |
+          git config user.name "deployready-blueprints[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content/blueprints content/blueprints-backlog.json blueprints
+          git commit -m "AI Blueprint draft: $TITLE"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Open a review issue
+        if: env.HAS_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.gen.outputs.title }}
+          SLUG: ${{ steps.gen.outputs.slug }}
+          URL: ${{ steps.gen.outputs.url }}
+          COST: ${{ steps.gen.outputs.cost }}
+          NOTES: ${{ steps.gen.outputs.notes }}
+        run: |
+          gh label create ai-blueprint --color 0F766E --description "AI Blueprint draft for review" --force
+          cat > body.md <<BODY
+          A new **AI Blueprint** draft is ready for review.
+
+          **Read the draft:** $URL
+          (It may take a minute or two to appear while the site redeploys.)
+
+          **Slug:** \`$SLUG\` · **Cost of this draft:** \$$COST
+          **Automatic checks:** $NOTES
+
+          ### What to check
+          - Is the opening story believable, and does the page hook you?
+          - Framework and tool names in "Build it with": do they match today's docs?
+          - Do the numbers look realistic for your experience?
+
+          ### To publish or discard
+          1. Go to **Actions → Publish AI Blueprint → Run workflow**.
+          2. Enter the slug \`$SLUG\`.
+          3. Choose **publish** to make it live, or **discard** to delete the draft (its topic goes back in the queue).
+
+          This issue closes automatically when you do.
+          BODY
+          gh issue create --title "Review AI Blueprint: $TITLE" --label ai-blueprint --body-file body.md

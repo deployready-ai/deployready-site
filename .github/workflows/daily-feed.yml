@@ -57,12 +57,16 @@ jobs:
           RADAR_MAX_ARTICLES: ${{ inputs.max_articles }}
         run: python scripts/update_feed.py
 
+      - name: Rotate the homepage blueprint tiles
+        if: env.HAS_KEY == 'true'
+        run: python scripts/build_pages.py --home
+
       - name: Commit changes
         if: env.HAS_KEY == 'true'
         run: |
           git config user.name "deployready-radar[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/feed.json scripts/state/radar_seen.json
+          git add public/data/feed.json scripts/state/radar_seen.json index.html
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

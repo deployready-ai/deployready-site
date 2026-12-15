@@ -1,0 +1,285 @@
+{
+  "_note": "Blueprint topic queue, in order. The twice-weekly writer takes the first 'planned' topic. Edit freely: reorder, add or remove. Statuses: planned, drafted, published.",
+  "topics": [
+    {
+      "topic": "Production RAG architecture, explained with diagrams",
+      "problem": "\"Works in the demo, wrong in production\"",
+      "searches": [
+        "rag architecture diagram",
+        "rag pipeline steps",
+        "rag architecture explained"
+      ],
+      "status": "published",
+      "slug": "production-rag-architecture"
+    },
+    {
+      "topic": "AI agent architecture, explained with diagrams",
+      "problem": "Agents that loop, stall or call the wrong tool",
+      "searches": [
+        "ai agent architecture diagram",
+        "ai agent architecture patterns"
+      ],
+      "status": "published",
+      "slug": "ai-agent-architecture"
+    },
+    {
+      "topic": "Fixing hallucinations in a RAG system",
+      "problem": "Confident answers from the wrong or outdated document",
+      "searches": [
+        "how to reduce hallucinations in rag",
+        "how to reduce hallucinations in llm"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "AI voice agent architecture (STT → LLM → TTS)",
+      "problem": "3-second pauses; the agent talks over people",
+      "searches": [
+        "voice agent architecture",
+        "ai voice agent architecture",
+        "voice agent api"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "LangGraph vs CrewAI vs Mastra vs OpenAI Agents SDK",
+      "problem": "Picking the wrong agent framework",
+      "searches": [
+        "langgraph vs crewai",
+        "mastra vs langgraph",
+        "openai agents sdk vs langgraph"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Voice agent with Deepgram + ElevenLabs",
+      "problem": "Choosing and wiring speech-to-text and text-to-speech providers",
+      "searches": [
+        "deepgram api",
+        "elevenlabs api",
+        "pipecat deepgram"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Context engineering architecture",
+      "problem": "Bloated prompts; facts lost mid-context",
+      "searches": [
+        "context engineering",
+        "context engineering vs prompt engineering"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Agents with Mastra (TypeScript)",
+      "problem": "JavaScript teams forced into Python stacks",
+      "searches": [
+        "mastra ai agent",
+        "mastra ai framework",
+        "mastra vs langgraph"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Chunking strategies that actually work",
+      "problem": "The answer is split across chunks and lost",
+      "searches": [
+        "chunking strategies for rag",
+        "chunking pdf for rag"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Agents with LangGraph: state, interrupts and human approval",
+      "problem": "Long tasks lose state; no safe way to pause",
+      "searches": [
+        "langgraph agents",
+        "langgraph interrupt",
+        "langgraph tutorial"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Adding a reranker to RAG",
+      "problem": "The right document is retrieved but ranked ninth",
+      "searches": [
+        "reranker rag pipeline",
+        "reranking rag explained"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Voice agents with Pipecat",
+      "problem": "Building the real-time voice pipeline yourself",
+      "searches": [
+        "pipecat voice agent",
+        "pipecat deepgram",
+        "pipecat flows"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Fixing hallucinations in AI agents",
+      "problem": "Agents invent tool results or steps",
+      "searches": [
+        "how to reduce hallucinations in agentic ai"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "LLM memory architecture for assistants and agents",
+      "problem": "The assistant forgets users between sessions",
+      "searches": [
+        "llm memory systems",
+        "llm memory management",
+        "agent memory"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "GraphRAG vs vector RAG: when the graph wins",
+      "problem": "Questions that span many documents",
+      "searches": [
+        "graphrag vs rag",
+        "agentic rag vs graph rag",
+        "graphrag neo4j"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Building an MCP server for your company tools",
+      "problem": "Ad-hoc tool wrappers everywhere",
+      "searches": [
+        "mcp server examples",
+        "model context protocol explained"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Voice agents with LiveKit Agents",
+      "problem": "Real-time audio infrastructure at scale",
+      "searches": [
+        "livekit agents",
+        "livekit agents framework"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "LLM guardrails architecture",
+      "problem": "Unsafe or off-policy outputs",
+      "searches": [
+        "llm guardrails framework",
+        "llm guardrails implementation"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "RAG with LlamaIndex vs LangChain: the same architecture built both ways",
+      "problem": "Choosing a RAG framework",
+      "searches": [
+        "llamaindex vs langchain for rag",
+        "best rag framework 2026"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Phone voice agent with Twilio",
+      "problem": "Connecting AI to real phone lines",
+      "searches": [
+        "twilio voice ai agent",
+        "twilio ai voice bot"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Prompt injection defence architecture",
+      "problem": "Agents obey hidden instructions",
+      "searches": [
+        "prompt injection attack examples",
+        "prompt injection defence"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Multi-agent system design: when one agent is enough",
+      "problem": "Over-engineered multi-agent set-ups",
+      "searches": [
+        "multi agent system architecture",
+        "multi agent system design"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "LLM evaluation pipeline",
+      "problem": "\"We don't know if the change made it better\"",
+      "searches": [
+        "llm evaluation framework",
+        "llm evaluation metrics"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Long context vs RAG",
+      "problem": "Context-window limits and quality drop-off",
+      "searches": [
+        "llm context window limit",
+        "long context vs rag"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "LLM observability with open-source tools",
+      "problem": "No idea why answers fail or costs spike",
+      "searches": [
+        "llm observability tools open source",
+        "langfuse"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Semantic caching vs prompt caching",
+      "problem": "Paying again for the same questions",
+      "searches": [
+        "semantic caching vs prompt caching",
+        "semantic cache llm"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "LLM cost architecture: routing, caching and budgets",
+      "problem": "Surprise bills",
+      "searches": [
+        "llm cost per task",
+        "llm cost optimization"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "RAG vs fine-tuning: a decision architecture",
+      "problem": "Teams fine-tune when they needed retrieval",
+      "searches": [
+        "rag vs fine tuning",
+        "rag vs fine tuning when to use"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Small language models in production",
+      "problem": "Big models used for small jobs",
+      "searches": [
+        "small language model vs llm",
+        "small language models examples"
+      ],
+      "status": "planned"
+    },
+    {
+      "topic": "Fine-tuning pipeline with LoRA",
+      "problem": "When fine-tuning is the right answer",
+      "searches": [
+        "fine tuning llm lora",
+        "lora fine tuning explained"
+      ],
+      "status": "planned"
+    }
+  ]
+}

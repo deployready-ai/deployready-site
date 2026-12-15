@@ -10,12 +10,15 @@ so changing a price never requires a rebuild.
 """
 import html
 import json
+import random
 import re
+import shutil
 import sys
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from blueprints_data import BLUEPRINTS, CATEGORIES, STAGES, UPDATED  # noqa: E402
+from blueprints_data import BLUEPRINTS, CATEGORIES, DRAFTS, STAGES, UPDATED  # noqa: E402
 import answers_data as A  # noqa: E402
 import labs_data as L  # noqa: E402
 import starter_kit_data as K  # noqa: E402
@@ -25,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://deployready.ai"
 e = html.escape
 BY_SLUG = {b["slug"]: b for b in BLUEPRINTS}
-HOME_FEATURED = ["agentic-rag-self-correcting", "mcp-enterprise-tool-gateway", "supervisor-worker-multi-agent"]
+NEW_DAYS = 7  # a blueprint shows a "New" badge, and always makes the homepage, for its first week
 
 ROLES = ["Student or learner", "Job seeker or working professional", "Small business owner", "Something else"]
 
@@ -413,8 +416,8 @@ def bp_sources(b):
     </section>"""
 
 
-def page_detail(b):
-    path = f"/blueprints/{b['slug']}/"
+def page_detail(b, draft_token=None):
+    path = f"/blueprints/drafts/{draft_token}/" if draft_token else f"/blueprints/{b['slug']}/"
     metrics = "".join(f'<div class="bp-metric"><span>{e(k)}</span><strong>{e(v)}</strong></div>' for k, v in b["metrics"])
     rows = "".join(f'<tr><td><span class="yes">✓</span>{e(u)}</td><td><span class="no">✕</span>{e(a)}</td></tr>'
                    for u, a in zip(b["use"], b["avoid"]))
@@ -438,7 +441,9 @@ def page_detail(b):
               "author": {"@type": "Organization", "name": "DeployReady"},
               "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": SITE + path}
 
-    body = f"""<header class="page-hero bp-hero">
+    banner = ('<div class="bp-draft-banner">Draft for review. Not published, not linked from the site, '
+              'and hidden from search engines.</div>\n') if draft_token else ""
+    body = banner + f"""<header class="page-hero bp-hero">
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><span>{e(b['category'])}</span></nav>
     <div class="bp-hero-tags"><span class="bph-cat cat-{cat_slug(b['category'])} on-dark">{e(b['category'])}</span>{badges(b, dark=True)}<span class="bp-updated">Updated {e(b.get('updated', UPDATED))}</span></div>
@@ -514,7 +519,9 @@ def page_detail(b):
 """
     title = b.get("seo_title") or f"{b['title']}: Reference Architecture | DeployReady"
     desc = b.get("seo_desc") or b["summary"][:155].rsplit(" ", 1)[0] + "…"
-    write(f"blueprints/{b['slug']}/index.html", head(title, desc, path, schema, "article") + nav("blueprints") + body + footer())
+    extra = '<meta name="robots" content="noindex, nofollow"/>\n' if draft_token else ""
+    out = f"blueprints/drafts/{draft_token}/index.html" if draft_token else f"blueprints/{b['slug']}/index.html"
+    write(out, head(title, desc, path, schema, "article", extra) + nav("blueprints") + body + footer())
 
 
 def page_ask():
@@ -1181,13 +1188,31 @@ def page_answer(a):
 
 # ──────────────────────────────────────────────────── homepage injection ──
 
+def is_new(b, today):
+    try:
+        return (today - date.fromisoformat(str(b.get("published"))[:10])).days < NEW_DAYS
+    except ValueError:
+        return False
+
+
+def home_picks(today=None):
+    """Three blueprints for today's homepage: anything published this week first, then a pick that
+    changes every day (the same for every visitor; the daily news job rebuilds the homepage)."""
+    today = today or datetime.now(timezone.utc).date()
+    new = [b for b in BLUEPRINTS if is_new(b, today)]
+    rest = [b for b in BLUEPRINTS if b not in new]
+    random.Random(today.isoformat()).shuffle(rest)
+    return (new + rest)[:3], today
+
+
 def home_blueprints():
     """Three AI Blueprint tiles for the bottom of the homepage (all blueprints are on /blueprints/)."""
     cards = ""
-    for slug in HOME_FEATURED:
-        b = BY_SLUG[slug]
+    picks, today = home_picks()
+    for b in picks:
+        new = '<span class="hbp-new">New</span>' if is_new(b, today) else ""
         cards += f"""      <a class="hbp-card" href="/blueprints/{b['slug']}/">
-        <span class="hbp-cat">{e(b['category'])}</span>
+        <span class="hbp-cat">{e(b['category'])}{new}</span>
         <h3>{e(b['title'])}</h3>
         <p>{e(b['summary'].split('. ')[0].rstrip('.'))}.</p>
         <span class="hbp-meta">{e(b['complexity'])}</span>
@@ -1313,7 +1338,11 @@ def page_404():
 
 
 def main():
-    for b in BLUEPRINTS:
+    if "--home" in sys.argv:  # daily: rotate the homepage blueprint tiles only
+        update_home()
+        print("Homepage updated.")
+        return
+    for b in BLUEPRINTS + DRAFTS:
         assert b["category"] in CATEGORIES, b["slug"]
         assert set(STAGES) <= set(b["diagram"]) and "Observability" in b["diagram"], b["slug"]
         assert len(b["use"]) == len(b["avoid"]), b["slug"]
@@ -1330,6 +1359,9 @@ def main():
     page_hub()
     for b in BLUEPRINTS:
         page_detail(b)
+    shutil.rmtree(ROOT / "blueprints" / "drafts", ignore_errors=True)
+    for b in DRAFTS:
+        page_detail(b, b["draft_token"])
     page_ask()
     page_labs()
     page_starter_kit()

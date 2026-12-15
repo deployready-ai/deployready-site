@@ -39,6 +39,18 @@
 python3 scripts/build_pages.py   # after editing scripts/answers_data.py or scripts/blueprints_data.py
 ```
 
+### New Blueprints, twice a week (`.github/workflows/ai-blueprint.yml`)
+
+Every Monday and Thursday, `scripts/blueprint_writer.py` takes the first `planned` topic from `content/blueprints-backlog.json` (edit it freely to reorder, add or remove topics), researches it with web search, and writes a draft in the Blueprint template: story, step-by-step and before/after diagrams, architecture, budget, problems and fixes, "build it with", FAQ and sources. The draft goes to `content/blueprints/SLUG.json` and an unlisted, noindex page at `/blueprints/drafts/TOKEN/`, and an issue labelled `ai-blueprint` links to it. Run **Actions → Publish AI Blueprint** with the slug to publish or discard it. The model writes only data; the diagrams are drawn by `scripts/diagrams.py`, which also picks each step's icon. Budget per run: `BLUEPRINT_BUDGET_USD` (default $3).
+
+```bash
+python scripts/blueprint_writer.py generate [--topic "Voice agents with Pipecat"]   # needs ANTHROPIC_API_KEY
+python scripts/blueprint_writer.py publish --slug SLUG
+python scripts/blueprint_writer.py discard --slug SLUG
+```
+
+The homepage shows three Blueprint tiles: anything published in the last 7 days first (with a "New" badge), then a pick that changes every day. The daily news job rotates them with `python scripts/build_pages.py --home`.
+
 The toolkit banner text and link on blueprint pages (`starterKit`) live in `assets/js/config.js` and are applied at page load, so changing them needs no rebuild. Questions from `/ask/` go to `askIntakeEndpoint`, or to the Web3Forms inbox; visitors who tick the opt-in are also subscribed to the newsletter.
 
 ## Radar pipeline

@@ -716,3 +716,7 @@ html body .budget-table tfoot th,html body .budget-table tfoot td{color:#fff !im
 /* Blueprint stage headings: icon tiles */
 html body .arch-ic{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--lt-red);color:#fff;flex:0 0 28px;font-style:normal;}
 html body .arch-ic .ic{display:block;}
+
+/* Homepage blueprint tiles: "New" badge; draft review banner */
+html body .hbp-new{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--lt-red);color:#fff;font-size:10.5px;letter-spacing:.8px;vertical-align:1px;}
+html body .bp-draft-banner{background:#fef3c7;color:#78350f;text-align:center;font:600 14px 'DM Sans',sans-serif;padding:10px 16px;border-bottom:1px solid #fcd34d;}

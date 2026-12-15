@@ -19,6 +19,7 @@ STAGES = ["Ingress", "Guardrails", "Orchestrator", "Memory / Tools"]  # Observab
 BLUEPRINTS = [
     {
         "slug": "production-rag-architecture",
+        "published": "2026-12-14",
         "title": "Production RAG Architecture, Explained",
         "seo_title": "RAG Architecture Explained, with Diagrams | DeployReady",
         "seo_desc": "A production RAG architecture with diagrams: ingestion, hybrid search, reranking and grounded answers, plus the problems teams hit and how to fix them.",
@@ -227,6 +228,7 @@ That is how RAG usually fails in production. Not with an error, but with a confi
     },
     {
         "slug": "ai-agent-architecture",
+        "published": "2026-12-14",
         "title": "AI Agent Architecture, Explained",
         "seo_title": "AI Agent Architecture Explained, with Diagrams | DeployReady",
         "seo_desc": "How a production AI agent works, with diagrams: the agent loop, tools, memory, guardrails and approvals, plus the problems teams hit and how to fix them.",
@@ -870,3 +872,25 @@ Nothing in the model was wrong. It did exactly what a reasonable person might do
         ],
     },
 ]
+
+
+# ── Blueprints written by the twice-weekly writer (scripts/blueprint_writer.py) ──
+# Each lives in content/blueprints/SLUG.json. Published ones join the list above (newest first);
+# drafts render only at an unlisted review URL.
+import json as _json  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+
+GENERATED_DIR = _Path(__file__).resolve().parent.parent / "content" / "blueprints"
+
+
+def _load_generated():
+    pub, drafts = [], []
+    for f in sorted(GENERATED_DIR.glob("*.json")):
+        b = _json.loads(f.read_text(encoding="utf-8"))
+        (pub if b.get("status") == "published" else drafts).append(b)
+    pub.sort(key=lambda b: b.get("published") or "", reverse=True)
+    return pub, drafts
+
+
+GENERATED, DRAFTS = _load_generated()
+BLUEPRINTS = GENERATED + BLUEPRINTS
