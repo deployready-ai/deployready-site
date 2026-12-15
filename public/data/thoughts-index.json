@@ -1,19 +1,19 @@
 {
   "items": [
     {
-      "slug": "ai-data-security-llm-framework",
-      "title": "AI Data Security: What Can Safely Go Into an LLM?",
-      "subtitle": "A six-tier framework for deciding which data reaches a language model, what gets masked, what gets blocked, and how to check what comes back.",
+      "slug": "ai-data-security-protect-company-data",
+      "title": "AI Data Security: How to Stop Company Data Leaking Into LLMs",
+      "subtitle": "Is it safe to put company data into ChatGPT, Claude or Copilot? Only with a plan. Here is a six-tier framework for what goes in, what gets masked, and what never leaves.",
       "published": "2026-12-15T21:00:00+00:00",
       "tags": [
         "AI Data Security",
-        "Data Governance",
-        "PII",
-        "LLM Privacy",
-        "AI Architecture"
+        "LLM Data Leakage",
+        "PII Masking",
+        "AI Data Governance",
+        "Enterprise AI"
       ],
       "minutes": 10,
-      "thumb": "/thoughts/ai-data-security-llm-framework/d1.svg"
+      "thumb": "/thoughts/ai-data-security-protect-company-data/d1.svg"
     },
     {
       "slug": "prompt-injection-agent-internal-records",

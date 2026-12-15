@@ -117,3 +117,11 @@
     }
   });
 })();
+
+// "New" stamps: shown until the date the page carries (7 days after publishing).
+(function () {
+  var today = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll('.new-stamp[data-new-until]').forEach(function (el) {
+    if (today < el.dataset.newUntil) el.hidden = false;
+  });
+})();

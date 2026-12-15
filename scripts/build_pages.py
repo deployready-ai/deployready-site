@@ -14,7 +14,7 @@ import random
 import re
 import shutil
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -59,7 +59,7 @@ SEO_TITLES = {
     "/answers/use-ai-at-work-safely/": "Is It Safe to Use ChatGPT at Work? Risks for Company Data",
     "/ask/": "Ask an AI Expert a Question, Free | DeployReady",
     "/blueprints/": "AI Architecture Blueprints for Production | DeployReady",
-    "/thoughts/ai-data-security-llm-framework/": "AI Data Security: What Can Safely Go Into an LLM?",
+    "/thoughts/ai-data-security-protect-company-data/": "AI Data Security: How to Stop Company Data Leaking Into LLMs",
 }
 
 
@@ -220,7 +220,7 @@ def badges(b, dark=False):
 def hub_card(b):
     search = " ".join([b["title"], b["summary"], b["bottleneck"], b["category"]] + b["tags"]).lower()
     return f"""<article class="bph-card" data-category="{e(b['category'])}" data-search="{e(search)}">
-  <div class="bph-top"><span class="bph-cat cat-{cat_slug(b['category'])}">{e(b['category'])}</span></div>
+  <div class="bph-top"><span class="bph-cat cat-{cat_slug(b['category'])}">{e(b['category'])}</span>{new_stamp(b.get('published'))}</div>
   <div class="bph-badges">{badges(b)}</div>
   <h2><a href="/blueprints/{b['slug']}/">{e(b['title'])}</a></h2>
   <p>{e(b['summary'])}</p>
@@ -447,7 +447,7 @@ def page_detail(b, draft_token=None):
     body = banner + f"""<header class="page-hero bp-hero">
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><span>{e(b['category'])}</span></nav>
-    <div class="bp-hero-tags"><span class="bph-cat cat-{cat_slug(b['category'])} on-dark">{e(b['category'])}</span>{badges(b, dark=True)}<span class="bp-updated">Updated {e(b.get('updated', UPDATED))}</span></div>
+    <div class="bp-hero-tags"><span class="bph-cat cat-{cat_slug(b['category'])} on-dark">{e(b['category'])}</span>{badges(b, dark=True)}{new_stamp(b.get('published'))}<span class="bp-updated">Updated {e(b.get('updated', UPDATED))}</span></div>
     <h1>{e(b['title'])}</h1>
     <p class="lede">{e(b['summary'])}</p>
     <div class="bp-metrics">{metrics}</div>
@@ -1189,6 +1189,16 @@ def page_answer(a):
 
 # ──────────────────────────────────────────────────── homepage injection ──
 
+def new_stamp(published):
+    """A "New" stamp for content published in the last NEW_DAYS days. The page carries the end date and
+    site.js hides the stamp after it, so static pages never show a stale stamp."""
+    try:
+        until = date.fromisoformat(str(published)[:10]) + timedelta(days=NEW_DAYS)
+    except ValueError:
+        return ""
+    return f'<span class="new-stamp" data-new-until="{until.isoformat()}" hidden>New</span>'
+
+
 def is_new(b, today):
     try:
         return (today - date.fromisoformat(str(b.get("published"))[:10])).days < NEW_DAYS
@@ -1211,7 +1221,7 @@ def home_blueprints():
     cards = ""
     picks, today = home_picks()
     for b in picks:
-        new = '<span class="hbp-new">New</span>' if is_new(b, today) else ""
+        new = new_stamp(b.get("published"))
         cards += f"""      <a class="hbp-card" href="/blueprints/{b['slug']}/">
         <span class="hbp-cat">{e(b['category'])}{new}</span>
         <h3>{e(b['title'])}</h3>

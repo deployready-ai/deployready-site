@@ -718,7 +718,6 @@ html body .arch-ic{display:inline-flex;align-items:center;justify-content:center
 html body .arch-ic .ic{display:block;}
 
 /* Homepage blueprint tiles: "New" badge; draft review banner */
-html body .hbp-new{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--lt-red);color:#fff;font-size:10.5px;letter-spacing:.8px;vertical-align:1px;}
 html body .bp-draft-banner{background:#fef3c7;color:#78350f;text-align:center;font:600 14px 'DM Sans',sans-serif;padding:10px 16px;border-bottom:1px solid #fcd34d;}
 
 /* Deep Dive hero on the light theme: date, reading time and tags were white-on-cream */
@@ -727,3 +726,13 @@ html body .th-crumbs a{color:var(--lt-red) !important;}
 html body .th-meta{color:#4b5563 !important;}
 html body .th-meta span+span::before{color:#9ca3af !important;}
 html body .th-tags span{color:var(--lt-red) !important;border-color:rgba(185,28,28,.35) !important;}
+
+/* "New" stamp on recently published Blueprints and Deep Dives */
+html body .new-stamp{display:inline-flex;align-items:center;gap:5px;margin:0 8px;padding:2px 9px 2px 7px;border-radius:999px;background:var(--lt-red);color:#fff !important;
+  font:700 10.5px/1.5 'DM Sans',sans-serif;letter-spacing:.9px;text-transform:uppercase;vertical-align:2px;box-shadow:0 2px 8px rgba(185,28,28,.28);white-space:nowrap;}
+html body .new-stamp::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:newPulse 1.8s ease-in-out infinite;}
+html body .new-stamp[hidden]{display:none !important;}
+html body .th-meta .new-stamp,html body .thc-meta .new-stamp,html body .ht-meta .new-stamp{margin-left:0;}
+html body .th-meta .new-stamp+span::before{content:none !important;}
+@keyframes newPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){html body .new-stamp::before{animation:none;}}

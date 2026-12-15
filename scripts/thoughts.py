@@ -578,7 +578,7 @@ def page_post(p: dict):
     <p class="th-crumbs"><a href="/thoughts/">Deep Dives</a> › {e(p['tags'][0] if p['tags'] else 'Article')}</p>
     <h1>{e(p['title'])}</h1>
     <p class="th-sub">{e(p['subtitle'])}</p>
-    <div class="th-meta"><span>{fmt_date(p.get('published'))}</span><span>{minutes} min read</span><span>By DeployReady</span></div>
+    <div class="th-meta">{BP.new_stamp(p.get('published'))}<span>{fmt_date(p.get('published'))}</span><span>{minutes} min read</span><span>By DeployReady</span></div>
     <div class="th-tags">{tags}</div>
   </div>
 </header>
@@ -638,7 +638,7 @@ def card(p: dict) -> str:
     img = f'<div class="thc-img"><img src="{t}" alt="" loading="lazy"/></div>' if t else ""
     tags = " · ".join(e(x) for x in p["tags"][:3])
     return f"""<a class="thc" href="/thoughts/{p['slug']}/">
-  {img}<div class="thc-body"><span class="thc-meta">{fmt_date(p['published'])} · {max(1, round(words(p) / 220))} min read</span>
+  {img}<div class="thc-body"><span class="thc-meta">{BP.new_stamp(p['published'])}{fmt_date(p['published'])} · {max(1, round(words(p) / 220))} min read</span>
   <h3>{e(p['title'])}</h3><p>{e(p['subtitle'])}</p><span class="thc-tags">{tags}</span></div>
 </a>"""
 
@@ -804,7 +804,7 @@ def home_latest(p: dict | None):
     <a class="ht-card" href="/thoughts/{p['slug']}/">
       <div class="ht-img">{img}</div>
       <div class="ht-body">
-        <span class="ht-meta">{fmt_date(p['published'])} · {max(1, round(words(p) / 220))} min read · {tags}</span>
+        <span class="ht-meta">{BP.new_stamp(p['published'])}{fmt_date(p['published'])} · {max(1, round(words(p) / 220))} min read · {tags}</span>
         <h3>{e(p['title'])}</h3>
         <p>{e(p['subtitle'])}</p>
         <span class="ht-link">Read the deep dive →</span>
