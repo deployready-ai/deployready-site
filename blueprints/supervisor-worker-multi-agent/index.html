@@ -133,7 +133,14 @@
 <section class="bp-related">
   <div class="container">
     <h2>Related blueprints</h2>
-    <div class="bph-grid"><article class="bph-card" data-category="Agentic Systems" data-search="mcp enterprise tool gateway erps, crms and sql databases are exposed to every agent through one model context protocol gateway, replacing brittle per-agent api wrappers. the gateway enforces identity, rbac, rate limits and audit centrally, so new agents get governed tool access on day one. every team hand-writes api wrappers for its own agent, with inconsistent auth, no central audit, and credentials scattered across prompts and repos. agentic systems mcp model context protocol rbac oauth tool registry audit erp crm sql">
+    <div class="bph-grid"><article class="bph-card" data-category="Agentic Systems" data-search="ai agent architecture, explained an ai agent is a language model in a loop: it decides the next step, calls a tool, reads the result and repeats until the job is done. this blueprint covers the version you can trust with real work: a small set of well-described tools, hard limits on steps and spend, approval before anything irreversible, and a trace of every decision. agents rarely fail on the first step. they fail on the eighth: looping, picking the wrong tool, forgetting the goal, or doing something irreversible twice, and nobody can say why afterwards. agentic systems ai agents ai agent architecture agentic ai agent loop react agent tool calling function calling agent memory human in the loop langgraph openai agents sdk mastra mcp">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span></div>
+  <h2><a href="/blueprints/ai-agent-architecture/">AI Agent Architecture, Explained</a></h2>
+  <p>An AI agent is a language model in a loop: it decides the next step, calls a tool, reads the result and repeats until the job is done. This blueprint covers the version you can trust with real work: a small set of well-described tools, hard limits on steps and spend, approval before anything irreversible, and a trace of every decision.</p>
+  <a class="bph-link" href="/blueprints/ai-agent-architecture/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Agentic Systems" data-search="mcp enterprise tool gateway erps, crms and sql databases are exposed to every agent through one model context protocol gateway, replacing brittle per-agent api wrappers. the gateway enforces identity, rbac, rate limits and audit centrally, so new agents get governed tool access on day one. every team hand-writes api wrappers for its own agent, with inconsistent auth, no central audit, and credentials scattered across prompts and repos. agentic systems mcp model context protocol rbac oauth tool registry audit erp crm sql">
   <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
   <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span></div>
   <h2><a href="/blueprints/mcp-enterprise-tool-gateway/">MCP Enterprise Tool Gateway</a></h2>
@@ -146,13 +153,6 @@
   <h2><a href="/blueprints/production-rag-architecture/">Production RAG Architecture, Explained</a></h2>
   <p>Retrieval-augmented generation (RAG) answers questions from your own documents. This blueprint covers the version that survives real users: clean ingestion, hybrid search, a reranker, answers with citations, and a grounding check that says &quot;I don&#x27;t know&quot; instead of guessing.</p>
   <a class="bph-link" href="/blueprints/production-rag-architecture/">View Reference Architecture →</a>
-</article>
-<article class="bph-card" data-category="Voice AI" data-search="sub-second streaming voice ai agent telephony or webrtc audio streams through speech-to-text, a fast turn manager and llm, and text-to-speech, with every stage overlapping. barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget. sequential stt, then llm, then tts adds 2–4 seconds of dead air per turn, so callers talk over the bot and hang up. voice ai voice telephony webrtc streaming stt streaming tts barge-in vad latency budget">
-  <div class="bph-top"><span class="bph-cat cat-voice-ai">Voice AI</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span></div>
-  <h2><a href="/blueprints/streaming-voice-agent/">Sub-Second Streaming Voice AI Agent</a></h2>
-  <p>Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget.</p>
-  <a class="bph-link" href="/blueprints/streaming-voice-agent/">View Reference Architecture →</a>
 </article></div>
   </div>
 </section>
