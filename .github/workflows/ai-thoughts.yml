@@ -5,7 +5,7 @@ name: AI Thoughts - draft (twice a month)
 # Nothing is published until someone runs "Publish AI Thought".
 on:
   schedule:
-    - cron: "0 6 1,15 * *"   # 1st and 15th of each month, 06:00 UTC
+    - cron: "23 5 1,2,3,15,16,17 * *"   # due on the 1st and 15th; the next two days retry if GitHub dropped the run
   workflow_dispatch:
     inputs:
       topic:
@@ -57,10 +57,11 @@ jobs:
           THOUGHTS_MODEL: ${{ vars.THOUGHTS_MODEL }}
           THOUGHTS_RESEARCH_MODEL: ${{ vars.THOUGHTS_RESEARCH_MODEL }}
           TOPIC: ${{ inputs.topic }}
-        run: python scripts/thoughts.py generate --topic "$TOPIC"
+          IF_DUE: ${{ github.event_name == 'schedule' && '--if-due' || '' }}
+        run: python scripts/thoughts.py generate --topic "$TOPIC" $IF_DUE
 
       - name: Commit the draft
-        if: env.HAS_KEY == 'true'
+        if: env.HAS_KEY == 'true' && steps.gen.outputs.skip != 'true'
         env:
           TITLE: ${{ steps.gen.outputs.title }}
         run: |
@@ -72,7 +73,7 @@ jobs:
           git push origin HEAD:main
 
       - name: Open a review issue
-        if: env.HAS_KEY == 'true'
+        if: env.HAS_KEY == 'true' && steps.gen.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TITLE: ${{ steps.gen.outputs.title }}

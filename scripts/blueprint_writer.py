@@ -29,7 +29,7 @@ import json
 import re
 import secrets
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import List, Literal
 
@@ -372,6 +372,24 @@ def to_site(bp: Blueprint, found: set[str]) -> tuple[dict, list[str]]:
     return b, notes
 
 
+def last_slot(today: date) -> date:
+    """The most recent scheduled day: Monday or Thursday."""
+    while today.weekday() not in (0, 3):
+        today -= timedelta(days=1)
+    return today
+
+
+def is_due() -> bool:
+    """Scheduled runs retry the next day (GitHub sometimes drops them); only the first one writes."""
+    slot = last_slot(datetime.now(timezone.utc).date()).isoformat()
+    done = [b["slug"] for b in load_all() if (b.get("created") or "")[:10] >= slot]
+    if done:
+        log(f"Already drafted since {slot}: {done}. Nothing to do.")
+        gh_output(skip="true")
+        return False
+    return True
+
+
 def cmd_generate(topic: str):
     import anthropic
     client = anthropic.Anthropic()
@@ -474,11 +492,14 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("generate")
     g.add_argument("--topic", default="")
+    g.add_argument("--if-due", action="store_true", help="skip if this slot's draft already exists (scheduled runs)")
     for name in ("publish", "discard"):
         s = sub.add_parser(name)
         s.add_argument("--slug", required=True)
     a = ap.parse_args()
     if a.cmd == "generate":
+        if a.if_due and not is_due():
+            return
         cmd_generate(a.topic.strip()[:200])
     elif a.cmd == "publish":
         cmd_publish(a.slug.strip())

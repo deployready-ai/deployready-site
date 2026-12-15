@@ -6,7 +6,7 @@ name: AI Blueprint - draft (twice a week)
 # for review. Nothing is published until someone runs "Publish AI Blueprint".
 on:
   schedule:
-    - cron: "30 6 * * 1,4"   # Monday and Thursday, 06:30 UTC
+    - cron: "37 5 * * 1,2,4,5"   # due Monday and Thursday; Tuesday and Friday retry if GitHub dropped the run
   workflow_dispatch:
     inputs:
       topic:
@@ -58,10 +58,11 @@ jobs:
           BLUEPRINT_MODEL: ${{ vars.BLUEPRINT_MODEL }}
           BLUEPRINT_RESEARCH_MODEL: ${{ vars.BLUEPRINT_RESEARCH_MODEL }}
           TOPIC: ${{ inputs.topic }}
-        run: python scripts/blueprint_writer.py generate --topic "$TOPIC"
+          IF_DUE: ${{ github.event_name == 'schedule' && '--if-due' || '' }}
+        run: python scripts/blueprint_writer.py generate --topic "$TOPIC" $IF_DUE
 
       - name: Commit the draft
-        if: env.HAS_KEY == 'true'
+        if: env.HAS_KEY == 'true' && steps.gen.outputs.skip != 'true'
         env:
           TITLE: ${{ steps.gen.outputs.title }}
         run: |
@@ -73,7 +74,7 @@ jobs:
           git push origin HEAD:main
 
       - name: Open a review issue
-        if: env.HAS_KEY == 'true'
+        if: env.HAS_KEY == 'true' && steps.gen.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TITLE: ${{ steps.gen.outputs.title }}

@@ -377,6 +377,22 @@ def norm_url(u: str) -> str:
     return u.strip().rstrip("/").split("#")[0].lower()
 
 
+def last_slot(today: date) -> date:
+    """The most recent scheduled day: the 1st or the 15th."""
+    return today.replace(day=15 if today.day >= 15 else 1)
+
+
+def is_due() -> bool:
+    """Scheduled runs retry for a few days (GitHub sometimes drops them); only the first one writes."""
+    slot = last_slot(datetime.now(timezone.utc).date()).isoformat()
+    done = [p["slug"] for p in load_posts() if (p.get("created") or "")[:10] >= slot]
+    if done:
+        log(f"Already drafted since {slot}: {done}. Nothing to do.")
+        gh_output(skip="true")
+        return False
+    return True
+
+
 def cmd_generate(topic: str):
     import anthropic
     client = anthropic.Anthropic()
@@ -807,12 +823,15 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("generate")
     g.add_argument("--topic", default="")
+    g.add_argument("--if-due", action="store_true", help="skip if this slot's draft already exists (scheduled runs)")
     for name in ("publish", "discard"):
         s = sub.add_parser(name)
         s.add_argument("--slug", required=True)
     sub.add_parser("build")
     a = ap.parse_args()
     if a.cmd == "generate":
+        if a.if_due and not is_due():
+            return
         cmd_generate(a.topic.strip()[:200])
     elif a.cmd == "publish":
         cmd_publish(a.slug.strip())
