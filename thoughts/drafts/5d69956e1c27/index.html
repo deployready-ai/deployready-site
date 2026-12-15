@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow"/>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Window Isn&#x27;t the Limit | DeployReady</title>
+<meta name="description" content="Why LLM agents degrade as context grows, how compaction and tool output make it worse, and how to measure and fight context rot in your own agent sessions."/>
+<link rel="canonical" href="https://deployready.ai/thoughts/drafts/5d69956e1c27/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://deployready.ai/thoughts/drafts/5d69956e1c27/"/>
+<meta property="og:title" content="The Window Isn&#x27;t the Limit | DeployReady"/>
+<meta property="og:description" content="Why LLM agents degrade as context grows, how compaction and tool output make it worse, and how to measure and fight context rot in your own agent sessions."/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta property="og:site_name" content="DeployReady"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="theme-color" content="#0f1c2e"/>
+<link rel="alternate" type="application/rss+xml" title="AI Thoughts by DeployReady" href="/thoughts/feed.xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css?v=b30ab9fd"/>
+<link rel="stylesheet" href="/assets/css/components.css?v=55edb1b3"/>
+<link rel="stylesheet" href="/assets/css/light.css?v=227d4034"/>
+<link rel="stylesheet" href="/assets/css/thoughts.css?v=7b3c219d"/>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#1c2530;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/ask/">Ask an Expert</a></li>
+    <li><a href="/labs/">Learn by Doing</a></li>
+    <li><a href="/answers/">Answers</a></li>
+    <li><a href="/radar/">Daily AI News</a></li>
+    <li><a href="/thoughts/" aria-current="page">Deep Dives</a></li>
+    <li><a href="/blueprints/">AI Blueprints</a></li>
+    <li><a href="/ship-it/">Your AI Strategy Lab</a></li>
+    <li><a href="/toolkits/">Toolkit</a></li>
+    <li><a href="/about/">About Us</a></li>
+  </ul>
+  <a class="nav-cta" href="/#kit">Free AI Starter Kit</a>
+</nav>
+<div class="th-draft">Draft for review: not published and not indexed. To publish it, run Actions → Publish AI Thought with slug <code>context-rot-long-running-agents</code>.</div>
+<header class="th-hero">
+  <div class="container">
+    <p class="th-crumbs"><a href="/thoughts/">Deep Dives</a> › Context Engineering</p>
+    <h1>The Window Isn&#x27;t the Limit: Fighting Agent Context Rot</h1>
+    <p class="th-sub">Agent quality decays long before the context window fills. Treat context as a budget, measure rot on your own agent and design against it.</p>
+    <div class="th-meta"><span>Draft</span><span>14 min read</span><span>By DeployReady</span></div>
+    <div class="th-tags"><span>Context Engineering</span><span>AI Agents</span><span>LLM Evaluation</span><span>Context Rot</span></div>
+  </div>
+</header>
+
+<main class="th-main">
+  <div class="container th-grid">
+    <article class="th-article">
+      <div class="th-tldr"><h2>TLDR</h2><ul><li>Context rot is a silent decline in output quality as input grows, and it starts well before the context window is full.</li><li>Rot depends on what is in the context as well as how much, so it is a property of your context design and not only of the model.</li><li>Agents rot faster than chat because tool output accumulates and lossy compaction can quietly drop rules set on the first turn.</li><li>Generic benchmarks will not tell you how your agent degrades, so build turn-count and state-update variants of real sessions and log context composition on every turn.</li><li>Compaction with pinned rules, memory files, sub-agents, just-in-time retrieval and tool-result clearing all help, but each has a cost that you should measure.</li></ul></div>
+      <section class="th-sec" id="why-context-rot-is-a-design-problem-not-"><h2>Why context rot is a design problem, not a window problem</h2><p>Every few months a model ships with a larger context window, and the usual reading is that long-context problems are shrinking. For long-running agents, we think that reading is wrong. The window sets the point of hard failure. It does not set the point where quality starts to slip.</p>
+<p>The clearest evidence comes from Chroma's July 2025 report. It tested 18 frontier models, including GPT-4.1, Claude 4, Gemini 2.5 and Qwen3, and every one of them degraded as input length grew (<a href="https://www.tinyfish.ai/blog/context-rot" target="_blank" rel="noopener">TinyFish's summary</a>). That was not a weakness of one vendor or one architecture. It was consistent across the field.</p>
+<p>Agents make this worse. A December 2026 write-up from FutureAGI opens with an agent that breaks a rule set on its first turn at around turn ninety, after a single automatic compaction (<a href="https://futureagi.com/blog/context-rot-llm-agents/" target="_blank" rel="noopener">FutureAGI</a>). We have only seen a summary of that piece, so treat the specifics as illustrative. The shape of the failure, though, will be familiar to anyone who has run agents for hours rather than minutes.</p>
+<p>Research is following the same path, moving from single prompts to whole agent trajectories. Recent arXiv work includes a paper on <a href="https://arxiv.org/pdf/2606.29718" target="_blank" rel="noopener">diagnosing and mitigating context rot in long-horizon search</a> and <a href="https://arxiv.org/pdf/2602.07962" target="_blank" rel="noopener">LOCA-bench</a>, which benchmarks agents under controllable and extreme context growth. We have not verified their quantitative results, so we do not quote any here.</p>
+<p>Our position is simple. Context rot tracks the signal-to-noise ratio of what you feed the model, not just the token count. In an agent it compounds turn by turn. That makes it something you can design for, measure and reduce, whatever window size you have. Treat context as a budget to curate, not a bucket to fill.</p></section><section class="th-sec" id="overflow-rot-and-the-signal-to-noise-rat"><h2>Overflow, rot and the signal-to-noise ratio</h2><p>Two failure modes are often lumped together, and they need different fixes.</p>
+<ul>
+<li><strong>Context overflow</strong> is a hard failure. The request exceeds the window and errors out, or the scaffold truncates it. You notice straight away.</li>
+<li><strong>Context rot</strong> is a soft failure. The request fits comfortably, but the model recalls less, follows instructions less reliably and reasons worse as input grows (<a href="https://redis.io/blog/context-rot/" target="_blank" rel="noopener">Redis</a>). Nothing errors. The output is simply a bit worse, and in an agent each slightly worse step feeds the next one.</li>
+</ul>
+<p>The part that matters most for design is that rot is not purely about length. In Chroma's work, two of the four experiments changed the <em>content</em> of the input rather than its size, and both changed the results (<a href="https://www.tinyfish.ai/blog/context-rot" target="_blank" rel="noopener">TinyFish</a>). Distractors, near-duplicates and irrelevant material hurt on top of whatever raw length costs.</p>
+<p>Anthropic's context-engineering guidance makes the same point from the builder's side. System prompts, tools, examples, message history and retrieved runtime data all draw on one finite resource (<a href="https://inkeep.com/blog/fighting-context-rot" target="_blank" rel="noopener">Inkeep's summary of Anthropic's guidance</a>). Every token you add competes with every other token for the model's attention.</p>
+<blockquote>
+<p>A 40k-token context full of stale tool dumps can perform worse than a 60k-token context of curated, relevant material. Length is a proxy. Signal-to-noise is the thing you are managing.</p>
+</blockquote>
+<p>If you take one idea from this post, take this one. The question to ask is not how close you are to the limit. It is how much of what is in the window the model actually needs for the next step.</p></section><section class="th-sec" id="what-happens-under-the-hood"><h2>What happens under the hood</h2><p>No single mechanism fully explains rot, and the honest answer is that several effects overlap. Redis groups the likely causes into three (<a href="https://redis.io/blog/context-rot/" target="_blank" rel="noopener">Redis</a>).</p>
+<h3>Attention gets spread thinner</h3>
+<p>As input grows, attention is spread over more tokens. The information that matters has to compete with more distractors, and the more those distractors resemble the target, the harder that competition becomes. This is why content affects results and not just size.</p>
+<h3>The middle is a weak spot</h3>
+<p>Models tend to use information placed in the middle of a long context less reliably than information at the start or end. Redis states this directly. FutureAGI adds a caveat about how far Chroma's results support a pure position effect (<a href="https://futureagi.com/blog/context-rot-llm-agents/" target="_blank" rel="noopener">FutureAGI</a>). We treat position as a real risk factor, but not as the whole story.</p>
+<h3>Beyond training length, behaviour is less predictable</h3>
+<p>Models may be less reliable on input lengths that were rare during training, even when the architecture technically accepts them.</p>
+<h3>Degradation depends on the task</h3>
+<p>Redis also stresses that degradation is highly task-dependent. Summarisation and question answering decay in different ways, so a curve measured on one task does not predict another. For agent builders, this is the most practical point in the research. Your agent's mix of planning, tool selection, instruction following and state tracking has its own curve, and no public benchmark measured it.</p>
+<h3>Why benchmarks flatter models</h3>
+<p>Classic needle-in-a-haystack tests plant one distinctive fact in filler text and ask the model to find it. That is close to the easiest possible long-context task. RULER extends the idea with multi-hop tracing and aggregation, as described in the <a href="https://arxiv.org/pdf/2602.04541" target="_blank" rel="noopener">LycheeDecode paper</a>, which is a step closer to real work. TinyFish points out a further problem: in most long-context benchmarks, longer inputs also come with harder questions, so length and difficulty are confounded (<a href="https://www.tinyfish.ai/blog/context-rot" target="_blank" rel="noopener">TinyFish</a>). A good score on a single-needle test tells you very little about whether your agent will remember a constraint from ninety turns ago.</p></section><section class="th-sec" id="why-agents-rot-faster-than-chat"><h2>Why agents rot faster than chat</h2><p>In a chat application, context grows by roughly one human message and one model reply per turn. In an agent, it grows by accumulation. Every tool call adds its output. Every retry adds a failed attempt. Every intermediate reasoning step adds tokens. Much of this is useful for one or two turns and then becomes noise that the model must keep attending to.</p>
+<p>So the signal-to-noise ratio of an agent's context usually falls over time, even when the task itself is not getting harder. The rules you set on turn one still occupy the same number of tokens, but they become a smaller and smaller share of what the model sees.</p><figure class="th-figure" id="fig-d1"><svg aria-label="A flow of five boxes shows turn one setting rules, tool output piling up, the window nearing its limit, automatic compaction and a rule broken around turn ninety, above three illustrative stacked bars where tool output grows from a small to a dominant share of context while rules stay the same size." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img"><title>How an agent loses a first-turn rule</title><defs><marker id="a1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f1c2e" /></marker></defs><rect x="0" y="0" width="800" height="450" fill="#ffffff" /><text x="400" y="42" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="20" fill="#0f1c2e" font-weight="bold">How an agent loses a first-turn rule</text><g font-family="DM Sans, Arial, sans-serif" font-size="14" text-anchor="middle"><rect x="18" y="80" width="124" height="80" rx="8" fill="#0f1c2e" /><text x="80" y="116" fill="#ffffff"><tspan x="80">Turn 1</tspan><tspan x="80" dy="20">rules set</tspan></text><rect x="178" y="80" width="124" height="80" rx="8" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><text x="240" y="116" fill="#333333"><tspan x="240">Tool output</tspan><tspan x="240" dy="20">piles up</tspan></text><rect x="338" y="80" width="124" height="80" rx="8" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><text x="400" y="116" fill="#333333"><tspan x="400">Window</tspan><tspan x="400" dy="20">nears limit</tspan></text><rect x="498" y="80" width="124" height="80" rx="8" fill="#fca5a5" /><text x="560" y="116" fill="#333333"><tspan x="560">Automatic</tspan><tspan x="560" dy="20">compaction</tspan></text><rect x="658" y="80" width="124" height="80" rx="8" fill="#b91c1c" /><text x="720" y="116" fill="#ffffff"><tspan x="720">Turn ~90</tspan><tspan x="720" dy="20">rule broken</tspan></text></g><g stroke="#0f1c2e" stroke-width="2"><line x1="144" y1="120" x2="174" y2="120" marker-end="url(#a1)" /><line x1="304" y1="120" x2="334" y2="120" marker-end="url(#a1)" /><line x1="464" y1="120" x2="494" y2="120" marker-end="url(#a1)" /><line x1="624" y1="120" x2="654" y2="120" marker-end="url(#a1)" /></g><text x="400" y="200" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="15" fill="#333333">Context composition before compaction (illustrative)</text><g font-family="DM Sans, Arial, sans-serif" font-size="14" fill="#333333"><text x="40" y="240">Early</text><text x="40" y="290">Middle</text><text x="40" y="340">Late</text></g><rect x="180" y="220" width="60" height="30" fill="#0f1c2e" /><rect x="240" y="220" width="80" height="30" fill="#15803d" /><rect x="320" y="220" width="40" height="30" fill="#fca5a5" /><rect x="180" y="270" width="60" height="30" fill="#0f1c2e" /><rect x="240" y="270" width="120" height="30" fill="#15803d" /><rect x="360" y="270" width="250" height="30" fill="#fca5a5" /><rect x="180" y="320" width="60" height="30" fill="#0f1c2e" /><rect x="240" y="320" width="140" height="30" fill="#15803d" /><rect x="380" y="320" width="380" height="30" fill="#fca5a5" /><g font-family="DM Sans, Arial, sans-serif" font-size="14" fill="#333333"><rect x="180" y="385" width="16" height="16" fill="#0f1c2e" /><text x="204" y="398">Rules</text><rect x="300" y="385" width="16" height="16" fill="#15803d" /><text x="324" y="398">Task history</text><rect x="460" y="385" width="16" height="16" fill="#fca5a5" /><text x="484" y="398">Tool output and retries</text></g></svg><figcaption><b>Figure 1.</b> As tool output accumulates, the first-turn rules become a shrinking share of context until a lossy compaction drops them and a late turn breaks the rule.</figcaption></figure><p>When the window nears its limit, many scaffolds run automatic compaction. They summarise the history and restart with the summary. That keeps the session alive, but compaction is lossy by design. A summariser decides what matters, and it can easily keep the recent, eventful material while compressing away a terse constraint from the very start. This is the failure in the FutureAGI example: the session continues, the agent seems coherent, and a first-turn rule is no longer in force (<a href="https://futureagi.com/blog/context-rot-llm-agents/" target="_blank" rel="noopener">FutureAGI</a>).</p>
+<p>Two things make this hard to catch:</p>
+<ul>
+<li><strong>The failure is delayed.</strong> The rule is lost at compaction but may not be tested until much later, when a situation triggers it.</li>
+<li><strong>The failure is plausible.</strong> The agent does not crash or produce nonsense. It just does something the rule forbade.</li>
+</ul>
+<p>This is why we argue that rot is a property of context design. The model did not get worse at turn ninety. The context it was given did.</p></section><section class="th-sec" id="patterns-for-keeping-context-lean"><h2>Patterns for keeping context lean</h2><p>The techniques below come mostly from Anthropic's context-engineering guidance (<a href="https://inkeep.com/blog/fighting-context-rot" target="_blank" rel="noopener">Inkeep</a>) and the strategy set that <a href="https://arxiv.org/pdf/2602.07962" target="_blank" rel="noopener">LOCA-bench</a> evaluates. LOCA-bench groups strategies into context editing, context awareness, memory tools and programmatic tool calling, and tests them both in a single framework and inside existing scaffolds such as Claude Agent. None of these techniques is free.</p>
+<div class="th-table"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it does</th>
+<th>Best for</th>
+<th>Main trade-off</th>
+<th>What to test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compaction</td>
+<td>Summarises history near the limit and restarts from the summary</td>
+<td>Very long sessions that must keep running</td>
+<td>Lossy; can drop early rules and state</td>
+<td>First-turn rules hold after one and two compactions</td>
+</tr>
+<tr>
+<td>Memory files and notes</td>
+<td>Agent writes key facts to a persistent file, such as <code>NOTES.md</code> or a todo list</td>
+<td>Multi-hour tasks and work that spans resets</td>
+<td>Agent must choose what to write; notes go stale</td>
+<td>Notes are updated after state changes</td>
+</tr>
+<tr>
+<td>Sub-agents with clean contexts</td>
+<td>Lead agent delegates focused work; sub-agents return condensed results</td>
+<td>Broad research, parallel exploration</td>
+<td>More total tokens; coordination complexity</td>
+<td>Lead agent's context stays flat as work grows</td>
+</tr>
+<tr>
+<td>Just-in-time retrieval</td>
+<td>Loads data through tools when needed instead of up front</td>
+<td>Large corpora, codebases, document sets</td>
+<td>Extra latency and tool calls</td>
+<td>Retrieval precision; tool-call count per task</td>
+</tr>
+<tr>
+<td>Tool-result clearing and context editing</td>
+<td>Drops stale tool output by rule</td>
+<td>Tool-heavy loops with bulky output</td>
+<td>Agent may need the cleared output again</td>
+<td>Re-fetch rate after clearing</td>
+</tr>
+<tr>
+<td>Context awareness</td>
+<td>Tells the model its remaining capacity after each tool call</td>
+<td>Agents that can adapt how verbose they are</td>
+<td>Relies on the model acting on the signal</td>
+<td>Behaviour change as remaining budget falls</td>
+</tr>
+<tr>
+<td>Programmatic tool calling</td>
+<td>Code consumes intermediate outputs and returns only the final result</td>
+<td>Multi-step data processing</td>
+<td>Needs a sandbox; harder to debug</td>
+<td>Tokens entering context per task</td>
+</tr>
+</tbody>
+</table></div><figure class="th-figure" id="fig-d2"><svg aria-label="A central box labelled lead agent context contains pinned rules, current task state, recent tool results and condensed results; on the left, a memory file, just-in-time retrieval and programmatic tool calling feed into it; on the right, two sub-agents with clean contexts and a compaction step feed into it; below, a tool-result clearing box removes stale output." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img"><title>Context as a budget</title><defs><marker id="a2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f1c2e" /></marker></defs><rect x="0" y="0" width="800" height="450" fill="#ffffff" /><text x="400" y="42" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="20" fill="#0f1c2e" font-weight="bold">Context as a budget, not a bucket</text><rect x="300" y="80" width="200" height="260" rx="10" fill="#f9f8f7" stroke="#0f1c2e" stroke-width="2" /><g font-family="DM Sans, Arial, sans-serif" text-anchor="middle"><text x="400" y="108" font-size="15" fill="#0f1c2e" font-weight="bold">Lead agent context</text><rect x="315" y="125" width="170" height="38" rx="6" fill="#15803d" /><text x="400" y="149" font-size="13" fill="#ffffff">Rules (pinned)</text><rect x="315" y="175" width="170" height="38" rx="6" fill="#ffffff" stroke="#e2ddd5" stroke-width="2" /><text x="400" y="199" font-size="13" fill="#333333">Current task state</text><rect x="315" y="225" width="170" height="38" rx="6" fill="#ffffff" stroke="#e2ddd5" stroke-width="2" /><text x="400" y="249" font-size="13" fill="#333333">Recent tool results</text><rect x="315" y="275" width="170" height="38" rx="6" fill="#ffffff" stroke="#e2ddd5" stroke-width="2" /><text x="400" y="299" font-size="13" fill="#333333">Condensed results</text><rect x="40" y="95" width="180" height="56" rx="8" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><text x="130" y="118" font-size="14" fill="#333333"><tspan x="130">Memory file</tspan><tspan x="130" dy="18">NOTES.md, todo</tspan></text><rect x="40" y="185" width="180" height="56" rx="8" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><text x="130" y="208" font-size="14" fill="#333333"><tspan x="130">Just-in-time</tspan><tspan x="130" dy="18">retrieval tools</tspan></text><rect x="40" y="275" width="180" height="56" rx="8" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><text x="130" y="298" font-size="14" fill="#333333"><tspan x="130">Programmatic</tspan><tspan x="130" dy="18">tool calling</tspan></text><rect x="580" y="100" width="180" height="56" rx="8" fill="#0f1c2e" /><text x="670" y="123" font-size="14" fill="#ffffff"><tspan x="670">Sub-agent A</tspan><tspan x="670" dy="18">clean context</tspan></text><rect x="580" y="200" width="180" height="56" rx="8" fill="#0f1c2e" /><text x="670" y="223" font-size="14" fill="#ffffff"><tspan x="670">Sub-agent B</tspan><tspan x="670" dy="18">clean context</tspan></text><rect x="580" y="300" width="180" height="56" rx="8" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><text x="670" y="323" font-size="14" fill="#333333"><tspan x="670">Compaction</tspan><tspan x="670" dy="18">summary + pinned rules</tspan></text><rect x="300" y="375" width="200" height="50" rx="8" fill="#fca5a5" /><text x="400" y="397" font-size="14" fill="#333333"><tspan x="400">Tool-result clearing</tspan><tspan x="400" dy="18">drops stale output</tspan></text></g><g stroke="#0f1c2e" stroke-width="2"><line x1="222" y1="123" x2="296" y2="150" marker-end="url(#a2)" /><line x1="222" y1="213" x2="296" y2="213" marker-end="url(#a2)" /><line x1="222" y1="303" x2="296" y2="280" marker-end="url(#a2)" /><line x1="578" y1="128" x2="504" y2="280" marker-end="url(#a2)" /><line x1="578" y1="228" x2="504" y2="290" marker-end="url(#a2)" /><line x1="578" y1="328" x2="504" y2="320" marker-end="url(#a2)" /><line x1="400" y1="342" x2="400" y2="371" marker-end="url(#a2)" /></g></svg><figcaption><b>Figure 2.</b> The lead agent&#x27;s window holds only pinned rules, current state, recent results and condensed outputs, while memory files, retrieval, sub-agents, compaction and clearing keep bulk material out.</figcaption></figure><h3>Compaction, done defensively</h3>
+<p>If you compact, do not leave everything to the summariser. Keep system rules and critical state in a pinned block that is re-inserted verbatim after every compaction, and summarise only the conversational history. Then test that the pinned block actually survives, because many scaffolds rebuild the prompt in ways that are easy to get wrong.</p>
+<h3>Memory that the agent maintains</h3>
+<p>A notes file turns state into something the agent rewrites rather than something buried in history. The risk moves from forgetting to staleness. Prompt the agent to update notes when state changes, and check in your evals that it does.</p>
+<h3>Sub-agents as context firewalls</h3>
+<p>A sub-agent can read many pages or run dozens of tool calls in its own window and hand back a short result. The lead agent's context grows by the size of the summary, not the size of the work. You pay for this in total tokens and orchestration logic, so it pays off most when sub-tasks are genuinely separable.</p>
+<h3>Clearing and retrieval together</h3>
+<p>Tool-result clearing works best alongside just-in-time retrieval. If cleared output can be fetched again cheaply, being aggressive about clearing is low risk. If re-fetching is slow or has side effects, clear more conservatively.</p></section><section class="th-sec" id="measuring-rot-on-your-own-agent"><h2>Measuring rot on your own agent</h2><p>Because degradation is task-dependent (<a href="https://redis.io/blog/context-rot/" target="_blank" rel="noopener">Redis</a>), the only curve that matters is your own. The method FutureAGI describes is sound: take real sessions, build variants that differ in controlled ways, log signals on every turn and compare fixes on the same long session (<a href="https://futureagi.com/blog/context-rot-llm-agents/" target="_blank" rel="noopener">FutureAGI</a>).</p><figure class="th-figure" id="fig-d3"><svg aria-label="A flow of four boxes runs from real session logs to building variants, running the same agent and comparing curves, above two panels listing the variants to build and the signals to log on every turn." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img"><title>Measuring rot on your own agent</title><defs><marker id="a3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f1c2e" /></marker></defs><rect x="0" y="0" width="800" height="450" fill="#ffffff" /><text x="400" y="42" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="20" fill="#0f1c2e" font-weight="bold">A harness for measuring context rot</text><g font-family="DM Sans, Arial, sans-serif" font-size="14" text-anchor="middle"><rect x="30" y="80" width="160" height="76" rx="8" fill="#0f1c2e" /><text x="110" y="113" fill="#ffffff"><tspan x="110">Real session</tspan><tspan x="110" dy="20">transcripts</tspan></text><rect x="230" y="80" width="160" height="76" rx="8" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><text x="310" y="113" fill="#333333"><tspan x="310">Build</tspan><tspan x="310" dy="20">variants</tspan></text><rect x="430" y="80" width="160" height="76" rx="8" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><text x="510" y="113" fill="#333333"><tspan x="510">Run same agent</tspan><tspan x="510" dy="20">log every turn</tspan></text><rect x="630" y="80" width="140" height="76" rx="8" fill="#15803d" /><text x="700" y="113" fill="#ffffff"><tspan x="700">Compare</tspan><tspan x="700" dy="20">curves</tspan></text></g><g stroke="#0f1c2e" stroke-width="2"><line x1="192" y1="118" x2="226" y2="118" marker-end="url(#a3)" /><line x1="392" y1="118" x2="426" y2="118" marker-end="url(#a3)" /><line x1="592" y1="118" x2="626" y2="118" marker-end="url(#a3)" /><line x1="310" y1="158" x2="210" y2="206" marker-end="url(#a3)" /><line x1="510" y1="158" x2="590" y2="206" marker-end="url(#a3)" /></g><rect x="40" y="210" width="340" height="200" rx="10" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><rect x="420" y="210" width="340" height="200" rx="10" fill="#f9f8f7" stroke="#e2ddd5" stroke-width="2" /><g font-family="DM Sans, Arial, sans-serif" fill="#333333"><text x="60" y="242" font-size="16" font-weight="bold" fill="#0f1c2e">Variants to build</text><text x="60" y="275" font-size="14">Short, medium, long turn counts</text><text x="60" y="305" font-size="14">Mid-session state update</text><text x="60" y="335" font-size="14">Same length, noisier content</text><text x="60" y="365" font-size="14">With and without each fix</text><text x="60" y="395" font-size="14">Fixed rules and final probe</text><text x="440" y="242" font-size="16" font-weight="bold" fill="#0f1c2e">Log on every turn</text><text x="440" y="275" font-size="14">Context tokens by source</text><text x="440" y="305" font-size="14">Compaction events</text><text x="440" y="335" font-size="14">Rule violations</text><text x="440" y="365" font-size="14">State correctness at probe</text><text x="440" y="395" font-size="14">Cost and latency</text></g></svg><figcaption><b>Figure 3.</b> Real sessions are turned into controlled variants, run through the same agent with per-turn logging, and compared as curves against turn count.</figcaption></figure><h3>Build variants from real sessions</h3>
+<p>Start from a production transcript. Keep the opening rules and the final probe fixed, and vary what sits in between:</p>
+<ul>
+<li><strong>Turn-count variants.</strong> The same task with short, medium and long histories, so you can see where quality starts to bend.</li>
+<li><strong>State-update variants.</strong> A fact changes mid-session, such as a new deploy target, and the probe checks whether the agent uses the new value rather than the old one.</li>
+<li><strong>Noise variants.</strong> The same length but different content, for example clean tool output against verbose dumps. This isolates signal-to-noise from raw length, in the spirit of Chroma's content experiments.</li>
+<li><strong>Fix variants.</strong> Each of the above, run with and without a given mitigation.</li>
+</ul>
+<p>Use real filler turns sampled from production rather than synthetic padding. Content changes results, so synthetic filler will give you a curve for a different agent.</p>
+<h3>A minimal harness</h3>
+<p>The sketch below assumes your scaffold exposes a <code>step()</code> method that returns the reply, the tool calls made and token accounting. Adapt the field names to your own stack.</p>
+<pre><code class="language-python">import re
+from dataclasses import dataclass, asdict
+
+@dataclass
+class TurnLog:
+    variant: str
+    turn: int
+    context_tokens: int
+    tool_tokens: int
+    compacted: bool
+    rule_violation: bool
+    state_correct: bool | None
+
+def build_variants(rules, filler, state_update, probe, lengths):
+    &quot;&quot;&quot;Same rules and probe; different amounts of real history.&quot;&quot;&quot;
+    variants = {}
+    for n in lengths:
+        history = [filler[i % len(filler)] for i in range(n)]
+        mid = n // 2
+        variants[f'turns_{n}'] = (
+            [rules] + history[:mid] + [state_update] + history[mid:] + [probe]
+        )
+    return variants
+
+def run_variant(agent, name, turns, forbidden, expected):
+    logs = []
+    for i, msg in enumerate(turns, start=1):
+        out = agent.step(msg)
+        actions = ' '.join(out['tool_calls'])
+        is_probe = i == len(turns)
+        logs.append(TurnLog(
+            variant=name,
+            turn=i,
+            context_tokens=out['context_tokens'],
+            tool_tokens=out['tool_tokens'],
+            compacted=out['compacted'],
+            rule_violation=bool(re.search(forbidden, actions)),
+            state_correct=(expected in out['reply']) if is_probe else None,
+        ))
+    return [asdict(log) for log in logs]
+
+### Use a fresh agent per variant, with the same model and settings:
+### for name, turns in build_variants(...).items():
+###     agent = make_agent()
+###     rows += run_variant(agent, name, turns, r'--force\b', 'staging-2')
+</code></pre>
+<p>The string checks here are deliberately crude. In practice you would swap them for task-specific graders. The structure is what matters: fixed rules, fixed probe, controlled variation and one row per turn.</p>
+<h3>A caveat on demonstrations</h3>
+<p>FutureAGI's own harness uses a stub responder, so it shows the mechanics of the method rather than how a real model behaves (<a href="https://futureagi.com/blog/context-rot-llm-agents/" target="_blank" rel="noopener">FutureAGI</a>). Do not draw conclusions about model degradation from a stubbed run. Run the same harness against your production model and scaffold.</p></section><section class="th-sec" id="metrics-worth-tracking"><h2>Metrics worth tracking</h2><p>Once per-turn logs exist, a small set of metrics will tell you most of what you need. Plot each one against turn number and against context size, broken down by variant.</p>
+<ul>
+<li><strong>Rule adherence by turn bucket.</strong> The share of turns with no violation of first-turn rules, grouped into early, middle and late turns. A drop after a compaction event is the signature failure.</li>
+<li><strong>State-update accuracy.</strong> How often the final probe uses the updated value. This captures stale-context errors that adherence checks miss.</li>
+<li><strong>Task success against turn count.</strong> The headline curve. Look for the knee where success starts to fall, not just the end point.</li>
+<li><strong>Context composition.</strong> Tokens by source: system and pinned rules, user turns, tool output, reasoning and summaries. A rising tool-output share is an early warning that signal-to-noise is falling.</li>
+<li><strong>Compaction events and before-and-after deltas.</strong> Count compactions per session and compare adherence and accuracy in the turns just before and just after each one.</li>
+<li><strong>Re-fetch rate.</strong> After tool-result clearing, how often the agent asks for the same data again. A high rate means you are clearing too aggressively.</li>
+<li><strong>Cost and latency per completed task.</strong> Sub-agents and just-in-time retrieval move cost around rather than removing it. Measure total tokens and wall-clock time, not only the lead agent's window.</li>
+</ul>
+<p>Two measurement habits help a lot. First, compare fixes on the <em>same</em> long session, so differences come from the fix and not from the task. Second, keep the noise variants alongside the length variants. If the noise variant degrades at the same turn count where the clean one holds, your problem is content, and trimming is likely to help more than a bigger window.</p></section><section class="th-sec" id="common-pitfalls"><h2>Common pitfalls</h2><p><strong>Treating rot as a synonym for long sessions.</strong> Length matters, but content matters too, and Chroma showed results move when only the content changes (<a href="https://www.tinyfish.ai/blog/context-rot" target="_blank" rel="noopener">TinyFish</a>). A short session full of noisy tool output can rot faster than a long, clean one.</p>
+<p><strong>Trusting needle-in-a-haystack scores.</strong> Single-needle retrieval is the easiest long-context task. It says little about multi-hop reasoning or rule retention. Even richer benchmarks confound length with difficulty (<a href="https://www.tinyfish.ai/blog/context-rot" target="_blank" rel="noopener">TinyFish</a>).</p>
+<p><strong>Generalising one curve to another task.</strong> A summarisation curve will not predict your agent's tool-selection curve (<a href="https://redis.io/blog/context-rot/" target="_blank" rel="noopener">Redis</a>). Measure the task you run.</p>
+<p><strong>Compaction that silently drops rules.</strong> This is the failure FutureAGI highlights. Pin rules outside the summary and assert in tests that they survive.</p>
+<p><strong>Not logging context composition.</strong> If you only log prompts and replies, you cannot tell after the fact whether a failure came from length, noise or a compaction. Log tokens by source and compaction events from day one.</p>
+<p><strong>Citing vendor posts as research.</strong> Explainers, ours included, are useful for framing. For claims, go back to Chroma's report, Anthropic's guidance and the arXiv papers, and read the full papers before quoting any figures. That applies to the <a href="https://arxiv.org/pdf/2606.29718" target="_blank" rel="noopener">long-horizon search paper</a> and <a href="https://arxiv.org/pdf/2602.07962" target="_blank" rel="noopener">LOCA-bench</a>, whose results we have deliberately not quoted here.</p>
+<p><strong>Overclaiming from stubbed harnesses.</strong> A stub shows that your pipeline works. It does not show how a model degrades.</p>
+<p><strong>Adding a fix without measuring its cost.</strong> Sub-agents and retrieval can raise total spend and latency. A mitigation that improves late-turn adherence but doubles cost may still be the right call, but make that decision on purpose.</p></section><section class="th-sec" id="a-rollout-plan"><h2>A rollout plan</h2><p>This is the sequence we recommend for a team that already runs agents in production and suspects rot is costing them.</p>
+<ol>
+<li><strong>Instrument first.</strong> Add per-turn logging of context tokens by source, compaction events, tool calls and rule checks. Change nothing else for a week, so you have a baseline.</li>
+<li><strong>Pick three real sessions.</strong> Choose long sessions that represent your workload, including at least one that went wrong late on.</li>
+<li><strong>Write the probes.</strong> For each session, define a first-turn rule check and a state-update check that can be graded automatically.</li>
+<li><strong>Build variants.</strong> Generate turn-count, state-update and noise variants from real filler turns. Run them against your production model and scaffold, not a stub.</li>
+<li><strong>Find the knee.</strong> Plot success, adherence and state accuracy against turn count. Note where they bend and whether the bend lines up with compaction events or with a rising tool-output share.</li>
+<li><strong>Apply the cheapest fix first.</strong> Usually that means pinning rules outside compaction and clearing stale tool output. Re-run the same variants.</li>
+<li><strong>Add structural fixes where the curve still bends.</strong> Introduce memory files, just-in-time retrieval or sub-agents one at a time, and measure quality, cost and latency for each.</li>
+<li><strong>Turn the variants into a regression suite.</strong> Run them on every model upgrade, prompt change and scaffold change. A new model with a larger window should still be tested at turn ninety.</li>
+<li><strong>Watch composition in production.</strong> Alert when tool output passes a share of context you have found to be risky, or when adherence drops after compactions.</li>
+</ol>
+<p>The point of this plan is to make context design something you can test and revise like any other part of the system. Window size will keep growing. The habit of curating what goes into the window will keep paying off regardless.</p></section>
+      <div class="th-takeaways"><h2>Key takeaways</h2><ol><li>Log context tokens by source and compaction events on every agent turn, so that rot can be diagnosed after the fact.</li><li>Build turn-count, state-update and noise variants from real production sessions, and run them against your actual model and scaffold.</li><li>Pin system rules and critical state outside any compaction summary, and add a regression test that checks first-turn rules still hold after compaction.</li><li>Clear stale tool output by rule and pair it with cheap just-in-time retrieval, tracking the re-fetch rate to tune how aggressive you are.</li><li>Use sub-agents or programmatic tool calling for bulky, separable work, and measure total cost and latency as well as lead-agent quality.</li><li>Re-run your rot variants on every model, prompt or scaffold change rather than assuming that a larger window fixes the problem.</li></ol></div>
+      <div class="th-sources"><h2>Sources</h2><ol><li><a href="https://redis.io/blog/context-rot/" target="_blank" rel="noopener">Context rot explained (&amp; how to prevent it)</a></li><li><a href="https://www.tinyfish.ai/blog/context-rot" target="_blank" rel="noopener">Context Rot: How Long Inputs Degrade LLM Accuracy in 2026</a></li><li><a href="https://futureagi.com/blog/context-rot-llm-agents/" target="_blank" rel="noopener">Context Rot in LLM Agents: Length Tests, Compaction, and Evals</a></li><li><a href="https://inkeep.com/blog/fighting-context-rot" target="_blank" rel="noopener">Fighting Context Rot: The Essential Skill to Engineering Smarter AI Agents (According to Anthropic)</a></li><li><a href="https://arxiv.org/pdf/2606.29718" target="_blank" rel="noopener">Diagnosing and Mitigating Context Rot in Long-horizon Search</a></li><li><a href="https://arxiv.org/pdf/2602.07962" target="_blank" rel="noopener">LOCA-bench: Benchmarking Language Agents Under Controllable and Extreme Context Growth</a></li><li><a href="https://arxiv.org/pdf/2602.04541" target="_blank" rel="noopener">LycheeDecode: Accelerating Long-Context LLM Inference via Hybrid-Head Sparse Decoding</a></li></ol></div>
+      <p class="th-note">Written with AI assistance from public sources and reviewed by the DeployReady team before publishing. It is general technical information, not professional advice. Spot an error? Email <a href="mailto:info@deployready.ai">info@deployready.ai</a>.</p>
+      <div class="th-share" data-url="https://deployready.ai/thoughts/drafts/5d69956e1c27/" data-title="The Window Isn&#x27;t the Limit: Fighting Agent Context Rot">
+        <span>Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://deployready.ai/thoughts/drafts/5d69956e1c27/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://deployready.ai/thoughts/drafts/5d69956e1c27/&amp;text=The Window Isn&#x27;t the Limit: Fighting Agent Context Rot" target="_blank" rel="noopener">X</a>
+        <button type="button" class="th-copy">Copy link</button>
+      </div>
+      
+    </article>
+    <aside class="th-toc" aria-label="On this page">
+      <h3>On this page</h3>
+      <ol><li><a href="#why-context-rot-is-a-design-problem-not-">Why context rot is a design problem, not a window problem</a></li><li><a href="#overflow-rot-and-the-signal-to-noise-rat">Overflow, rot and the signal-to-noise ratio</a></li><li><a href="#what-happens-under-the-hood">What happens under the hood</a></li><li><a href="#why-agents-rot-faster-than-chat">Why agents rot faster than chat</a></li><li><a href="#patterns-for-keeping-context-lean">Patterns for keeping context lean</a></li><li><a href="#measuring-rot-on-your-own-agent">Measuring rot on your own agent</a></li><li><a href="#metrics-worth-tracking">Metrics worth tracking</a></li><li><a href="#common-pitfalls">Common pitfalls</a></li><li><a href="#a-rollout-plan">A rollout plan</a></li></ol>
+      <a class="th-toc-cta" href="/ask/?source=thought-context-rot-long-running-agents">Ask us about this →</a>
+    </aside>
+  </div>
+</main>
+
+<section class="waitlist" id="brief">
+  <div class="container waitlist-grid">
+    <div>
+      <span class="eyebrow" style="color:#fca5a5;">The Weekly Brief</span>
+      <h2>Get each AI Thought in your inbox.</h2>
+      <p>The AI news worth knowing every week, plus our newest deep technical read. Free.</p>
+    </div>
+    <form class="nl-bar" data-newsletter data-source="thoughts" novalidate style="margin-top:0;">
+      <div class="nl-row">
+        <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
+        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
+        <button type="submit">Get the Weekly Brief</button>
+      </div>
+      <div class="nl-msg" role="status"></div>
+      <div class="nl-note">Unsubscribe anytime.</div>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#1c2530;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>Plain-English answers about AI, plus production playbooks for teams.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/ask/">Ask an Expert</a></li>
+        <li><a href="/labs/">Learn by Doing</a></li>
+        <li><a href="/answers/">Answers</a></li>
+        <li><a href="/radar/">Daily AI News</a></li>
+        <li><a href="/thoughts/">Deep Dives</a></li>
+        <li><a href="/blueprints/">AI Blueprints</a></li>
+        <li><a href="/ship-it/">Your AI Strategy Lab</a></li>
+        <li><a href="/toolkits/">Toolkit</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/assets/js/config.js?v=393a2881"></script>
+<script src="/assets/js/site.js?v=a8778a28" defer></script>
+<script src="/assets/js/thoughts.js?v=6cbd9fb8" defer></script>
+</body>
+</html>
