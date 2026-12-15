@@ -243,17 +243,24 @@ def ask_card(params="", heading="Got a question about AI? Ask our experts."):
 </div>"""
 
 
+STAGE_ICONS = {"Ingress": "chat", "Guardrails": "shield", "Orchestrator": "route", "Memory / Tools": "database", "Observability": "eye"}
+
+
+def stage_head(i, stage):
+    return f'<div class="arch-stage"><i class="arch-ic">{DG.icon_svg(STAGE_ICONS.get(stage, "dot"), 15)}</i><span>{i:02d}</span>{e(stage)}</div>'
+
+
 def diagram(b):
     d = b["diagram"]
     cols = ""
     for i, stage in enumerate(STAGES, 1):
         nodes = "".join(f'<div class="arch-node"><strong>{e(n)}</strong><span>{e(sub)}</span></div>' for n, sub in d[stage])
-        cols += f'<div class="arch-col" role="listitem"><div class="arch-stage"><span>{i:02d}</span>{e(stage)}</div>{nodes}</div>'
+        cols += f'<div class="arch-col" role="listitem">{stage_head(i, stage)}{nodes}</div>'
     obs = "".join(f"<span>{e(x)}</span>" for x in d["Observability"])
     flow = " → ".join(STAGES + ["Observability"])
     return f"""<figure class="arch" aria-label="System architecture: {e(flow)}">
   <div class="arch-flow" role="list">{cols}</div>
-  <div class="arch-obs"><div class="arch-stage"><span>05</span>Observability</div><div class="arch-obs-items">{obs}</div></div>
+  <div class="arch-obs">{stage_head(5, "Observability")}<div class="arch-obs-items">{obs}</div></div>
   <figcaption>Request flow: {e(flow)}. Observability collects traces from every stage.</figcaption>
 </figure>"""
 

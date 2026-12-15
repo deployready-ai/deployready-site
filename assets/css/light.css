@@ -712,3 +712,7 @@ html body .lr-icon .lt-icon{color:inherit;}
 .bp-versions{font-size:13.5px;color:#6b7280;margin-top:12px;font-style:italic;}
 @media (max-width:760px){.bp-story{padding:18px;}.bp-story h2{font-size:22px;}.pf{grid-template-columns:1fr;gap:8px;padding:16px;}.bb-body{padding:0 16px 16px;}}
 html body .budget-table tfoot th,html body .budget-table tfoot td{color:#fff !important;background:#1c2530 !important;}
+
+/* Blueprint stage headings: icon tiles */
+html body .arch-ic{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--lt-red);color:#fff;flex:0 0 28px;font-style:normal;}
+html body .arch-ic .ic{display:block;}

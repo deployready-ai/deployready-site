@@ -148,7 +148,7 @@ That is how RAG usually fails in production. Not with an error, but with a confi
                         ("Question", "Sent as typed"),
                         ("Vector search, top 5", "Meaning only, no dates"),
                         ("Generate", "Always answers"),
-                        ("Answer", "No sources, no checks"),
+                        ("Answer", "No sources, no checks", "alert"),
                     ]},
                     {"label": "After · production pipeline", "tone": "good", "steps": [
                         ("Rewrite question", "Standalone, clear"),
@@ -156,7 +156,7 @@ That is how RAG usually fails in production. Not with an error, but with a confi
                         ("Rerank, top 5", "Below threshold: \"I don't know\""),
                         ("Generate with citations", "Only from passages"),
                         ("Grounding check", "Unsupported: retry or decline"),
-                        ("Answer", "With sources and dates"),
+                        ("Answer", "With sources and dates", "check"),
                     ]},
                 ],
             },
