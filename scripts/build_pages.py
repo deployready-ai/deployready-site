@@ -19,6 +19,7 @@ from blueprints_data import BLUEPRINTS, CATEGORIES, STAGES, UPDATED  # noqa: E40
 import answers_data as A  # noqa: E402
 import labs_data as L  # noqa: E402
 import starter_kit_data as K  # noqa: E402
+import diagrams as DG  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://deployready.ai"
@@ -306,6 +307,106 @@ def page_hub():
           + footer('<script src="/assets/js/blueprints.js" defer></script>\n'))
 
 
+def para(text):
+    """Blueprint prose: plain text with **bold** and `code`, paragraphs split on blank lines."""
+    out = []
+    for p in str(text).strip().split("\n\n"):
+        t = e(" ".join(p.split()))
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
+        out.append(f"<p>{t}</p>")
+    return "".join(out)
+
+
+def bp_story(b):
+    if not b.get("story"):
+        return ""
+    st = b["story"]
+    return f"""<section class="bp-story" id="story">
+      <span class="bp-kicker">{e(st.get("kicker", "A real scenario"))}</span>
+      <h2>{e(st["title"])}</h2>
+      {para(st["text"])}
+    </section>"""
+
+
+def bp_flow(b):
+    if not b.get("flow"):
+        return ""
+    f = b["flow"]
+    return f"""<section class="bp-sec" id="how-it-works">
+      <h2>{e(f.get("heading", "How it works, step by step"))}</h2>
+      {para(f["intro"]) if f.get("intro") else ""}
+      {DG.figure(f)}
+    </section>"""
+
+
+def bp_problems(b):
+    if not b.get("problems"):
+        return ""
+    pr = b["problems"]
+    cards = ""
+    for i, item in enumerate(pr["items"], 1):
+        fx = "".join(f"<li>{e(x)}</li>" for x in item["fixes"])
+        cards += f"""<article class="pf">
+  <div class="pf-num">{i}</div>
+  <div class="pf-body"><h3>{e(item["title"])}</h3>
+    <div class="pf-row pf-see"><span>What you see</span>{para(item["see"])}</div>
+    <div class="pf-row pf-why"><span>Why it happens</span>{para(item["why"])}</div>
+    <div class="pf-row pf-fix"><span>How we fix it</span><ul>{fx}</ul></div></div>
+</article>"""
+    fig = DG.figure(pr["diagram"]) if pr.get("diagram") else ""
+    return f"""<section class="bp-sec" id="problems">
+      <h2>{e(pr.get("heading", "Problems we see in production, and how we fix them"))}</h2>
+      {para(pr["intro"]) if pr.get("intro") else ""}
+      <div class="pf-list">{cards}</div>
+      {fig}
+    </section>"""
+
+
+def bp_build(b):
+    if not b.get("build"):
+        return ""
+    bd = b["build"]
+    blocks = ""
+    for i, fw in enumerate(bd["options"]):
+        code = f'<pre class="bp-code"><code>{e(fw["code"])}</code></pre>' if fw.get("code") else ""
+        parts = "".join(f"<li><strong>{e(k)}</strong>: {e(v)}</li>" for k, v in fw.get("parts", []))
+        parts = f'<ul class="bb-parts">{parts}</ul>' if parts else ""
+        blocks += f"""<details class="bb"{" open" if i == 0 else ""}>
+  <summary><span class="bb-name">{e(fw["name"])}</span><span class="bb-fit">{e(fw.get("fit", ""))}</span></summary>
+  <div class="bb-body">{para(fw["text"])}{parts}{code}</div>
+</details>"""
+    note = f'<p class="bp-assume">{e(bd["note"])}</p>' if bd.get("note") else ""
+    return f"""<section class="bp-sec" id="build">
+      <h2>{e(bd.get("heading", "Build it with…"))}</h2>
+      {para(bd["intro"]) if bd.get("intro") else ""}
+      <div class="bb-list">{blocks}</div>
+      {note}
+    </section>"""
+
+
+def bp_faq(b):
+    if not b.get("faq"):
+        return ""
+    qs = "".join(f'<details class="bp-faq-item"><summary>{e(q)}</summary>{para(a)}</details>' for q, a in b["faq"])
+    return f"""<section class="bp-sec" id="faq">
+      <h2>Questions people ask</h2>
+      <div class="bp-faq">{qs}</div>
+    </section>"""
+
+
+def bp_sources(b):
+    if not b.get("sources"):
+        return ""
+    li = "".join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{e(t)}</a></li>' for t, u in b["sources"])
+    ver = f'<p class="bp-versions">{e(b["versions"])}</p>' if b.get("versions") else ""
+    return f"""<section class="bp-sources" id="sources">
+      <h2>Sources and further reading</h2>
+      <ul>{li}</ul>
+      {ver}
+    </section>"""
+
+
 def page_detail(b):
     path = f"/blueprints/{b['slug']}/"
     metrics = "".join(f'<div class="bp-metric"><span>{e(k)}</span><strong>{e(v)}</strong></div>' for k, v in b["metrics"])
@@ -315,7 +416,7 @@ def page_detail(b):
                      for c, l, cost, n in b["budget"])
     lat_total, cost_total = b["budget_total"]
     fails = ""
-    for i, (t, symptom, fixes) in enumerate(b["failures"], 1):
+    for i, (t, symptom, fixes) in enumerate(b.get("failures", []), 1):
         fx = "".join(f"<li>{e(f)}</li>" for f in fixes)
         fails += f"""<article class="fm">
   <div class="fm-num">{i}</div>
@@ -334,7 +435,7 @@ def page_detail(b):
     body = f"""<header class="page-hero bp-hero">
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><span>{e(b['category'])}</span></nav>
-    <div class="bp-hero-tags"><span class="bph-cat cat-{cat_slug(b['category'])} on-dark">{e(b['category'])}</span>{badges(b, dark=True)}<span class="bp-updated">Updated {UPDATED}</span></div>
+    <div class="bp-hero-tags"><span class="bph-cat cat-{cat_slug(b['category'])} on-dark">{e(b['category'])}</span>{badges(b, dark=True)}<span class="bp-updated">Updated {e(b.get('updated', UPDATED))}</span></div>
     <h1>{e(b['title'])}</h1>
     <p class="lede">{e(b['summary'])}</p>
     <div class="bp-metrics">{metrics}</div>
@@ -343,7 +444,9 @@ def page_detail(b):
 
 <main class="bp-detail">
   <div class="container">
+    {bp_story(b)}
     <div class="bp-bottleneck"><span>The bottleneck</span><p>{e(b['bottleneck'])}</p></div>
+    {bp_flow(b)}
 
     <section class="bp-sec" id="fit">
       <h2>When to use vs. when to avoid</h2>
@@ -371,10 +474,13 @@ def page_detail(b):
       <p class="bp-assume">Model costs assume mid-tier hosted models at roughly $2 input / $10 output per million tokens. Frontier models typically cost 2–5× more; small models, less.</p>
     </section>
 
-    <section class="bp-sec" id="failures">
+    {bp_problems(b) or f'''<section class="bp-sec" id="failures">
       <h2>Top 3 production failure modes</h2>
       <div class="fm-list">{fails}</div>
-    </section>
+    </section>'''}
+    {bp_build(b)}
+    {bp_faq(b)}
+    {bp_sources(b)}
 
     <aside class="bp-convert" aria-label="Go further">
       <a class="bp-convert-card" data-cfg-href="starterKit.url" href="/toolkits/#waitlist">
@@ -400,8 +506,8 @@ def page_detail(b):
   </div>
 </section>
 """
-    title = f"{b['title']}: Reference Architecture | DeployReady"
-    desc = b["summary"][:155].rsplit(" ", 1)[0] + "…"
+    title = b.get("seo_title") or f"{b['title']}: Reference Architecture | DeployReady"
+    desc = b.get("seo_desc") or b["summary"][:155].rsplit(" ", 1)[0] + "…"
     write(f"blueprints/{b['slug']}/index.html", head(title, desc, path, schema, "article") + nav("blueprints") + body + footer())
 
 
@@ -1204,7 +1310,8 @@ def main():
     for b in BLUEPRINTS:
         assert b["category"] in CATEGORIES, b["slug"]
         assert set(STAGES) <= set(b["diagram"]) and "Observability" in b["diagram"], b["slug"]
-        assert len(b["use"]) == len(b["avoid"]) and len(b["failures"]) == 3, b["slug"]
+        assert len(b["use"]) == len(b["avoid"]), b["slug"]
+        assert len(b.get("failures", [])) == 3 or b.get("problems"), b["slug"]
     for a in A.ANSWERS:
         assert a["audience"] in A.AUDIENCES, a["slug"]
         assert all(r in ANS for r in a["related"]), a["slug"]

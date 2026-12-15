@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/brand.css?v=b30ab9fd"/>
 <link rel="stylesheet" href="/assets/css/components.css?v=55edb1b3"/>
-<link rel="stylesheet" href="/assets/css/light.css?v=095a9568"/>
+<link rel="stylesheet" href="/assets/css/light.css?v=1ae3d6a3"/>
 </head>
 <body>
 <nav>
@@ -56,7 +56,9 @@
 
 <main class="bp-detail">
   <div class="container">
+    
     <div class="bp-bottleneck"><span>The bottleneck</span><p>Collaborative filtering and embedding similarity ignore what the shopper is trying to do right now, and LLM ranking over the whole catalog is far too slow and expensive.</p></div>
+    
 
     <section class="bp-sec" id="fit">
       <h2>When to use vs. when to avoid</h2>
@@ -107,6 +109,9 @@
     <div class="fm-fix"><span>Mitigation</span><ul><li>Run online A/B tests with guardrail metrics: revenue, margin, returns.</li><li>Use interleaving tests to compare rankers efficiently.</li><li>Keep an offline eval set of labelled sessions, and log reason strings for audit.</li></ul></div></div>
 </article></div>
     </section>
+    
+    
+    
 
     <aside class="bp-convert" aria-label="Go further">
       <a class="bp-convert-card" data-cfg-href="starterKit.url" href="/toolkits/#waitlist">
@@ -128,7 +133,14 @@
 <section class="bp-related">
   <div class="container">
     <h2>Related blueprints</h2>
-    <div class="bph-grid"><article class="bph-card" data-category="Agentic Systems" data-search="supervisor-worker multi-agent orchestration a supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable. single-agent prompts collapse under multi-step work: tool sprawl, lost context, and no audit trail of which step decided what. agentic systems multi-agent supervisor state machine checkpointing human-in-the-loop step caps">
+    <div class="bph-grid"><article class="bph-card" data-category="Chat &amp; RAG" data-search="production rag architecture, explained retrieval-augmented generation (rag) answers questions from your own documents. this blueprint covers the version that survives real users: clean ingestion, hybrid search, a reranker, answers with citations, and a grounding check that says &quot;i don&#x27;t know&quot; instead of guessing. most rag systems work in the demo and fail quietly in production: no errors, just confident answers built on the wrong, outdated or half-retrieved document. chat &amp; rag rag rag architecture rag pipeline hybrid search reranker chunking citations grounding hallucinations llamaindex langchain">
+  <div class="bph-top"><span class="bph-cat cat-chat-rag">Chat &amp; RAG</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span><span class="bp-badge sla" title="Target latency / SLA">⏱ p95 &lt; 4 s per answer</span></div>
+  <h2><a href="/blueprints/production-rag-architecture/">Production RAG Architecture, Explained</a></h2>
+  <p>Retrieval-augmented generation (RAG) answers questions from your own documents. This blueprint covers the version that survives real users: clean ingestion, hybrid search, a reranker, answers with citations, and a grounding check that says &quot;I don&#x27;t know&quot; instead of guessing.</p>
+  <a class="bph-link" href="/blueprints/production-rag-architecture/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Agentic Systems" data-search="supervisor-worker multi-agent orchestration a supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable. single-agent prompts collapse under multi-step work: tool sprawl, lost context, and no audit trail of which step decided what. agentic systems multi-agent supervisor state machine checkpointing human-in-the-loop step caps">
   <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
   <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ p95 &lt; 45 s per task</span></div>
   <h2><a href="/blueprints/supervisor-worker-multi-agent/">Supervisor-Worker Multi-Agent Orchestration</a></h2>
@@ -141,13 +153,6 @@
   <h2><a href="/blueprints/mcp-enterprise-tool-gateway/">MCP Enterprise Tool Gateway</a></h2>
   <p>ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.</p>
   <a class="bph-link" href="/blueprints/mcp-enterprise-tool-gateway/">View Reference Architecture →</a>
-</article>
-<article class="bph-card" data-category="Voice AI" data-search="sub-second streaming voice ai agent telephony or webrtc audio streams through speech-to-text, a fast turn manager and llm, and text-to-speech, with every stage overlapping. barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget. sequential stt, then llm, then tts adds 2–4 seconds of dead air per turn, so callers talk over the bot and hang up. voice ai voice telephony webrtc streaming stt streaming tts barge-in vad latency budget">
-  <div class="bph-top"><span class="bph-cat cat-voice-ai">Voice AI</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ &lt; 800 ms voice-to-voice</span></div>
-  <h2><a href="/blueprints/streaming-voice-agent/">Sub-Second Streaming Voice AI Agent</a></h2>
-  <p>Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget.</p>
-  <a class="bph-link" href="/blueprints/streaming-voice-agent/">View Reference Architecture →</a>
 </article></div>
   </div>
 </section>

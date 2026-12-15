@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/brand.css?v=b30ab9fd"/>
 <link rel="stylesheet" href="/assets/css/components.css?v=55edb1b3"/>
-<link rel="stylesheet" href="/assets/css/light.css?v=095a9568"/>
+<link rel="stylesheet" href="/assets/css/light.css?v=1ae3d6a3"/>
 </head>
 <body>
 <nav>
@@ -56,7 +56,9 @@
 
 <main class="bp-detail">
   <div class="container">
+    
     <div class="bp-bottleneck"><span>The bottleneck</span><p>Single-agent prompts collapse under multi-step work: tool sprawl, lost context, and no audit trail of which step decided what.</p></div>
+    
 
     <section class="bp-sec" id="fit">
       <h2>When to use vs. when to avoid</h2>
@@ -107,6 +109,9 @@
     <div class="fm-fix"><span>Mitigation</span><ul><li>Classify every tool as read or write. Route writes through the approval gate with a diff preview.</li><li>Use idempotency keys and a dry-run mode for write tools.</li><li>Resume from the last checkpoint after approval, so nothing re-runs.</li></ul></div></div>
 </article></div>
     </section>
+    
+    
+    
 
     <aside class="bp-convert" aria-label="Go further">
       <a class="bp-convert-card" data-cfg-href="starterKit.url" href="/toolkits/#waitlist">
@@ -135,19 +140,19 @@
   <p>ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.</p>
   <a class="bph-link" href="/blueprints/mcp-enterprise-tool-gateway/">View Reference Architecture →</a>
 </article>
+<article class="bph-card" data-category="Chat &amp; RAG" data-search="production rag architecture, explained retrieval-augmented generation (rag) answers questions from your own documents. this blueprint covers the version that survives real users: clean ingestion, hybrid search, a reranker, answers with citations, and a grounding check that says &quot;i don&#x27;t know&quot; instead of guessing. most rag systems work in the demo and fail quietly in production: no errors, just confident answers built on the wrong, outdated or half-retrieved document. chat &amp; rag rag rag architecture rag pipeline hybrid search reranker chunking citations grounding hallucinations llamaindex langchain">
+  <div class="bph-top"><span class="bph-cat cat-chat-rag">Chat &amp; RAG</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span><span class="bp-badge sla" title="Target latency / SLA">⏱ p95 &lt; 4 s per answer</span></div>
+  <h2><a href="/blueprints/production-rag-architecture/">Production RAG Architecture, Explained</a></h2>
+  <p>Retrieval-augmented generation (RAG) answers questions from your own documents. This blueprint covers the version that survives real users: clean ingestion, hybrid search, a reranker, answers with citations, and a grounding check that says &quot;I don&#x27;t know&quot; instead of guessing.</p>
+  <a class="bph-link" href="/blueprints/production-rag-architecture/">View Reference Architecture →</a>
+</article>
 <article class="bph-card" data-category="Voice AI" data-search="sub-second streaming voice ai agent telephony or webrtc audio streams through speech-to-text, a fast turn manager and llm, and text-to-speech, with every stage overlapping. barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget. sequential stt, then llm, then tts adds 2–4 seconds of dead air per turn, so callers talk over the bot and hang up. voice ai voice telephony webrtc streaming stt streaming tts barge-in vad latency budget">
   <div class="bph-top"><span class="bph-cat cat-voice-ai">Voice AI</span></div>
   <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ &lt; 800 ms voice-to-voice</span></div>
   <h2><a href="/blueprints/streaming-voice-agent/">Sub-Second Streaming Voice AI Agent</a></h2>
   <p>Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget.</p>
   <a class="bph-link" href="/blueprints/streaming-voice-agent/">View Reference Architecture →</a>
-</article>
-<article class="bph-card" data-category="Search &amp; Recommendations" data-search="hybrid semantic + llm re-ranking recommendation engine vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an llm re-ranks a short list using live session intent, cart state and inventory. a cached fast path keeps pages responsive while the llm layer handles ambiguous, intent-heavy queries. collaborative filtering and embedding similarity ignore what the shopper is trying to do right now, and llm ranking over the whole catalog is far too slow and expensive. search &amp; recommendations recommendations search vector retrieval bm25 learning to rank re-ranking session intent inventory">
-  <div class="bph-top"><span class="bph-cat cat-search-recommendations">Search &amp; Recommendations</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Fast path p95 &lt; 300 ms</span></div>
-  <h2><a href="/blueprints/hybrid-llm-reranking-recommendations/">Hybrid Semantic + LLM Re-Ranking Recommendation Engine</a></h2>
-  <p>Vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an LLM re-ranks a short list using live session intent, cart state and inventory. A cached fast path keeps pages responsive while the LLM layer handles ambiguous, intent-heavy queries.</p>
-  <a class="bph-link" href="/blueprints/hybrid-llm-reranking-recommendations/">View Reference Architecture →</a>
 </article></div>
   </div>
 </section>

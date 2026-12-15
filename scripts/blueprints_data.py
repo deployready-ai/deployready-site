@@ -18,6 +18,214 @@ STAGES = ["Ingress", "Guardrails", "Orchestrator", "Memory / Tools"]  # Observab
 
 BLUEPRINTS = [
     {
+        "slug": "production-rag-architecture",
+        "title": "Production RAG Architecture, Explained",
+        "seo_title": "RAG Architecture Explained, with Diagrams | DeployReady",
+        "seo_desc": "A production RAG architecture with diagrams: ingestion, hybrid search, reranking and grounded answers, plus the problems teams hit and how to fix them.",
+        "updated": "December 2026",
+        "category": "Chat & RAG",
+        "complexity": "Intermediate",
+        "sla": "p95 < 4 s per answer",
+        "summary": "Retrieval-augmented generation (RAG) answers questions from your own documents. This blueprint covers the version that survives real users: clean ingestion, hybrid search, a reranker, answers with citations, and a grounding check that says \"I don't know\" instead of guessing.",
+        "bottleneck": "Most RAG systems work in the demo and fail quietly in production: no errors, just confident answers built on the wrong, outdated or half-retrieved document.",
+        "tags": ["rag", "rag architecture", "rag pipeline", "hybrid search", "reranker", "chunking", "citations", "grounding", "hallucinations", "llamaindex", "langchain"],
+        "story": {
+            "title": "The demo was perfect. Then a customer sent a screenshot.",
+            "text": """Your support assistant has been live for a week. In the demo it answered every question you threw at it, with sources. Then a customer forwards a screenshot: the bot told them they could return a product within **60 days**. Your policy changed to **14 days** in March.
+
+Nothing crashed. No error was logged. The old returns PDF was still in the index, it matched the question well, and the model did exactly what it was asked: write a helpful answer from the text it was given.
+
+That is how RAG usually fails in production. Not with an error, but with a confident, well-written answer built on the wrong document. The architecture below is designed around that problem: get the right, current text in front of the model, and refuse to answer when it isn't there.""",
+        },
+        "metrics": [
+            ("Retrieval", "< 300 ms"),
+            ("Answer", "p95 < 4 s"),
+            ("Cost / 1,000 answers", "$5–$15"),
+            ("Grounded answers", "target > 95%"),
+        ],
+        "use": [
+            "Answers must come from your own documents: policies, manuals, tickets, contracts or a knowledge base.",
+            "The content changes often, so retraining a model every time is not realistic.",
+            "Users need to see where an answer came from, with a link to the source.",
+            "A few seconds per answer is fine for your users.",
+        ],
+        "avoid": [
+            "The answer needs a calculation or a live system lookup: call the system as a tool instead of searching documents.",
+            "You have a few dozen stable FAQs: a curated FAQ or search page is cheaper and never invents anything.",
+            "The model must learn a style or format, not facts: that is a fine-tuning or prompting problem.",
+            "You need answers in well under a second, such as autocomplete: use search alone, without generation.",
+        ],
+        "flow": {
+            "heading": "How it works, step by step",
+            "intro": "A production RAG system is really two pipelines. **Ingestion** runs whenever documents change and decides what the system can know. **Answering** runs on every question and decides what the model actually sees. Most quality problems start in ingestion, even though they show up in answers.",
+            "title": "Production RAG: ingestion and answering pipelines",
+            "caption": "Ingestion keeps the index current. Answering finds the best few passages, writes an answer with citations, and checks it before anyone sees it.",
+            "lanes": [
+                {"label": "Ingestion · runs when documents change", "tone": "neutral", "steps": [
+                    ("Sync sources", "New, changed and deleted documents"),
+                    ("Parse and clean", "Text, tables and headings kept"),
+                    ("Chunk by structure", "Sections, with small overlap"),
+                    ("Embed and index", "Vectors plus keyword index, with dates and owners"),
+                ]},
+                {"label": "Answering · every question", "tone": "good", "steps": [
+                    ("Understand the question", "Rewrite follow-ups into a full question"),
+                    ("Hybrid search", "Keyword + vector, top 30"),
+                    ("Rerank", "Best 5 passages by relevance"),
+                    ("Answer with citations", "Only from the passages given"),
+                    ("Grounding check", "Every claim backed? If not, say so"),
+                    ("Reply", "Answer, sources and dates"),
+                ]},
+            ],
+        },
+        "diagram": {
+            "Ingress": [("Chat, search box or API", "Question plus the user's identity and permissions")],
+            "Guardrails": [("Input checks", "Prompt-injection and PII screening"), ("Access filter", "Only documents this user may see")],
+            "Orchestrator": [("Query rewriter", "Turns follow-ups into standalone questions"), ("Retriever + reranker", "Hybrid search, then a cross-encoder reranker"), ("Answer generator", "Writes from retrieved passages, with citations")],
+            "Memory / Tools": [("Vector + keyword index", "Chunks with source, date and owner metadata"), ("Document store", "Full sections for parent-child retrieval"), ("Conversation memory", "Last few turns, summarised")],
+            "Observability": ["Retrieval traces", "Grounded-answer rate", "\"I don't know\" rate", "Cost per answer"],
+        },
+        "budget": [
+            ("Query rewrite (small model)", "200–500 ms", "$0.0003", "Skip for single-turn search"),
+            ("Embed the question", "30–80 ms", "< $0.0001", ""),
+            ("Hybrid search, top 30", "50–200 ms", "Infrastructure", "Keyword and vector run in parallel"),
+            ("Rerank to top 5", "100–300 ms", "$0.0005–$0.002", "Hosted or self-hosted cross-encoder"),
+            ("Generate the answer", "1.5–3 s", "$0.004–$0.01", "About 3k tokens in, 300 out"),
+            ("Grounding check (small model)", "300–700 ms", "$0.0005–$0.001", "Can run while the answer streams"),
+        ],
+        "budget_total": ("p95 < 4 s", "$5–$15 per 1,000 answers"),
+        "problems": {
+            "heading": "Problems we see in production, and how we fix them",
+            "intro": "These are the failures that come up again and again once real users arrive. None of them show up in a demo with ten hand-picked questions.",
+            "items": [
+                {
+                    "title": "Answers from outdated or duplicate documents",
+                    "see": "The bot quotes last year's price, an old policy or a draft. Sometimes it blends two versions into one answer that matches neither.",
+                    "why": "The index only ever grows. Old versions are never removed, and similarity search has no idea which document is current: an old PDF can match a question just as well as the new one.",
+                    "fixes": [
+                        "Sync deletions as well as additions: when a document changes, replace its chunks instead of adding new ones.",
+                        "Store an effective date, owner and status on every chunk, and filter out drafts and superseded versions at search time.",
+                        "Show the source and its date under every answer, so users and reviewers can spot stale content quickly.",
+                    ],
+                },
+                {
+                    "title": "The right document, the wrong piece of it",
+                    "see": "The answer is half right. A table arrives without its header, or a rule arrives without its exception, which was in the next paragraph.",
+                    "why": "Fixed-size chunking cuts text every few hundred words, wherever that lands. Context that gives a passage its meaning ends up in a different chunk, so the model never sees it.",
+                    "fixes": [
+                        "Chunk by structure: headings, sections and list items, with a small overlap between chunks.",
+                        "Keep tables whole, and repeat the section title at the top of every chunk.",
+                        "Search small chunks but send the model the whole parent section (parent-child or \"auto-merging\" retrieval).",
+                        "Add a one-line summary of where each chunk sits in its document before embedding it (contextual retrieval).",
+                    ],
+                },
+                {
+                    "title": "Exact terms get missed",
+                    "see": "Questions with product codes, error numbers, names or acronyms come back with vaguely related passages instead of the exact match.",
+                    "why": "Embeddings capture meaning, not exact strings. \"Error E-1042\" and \"error E-1024\" look almost identical to a vector model.",
+                    "fixes": [
+                        "Use hybrid search: run keyword (BM25) and vector search together and merge the results, for example with reciprocal rank fusion.",
+                        "Add a reranker that scores each candidate against the full question before choosing the top five.",
+                        "Keep a small set of known exact-match questions in your evaluation set so regressions show up.",
+                    ],
+                },
+                {
+                    "title": "Confident answers when nothing relevant was found",
+                    "see": "Ask about something your documents don't cover, and the bot still answers fluently, from the model's general knowledge or from loosely related text.",
+                    "why": "A language model always tries to be helpful. If the prompt contains some text, it will build an answer from it, whether or not that text answers the question.",
+                    "fixes": [
+                        "Set a minimum reranker score. Below it, skip generation and reply that the documents don't cover the question.",
+                        "Tell the model to answer only from the passages and to cite one for every claim.",
+                        "Check the draft before showing it: a small model confirms each claim is supported by a cited passage. If not, regenerate once or say \"I don't know\".",
+                        "Track the \"I don't know\" rate: a sudden rise usually means content is missing or ingestion broke.",
+                    ],
+                },
+            ],
+            "diagram": {
+                "title": "Before and after: from a demo pipeline to a production one",
+                "caption": "The demo pipeline answers every question. The production pipeline answers only when it can back the answer up.",
+                "lanes": [
+                    {"label": "Before · demo pipeline", "tone": "bad", "steps": [
+                        ("Question", "Sent as typed"),
+                        ("Vector search, top 5", "Meaning only, no dates"),
+                        ("Generate", "Always answers"),
+                        ("Answer", "No sources, no checks"),
+                    ]},
+                    {"label": "After · production pipeline", "tone": "good", "steps": [
+                        ("Rewrite question", "Standalone, clear"),
+                        ("Hybrid search, top 30", "Keyword + vector, current docs only"),
+                        ("Rerank, top 5", "Below threshold: \"I don't know\""),
+                        ("Generate with citations", "Only from passages"),
+                        ("Grounding check", "Unsupported: retry or decline"),
+                        ("Answer", "With sources and dates"),
+                    ]},
+                ],
+            },
+        },
+        "build": {
+            "heading": "Build it with LlamaIndex, LangChain or plain Python",
+            "intro": "The architecture is the same whichever tools you use. Here is how each piece maps to the most common options.",
+            "note": "Framework APIs change often. Component names here match the official documentation at the time of writing (LangChain 1.x moved several retrievers to the langchain-classic package). Check the current docs before you build.",
+            "options": [
+                {
+                    "name": "LlamaIndex",
+                    "fit": "Best when retrieval quality is the main job",
+                    "text": "LlamaIndex is built around ingestion and retrieval, so most of this blueprint is available as ready-made parts.",
+                    "parts": [
+                        ("Structure-aware chunking", "MarkdownNodeParser or HierarchicalNodeParser"),
+                        ("Parent-child retrieval", "AutoMergingRetriever"),
+                        ("Hybrid search", "BM25Retriever plus a vector retriever, merged with QueryFusionRetriever"),
+                        ("Reranking", "A node postprocessor such as SentenceTransformerRerank"),
+                        ("Answers with citations", "CitationQueryEngine"),
+                    ],
+                },
+                {
+                    "name": "LangChain + LangGraph",
+                    "fit": "Best when RAG is one step in a bigger workflow",
+                    "text": "LangChain provides the retrieval parts, and LangGraph adds the control flow: check the answer, retry once, or route to \"I don't know\".",
+                    "parts": [
+                        ("Structure-aware chunking", "MarkdownHeaderTextSplitter, then RecursiveCharacterTextSplitter"),
+                        ("Parent-child retrieval", "ParentDocumentRetriever"),
+                        ("Hybrid search", "EnsembleRetriever combining BM25Retriever and a vector store retriever"),
+                        ("Reranking", "ContextualCompressionRetriever with CrossEncoderReranker"),
+                        ("Check and retry", "A LangGraph graph with a grounding-check node and a conditional edge"),
+                    ],
+                },
+                {
+                    "name": "Plain Python",
+                    "fit": "Best for understanding and full control",
+                    "text": "Without a framework, the answering pipeline is short. The sketch below shows the control flow; `search`, `rerank`, `generate` and `check` stand for your own search index and model calls.",
+                    "code": """def answer(question, history, user):
+    q = rewrite(question, history)                 # standalone question
+    hits = search(q, user=user, k=30)              # keyword + vector, current docs only
+    top = rerank(q, hits)[:5]
+    if not top or top[0].score < MIN_SCORE:
+        return Reply.unknown("Our documents don't cover this yet.")
+    draft = generate(q, passages=top, cite=True)   # answer only from the passages
+    if not check(draft, top):                      # every claim backed by a passage?
+        draft = generate(q, passages=top, cite=True, strict=True)
+        if not check(draft, top):
+            return Reply.unknown("I couldn't find a reliable answer.")
+    return Reply(draft.text, sources=[p.source for p in top])""",
+                },
+            ],
+        },
+        "faq": [
+            ("What is a RAG pipeline?", "A RAG (retrieval-augmented generation) pipeline finds the passages in your documents that relate to a question, and gives them to a language model to write the answer. It lets a model answer from your own, current information without retraining it."),
+            ("RAG vs fine-tuning: which should I use?", "Use RAG when the model needs facts that change or must be traceable to a source. Use fine-tuning when it needs a consistent style, format or specialised behaviour. Many production systems use both: a fine-tuned or well-prompted model, fed by RAG."),
+            ("How do I reduce hallucinations in RAG?", "Make sure the right, current passages reach the model (clean ingestion, hybrid search, a reranker), tell it to answer only from those passages with citations, check the draft before showing it, and let the system say \"I don't know\" when nothing relevant was found."),
+            ("Which vector database should I use for RAG?", "For most teams the choice matters less than chunking and reranking. Pick one that supports metadata filtering and hybrid (keyword + vector) search, fits your existing stack, and that your team can run. Postgres with pgvector is often enough to start."),
+            ("What is the best RAG framework in 2026?", "There isn't one best framework. LlamaIndex is strongest when retrieval quality is the main job, LangChain with LangGraph when RAG is part of a larger workflow or agent, and plain code when you want full control. The architecture matters more than the framework."),
+        ],
+        "sources": [
+            ("Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)", "https://arxiv.org/abs/2005.11401"),
+            ("Cormack et al., Reciprocal Rank Fusion (2009)", "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf"),
+            ("Anthropic, Introducing Contextual Retrieval", "https://www.anthropic.com/news/contextual-retrieval"),
+            ("LlamaIndex documentation", "https://docs.llamaindex.ai/"),
+            ("LangChain documentation", "https://docs.langchain.com/"),
+        ],
+        "versions": "Figures are planning estimates for a typical deployment using mid-tier hosted models, not guarantees. Validate with your own documents and traffic.",
+    },
+    {
         "slug": "supervisor-worker-multi-agent",
         "title": "Supervisor-Worker Multi-Agent Orchestration",
         "category": "Agentic Systems",
