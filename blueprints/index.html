@@ -67,49 +67,49 @@
     <div class="bph-grid" id="bpGrid" aria-live="polite">
 <article class="bph-card" data-category="Chat &amp; RAG" data-search="production rag architecture, explained retrieval-augmented generation (rag) answers questions from your own documents. this blueprint covers the version that survives real users: clean ingestion, hybrid search, a reranker, answers with citations, and a grounding check that says &quot;i don&#x27;t know&quot; instead of guessing. most rag systems work in the demo and fail quietly in production: no errors, just confident answers built on the wrong, outdated or half-retrieved document. chat &amp; rag rag rag architecture rag pipeline hybrid search reranker chunking citations grounding hallucinations llamaindex langchain">
   <div class="bph-top"><span class="bph-cat cat-chat-rag">Chat &amp; RAG</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span><span class="bp-badge sla" title="Target latency / SLA">⏱ p95 &lt; 4 s per answer</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span></div>
   <h2><a href="/blueprints/production-rag-architecture/">Production RAG Architecture, Explained</a></h2>
   <p>Retrieval-augmented generation (RAG) answers questions from your own documents. This blueprint covers the version that survives real users: clean ingestion, hybrid search, a reranker, answers with citations, and a grounding check that says &quot;I don&#x27;t know&quot; instead of guessing.</p>
   <a class="bph-link" href="/blueprints/production-rag-architecture/">View Reference Architecture →</a>
 </article>
 <article class="bph-card" data-category="Agentic Systems" data-search="supervisor-worker multi-agent orchestration a supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable. single-agent prompts collapse under multi-step work: tool sprawl, lost context, and no audit trail of which step decided what. agentic systems multi-agent supervisor state machine checkpointing human-in-the-loop step caps">
   <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ p95 &lt; 45 s per task</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span></div>
   <h2><a href="/blueprints/supervisor-worker-multi-agent/">Supervisor-Worker Multi-Agent Orchestration</a></h2>
   <p>A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. Step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable.</p>
   <a class="bph-link" href="/blueprints/supervisor-worker-multi-agent/">View Reference Architecture →</a>
 </article>
 <article class="bph-card" data-category="Agentic Systems" data-search="mcp enterprise tool gateway erps, crms and sql databases are exposed to every agent through one model context protocol gateway, replacing brittle per-agent api wrappers. the gateway enforces identity, rbac, rate limits and audit centrally, so new agents get governed tool access on day one. every team hand-writes api wrappers for its own agent, with inconsistent auth, no central audit, and credentials scattered across prompts and repos. agentic systems mcp model context protocol rbac oauth tool registry audit erp crm sql">
   <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Gateway overhead p95 &lt; 50 ms</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span></div>
   <h2><a href="/blueprints/mcp-enterprise-tool-gateway/">MCP Enterprise Tool Gateway</a></h2>
   <p>ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.</p>
   <a class="bph-link" href="/blueprints/mcp-enterprise-tool-gateway/">View Reference Architecture →</a>
 </article>
 <article class="bph-card" data-category="Voice AI" data-search="sub-second streaming voice ai agent telephony or webrtc audio streams through speech-to-text, a fast turn manager and llm, and text-to-speech, with every stage overlapping. barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget. sequential stt, then llm, then tts adds 2–4 seconds of dead air per turn, so callers talk over the bot and hang up. voice ai voice telephony webrtc streaming stt streaming tts barge-in vad latency budget">
   <div class="bph-top"><span class="bph-cat cat-voice-ai">Voice AI</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ &lt; 800 ms voice-to-voice</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span></div>
   <h2><a href="/blueprints/streaming-voice-agent/">Sub-Second Streaming Voice AI Agent</a></h2>
   <p>Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget.</p>
   <a class="bph-link" href="/blueprints/streaming-voice-agent/">View Reference Architecture →</a>
 </article>
 <article class="bph-card" data-category="Search &amp; Recommendations" data-search="hybrid semantic + llm re-ranking recommendation engine vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an llm re-ranks a short list using live session intent, cart state and inventory. a cached fast path keeps pages responsive while the llm layer handles ambiguous, intent-heavy queries. collaborative filtering and embedding similarity ignore what the shopper is trying to do right now, and llm ranking over the whole catalog is far too slow and expensive. search &amp; recommendations recommendations search vector retrieval bm25 learning to rank re-ranking session intent inventory">
   <div class="bph-top"><span class="bph-cat cat-search-recommendations">Search &amp; Recommendations</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Fast path p95 &lt; 300 ms</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span></div>
   <h2><a href="/blueprints/hybrid-llm-reranking-recommendations/">Hybrid Semantic + LLM Re-Ranking Recommendation Engine</a></h2>
   <p>Vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an LLM re-ranks a short list using live session intent, cart state and inventory. A cached fast path keeps pages responsive while the LLM layer handles ambiguous, intent-heavy queries.</p>
   <a class="bph-link" href="/blueprints/hybrid-llm-reranking-recommendations/">View Reference Architecture →</a>
 </article>
 <article class="bph-card" data-category="Chat &amp; RAG" data-search="agentic rag with self-correcting retrieval &amp; citation guardrails queries are rewritten, routed across sql and vector search, and every draft answer is scored for evidence before it&#x27;s shown. when confidence is low the agent retrieves again with a corrected query, and if the evidence still isn&#x27;t there it declines rather than guessing, citing a source for every claim. single-shot rag retrieves the wrong passages for ambiguous or numerical questions, and the model fills the gap with confident, uncited answers. chat &amp; rag rag retrieval hybrid search text-to-sql citations groundedness hallucinations query rewriting">
   <div class="bph-top"><span class="bph-cat cat-chat-rag">Chat &amp; RAG</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span><span class="bp-badge sla" title="Target latency / SLA">⏱ TTFT &lt; 1.5 s · p95 &lt; 6 s</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span></div>
   <h2><a href="/blueprints/agentic-rag-self-correcting/">Agentic RAG with Self-Correcting Retrieval &amp; Citation Guardrails</a></h2>
   <p>Queries are rewritten, routed across SQL and vector search, and every draft answer is scored for evidence before it&#x27;s shown. When confidence is low the agent retrieves again with a corrected query, and if the evidence still isn&#x27;t there it declines rather than guessing, citing a source for every claim.</p>
   <a class="bph-link" href="/blueprints/agentic-rag-self-correcting/">View Reference Architecture →</a>
 </article>
 <article class="bph-card" data-category="Governance &amp; Gateway" data-search="ai gateway, semantic caching &amp; policy-as-code guardrails every model call in the enterprise goes through one gateway, which routes across providers with automatic failover, redacts pii, enforces policy-as-code, and charges token spend back to departments. a semantic cache answers repeat questions without a model call, cutting cost and latency. teams call model apis directly with shared keys: no spend attribution, inconsistent pii handling, and an outage at one provider takes every ai feature down. governance &amp; gateway ai gateway llm router failover semantic cache pii redaction opa policy as code chargeback finops">
   <div class="bph-top"><span class="bph-cat cat-governance-gateway">Governance &amp; Gateway</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Gateway overhead p95 &lt; 60 ms</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span></div>
   <h2><a href="/blueprints/ai-gateway-semantic-cache-guardrails/">AI Gateway, Semantic Caching &amp; Policy-as-Code Guardrails</a></h2>
   <p>Every model call in the enterprise goes through one gateway, which routes across providers with automatic failover, redacts PII, enforces policy-as-code, and charges token spend back to departments. A semantic cache answers repeat questions without a model call, cutting cost and latency.</p>
   <a class="bph-link" href="/blueprints/ai-gateway-semantic-cache-guardrails/">View Reference Architecture →</a>

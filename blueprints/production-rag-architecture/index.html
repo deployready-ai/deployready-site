@@ -47,7 +47,7 @@
 <header class="page-hero bp-hero">
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><span>Chat &amp; RAG</span></nav>
-    <div class="bp-hero-tags"><span class="bph-cat cat-chat-rag on-dark">Chat &amp; RAG</span><span class="bp-badge cx-mid dark">Intermediate</span><span class="bp-badge sla dark" title="Target latency / SLA">⏱ p95 &lt; 4 s per answer</span><span class="bp-updated">Updated December 2026</span></div>
+    <div class="bp-hero-tags"><span class="bph-cat cat-chat-rag on-dark">Chat &amp; RAG</span><span class="bp-badge cx-mid dark">Intermediate</span><span class="bp-updated">Updated December 2026</span></div>
     <h1>Production RAG Architecture, Explained</h1>
     <p class="lede">Retrieval-augmented generation (RAG) answers questions from your own documents. This blueprint covers the version that survives real users: clean ingestion, hybrid search, a reranker, answers with citations, and a grounding check that says &quot;I don&#x27;t know&quot; instead of guessing.</p>
     <div class="bp-metrics"><div class="bp-metric"><span>Retrieval</span><strong>&lt; 300 ms</strong></div><div class="bp-metric"><span>Answer</span><strong>p95 &lt; 4 s</strong></div><div class="bp-metric"><span>Cost / 1,000 answers</span><strong>$5–$15</strong></div><div class="bp-metric"><span>Grounded answers</span><strong>target &gt; 95%</strong></div></div>
@@ -186,21 +186,21 @@
     <h2>Related blueprints</h2>
     <div class="bph-grid"><article class="bph-card" data-category="Chat &amp; RAG" data-search="agentic rag with self-correcting retrieval &amp; citation guardrails queries are rewritten, routed across sql and vector search, and every draft answer is scored for evidence before it&#x27;s shown. when confidence is low the agent retrieves again with a corrected query, and if the evidence still isn&#x27;t there it declines rather than guessing, citing a source for every claim. single-shot rag retrieves the wrong passages for ambiguous or numerical questions, and the model fills the gap with confident, uncited answers. chat &amp; rag rag retrieval hybrid search text-to-sql citations groundedness hallucinations query rewriting">
   <div class="bph-top"><span class="bph-cat cat-chat-rag">Chat &amp; RAG</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span><span class="bp-badge sla" title="Target latency / SLA">⏱ TTFT &lt; 1.5 s · p95 &lt; 6 s</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span></div>
   <h2><a href="/blueprints/agentic-rag-self-correcting/">Agentic RAG with Self-Correcting Retrieval &amp; Citation Guardrails</a></h2>
   <p>Queries are rewritten, routed across SQL and vector search, and every draft answer is scored for evidence before it&#x27;s shown. When confidence is low the agent retrieves again with a corrected query, and if the evidence still isn&#x27;t there it declines rather than guessing, citing a source for every claim.</p>
   <a class="bph-link" href="/blueprints/agentic-rag-self-correcting/">View Reference Architecture →</a>
 </article>
 <article class="bph-card" data-category="Agentic Systems" data-search="supervisor-worker multi-agent orchestration a supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable. single-agent prompts collapse under multi-step work: tool sprawl, lost context, and no audit trail of which step decided what. agentic systems multi-agent supervisor state machine checkpointing human-in-the-loop step caps">
   <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ p95 &lt; 45 s per task</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span></div>
   <h2><a href="/blueprints/supervisor-worker-multi-agent/">Supervisor-Worker Multi-Agent Orchestration</a></h2>
   <p>A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. Step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable.</p>
   <a class="bph-link" href="/blueprints/supervisor-worker-multi-agent/">View Reference Architecture →</a>
 </article>
 <article class="bph-card" data-category="Agentic Systems" data-search="mcp enterprise tool gateway erps, crms and sql databases are exposed to every agent through one model context protocol gateway, replacing brittle per-agent api wrappers. the gateway enforces identity, rbac, rate limits and audit centrally, so new agents get governed tool access on day one. every team hand-writes api wrappers for its own agent, with inconsistent auth, no central audit, and credentials scattered across prompts and repos. agentic systems mcp model context protocol rbac oauth tool registry audit erp crm sql">
   <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
-  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span><span class="bp-badge sla" title="Target latency / SLA">⏱ Gateway overhead p95 &lt; 50 ms</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span></div>
   <h2><a href="/blueprints/mcp-enterprise-tool-gateway/">MCP Enterprise Tool Gateway</a></h2>
   <p>ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.</p>
   <a class="bph-link" href="/blueprints/mcp-enterprise-tool-gateway/">View Reference Architecture →</a>

@@ -210,8 +210,7 @@ def cat_slug(cat):
 def badges(b, dark=False):
     cls = " dark" if dark else ""
     cx = "prod" if b["complexity"] == "Production-Grade" else "mid"
-    return (f'<span class="bp-badge cx-{cx}{cls}">{e(b["complexity"])}</span>'
-            f'<span class="bp-badge sla{cls}" title="Target latency / SLA">⏱ {e(b["sla"])}</span>')
+    return f'<span class="bp-badge cx-{cx}{cls}">{e(b["complexity"])}</span>'
 
 
 def hub_card(b):
@@ -1184,7 +1183,7 @@ def home_blueprints():
         <span class="hbp-cat">{e(b['category'])}</span>
         <h3>{e(b['title'])}</h3>
         <p>{e(b['summary'].split('. ')[0].rstrip('.'))}.</p>
-        <span class="hbp-meta">{e(b['complexity'])} · ⏱ {e(b['sla'])}</span>
+        <span class="hbp-meta">{e(b['complexity'])}</span>
         <span class="hbp-go">View the architecture →</span>
       </a>
 """
