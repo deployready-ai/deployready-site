@@ -736,3 +736,7 @@ html body .th-meta .new-stamp,html body .thc-meta .new-stamp,html body .ht-meta 
 html body .th-meta .new-stamp+span::before{content:none !important;}
 @keyframes newPulse{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){html body .new-stamp::before{animation:none;}}
+
+/* Latest Deep Dive banner, above the AI lesson of the day */
+html body .thought-band{margin:28px 0;}
+html body .thought-band [hidden]{display:none !important;}

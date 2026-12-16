@@ -793,25 +793,15 @@ def home_latest(p: dict | None):
     if "<!-- THOUGHT:START -->" not in t:
         return
     if p:
-        img = f'<img src="{thumb(p)}" alt="" loading="lazy"/>' if thumb(p) else ""
-        tags = " · ".join(e(x) for x in p["tags"][:3])
-        block = f"""<section class="home-thought" id="ai-thoughts">
-  <div class="container">
-    <div class="today-head">
-      <div><span class="eyebrow">Deep Dives · the latest read</span><h2 class="display">One technical read worth your time.</h2></div>
-      <a class="today-all" href="/thoughts/">All deep dives →</a>
-    </div>
-    <a class="ht-card" href="/thoughts/{p['slug']}/">
-      <div class="ht-img">{img}</div>
-      <div class="ht-body">
-        <span class="ht-meta">{BP.new_stamp(p['published'])}{fmt_date(p['published'])} · {max(1, round(words(p) / 220))} min read · {tags}</span>
-        <h3>{e(p['title'])}</h3>
-        <p>{e(p['subtitle'])}</p>
-        <span class="ht-link">Read the deep dive →</span>
-      </div>
-    </a>
-  </div>
-</section>"""
+        # A slim banner above the AI lesson of the day, styled like the Learn by Doing banner.
+        # "New ·" shows for the first week (site.js hides it after the date it carries).
+        until = (datetime.fromisoformat(p["published"]).date() + timedelta(days=BP.NEW_DAYS)).isoformat()
+        minutes = max(1, round(words(p) / 220))
+        block = f"""    <a class="labs-band thought-band" href="/thoughts/{p['slug']}/">
+      <span class="labs-band-pill"><span data-new-until="{until}" hidden>New · </span>Deep Dive</span>
+      <span class="labs-band-text"><strong>{e(p['title'])}</strong> · {minutes} min read</span>
+      <span class="labs-band-go">Read it →</span>
+    </a>"""
     else:
         block = ""
     t = re.sub(r"(<!-- THOUGHT:START -->)(.*?)(<!-- THOUGHT:END -->)", lambda m: f"{m.group(1)}\n{block}\n{m.group(3)}", t, flags=re.S)
