@@ -1,7 +1,211 @@
 {
-  "updated": "2026-12-16T05:04:59+00:00",
+  "updated": "2026-12-16T20:20:50+00:00",
   "count": 80,
   "items": [
+    {
+      "id": "9a8a3c73789d",
+      "title": "How we built raven-1 to evaluate million-token agent trajectories",
+      "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+      "source": "LangChain Blog",
+      "published": "2026-12-16T20:03:54+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "LangChain describes raven-1, a system that checks the step-by-step records of AI agents, even very long ones with up to 5 million tokens, using a small compressing model plus a decision model. Tokens are the text chunks AI systems read.",
+          "For everyday readers, this suggests a cheaper way to audit what AI agents actually did, which could make it easier to catch mistakes in automated tasks."
+        ]
+      },
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Teams evaluating long agent runs should consider a two-stage design, where a small projection model compresses trajectories before a larger decision model scores them, to control cost at scale.",
+          "Before relying on an evaluator like this, check its accuracy on your own agent traces and monitor cost per evaluation as trajectory lengths grow."
+        ]
+      }
+    },
+    {
+      "id": "057414f2b5dc",
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "source": "Google DeepMind",
+      "published": "2026-12-16T20:03:38+00:00",
+      "news": {
+        "score": 7,
+        "category": "Model Launches",
+        "takeaways": [
+          "Google DeepMind has introduced two new voice conversation models, Gemini Live 1 and Gemini Live Duplex 1, aimed at more natural spoken exchanges. The exact capabilities are not clear from the title alone.",
+          "For everyday users, this suggests voice assistants may soon handle back-and-forth talk more smoothly, though the real-world gains will depend on how the models perform in practice."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "691e64a24bee",
+      "title": "How Sevii builds autonomous cyber defense agents with Amazon Bedrock",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-16T19:53:32+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Sevii describes an autonomous cyber defense platform on AWS where AI agents called Cyber Warriors investigate and remediate threats, with customers setting which actions need human approval.",
+          "For everyday readers, this shows how AI may increasingly respond to cyberattacks faster than human security teams, which often cannot keep up with rising alert volumes."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Enterprise leaders should map which remediation actions an autonomous agent may take alone and which require human approval before deployment in production security workflows.",
+          "Check how the platform connects to existing security tools and what controls, audit trails and cost predictability it offers before piloting agents in a live environment."
+        ]
+      }
+    },
+    {
+      "id": "957e77e47ee5",
+      "title": "raven-1: a model for evaluating agent trajectories",
+      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "source": "LangChain Blog",
+      "published": "2026-12-16T18:58:50+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "LangChain released raven-1, a model that judges long records of AI agent work and cites the evidence for each verdict. It reportedly reaches about 90% of a leading model's accuracy at a fraction of the cost.",
+          "For everyday readers, this suggests checking AI agents can become cheaper and more transparent, making it more practical to confirm whether automated AI tasks were done correctly."
+        ]
+      },
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Evaluate agent runs end to end by having a judge model review full trajectories and require evidence-linked answers before signing off on agent behavior. Compare its accuracy and cost against your current evaluation method on a sample of real traces.",
+          "Monitor how well the evaluator agrees with human reviewers on your own agent workflows before relying on it for production gates. Track cost per evaluation, since the claimed savings only matter if they hold on your workload."
+        ]
+      }
+    },
+    {
+      "id": "4cbfc2232364",
+      "title": "Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills",
+      "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-16T17:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Before approving agent skills or plugins, require publisher identity, signature verification and content integrity checks, and pin installs to the exact approved version. Treat executable scripts in skills as code under your normal change control.",
+          "Watch whether your agent tooling can verify signed, OCI-packaged artifacts at install time, and add a registry or allowlist policy so developers cannot pull unapproved or unsigned skills."
+        ]
+      }
+    },
+    {
+      "id": "dab79a89e42d",
+      "title": "Trust in Depth at work: Let agents do more, on your terms",
+      "url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-16T16:43:51+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise teams should enforce agent rules outside the agent itself, since prompts guide behavior but do not guarantee it, and agents may be able to alter their own instructions.",
+          "Track every agent action to a specific agent and the person who authorized it, and log what each agent did so teams can audit and learn from failures across thousands of agents."
+        ]
+      }
+    },
+    {
+      "id": "6d1aade10c4e",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "source": "Google AI",
+      "published": "2026-12-16T16:00:00+00:00",
+      "news": {
+        "score": 8,
+        "category": "Model Launches",
+        "takeaways": [
+          "Google has introduced Gemini Titanium, a new AI model built specifically for cybersecurity defense tasks and described as top-performing in that area. It signals a push toward specialized AI for protecting computer systems.",
+          "For everyday readers, this suggests AI tools may soon do more to spot and stop digital attacks, though the announcement itself gives few details on how it works or who can use it."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "754c96374800",
+      "title": "Bots have taken over the internet. The data confirms it",
+      "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
+      "source": "MIT Technology Review",
+      "published": "2026-12-16T14:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Society & Impact",
+        "takeaways": [
+          "Cloudflare's yearly review found that automated bots now make up more of web traffic than humans, with AI training crawlers and AI agents growing fast. Bots are increasingly acting for people, such as searching for deals on their behalf.",
+          "This shapes how websites are visited, measured and protected, and it affects anyone who relies on web traffic or online services to reach people."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "50a4dae2f9d5",
+      "title": "Making data security an advantage in the AI era",
+      "url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/",
+      "source": "MIT Technology Review",
+      "published": "2026-12-16T13:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Evaluate tokenization against masking for datasets feeding analytics and AI, checking whether format and relationships needed downstream are preserved. Confirm the approach with your security and compliance owners before rollout.",
+          "Consider tokenizing sensitive fields before data lands in shared lakes to avoid maintaining redundant locked copies. Watch for governance gaps in how tokens are issued, mapped back and audited."
+        ]
+      }
+    },
+    {
+      "id": "03613f4deef3",
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "source": "Anthropic",
+      "published": "2026-12-16T00:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Anthropic and chipmaker Arm are developing a standard called Model Hardware Standard that lets AI agents safely control physical devices like sensors, robots and factory equipment. Partners including Infineon, Universal Robots and AWS are adding support, so AI assistants may soon operate real-world machines.",
+          "This matters because AI is moving beyond chat into controlling physical equipment, which could change how factories, labs and warehouses are run. The standard also sets safety limits for each device, which is central to whether people will trust it."
+        ]
+      },
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Enterprises running robots, sensors or factory equipment should evaluate MHS as a common interface with per-device safety limits, and check which of their hardware and cloud vendors already support it. Pilot it on a single device class before scaling to fleets.",
+          "Plan the safety and authorization model for agent-controlled equipment early, verifying that each device's limits are enforced and that agents only reach authorized devices across the network before any production rollout."
+        ]
+      }
+    },
+    {
+      "id": "4c652b419848",
+      "title": "How Brex is testing Daybreak to speed up security reviews",
+      "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+      "source": "OpenAI",
+      "published": "2026-12-16T00:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise security teams can consider piloting AI-assisted application security review on a limited set of applications before wider rollout, measuring alert prioritization quality first.",
+          "Watch how the early-review lessons on ranking alerts are handled, and define human sign-off points so AI-prioritized findings still pass through your established security assessment process."
+        ]
+      }
+    },
     {
       "id": "6e041aacb596",
       "title": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
@@ -159,6 +363,22 @@
       "teams": null
     },
     {
+      "id": "ae32fbd774cb",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "source": "Google DeepMind",
+      "published": "2026-12-15T18:01:30+00:00",
+      "news": {
+        "score": 7,
+        "category": "Model Launches",
+        "takeaways": [
+          "Google DeepMind has announced Lyria 4, a new version of its AI music generator aimed at working alongside human musicians rather than only producing finished tracks. The article details are not available, so specifics are unclear.",
+          "For everyday readers, this signals AI music tools moving toward collaborative creation, which could change how people make and edit songs."
+        ]
+      },
+      "teams": null
+    },
+    {
       "id": "734dbc9df24e",
       "title": "Google announces Lyria 4 music AI with more \"creative control\"",
       "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
@@ -262,6 +482,22 @@
       }
     },
     {
+      "id": "74ce1881f894",
+      "title": "Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-15T16:32:34+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Map which steps in a multi-step process need human approval before an agent acts, and build explicit review gates into the workflow rather than relying on the agent alone.",
+          "Measure end-to-end cycle time against a manual baseline, and track handoffs between agents and external parties like banks to confirm reported gains hold in your own operations."
+        ]
+      }
+    },
+    {
       "id": "5bd7598fafbd",
       "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
       "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
@@ -283,6 +519,22 @@
           "Benchmark any decision model against your own production cases before adoption, and monitor misrouted tool calls and missed safety flags as agent step counts grow."
         ]
       }
+    },
+    {
+      "id": "547eb3e54a83",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "source": "Google DeepMind",
+      "published": "2026-12-15T09:55:26+00:00",
+      "news": {
+        "score": 7,
+        "category": "Model Launches",
+        "takeaways": [
+          "Google DeepMind has announced a new model called Gemini Decision 2, described as a frontier model aimed at decision-making tasks. Details of its capabilities are not available from the source provided.",
+          "For everyday readers, it signals another step in Google's push to build more capable AI systems that can help people weigh options and make choices."
+        ]
+      },
+      "teams": null
     },
     {
       "id": "2897132784fb",
@@ -1169,237 +1421,6 @@
           "Pilot any agentic checkout with a capped amount and monitor approvals, declined charges and policy blocks. Use these results to decide whether the controls hold up for wider production use."
         ]
       }
-    },
-    {
-      "id": "3db4b79d8fba",
-      "title": "The transition to post-quantum cryptography is urgent but confusing",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1052977/the-transition-to-post-quantum-cryptography-is-urgent-but-confusing",
-      "source": "The Verge",
-      "published": "2026-12-09T17:34:17+00:00",
-      "news": {
-        "score": 7,
-        "category": "Problems & Risks",
-        "takeaways": [
-          "Major tech companies and the NSA have warned that AI findings may expose weaknesses in the cryptography protecting internet traffic, prompting calls to move to post-quantum encryption, which resists future quantum computers.",
-          "This matters to everyday readers because much of online banking, messaging and privacy depends on these codes, and experts say the timing and size of the threat are still unclear."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "05cea0677172",
-      "title": "Google is rolling out its Gemini AI agent for work",
-      "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis",
-      "source": "The Verge",
-      "published": "2026-12-09T14:30:00+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "Google is rolling out its Gemini agent worldwide, a work-focused AI assistant that can complete tasks across Google Workspace apps and connected tools like Slack. It can also be used to create specialized agents called Minis for individuals or teams.",
-          "The agent runs in the cloud, so a task started on one device can be checked on another. For everyday workers, this means AI can handle routine office chores like searching email, documents and calendars."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "9b72ad553e20",
-      "title": "Toward goal-oriented agent improvement with LangSmith Engine",
-      "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
-      "source": "LangChain Blog",
-      "published": "2026-12-09T11:33:07+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Agents in Production",
-        "takeaways": [
-          "Before adopting goal-driven improvement, define the objective, success criteria and review steps your agents must meet, so automated changes can be checked against business intent.",
-          "Watch how Engine's proposed investigations and improvements are logged, approved and rolled back, since production agents need traceable changes before wider rollout."
-        ]
-      }
-    },
-    {
-      "id": "48de2ffa10d6",
-      "title": "LangSmith Tool Gateway: Secure, governed tool use for agents",
-      "url": "https://www.langchain.com/blog/langsmith-tool-gateway",
-      "source": "LangChain Blog",
-      "published": "2026-12-09T11:33:07+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Agents in Production",
-        "takeaways": [
-          "Before letting agents call external tools, check how the gateway handles credentials, identity, and access, and whether its policies and approval steps fit your existing controls. Confirm that traces capture enough detail for audit.",
-          "Since the feature is in public beta, pilot it on low-risk workflows first and watch for changes in stability and governance features before committing to production use."
-        ]
-      }
-    },
-    {
-      "id": "e4507a5db644",
-      "title": "Odyssey’s path to real-time world model inference on Amazon EC2 P6-B200",
-      "url": "https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-08T21:36:23+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Architecture",
-        "takeaways": [
-          "Benchmark a lift-and-shift hardware upgrade against vendor specifications before committing budget, because real gains may be a fraction of the theoretical speedup. Profile GPU idle time and kernel launch overhead first.",
-          "Evaluate CUDA Graphs with static shapes and compiler fusion for inference workloads, since reducing kernel launch overhead cut idle time sharply in this case. Check that such changes preserve output quality."
-        ]
-      }
-    },
-    {
-      "id": "085e8ace2e03",
-      "title": "Get transcripts in seconds with the new Amazon Transcribe synchronous API",
-      "url": "https://aws.amazon.com/blogs/machine-learning/get-transcripts-in-seconds-with-the-new-amazon-transcribe-synchronous-api/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-08T21:31:51+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Architecture",
-        "takeaways": [
-          "Check whether your recorded audio fits the limits: files up to one hour, 25 MB inline or 500 MB from S3, and one of the 11 supported languages.",
-          "Before adopting, test PII redaction and vocabulary filtering against your own call samples in the languages you need, and route longer or bulk files to batch jobs."
-        ]
-      }
-    },
-    {
-      "id": "e94cbfe69674",
-      "title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
-      "source": "The Verge",
-      "published": "2026-12-08T21:31:00+00:00",
-      "news": {
-        "score": 8,
-        "category": "Society & Impact",
-        "takeaways": [
-          "Anthropic now bars its Claude AI models from researching new ways to break widely used encryption, citing recent findings that its models can uncover cryptography weaknesses.",
-          "Encryption protects banking, messaging and websites, so AI companies restricting security research could affect defenders as well as attackers."
-        ]
-      },
-      "teams": {
-        "score": 7,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Review your AI vendor's acceptable use terms for restrictions that could block security work such as cryptography testing or secure protocol design.",
-          "Identify which security teams rely on these models for cryptographic analysis, and set up approved alternatives or documented exceptions before the restrictions cause disruption."
-        ]
-      }
-    },
-    {
-      "id": "554819691c69",
-      "title": "How CentralSquare builds and tests software with AI-driven development",
-      "url": "https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-08T19:52:51+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Agents in Production",
-        "takeaways": [
-          "Connect AI coding agents to ticketing and CI/CD systems through a standard protocol, then pilot one recurring job such as root-cause analysis before expanding scope. Track time saved against a baseline.",
-          "Package proven workflows as shared, versioned skills with mandatory developer approval gates, and commit codebase context files to repositories so every session starts from the same conventions."
-        ]
-      }
-    },
-    {
-      "id": "9bf174e04405",
-      "title": "Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime",
-      "url": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-08T19:17:05+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Before letting agents run in production, enforce a deny-by-default outbound policy covering file access, commands, HTTP destinations and tool calls, and test it under the same policy used in production. Keep tool credentials outside the agent's runtime so the agent never holds them.",
-          "Review whether agent sessions run in dedicated microVMs and inside private network segments with no internet route except through a gateway. Monitor policy decisions in logs to confirm denials and to catch sequences of actions that could leak data."
-        ]
-      }
-    },
-    {
-      "id": "bf86a32461a7",
-      "title": "Evaluating GPU Node Health in AI Factories with NVIDIA Health Validation",
-      "url": "https://developer.nvidia.com/blog/evaluating-gpu-node-health-in-ai-factories-with-nvidia-health-validation/",
-      "source": "NVIDIA Technical Blog",
-      "published": "2026-12-08T18:23:01+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Architecture",
-        "takeaways": [
-          "Run health validation on each GPU node before scheduling workloads and again before returning a repaired node to service. Treat a failed check as a hard gate, not a warning.",
-          "Audit where node health checks live today, such as provisioning scripts, scheduler hooks and monitoring tools. Consolidate their thresholds and fault definitions so they do not drift apart."
-        ]
-      }
-    },
-    {
-      "id": "c1dac8410497",
-      "title": "Car prices to tick up as AI data centers gobble up chips needed by automakers",
-      "url": "https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says/",
-      "source": "Ars Technica",
-      "published": "2026-12-08T17:53:05+00:00",
-      "news": {
-        "score": 7,
-        "category": "Problems & Risks",
-        "takeaways": [
-          "AI data centers are competing with automakers for memory and other chips, and a report says new car prices could rise by about $300 by 2027. Some automakers have already been forced to pause production for several days.",
-          "Everyday buyers could pay more for new cars because chip makers are prioritising the much higher prices that data center companies are willing to pay. It shows how AI demand can ripple into everyday products."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "4e1f3dede36d",
-      "title": "Google unveils Nano Banana 3 image model supporting transparency and layers",
-      "url": "https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers/",
-      "source": "Ars Technica",
-      "published": "2026-12-08T17:14:00+00:00",
-      "news": {
-        "score": 7,
-        "category": "Model Launches",
-        "takeaways": [
-          "Google has released Nano Banana 3, a new image generation model that it says improves accuracy, multi-turn editing consistency, and supports transparent backgrounds and layered images.",
-          "For everyday users, this means edited images should stay closer to the original subject across several revisions, and designers may get more flexible files to work with."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "696c49d84603",
-      "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
-      "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
-      "source": "MIT Technology Review",
-      "published": "2026-12-08T17:00:00+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Architecture",
-        "takeaways": [
-          "Pilot the early-access API on one high-value site, such as a facility you already scan, and measure how quickly re-scans reveal changes compared with your current lidar workflow.",
-          "Check the 17-centimeter average localization accuracy and robot success rates against your own conditions before relying on maps for GPS-free navigation, since vendor pilot figures may not transfer."
-        ]
-      }
-    },
-    {
-      "id": "dae8af6d8553",
-      "title": "Nano Banana 3 brings precise creative control to your images",
-      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
-      "source": "Google DeepMind",
-      "published": "2026-12-08T14:20:38+00:00",
-      "news": {
-        "score": 7,
-        "category": "Model Launches",
-        "takeaways": [
-          "Google DeepMind has announced Nano Banana 3, an image model aimed at giving people more precise creative control over their pictures. The available text gives no technical specs, so the original post is the place to check details.",
-          "For everyday readers, this points to better tools for adjusting and editing photos and graphics, which matters if the control works as described in practice."
-        ]
-      },
-      "teams": null
     }
   ]
 }
