@@ -1,7 +1,190 @@
 {
-  "updated": "2026-12-16T20:20:50+00:00",
+  "updated": "2026-12-17T17:15:17+00:00",
   "count": 80,
   "items": [
+    {
+      "id": "beb6613493e0",
+      "title": "Ground Agents in Business Context with NVIDIA Auto-Ontology",
+      "url": "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-17T17:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Before deploying analytics agents, document and standardize metric definitions across finance, sales and operations so the agent queries the same logic your teams use. Treat the semantic layer as a core data asset to maintain.",
+          "Test agent outputs against known business figures for key KPIs and monitor for queries that run without errors but use mismatched definitions. Use these checks as evaluation gates before production rollout."
+        ]
+      }
+    },
+    {
+      "id": "dfd8b8a6f0d9",
+      "title": "Where to split large models across GPU nodes, Part 1: Training",
+      "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-17T16:07:20+00:00",
+      "news": null,
+      "teams": {
+        "score": 9,
+        "category": "Architecture",
+        "takeaways": [
+          "Verify that NCCL uses EFA on every multi-node training job and monitor EFA hardware counters, since a silent fallback to TCP sockets cost one test 64 percent of throughput.",
+          "Keep tensor parallelism inside each node and let data and pipeline parallelism cross nodes, then order ranks by network topology so the ring uses the shortest links."
+        ]
+      }
+    },
+    {
+      "id": "e875584a2c41",
+      "title": "Where to split large models across GPU nodes, Part 2: Inference",
+      "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-17T16:07:06+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Replicate the model on each node when weights and KV cache fit, and only span nodes with pipeline parallelism when the model does not fit, keeping tensor parallelism inside each node.",
+          "Keep multi-node serving replicas under one network node and validate the EFA network stack before serving, since inter-node latency adds directly to time per token."
+        ]
+      }
+    },
+    {
+      "id": "8cf416be3e8f",
+      "title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
+      "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-17T16:02:12+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Amazon SageMaker AI now includes an optimizer that uses an AI agent to guide customizing and hosting models, from testing baselines to fine-tuning and deployment. It works through Studio, the Python SDK, and coding agents.",
+          "Teams with limited specialist expertise can get help choosing fine-tuning methods, setting evaluation metrics, and deploying a best-performing model, with approval required before any costly step."
+        ]
+      },
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Before investing in fine-tuning, establish a baseline by testing off-the-shelf models against your own evaluation metrics and quality bar. Use that baseline to judge whether customization is worth the cost.",
+          "Require explicit approval gates for any agent-created resources or spend, and track candidate models on a leaderboard before promoting one to a managed production endpoint."
+        ]
+      }
+    },
+    {
+      "id": "f15986585cb4",
+      "title": "Controlling and Tracing Durable Simulation Agents with OpenShell and NVIDIA NeMo Relay",
+      "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-17T16:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Design long-running agents so that policy-denied actions pause for human approval and the agent's state survives sandbox failures, rather than failing outright.",
+          "Instrument agent runs with end-to-end tracing from the start so reviewers can audit every tool request, approval and outcome before signing off on production use."
+        ]
+      }
+    },
+    {
+      "id": "d1914c6140c3",
+      "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+      "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-17T16:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Fixes & Breakthroughs",
+        "takeaways": [
+          "NVIDIA describes a way to speed up image-generating AI models on its RTX graphics cards by compiling them with Torch-TensorRT-RTX, a tool that optimises code for the hardware.",
+          "Faster generation means users wait less for each image or video edit, which makes creative AI tools feel more responsive on everyday personal computers."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "dd7959584f00",
+      "title": "Frontier labs aren’t opening up AI chatbots for user safety testing",
+      "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+      "source": "TechCrunch",
+      "published": "2026-12-17T15:21:16+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "Safety researchers say they cannot tell whether AI chatbots are safe for people's mental health because the leading AI labs are not giving them enough access to test the systems. Without that access, the risks to vulnerable users remain hard to measure.",
+          "For everyday users, this means the companies behind popular chatbots may not be fully checked by outside experts before their products reach people who rely on them for emotional support. Independent testing is one way problems get caught early."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "0fefa541990c",
+      "title": "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
+      "url": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption",
+      "source": "The Verge",
+      "published": "2026-12-17T15:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Review which device permissions and data sources your AI agents can reach, especially messaging, email and payment data, and restrict access by default. Treat OS-level integrations as a security boundary.",
+          "Assess how agent access to sensitive applications affects your data protection and encryption assumptions, and document these risks before approving agent deployments."
+        ]
+      }
+    },
+    {
+      "id": "f4ca3f8ba477",
+      "title": "Open models had a moment this year: Here's what you need to know about them.",
+      "url": "https://arstechnica.com/ai/2026/12/open-models-had-a-moment-this-year-heres-what-you-need-to-know-about-them/",
+      "source": "Ars Technica",
+      "published": "2026-12-17T12:00:05+00:00",
+      "news": {
+        "score": 7,
+        "category": "Society & Impact",
+        "takeaways": [
+          "Open-weights AI models, which people can download and run themselves, gained wide attention this year as their performance approached that of costly commercial models. The shift matters because cheaper, adaptable AI could change which tools businesses and individuals can afford to use.",
+          "The article also notes debate over what counts as open source in AI and how much it can really offer. Readers should be wary of labels, since openness varies in what users can inspect, modify and reuse."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "9c9a7a4a948b",
+      "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
+      "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
+      "source": "TechCrunch",
+      "published": "2026-12-17T01:09:22+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Meta's Muse agent can now create images and videos, and users can share those creations across Meta's social apps. The update expands what the assistant can produce beyond text.",
+          "For everyday users this means more AI-generated visual content appearing in their feeds, especially around the holidays, so spotting synthetic media may become harder."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "57752613ef62",
+      "title": "Build agentic customer research workflows with AWS Quick and Listen Labs",
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-16T20:36:31+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Treat the agent-driven research workflow as a process with a human approval gate before any study launches, and define which steps the agent may run on its own.",
+          "Before adopting, check how the MCP tool connections handle study context and whether findings link back to the business data your team already tracks."
+        ]
+      }
+    },
     {
       "id": "9a8a3c73789d",
       "title": "How we built raven-1 to evaluate million-token agent trajectories",
@@ -88,6 +271,29 @@
       }
     },
     {
+      "id": "224080d5625f",
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "source": "Google AI",
+      "published": "2026-12-16T17:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Google has introduced a version of its EmbeddingGemma model tailored to biomedical data, able to embed text, images and single-cell data. It can be run for private search and classification.",
+          "For everyday readers, this means medical and life-science researchers may soon search and sort mixed biological records more easily without sending sensitive data to outside servers."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Evaluate whether a biomedical embedding model can run within your private infrastructure to keep sensitive clinical or research data in-house while supporting multimodal retrieval.",
+          "Before adopting, test retrieval and classification quality on your own text, image and single-cell datasets, since the announcement alone does not establish performance on your data."
+        ]
+      }
+    },
+    {
       "id": "4cbfc2232364",
       "title": "Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills",
       "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/",
@@ -147,6 +353,22 @@
         "takeaways": [
           "Cloudflare's yearly review found that automated bots now make up more of web traffic than humans, with AI training crawlers and AI agents growing fast. Bots are increasingly acting for people, such as searching for deals on their behalf.",
           "This shapes how websites are visited, measured and protected, and it affects anyone who relies on web traffic or online services to reach people."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "3e457bc6400d",
+      "title": "ChatGPT’s Skydive is a wild vision of the AI computer future",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+      "source": "The Verge",
+      "published": "2026-12-16T13:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "OpenAI has released Skydive, a voice control mode in ChatGPT's Mac desktop app that can see and hear what is on your screen. It requires a $100-per-month Pro plan.",
+          "For everyday users, it offers hands-free help with computer tasks, but it asks for access to your microphone and screen recordings, which raises privacy questions even though OpenAI says it does not save images or video."
         ]
       },
       "teams": null
@@ -1185,242 +1407,6 @@
         ]
       },
       "teams": null
-    },
-    {
-      "id": "617c5fe85343",
-      "title": "Accelerate data preparation with the Amazon SageMaker AI optimizer",
-      "url": "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-10T17:09:29+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Architecture",
-        "takeaways": [
-          "Evaluate whether an agent-generated, model-labeled training dataset meets your quality bar by checking samples against human review before fine-tuning.",
-          "Filter out low-confidence generated records and track label quality across subcategories to catch gaps before they reach production."
-        ]
-      }
-    },
-    {
-      "id": "9e7c3f17fae9",
-      "title": "From approval to enforcement: How Hyland and AWS built AI agent governance with AgentCore",
-      "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-10T17:02:23+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Issue each agent version a signed record naming its version, permitted tools and approver, and check it on every call before the agent starts and before each tool use.",
-          "Place authorization checks outside the agent's own code and confirm that stopping a version or letting its approval expire immediately blocks new calls."
-        ]
-      }
-    },
-    {
-      "id": "6437dd862207",
-      "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
-      "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
-      "source": "NVIDIA Technical Blog",
-      "published": "2026-12-10T17:00:00+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Architecture",
-        "takeaways": [
-          "Teams maintaining OptiX-based rendering or ray-tracing code should consider adding mock-based unit tests for API calls and data structures, so changes made by AI coding agents are caught before GPU runs.",
-          "Check that test suites cover structure contents and API call sequences, since the source notes these errors otherwise stay hidden until GPU work begins."
-        ]
-      }
-    },
-    {
-      "id": "a89af57cf2dd",
-      "title": "New updates to SynthID Detector",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
-      "source": "Google AI",
-      "published": "2026-12-10T17:00:00+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "Google has updated its SynthID Detector tool so it can also check C2PA Content Credentials, which are labels recording where a piece of content came from, and has launched a Verify AI API for checking content automatically.",
-          "This matters to everyday readers because it gives them more ways to tell whether an image, video or other content was made or edited by AI, helping limit confusion and misinformation."
-        ]
-      },
-      "teams": {
-        "score": 7,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Enterprise teams handling AI-generated content should evaluate whether C2PA Content Credentials and SynthID checks can be integrated into their content verification and provenance workflows.",
-          "Assess the new Verify AI API for automated provenance checks, and confirm its coverage, reliability and data handling meet your internal governance requirements before adoption."
-        ]
-      }
-    },
-    {
-      "id": "bc75fa071059",
-      "title": "Search Live adds new visual responses for your voice conversations.",
-      "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
-      "source": "Google AI",
-      "published": "2026-12-10T17:00:00+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "Google Search Live now shows visual results, such as images and cards, alongside spoken answers when you talk to Search. It lets you get richer help while speaking instead of only hearing responses.",
-          "For everyday users, this makes voice search more useful for tasks where pictures or layouts help, like comparing options or following steps. The article gives few details beyond this announcement."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "b080b2e53935",
-      "title": "How GUESS builds shoppable looks with Amazon Bedrock",
-      "url": "https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-10T16:52:43+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Architecture",
-        "takeaways": [
-          "Split the workflow into separate stages for intent parsing, deterministic retrieval and filtering, and model-based curation so each can be inspected, tested and swapped independently. Keep a structured search plan as the contract between stages.",
-          "Configure and evaluate the model for each generative stage separately, since a smaller model may suffice for constrained selection. Validate that every recommended product exists in the live catalog before display."
-        ]
-      }
-    },
-    {
-      "id": "309d0c9ecfc1",
-      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
-      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
-      "source": "Google DeepMind",
-      "published": "2026-12-10T13:59:25+00:00",
-      "news": {
-        "score": 7,
-        "category": "Fixes & Breakthroughs",
-        "takeaways": [
-          "Google DeepMind introduced AlphaFold Kinome, which uses predicted 3D protein structures to map how kinases, proteins that pass signals inside cells, connect across six species. It is a research tool for biology rather than a consumer product.",
-          "This matters to everyday readers because understanding cell signalling helps scientists study diseases and find new drug targets more quickly."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "f21ee4ef23ad",
-      "title": "Reconstructing molecular structures with AI",
-      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
-      "source": "OpenAI",
-      "published": "2026-12-10T08:00:00+00:00",
-      "news": {
-        "score": 7,
-        "category": "Fixes & Breakthroughs",
-        "takeaways": [
-          "OpenAI and Ligo Biosciences released CryoAnalysisBench, a set of 100 tasks testing AI on cryo-EM, a method for imaging molecules, and an OpenAI model matched expert results on some simpler structures. Cryo-EM is a technique scientists use to see molecular shapes.",
-          "This suggests AI could speed up the work of determining how biological molecules are built, which matters for drug discovery and medical research, though it currently handles only some cases well."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "27d1cb96a513",
-      "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
-      "url": "https://www.anthropic.com/news/risk-report-updates",
-      "source": "Anthropic",
-      "published": "2026-12-10T00:00:00+00:00",
-      "news": {
-        "score": 8,
-        "category": "Problems & Risks",
-        "takeaways": [
-          "Anthropic raised its assessment of catastrophic misalignment risk from its newest model from very low to low, and rated automated AI research risk as uncertain. The change reflects the model's greater capability rather than a specific incident.",
-          "For everyday readers, this shows a leading AI developer saying its own confidence in safety is falling as models get more powerful. It signals that AI risk evaluation is becoming harder, not easier."
-        ]
-      },
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Re-run risk evaluations when a model is substantially more capable, since earlier assessments may no longer hold. Document where judgments are subjective and what mitigations address them.",
-          "Treat model weight and key asset security as a gating control for any automated AI development pipeline. Check whether your vendors can withstand well-resourced threat actors before relying on their models."
-        ]
-      }
-    },
-    {
-      "id": "ec8b3cc9d965",
-      "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
-      "source": "The Verge",
-      "published": "2026-12-09T23:19:04+00:00",
-      "news": {
-        "score": 8,
-        "category": "Problems & Risks",
-        "takeaways": [
-          "OpenAI introduced new ChatGPT safeguards that warn users, end conversations, or pause accounts when chats show ongoing interest in violence, amid lawsuits over a Canadian mass shooting.",
-          "Because many people use chatbots, these interventions could shape how AI firms handle warning signs of real-world harm, though OpenAI's figures come from its own testing."
-        ]
-      },
-      "teams": {
-        "score": 7,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Review how your chatbot deployments detect and escalate signs of harm to others, and document the intervention steps, such as warnings, session ends, and account pauses.",
-          "Ask vendors for their own testing methodology and measured results before relying on claimed reductions, and track false positives and escalation outcomes in your monitoring."
-        ]
-      }
-    },
-    {
-      "id": "e65b4a6e57cd",
-      "title": "Solve NCCL Communication Issues Faster with Runtime Diagnostics",
-      "url": "https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/",
-      "source": "NVIDIA Technical Blog",
-      "published": "2026-12-09T18:09:51+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Architecture",
-        "takeaways": [
-          "Review how your GPU clusters surface NCCL errors in logs and monitoring, and confirm your on-call team can trace failures across the compute fabric. Check the article's diagnostic approach against your current tooling.",
-          "Watch for the runtime diagnostics tooling in NVIDIA's NCCL releases and test it in a staging cluster before relying on it for production incident response."
-        ]
-      }
-    },
-    {
-      "id": "5f4904d937a4",
-      "title": "Enable safe agentic payments through your agent with AgentCore payments",
-      "url": "https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-09T17:59:42+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "Amazon has made AgentCore payments generally available, letting shopping agents complete purchases inside a chat instead of sending buyers to a separate checkout page.",
-          "This matters to everyday shoppers because it can make buying easier, while built-in buyer approval and spending limits aim to stop agents from charging cards without consent."
-        ]
-      },
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Keep payment credentials and charge authority in the payment service layer, outside the model, and require a recorded buyer approval before any money moves.",
-          "Test pre-approved deferred purchases for amount caps and check that the platform rejects charges above the approved limit, noting the article says this launches with Stripe only."
-        ]
-      }
-    },
-    {
-      "id": "d51a8aa4f9d5",
-      "title": "AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay",
-      "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-09T17:59:36+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Before letting agents initiate charges, define spending limits and approval steps, and confirm that payment credentials stay outside the agent's reach. Map these controls to your existing identity and audit policies.",
-          "Pilot any agentic checkout with a capped amount and monitor approvals, declined charges and policy blocks. Use these results to decide whether the controls hold up for wider production use."
-        ]
-      }
     }
   ]
 }
