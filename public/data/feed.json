@@ -1,7 +1,206 @@
 {
-  "updated": "2026-12-17T17:15:17+00:00",
+  "updated": "2026-12-18T16:49:07+00:00",
   "count": 80,
   "items": [
+    {
+      "id": "1fd8c246d459",
+      "title": "Agents Are Going Async",
+      "url": "https://www.langchain.com/blog/agents-are-going-async",
+      "source": "LangChain Blog",
+      "published": "2026-12-18T16:20:23+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Review how the orchestrator dispatches work to background subagents, and how progress notifications and approval gates are handled before running long tasks in production.",
+          "Test that an agent remains responsive and that failed or stalled background workers are surfaced and recoverable before relying on async agents for business processes."
+        ]
+      }
+    },
+    {
+      "id": "4395f5ad76ae",
+      "title": "Why managed agents are the next big thing in agent building",
+      "url": "https://www.langchain.com/blog/why-managed-agents-are-the-next-big-thing-in-agent-building",
+      "source": "LangChain Blog",
+      "published": "2026-12-18T16:18:24+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "LangChain has introduced Managed Agents, a hosted way to build, run and deploy Deep Agents, which are AI agents that carry out multi-step tasks.",
+          "For everyday readers, this means building capable AI assistants may need less custom plumbing, since the hosting, streaming, memory and access controls come bundled."
+        ]
+      },
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Evaluate whether a managed agent runtime with built-in sandboxes, evals, memory and auth can shorten your path from prototype to production compared with self-hosting.",
+          "Before adopting, verify how sandboxing, authentication and evaluation work in the platform and confirm they meet your security and compliance requirements."
+        ]
+      }
+    },
+    {
+      "id": "803782c5d487",
+      "title": "How We Optimized Browser Use for Deep Agents",
+      "url": "https://www.langchain.com/blog/how-we-optimized-browser-use-for-deep-agents",
+      "source": "LangChain Blog",
+      "published": "2026-12-18T16:17:42+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Before adopting a browser toolset for agents, benchmark several candidates against your own tasks and record success rates and failure modes. Use traces and evaluations to compare them rather than relying on demos.",
+          "Instrument browser-driven agent runs with tracing and eval suites so you can tune tool behaviour and catch regressions as the underlying toolset changes."
+        ]
+      }
+    },
+    {
+      "id": "4d4e6a6ee724",
+      "title": "How to Build Proactive, Always-On Agents with the Schedules SDK in Managed Agents",
+      "url": "https://www.langchain.com/blog/proactive-agents",
+      "source": "LangChain Blog",
+      "published": "2026-12-18T16:17:04+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Evaluate whether scheduled, unattended agent runs fit your workflows, and define what each run may read, write, and escalate before enabling them.",
+          "Monitor scheduled runs for repeated failures, runaway costs, and stale memory, since agents triggered without user input are harder to supervise."
+        ]
+      }
+    },
+    {
+      "id": "d714817ae2f9",
+      "title": "OpenAI adds live video chat to ChatGPT",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+      "source": "TechCrunch",
+      "published": "2026-12-18T16:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "OpenAI has added a live video chat feature to ChatGPT, powered by a newly introduced model called GPT-Live-1.2. Users can now talk with the assistant through live video rather than only text or voice.",
+          "For everyday users this means the assistant can respond to what it sees through the camera in real time, which opens new ways to get help with tasks. The article provides few details beyond this, so capabilities and limits remain unclear."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "2d01740fb775",
+      "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+      "source": "The Verge",
+      "published": "2026-12-18T13:00:03+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Anthropic says teams of its Claude AI agents generated tens of thousands of potential biology discoveries by analyzing public genomics data. The company wants human scientists to test these hypotheses in real labs.",
+          "For everyday readers, this shows AI being used to propose scientific ideas at large scale, but every claim still needs real-world experimental verification before it counts as a discovery."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "3aeade938fba",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source": "OpenAI",
+      "published": "2026-12-18T08:00:00+00:00",
+      "news": {
+        "score": 8,
+        "category": "Model Launches",
+        "takeaways": [
+          "OpenAI released GPT-Live-1.2, a model that processes video and audio simultaneously, so it can watch what you share while talking with you. It is available in ChatGPT and through the OpenAI API.",
+          "For everyday users, this means the assistant can respond to what it sees in real time during a conversation, rather than waiting for you to describe or upload something first."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "34127d6aefbd",
+      "title": "Thinking Machines launches its real-time AI model in limited preview",
+      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+      "source": "TechCrunch",
+      "published": "2026-12-18T01:32:25+00:00",
+      "news": {
+        "score": 7,
+        "category": "Model Launches",
+        "takeaways": [
+          "Thinking Machines, the AI lab led by Mira Murati, has released its real-time AI model in a limited preview, months after first showing it. Real-time models respond to input as it arrives instead of waiting for a full request.",
+          "For everyday readers, this is a sign that conversational AI is moving toward faster, more interactive use, though broader access is still limited."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "f17cd330eb80",
+      "title": "Build and refine dashboards through conversation in AWS Quick",
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-17T21:02:54+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Pilot conversational dashboard editing on a non-critical weekly review, and check that the expressions Quick proposes match the intended metric definitions before publishing. Keep BI authors as reviewers of calculated fields.",
+          "Verify that Quick's warnings about changes that hide data are surfaced to report consumers, and establish a review step for new sheets generated from natural language prompts before leadership use."
+        ]
+      }
+    },
+    {
+      "id": "f9d7feb4f49c",
+      "title": "Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2",
+      "url": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-17T18:31:34+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Limit agent permissions through tool configuration and access controls, for example read-only MCP tools, rather than relying on prompt wording, and require human sign-off for irreversible actions like production deployments.",
+          "Measure agent impact from existing engineering data such as git history and issue resolution times, and standardize pipeline templates first so agents operate within a consistent, auditable structure."
+        ]
+      }
+    },
+    {
+      "id": "513b8a967fa2",
+      "title": "How operations teams use AWS Quick to achieve operational excellence",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-17T18:12:48+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Map which handoffs in your operations workflows are manual and time-consuming, then evaluate whether an automated flow with monitoring and alerting can reliably take over those steps.",
+          "Before relying on an automated flow, define thresholds, escalation routes and a human review point, and measure the hours saved against the failure cases you have not yet tested."
+        ]
+      }
+    },
+    {
+      "id": "54cf4cc6580f",
+      "title": "Flexible Floating Point Precision and Analysis in CCCL",
+      "url": "https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-17T17:39:15+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Before choosing float, double or emulated higher precision, run precision analysis on your numerical kernels to confirm the accuracy you actually need. Weigh that against the performance cost.",
+          "Benchmark emulated float-float and double-double paths on your target GPUs, since their speed and memory trade-offs determine whether they fit production workloads."
+        ]
+      }
+    },
     {
       "id": "beb6613493e0",
       "title": "Ground Agents in Business Context with NVIDIA Auto-Ontology",
@@ -1194,219 +1393,6 @@
           "Review model-version dependencies and plan a controlled migration path, including regression testing and cost comparisons, so a new flagship can be adopted without disrupting current deployments."
         ]
       }
-    },
-    {
-      "id": "b981da76d36a",
-      "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
-      "source": "The Verge",
-      "published": "2026-12-11T19:00:00+00:00",
-      "news": {
-        "score": 8,
-        "category": "Model Launches",
-        "takeaways": [
-          "OpenAI released GPT-6.3 Astra, a more efficient flagship model that handles video and audio directly instead of converting them to images and transcripts first.",
-          "This means AI can better pick up on things like a speaker's tone and how sounds line up with on-screen action, which makes it more useful for creative and media work."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "d3b3949e6ff9",
-      "title": "Why dim software factories are the way forward",
-      "url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
-      "source": "MIT Technology Review",
-      "published": "2026-12-11T18:23:07+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Enterprise teams should stop relying on line-by-line human review as the main control once agents generate large volumes of code, and build quality checks into the pipeline instead.",
-          "Design a dim software factory with people accountable at key stages and automated quality gates elsewhere, and watch for reviewers deferring to AI suggestions even when those suggestions are wrong."
-        ]
-      }
-    },
-    {
-      "id": "4763bfe7d1fa",
-      "title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
-      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-11T16:12:47+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "AWS has previewed Claude Managed Agents on Amazon Bedrock, a managed service that runs the loop where an AI model repeatedly calls tools to complete a multi-step task. Developers no longer have to build and maintain that plumbing themselves.",
-          "For everyday readers this means companies can deploy longer-running AI assistants that take actions across tools more easily, though it is still a preview and early in its rollout."
-        ]
-      },
-      "teams": {
-        "score": 8,
-        "category": "Agents in Production",
-        "takeaways": [
-          "Before piloting this preview, map which parts of your agent loop, sandboxing and session state you would hand to a managed service, and confirm where tool execution and stored history will live.",
-          "Validate AWS-side controls, data retention and deletion of session history and memory against your compliance requirements before moving any agent from pilot to production."
-        ]
-      }
-    },
-    {
-      "id": "dd771960aa9c",
-      "title": "Easing power grid congestion",
-      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
-      "source": "Google DeepMind",
-      "published": "2026-12-11T14:59:34+00:00",
-      "news": {
-        "score": 7,
-        "category": "Fixes & Breakthroughs",
-        "takeaways": [
-          "Google DeepMind has introduced CANOS-PST and CANOS-Switch, tools that help grid operators relieve power grid congestion within milliseconds. They are AI-driven methods for managing electricity flow on crowded transmission lines.",
-          "Electricity grids that become overloaded can lead to outages or costly rerouting, so faster congestion relief can help keep power flowing more reliably. It's a practical example of AI supporting critical infrastructure."
-        ]
-      },
-      "teams": {
-        "score": 7,
-        "category": "Architecture",
-        "takeaways": [
-          "Enterprise teams running real-time infrastructure optimisation should evaluate whether millisecond-scale control decisions fit within their existing operational and safety validation processes. Confirm latency requirements before scoping any pilot.",
-          "Treat grid-style AI tools as safety-critical systems, with clear fallback procedures, monitoring, and human override paths before relying on automated control recommendations in production."
-        ]
-      }
-    },
-    {
-      "id": "e9e709dd7903",
-      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
-      "source": "OpenAI",
-      "published": "2026-12-11T00:00:00+00:00",
-      "news": {
-        "score": 7,
-        "category": "Problems & Risks",
-        "takeaways": [
-          "Mozilla says an AI model named GPT-6 Cyber helped its team find 146 bugs in the Firefox browser during roughly three weeks of testing.",
-          "This shows AI can speed up finding security flaws in widely used software, and human engineers still check the findings and approve fixes before users receive them."
-        ]
-      },
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Treat AI-assisted vulnerability discovery as a triage input: have engineers validate each finding and review every fix before release, as Mozilla's engineers did.",
-          "Measure your own results by tracking how many findings are confirmed and how long review takes, so you can judge whether AI security scanning fits your release process."
-        ]
-      }
-    },
-    {
-      "id": "347d71f1c41d",
-      "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
-      "url": "https://huggingface.co/blog/hf-s3ream",
-      "source": "Hugging Face Blog",
-      "published": "2026-12-11T00:00:00+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Architecture",
-        "takeaways": [
-          "Evaluate streaming transfer from Amazon S3 to Hugging Face Buckets for moving petabyte-scale datasets without full local staging. Confirm throughput, cost and failure recovery in a pilot before committing to a migration path.",
-          "Check egress charges and data governance controls on both sides, since moving data across cloud platforms affects cost and access policies. Read the full post for details, as the summary was unavailable."
-        ]
-      }
-    },
-    {
-      "id": "a3d134d1bc04",
-      "title": "How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore",
-      "url": "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-10T22:29:27+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Agents in Production",
-        "takeaways": [
-          "Scope the agent to read-only tools that reuse existing APIs and access controls, so it returns sourced answers without new write-level risk. Verify that it inherits each user's permissions.",
-          "Plan for multi-tenant data isolation and multi-region operation early, since the architecture moved from a custom Lambda layer to a managed agent runtime as usage matured."
-        ]
-      }
-    },
-    {
-      "id": "8d1d48ee03e4",
-      "title": "Build conversational voice agents on WebRTC with Amazon IVS",
-      "url": "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-10T21:29:28+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Architecture",
-        "takeaways": [
-          "Evaluate WebRTC versus WebSocket transport for voice agents, since UDP-based delivery avoids the stalls caused by TCP head-of-line blocking under packet loss.",
-          "Measure end-to-end audio latency and interruption handling across real user networks before committing, rather than relying on the model's speed alone."
-        ]
-      }
-    },
-    {
-      "id": "35717aeeb710",
-      "title": "How Databox built personalization into Genie with Amazon Bedrock AgentCore Memory",
-      "url": "https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-10T20:12:17+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Architecture",
-        "takeaways": [
-          "Consider a managed memory service with per-user isolation when your AI assistant must retain business context across sessions without custom memory infrastructure.",
-          "Load relevant stored memory before the agent starts a conversation, and verify that each user's memory stays scoped to their own workspace."
-        ]
-      }
-    },
-    {
-      "id": "af1207ad2425",
-      "title": "Track agent failures with continuous insights in Amazon Bedrock AgentCore",
-      "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-10T19:11:01+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Enterprise teams running agents in production should use stable failure tracking to measure whether each prompt, tool, or model change increases or decreases a given failure type across releases. Watch for insights that reappear or grow after changes.",
-          "Set up continuous evaluation so new failure clusters surface automatically, and review root-cause and suggested-fix outputs before sign-off. Confirm that the trace-to-insight flow meets your data residency and governance requirements."
-        ]
-      }
-    },
-    {
-      "id": "9a54030e7cf3",
-      "title": "Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context",
-      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-10T18:52:09+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Opt in to the Glue Data Catalog integration for SageMaker AI and verify that lineage from source data through training to endpoints is captured for your models.",
-          "Use the catalog's lineage and business metadata to answer risk and audit questions about which data trained a model and who approved it before sign-off."
-        ]
-      }
-    },
-    {
-      "id": "a53e8e7f73d0",
-      "title": "Gemini Notebook upgrade promises 93% fewer hallucinations",
-      "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/",
-      "source": "Ars Technica",
-      "published": "2026-12-10T17:25:57+00:00",
-      "news": {
-        "score": 7,
-        "category": "Fixes & Breakthroughs",
-        "takeaways": [
-          "Google moved its Gemini Notebook research tool onto the newer Gemini 4 models, which it says cut hallucinations, or made-up answers, by 93 percent in its internal test. Citation accuracy also rose 21 percent by Google's measure.",
-          "For everyday users, this suggests research summaries and source-backed answers may be more trustworthy, though the figures come from Google's own benchmark and should be checked independently."
-        ]
-      },
-      "teams": null
     }
   ]
 }
