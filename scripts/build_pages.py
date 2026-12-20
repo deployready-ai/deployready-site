@@ -60,13 +60,14 @@ SEO_TITLES = {
     "/ask/": "Ask an AI Expert a Question, Free | DeployReady",
     "/blueprints/": "AI Architecture Blueprints for Production | DeployReady",
     "/thoughts/ai-data-security-protect-company-data/": "AI Data Security: How to Stop Company Data Leaking Into LLMs",
+    "/answers/ai-skills-employers-want/": "AI Skills Employers Want in 2026 (and How to Prove Them)",
 }
 
 
 # Search-result descriptions written for Google, where the page's own summary would be cut off.
 SEO_DESCS = {
     "/answers/will-ai-take-my-job/": "For most people, AI will change their job before it replaces it. Which jobs are most at risk, and simple ways to protect your career now.",
-    "/answers/ai-skills-employers-want/": "Most employers don't want AI engineers. They want people who use AI well in their role. The AI skills they look for, and how to show you have them.",
+    "/answers/ai-skills-employers-want/": "The 8 AI skills employers hire for in 2026, by role, and how to prove each one. Plus the latest data on AI pay, entry-level jobs and a 30-day plan.",
     "/answers/use-ai-for-resume-and-job-search/": "Use AI as an editor and coach, not a ghostwriter. How to tailor your resume to each job, prepare for interviews and stand out to recruiters.",
     "/answers/use-ai-at-work-safely/": "Yes, if you follow your employer's rules and keep confidential data out of consumer tools. What's risky, what's safe and how to protect company information.",
     "/answers/learn-ai-with-no-coding/": "Start by using AI, not studying it. A simple step-by-step path to learn AI with no coding background, starting with a few weeks of real tasks.",
@@ -1056,14 +1057,43 @@ def first_sentences(text, n=2):
 
 
 def render_blocks(blocks):
+    """Answer body blocks. All text is escaped; ("links", ...) and ("sources", ...) take (text, href) pairs."""
     out = []
     for kind, val in blocks:
         if kind == "h":
-            out.append(f"<h2>{e(val)}</h2>")
+            hid = re.sub(r"[^a-z0-9]+", "-", val.lower()).strip("-")[:60]
+            out.append(f'<h2 id="{hid}">{e(val)}</h2>')
+        elif kind == "h3":
+            out.append(f"<h3>{e(val)}</h3>")
         elif kind == "p":
             out.append(f"<p>{e(val)}</p>")
         elif kind in ("ul", "ol"):
             out.append(f"<{kind}>" + "".join(f"<li>{e(i)}</li>" for i in val) + f"</{kind}>")
+        elif kind == "steps":  # [(label, text)]
+            out.append('<ol class="ans-steps">' + "".join(
+                f"<li><strong>{e(k)}</strong> {e(t)}</li>" for k, t in val) + "</ol>")
+        elif kind == "stats":  # [(number, label, source)]
+            out.append('<div class="ans-stats">' + "".join(
+                f'<div class="ans-stat"><b>{e(n)}</b><span>{e(l)}</span><small>{e(src)}</small></div>'
+                for n, l, src in val) + "</div>")
+        elif kind == "table":  # {"head": [...], "rows": [[...]]}; the first cell of each row is its header
+            head = "".join(f'<th scope="col">{e(h)}</th>' for h in val["head"])
+            rows = "".join("<tr>" + "".join(
+                (f'<th scope="row">{e(c)}</th>' if i == 0 else f'<td data-label="{e(val["head"][i])}">{e(c)}</td>')
+                for i, c in enumerate(r)) + "</tr>" for r in val["rows"])
+            out.append(f'<div class="ans-table-wrap"><table class="ans-table"><thead><tr>{head}</tr></thead>'
+                       f"<tbody>{rows}</tbody></table></div>")
+        elif kind == "note":
+            out.append(f'<p class="ans-note">{e(val)}</p>')
+        elif kind == "faq":  # [(question, answer)]; also added to the page's FAQPage schema
+            out.append('<div class="ans-faq">' + "".join(
+                f"<details><summary>{e(q)}</summary><p>{e(x)}</p></details>" for q, x in val) + "</div>")
+        elif kind == "links":  # [(text, href)]
+            out.append('<ul class="ans-links">' + "".join(
+                f'<li><a href="{e(h)}">{e(t)}</a></li>' for t, h in val) + "</ul>")
+        elif kind == "sources":  # [(text, href)]
+            out.append('<ol class="ans-sources">' + "".join(
+                f'<li><a href="{e(h)}" rel="noopener" target="_blank">{e(t)}</a></li>' for t, h in val) + "</ol>")
     return "\n      ".join(out)
 
 
@@ -1129,15 +1159,16 @@ def page_answer(a):
     aud_href = "/answers/?category=" + a["audience"].replace(" ", "+").replace("&", "%26")
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": a["q"], "description": a["short"], "url": f"{SITE}/answers/{a['slug']}/",
-         "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "DeployReady"},
+         "dateModified": a.get("modified", "2026-12-09"), "author": {"@type": "Organization", "name": "DeployReady"},
          "publisher": {"@type": "Organization", "name": "DeployReady"}},
-        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a["q"],
-                                             "acceptedAnswer": {"@type": "Answer", "text": a["short"]}}]}]}
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}}
+            for q, x in [(a["q"], a["short"])] + next((v for k, v in a["body"] if k == "faq"), [])]}]}
     body = f"""<header class="page-hero ans-hero">
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/answers/">Answers</a> › <a href="{aud_href}">{e(a['audience'])}</a></nav>
     <h1>{e(a['q'])}</h1>
-    <p class="meta">Updated {e(A.UPDATED)} · DeployReady Answers</p>
+    <p class="meta">Updated {e(a.get("updated", A.UPDATED))} · DeployReady Answers{f" · {a['minutes']} min read" if a.get("minutes") else ""}</p>
   </div>
 </header>
 
