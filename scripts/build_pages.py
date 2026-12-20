@@ -53,7 +53,7 @@ ICONS = """<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 
 # Hand-written titles where automatic shortening would lose the meaning (path -> title, max 60 chars).
 SEO_TITLES = {
-    "/answers/which-ai-assistant-should-i-use/": "Which AI Assistant Should I Use? ChatGPT vs Claude vs Gemini",
+    "/answers/which-ai-assistant-should-i-use/": "ChatGPT vs Claude vs Gemini vs Copilot: 2027 Buyer's Guide",
     "/blueprints/agentic-rag-self-correcting/": "Agentic RAG with Self-Correcting Retrieval | DeployReady",
     "/answers/ai-chatbot-for-small-business/": "Should My Small Business Use an AI Chatbot? | DeployReady",
     "/answers/use-ai-at-work-safely/": "Is It Safe to Use ChatGPT at Work? Risks for Company Data",
@@ -76,7 +76,7 @@ SEO_DESCS = {
     "/answers/ai-for-small-business/": "The most useful ways a small business can use AI today, from emails and social posts to answering customer questions, and where to start first.",
     "/answers/what-to-automate-first-small-business/": "Automate tasks that are frequent, repetitive, easy to check and low-risk. How to pick your first AI automation, and the mistakes to watch for.",
     "/answers/ai-chatbot-for-small-business/": "An AI chatbot helps if you get lots of repetitive questions. When it's worth it for a small business, what it can't do and when to hand over to a person.",
-    "/answers/which-ai-assistant-should-i-use/": "ChatGPT, Claude, Gemini or Copilot? The best AI assistant depends on what you do most and the tools you already use. A plain-English guide to choosing.",
+    "/answers/which-ai-assistant-should-i-use/": "Prices, models, context windows, blind-test rankings and privacy defaults for ChatGPT, Claude, Gemini and Copilot, checked December 2026, with picks by need.",
     "/answers/can-i-trust-ai-answers/": "AI can invent facts, quotes and sources that sound convincing. How to spot when AI is wrong, and quick checks before you rely on an answer.",
     "/ask/": "Ask anything about AI and a real expert replies by email in plain English. Careers, studying, tools or your business. Free, no sign-up.",
 }

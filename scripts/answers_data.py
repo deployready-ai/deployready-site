@@ -414,29 +414,201 @@ ANSWERS = [
     # ───────────────────────────── Everyone ──
     {
         "slug": "which-ai-assistant-should-i-use",
-        "q": "ChatGPT, Claude, Gemini or Copilot: which AI assistant should I use?",
+        "q": "ChatGPT, Claude, Gemini or Copilot: which AI assistant should you use in 2027?",
         "audience": "For Everyone",
-        "short": "All the major AI assistants are capable for everyday tasks, and the best one depends on what you do most and the tools you already use. Try two of them on the same real tasks for a week. Compare the quality of answers, how they handle your files, privacy settings and price, then pick one and learn it well.",
+        "updated": "December 2026",
+        "modified": "2026-12-20",
+        "minutes": 11,
+        "short": "For everyday questions and writing, the free tiers of all four are good enough, and the quality gap at the top is smaller than the marketing suggests. Pay only for the specific thing you need: Gemini (Google AI Pro) if you live in Gmail and Google Docs, Microsoft 365 if you live in Word and Excel, Claude or Gemini for very long documents, and ChatGPT or Claude for coding. At the $20 level, Claude Pro billed yearly ($200) and Microsoft 365 Premium ($199.99 a year) are the cheapest over 12 months.",
         "body": [
-            ("h", "What to compare"),
+            ("stats", [
+                ("49%", "of US adults now use an AI chatbot, up from 23% in 2023", "Pew Research Center, 2026"),
+                ("44% · 24% · 17% · 6%", "of US adults use ChatGPT, Gemini, Copilot and Claude", "Pew Research Center, 2026"),
+                ("57%", "how often the #1 model on the blind-test leaderboard beats #10, head to head", "Our calculation from Arena scores, Dec 2026"),
+                ("~73%", "of ChatGPT messages are not about work", "NBER, How People Use ChatGPT"),
+            ]),
+            ("note", "Last checked 20 December 2026 against each company's own pricing and help pages. Plans, prices and models change every few weeks; we re-check this page every month."),
+
+            ("h", "The short version: pick by what you actually do"),
+            ("table", {
+                "head": ["If you mostly…", "Start with", "Why"],
+                "rows": [
+                    ["Ask questions, write emails, plan things", "Any free tier", "These are about 80% of what people use AI for, and every free tier handles them well."],
+                    ["Work in Gmail, Google Docs and Sheets", "Gemini (Google AI Pro, $19.99/mo)", "Gemini inside Docs, Sheets, Drive and Slides, plus 5 TB of storage in the same price."],
+                    ["Work in Word, Excel, Outlook", "Microsoft 365 Personal ($9.99/mo) or Premium ($19.99/mo)", "Copilot is built into the desktop Office apps. If you already pay for Microsoft 365, you may already have it."],
+                    ["Read long documents: contracts, reports, books", "Claude or Gemini", "Both list a context window of up to 1 million tokens. ChatGPT Plus is 54K tokens in standard mode and about 320 pages in reasoning mode."],
+                    ["Write or fix code", "ChatGPT Plus (Codex) or Claude Pro (Claude Code)", "Both include a coding agent at $20. GPT-6.3 Astra leads the web-development leaderboard; Claude Opus 5.5 is second."],
+                    ["Make images", "ChatGPT", "OpenAI's image model is #1 on the text-to-image leaderboard."],
+                    ["Make video", "Gemini (Google AI Pro or Ultra)", "Video generation (Flow) is part of Google's paid plans; the others don't list it."],
+                    ["Spend as little as possible", "Gemini AI Plus ($4.99) or ChatGPT Go ($8)", "The cheapest paid steps up from free. ChatGPT Go may show ads."],
+                ],
+            }),
+
+            ("h", "Plans and prices, December 2026 (US)"),
+            ("p", "Every company now sells the same ladder: free, a cheap tier, a $20 tier, and $100 to $500 tiers for heavy users. The names differ, so here they are side by side."),
+            ("table", {
+                "head": ["Tier", "ChatGPT", "Claude", "Gemini", "Microsoft Copilot"],
+                "rows": [
+                    ["Free", "$0, unlimited text chats with GPT-6, limited uploads, images, voice and deep research", "$0, Sonnet and Haiku models, up to 5 projects, no Claude Code or Research", "$0, limited usage, 15 GB storage", "$0 Copilot app, limited usage"],
+                    ["Budget", "Go: $8/mo, more messages, uploads and images. May show ads", "None", "AI Plus: $4.99/mo, 2x free usage, 400 GB storage, Gemini in Gmail", "Microsoft 365 Personal: $9.99/mo or $99.99/yr, Copilot in Word, Excel, PowerPoint, Outlook, 1 TB storage"],
+                    ["$20 tier", "Plus: $20/mo, GPT-6.3 reasoning models, Codex, agent actions, deep research", "Pro: $20/mo or $17/mo billed yearly ($200), adds Opus, Claude Code, Research", "AI Pro: $19.99/mo, Gemini 4 Neon, 4x free usage, Gemini in Docs and Sheets, 5 TB storage", "Microsoft 365 Premium: $19.99/mo or $199.99/yr, \"extensive\" Copilot use and agent features"],
+                    ["Heavy use", "Pro: $100, $200 or $500/mo, up to $500/mo in API credits", "Max: $100/mo (5x Pro). Ultra: $200/mo (10x Pro weekly, no 5-hour limit)", "AI Ultra: $99.99/mo (5x Pro) or $199.99/mo (20x Pro), Gemini 4 Carbon", "None for consumers"],
+                ],
+            }),
+
+            ("h", "What a year at the $20 level really costs"),
+            ("table", {
+                "head": ["Plan", "12 months", "What's bundled in"],
+                "rows": [
+                    ["Claude Pro (yearly)", "$200", "AI only"],
+                    ["Microsoft 365 Premium (yearly)", "$199.99 ($139.99 first-year offer)", "Office desktop apps and OneDrive storage"],
+                    ["Google AI Pro (monthly)", "$239.88", "5 TB of Google storage across Drive, Gmail and Photos"],
+                    ["ChatGPT Plus (monthly only)", "$240", "AI only. OpenAI offers no yearly plan for Go, Plus or Pro"],
+                ],
+            }),
+            ("p", "The bundle matters more than the sticker price. If you already pay Google for storage or Microsoft for Office, the AI part of those plans costs you much less than $20, and you may already have it."),
+            ("note", "Watch the first-year offers: Microsoft's lower prices for the first month or year renew at the full price unless you cancel."),
+
+            ("h", "Which model you actually get on each plan"),
+            ("p", "The model behind the app decides most of the quality. The best models are usually reserved for paid plans:"),
+            ("table", {
+                "head": ["Assistant", "Free", "$20 tier", "Top tier"],
+                "rows": [
+                    ["ChatGPT", "GPT-6", "GPT-6.3 reasoning models", "OpenAI's most capable Pro model"],
+                    ["Claude", "Sonnet and Haiku", "Adds Opus; Fable only through paid usage credits", "Fable included (up to half the weekly limit)"],
+                    ["Gemini", "Not named", "Gemini 4 Neon (AI Plus gets Gemini 4 Hydrogen)", "Gemini 4 Carbon"],
+                    ["Copilot", "Not named", "Not named", "Not named"],
+                ],
+            }),
+
+            ("h", "How much it can read at once"),
+            ("p", "The context window is how much text the assistant can hold in mind at once: your files, the conversation and its answer. A rough guide is 1,000 tokens to 750 words, or about 1.5 pages. When you go past it, the assistant quietly forgets the start or refuses the file."),
+            ("table", {
+                "head": ["Plan", "Context window", "Roughly"],
+                "rows": [
+                    ["ChatGPT Free (standard mode)", "27K tokens", "About 40 pages"],
+                    ["ChatGPT Go and Plus (standard mode)", "54K tokens", "About 80 pages"],
+                    ["ChatGPT Go and Plus (reasoning mode)", "256K tokens", "About 320 pages of input, per OpenAI"],
+                    ["ChatGPT Pro", "128K standard, 400K reasoning", "About 680 pages of input in reasoning mode, per OpenAI"],
+                    ["Claude, all plans", "Up to 1M tokens, varies by model", "A long book or a large contract pack"],
+                    ["Gemini, paid plans", "1M tokens", "A long book or a large contract pack"],
+                ],
+            }),
+            ("p", "This is the single biggest practical difference for students, lawyers, analysts and anyone working with long reports. A 150-page thesis fits easily in Claude or Gemini, but not in ChatGPT's standard mode."),
+
+            ("h", "Which is smartest? What the blind tests say"),
+            ("p", "The Arena leaderboard (formerly LMArena) shows people two anonymous answers to the same question and asks which is better. After about 9.5 million votes, the text ranking on 17 December 2026 was:"),
+            ("table", {
+                "head": ["Rank", "Model", "Company", "Score"],
+                "rows": [
+                    ["1", "GPT-6.3 Astra (Max)", "OpenAI", "1,550"],
+                    ["2", "Gemini 4 Carbon (High)", "Google", "1,527"],
+                    ["3", "Gemini 4 Argon (High)", "Google", "1,523"],
+                    ["4", "Gemini 4 Neon (xHigh)", "Google", "1,514"],
+                    ["5", "Muse Wonder (Max)", "Meta", "1,513"],
+                    ["6", "Claude Fable 5.2 (Max)", "Anthropic", "1,507"],
+                    ["8", "Claude Opus 5.5 (High)", "Anthropic", "1,504"],
+                ],
+            }),
+            ("p", "What these numbers mean in practice: a 49-point gap, like the one between #1 and #10, means the higher model wins about 57% of head-to-head comparisons. Between #1 and #2 it's about 53%. All the top models are very close, and on your own tasks the ranking can easily flip."),
+            ("p", "The specialised boards show bigger gaps:"),
             ("ul", [
-                "Answer quality on your own tasks: writing, research, coding or analysis.",
-                "Integration with what you already use, such as your email, documents or office software.",
-                "File handling: documents, spreadsheets and images.",
-                "Privacy and data settings, especially for work or personal information.",
-                "Cost: the free tiers are often enough to start, and paid plans add higher limits and newer models.",
+                "Web development: GPT-6.3 Astra (1,942) leads Claude Opus 5.5 (1,819). A 123-point gap means winning about two head-to-heads in three.",
+                "Understanding images: Claude Fable 5 is #1 on the vision board.",
+                "Making images: OpenAI's GPT-Image-2.5 is #1 for text-to-image.",
             ]),
-            ("h", "A fair one-week test"),
-            ("ol", [
-                "Choose five real tasks you do often.",
-                "Give the same prompt to two assistants.",
-                "Score each answer for accuracy, usefulness and how much editing it needed.",
-                "Pick the winner for your most common task.",
+            ("note", "Two catches. Leaderboard scores are for the top setting (\"Max\" or \"High\"), which often needs the most expensive plan; free tiers run smaller models. And popularity is not quality: Claude is used by only 6% of US adults, but Anthropic has 6 of the top 12 text models."),
+
+            ("h", "Privacy: who trains on your chats by default"),
+            ("p", "All four can use personal-plan conversations to improve their models unless you change a setting. Business plans are different."),
+            ("table", {
+                "head": ["Assistant", "Trains on personal chats?", "How to turn it off", "How long chats are kept", "Private mode"],
+                "rows": [
+                    ["ChatGPT", "Yes, by default on Free, Plus and Pro", "Settings → Data controls → turn off \"Improve the model for everyone\"", "Until you delete them", "Temporary chat: not used for training, kept up to 30 days"],
+                    ["Claude", "Yes, unless you opt out (all personal plans)", "Settings → Privacy → turn off \"Model Improvement\"", "See Anthropic's retention page", "Incognito chat: never used for training"],
+                    ["Gemini", "Depends on your Gemini history settings", "Gemini Apps activity (myactivity.google.com/product/gemini)", "18 months by default (change to 3, 36 months or forever)", "Temporary chat: not used for training, kept about 2 months"],
+                    ["Copilot", "Yes, when signed in with a personal Microsoft account", "Copilot privacy settings → opt out of model training", "18 months by default", "Not signed in: not used for training"],
+                ],
+            }),
+            ("ul", [
+                "Business plans don't train on your data by default: ChatGPT Business, Enterprise and Edu, and Microsoft 365 Copilot with a work account.",
+                "Turning off training doesn't delete anything. Delete chats separately.",
+                "With Gemini, chats picked for human review are kept for up to three years, even if you delete your history.",
             ]),
-            ("h", "One tip that matters more than the choice"),
-            ("p", "The gap between a beginner and a skilled user of the same assistant is far bigger than the gap between assistants. Clear context, examples and a defined output format improve results with any tool. Features and models change often, so it's worth re-checking every few months."),
+            ("p", "If you use AI for work, read our guide to [using AI at work safely](/answers/use-ai-at-work-safely/) before pasting in anything confidential."),
+
+            ("h", "What people actually use AI for"),
+            ("p", "The best research on real usage comes from studies of millions of conversations:"),
+            ("ul", [
+                "About 73% of ChatGPT messages are personal, not work (June 2025, up from 53% a year earlier).",
+                "Practical guidance, looking up information and writing make up nearly 80% of conversations.",
+                "Writing is about 40% of work messages, and two-thirds of that is improving text the person already wrote, not writing from scratch.",
+                "Coding is a small share of ChatGPT use. On Claude it is much larger, though even in Claude Code, sessions about software fell from 56% to 45% between May and October 2026 as people used it for documents, reports and analysis.",
+            ]),
+            ("p", "So for most people the choice matters less than they think. The differences show up at the edges: long documents, heavy coding, images and video, and how well it fits the apps you use every day."),
+
+            ("h", "Usage limits: what \"limited\" means"),
+            ("ul", [
+                "Claude and Gemini both use a 5-hour window plus a weekly cap. Hit the 5-hour limit and you wait; hit the weekly one and you wait until it resets.",
+                "Claude Max gives 5x Pro usage; Ultra gives 10x Pro per week with no 5-hour limit.",
+                "Google AI Ultra gives 5x or 20x AI Pro usage.",
+                "ChatGPT Pro is \"unlimited subject to abuse guardrails\", in three tiers from $100 to $500.",
+                "Claude and Google both let you buy extra usage instead of upgrading.",
+                "None of them publish exact message counts, so the only real test is your own week of use.",
+            ]),
+
+            ("h", "Our picks by person"),
+            ("table", {
+                "head": ["You are…", "Our pick", "Why"],
+                "rows": [
+                    ["A student", "Free Gemini or Claude, then Gemini AI Plus ($4.99) if you need more", "Long context for readings and notes, and the cheapest paid step. Use AI to learn, not to cheat."],
+                    ["A job seeker", "Any free tier", "Resumes, cover letters and interview practice are well within free limits."],
+                    ["A writer or marketer", "Claude Pro or ChatGPT Plus", "Strong writing and long drafts; ChatGPT adds image generation."],
+                    ["A developer", "ChatGPT Plus or Claude Pro; Max or Pro tiers ($100+) if you code daily", "Both include a coding agent; heavy daily use hits the $20 limits quickly."],
+                    ["A researcher or analyst", "Claude or Gemini", "Up to 1M tokens of context for long reports, plus deep research tools."],
+                    ["A small business on Google Workspace", "Google AI Pro, or Gemini through Workspace", "AI inside Gmail and Docs, where the work already happens."],
+                    ["A small business on Microsoft 365", "Microsoft 365 Copilot", "AI in Outlook, Word and Excel, with work-account data protection."],
+                ],
+            }),
+
+            ("h", "Test before you pay: a one-week scorecard"),
+            ("steps", [
+                ("Pick five real tasks.", "Use things you actually do: an email you have to write, a document to summarise, a spreadsheet question, a decision to think through."),
+                ("Run each task in two assistants.", "Use the same prompt, with the same context and files."),
+                ("Score each answer from 1 to 5.", "Rate accuracy (check the facts), usefulness, and how much editing it needed."),
+                ("Note where each one hits a limit.", "Look for files it rejected, messages it ran out of, and features that were locked."),
+                ("Pay for one, and only for what you used.", "Most people find one paid assistant plus a free second opinion is the best value."),
+            ]),
+            ("p", "One tip matters more than the choice: the gap between a beginner and a skilled user of the same assistant is bigger than the gap between assistants. Give context, an example and the format you want. See our guide on [whether you can trust AI answers](/answers/can-i-trust-ai-answers/)."),
+
+            ("h", "Frequently asked questions"),
+            ("faq", [
+                ("Is the free version good enough?", "For most people, yes. Practical questions, information and writing make up nearly 80% of AI use, and every free tier handles them. Pay when you hit a specific limit: long files, coding, images, video or usage caps."),
+                ("Which AI assistant is the smartest right now?", "On the Arena blind-test leaderboard in December 2026, OpenAI's GPT-6.3 Astra is #1, followed by three Gemini 4 models. Claude models hold six of the top twelve places. The top models are very close: #1 beats #10 only about 57% of the time."),
+                ("Which AI assistant is best for long documents?", "Claude and Gemini, which both list context windows of up to 1 million tokens. ChatGPT Plus is 54K tokens in standard mode (about 80 pages) and about 320 pages of input in reasoning mode."),
+                ("Which AI assistant is the most private?", "None of the personal plans are private by default: all four can use your chats for training unless you change a setting. Turn training off, use temporary or incognito chats for anything sensitive, and use a business plan for company data, since those don't train on your data by default."),
+                ("Is it worth paying for two AI assistants?", "Rarely. One paid plan plus the free version of another gives you a second opinion for most tasks. Paying for two only makes sense if you rely on features only one of them has, such as Gemini in Google Docs and Claude Code."),
+                ("Are the $100 to $500 plans worth it?", "Only if you hit the $20 limits every week, usually because of heavy coding or agent work. They include much more usage, and ChatGPT Pro, Claude Max and Claude Ultra also include monthly API credits."),
+                ("Which is cheapest for a year?", "At the $20 level, Claude Pro billed yearly ($200) and Microsoft 365 Premium ($199.99 a year, $139.99 the first year on offer). ChatGPT Plus has no yearly option, so it costs $240. Google AI Pro costs $239.88 a year billed monthly, but includes 5 TB of storage."),
+            ]),
+
+            ("h", "Sources"),
+            ("sources", [
+                ("OpenAI: ChatGPT pricing (checked 20 Dec 2026)", "https://chatgpt.com/pricing"),
+                ("Anthropic: Claude pricing (checked 20 Dec 2026)", "https://claude.com/pricing"),
+                ("Google: Google AI plans (checked 20 Dec 2026)", "https://gemini.google/subscriptions/"),
+                ("Microsoft: compare Microsoft 365 plans (checked 20 Dec 2026)", "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products"),
+                ("Arena: text leaderboard (17 Dec 2026)", "https://arena.ai/leaderboard/text"),
+                ("Pew Research Center: Americans and AI 2026 (June 2026)", "https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/"),
+                ("NBER: How People Use ChatGPT (2025)", "https://www.nber.org/papers/w34255"),
+                ("Anthropic: Economic Index data release, December 2026", "https://www.anthropic.com/research/economic-index-data-release-december-2026"),
+                ("OpenAI: Data controls FAQ", "https://help.openai.com/en/articles/7730893-data-controls-faq"),
+                ("Anthropic: Is my data used for model training?", "https://privacy.claude.com/en/articles/10023580"),
+                ("Google: Gemini Apps Privacy Hub", "https://support.google.com/gemini/answer/13594961"),
+                ("Microsoft: Privacy FAQ for Microsoft Copilot", "https://support.microsoft.com/en-us/topic/privacy-faq-for-microsoft-copilot-27b3a435-8dc9-4b55-9a4b-58eeb9647a7f"),
+            ]),
         ],
-        "related": ["can-i-trust-ai-answers", "learn-ai-with-no-coding", "use-ai-at-work-safely"],
+        "related": ["can-i-trust-ai-answers", "use-ai-at-work-safely", "ai-skills-employers-want", "learn-ai-with-no-coding", "students-use-ai-without-cheating"],
     },
     {
         "slug": "can-i-trust-ai-answers",
