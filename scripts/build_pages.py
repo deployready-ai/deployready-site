@@ -60,14 +60,14 @@ SEO_TITLES = {
     "/ask/": "Ask an AI Expert a Question, Free | DeployReady",
     "/blueprints/": "AI Architecture Blueprints for Production | DeployReady",
     "/thoughts/ai-data-security-protect-company-data/": "AI Data Security: How to Stop Company Data Leaking Into LLMs",
-    "/answers/ai-skills-employers-want/": "AI Skills Employers Want in 2026 (and How to Prove Them)",
+    "/answers/ai-skills-employers-want/": "AI Skills Employers Want in 2027 (and How to Prove Them)",
 }
 
 
 # Search-result descriptions written for Google, where the page's own summary would be cut off.
 SEO_DESCS = {
     "/answers/will-ai-take-my-job/": "For most people, AI will change their job before it replaces it. Which jobs are most at risk, and simple ways to protect your career now.",
-    "/answers/ai-skills-employers-want/": "The 8 AI skills employers hire for in 2026, by role, and how to prove each one. Plus the latest data on AI pay, entry-level jobs and a 30-day plan.",
+    "/answers/ai-skills-employers-want/": "The 8 AI skills employers hire for in 2027, by role, and how to prove each one. Plus the latest data on AI pay, entry-level jobs and a 30-day plan.",
     "/answers/use-ai-for-resume-and-job-search/": "Use AI as an editor and coach, not a ghostwriter. How to tailor your resume to each job, prepare for interviews and stand out to recruiters.",
     "/answers/use-ai-at-work-safely/": "Yes, if you follow your employer's rules and keep confidential data out of consumer tools. What's risky, what's safe and how to protect company information.",
     "/answers/learn-ai-with-no-coding/": "Start by using AI, not studying it. A simple step-by-step path to learn AI with no coding background, starting with a few weeks of real tasks.",

@@ -46,7 +46,7 @@ ANSWERS = [
     },
     {
         "slug": "ai-skills-employers-want",
-        "q": "What AI skills are employers looking for in 2026?",
+        "q": "What AI skills are employers looking for in 2027 and beyond?",
         "audience": "Job Seekers & Professionals",
         "updated": "December 2026",
         "modified": "2026-12-20",
