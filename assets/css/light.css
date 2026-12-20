@@ -740,18 +740,6 @@ html body .th-meta .new-stamp+span::before{content:none !important;}
 /* Latest Deep Dive banner, above the AI lesson of the day */
 html body .thought-band{margin:28px 0;}
 html body .thought-band [hidden]{display:none !important;}
-/* Homepage career teaser: top AI skills */
-.skills-tease{padding:0 0 36px;}
-.skills-tease-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center;background:#fff;border:1px solid #e5e0d6;border-top:4px solid #0f766e;padding:32px 36px;}
-.skills-tease-kicker{font:700 11px 'DM Sans',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#0f766e;}
-.skills-tease-head h2{font-size:32px;line-height:1.2;margin:10px 0 12px;color:#1c2530;}
-.skills-tease-head p{font-size:16px;line-height:1.7;color:#3d4650;margin-bottom:18px;}
-.skills-tease-head strong{color:#b91c1c;}
-.skills-tease-src{display:block;font-size:12px;color:#8a8f98;margin-top:12px;}
-.skills-tease-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.skills-tease-list li{display:flex;}
-.skills-tease-list a{flex:1;display:flex;align-items:center;gap:10px;padding:11px 12px;background:#f7f5f0;border:1px solid #ebe6dc;color:#1c2530;font:600 14.5px 'DM Sans',sans-serif;text-decoration:none;transition:border-color .15s,background .15s;}
-.skills-tease-list a:hover{border-color:#0f766e;background:#eef7f5;}
-.skills-tease-list b{flex:none;width:24px;height:24px;border-radius:50%;background:#1c2530;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;}
-@media (max-width:860px){.skills-tease-grid{grid-template-columns:1fr;gap:22px;padding:24px 20px;}.skills-tease-head h2{font-size:26px;}}
-@media (max-width:480px){.skills-tease-list{gap:8px;}.skills-tease-list a{font-size:13px;padding:9px 8px;gap:7px;line-height:1.3;}.skills-tease-list b{width:20px;height:20px;font-size:11px;}}
+/* Homepage hero: AI skills career guide banner */
+html body .hero .skills-band{margin:0 auto 22px;max-width:1040px;text-align:left;}
+html body .hero .skills-band .labs-band-go{color:#fca5a5;}
