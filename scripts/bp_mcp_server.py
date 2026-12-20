@@ -112,6 +112,16 @@ The API was fine; it was designed for developers who read documentation. **The m
         "heading": "How it works, step by step",
         "intro": "An MCP server is a new front door to your product, built for a client that reads descriptions instead of documentation. You **design** a small tool surface from user jobs, then **every call** passes the same checks your API already applies, and you **operate** it like any production API.",
         "title": "An MCP layer for a product: design, every tool call, and operation",
+        "image": {
+            "src": "/assets/img/blueprints/mcp-server-flow.webp", "width": 1754, "height": 897,
+            "alt": ("MCP layer for a product, in three rows. Design, once per release: list user jobs, map jobs to 5 to 15 "
+                    "task-level tools, write the contract (names, schemas, annotations), set read, write and send scopes. "
+                    "Every tool call: the AI client calls a tool over Streamable HTTP, the server checks the token's audience, "
+                    "expiry and scopes, validates input with JSON Schema and business rules, calls your API as the user with an "
+                    "exchanged token and a timeout, then shapes the result as structured data or a fixable error. Operate: "
+                    "trace and measure per-tool latency and errors, evaluate with a model whether it picks the right tool, and "
+                    "version the contract with additive changes and deprecations."),
+        },
         "caption": "The MCP layer holds no business logic. It translates between the model and your existing API, and adds the checks a model-shaped client needs: strict schemas, scoped tokens, confirmations and recoverable errors.",
         "lanes": [
             {"label": "Design · once per release", "tone": "neutral", "steps": [

@@ -256,11 +256,12 @@ def stage_head(i, stage):
 
 
 def diagram_image(b):
-    """An image in place of the generated architecture diagram, when a blueprint provides one. It links to the
-    full-size file so readers on small screens can zoom in."""
-    im = b.get("diagram_image")
-    if not im:
-        return ""
+    """An image in place of the generated architecture diagram, when a blueprint provides one."""
+    return image_figure(b["diagram_image"]) if b.get("diagram_image") else ""
+
+
+def image_figure(im):
+    """A diagram supplied as an image. It links to the full-size file so readers on small screens can zoom in."""
     return f"""<figure class="bp-arch-img">
         <a href="{e(im['src'])}" target="_blank" rel="noopener"><img src="{e(im['src'])}" alt="{e(im['alt'])}" width="{im['width']}" height="{im['height']}" loading="lazy" decoding="async"/></a>
         <figcaption>{e(im.get('caption', 'Tap or click the diagram to open it full size.'))}</figcaption>
@@ -360,7 +361,7 @@ def bp_flow(b):
     return f"""<section class="bp-sec" id="how-it-works">
       <h2>{e(f.get("heading", "How it works, step by step"))}</h2>
       {para(f["intro"]) if f.get("intro") else ""}
-      {DG.figure(f)}
+      {image_figure(f["image"]) if f.get("image") else DG.figure(f)}
     </section>"""
 
 
