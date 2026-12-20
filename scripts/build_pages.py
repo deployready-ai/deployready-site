@@ -255,6 +255,18 @@ def stage_head(i, stage):
     return f'<div class="arch-stage"><i class="arch-ic">{DG.icon_svg(STAGE_ICONS.get(stage, "dot"), 15)}</i><span>{i:02d}</span>{e(stage)}</div>'
 
 
+def diagram_image(b):
+    """An image in place of the generated architecture diagram, when a blueprint provides one. It links to the
+    full-size file so readers on small screens can zoom in."""
+    im = b.get("diagram_image")
+    if not im:
+        return ""
+    return f"""<figure class="bp-arch-img">
+        <a href="{e(im['src'])}" target="_blank" rel="noopener"><img src="{e(im['src'])}" alt="{e(im['alt'])}" width="{im['width']}" height="{im['height']}" loading="lazy" decoding="async"/></a>
+        <figcaption>{e(im.get('caption', 'Tap or click the diagram to open it full size.'))}</figcaption>
+      </figure>"""
+
+
 def diagram(b):
     d = b["diagram"]
     cols = ""
@@ -523,7 +535,7 @@ def page_detail(b, draft_token=None):
     <section class="bp-sec" id="architecture">
       <h2>System architecture</h2>
       <p class="bp-sub">Ingress → Guardrails → Orchestrator → Memory / Tools → Observability</p>
-      {diagram(b)}
+      {diagram_image(b) or diagram(b)}
     </section>
     {bp_guide(b)}
 

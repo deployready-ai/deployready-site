@@ -148,6 +148,15 @@ The API was fine; it was designed for developers who read documentation. **The m
                            ("Idempotency store", "Repeated writes have no extra effect")],
         "Observability": ["Per-tool latency and error rate", "Audit log of every write", "Wrong-tool and retry rates", "Model evals on each release"],
     },
+    "diagram_image": {
+        "src": "/assets/img/blueprints/mcp-server-architecture.webp", "width": 1752, "height": 897,
+        "alt": ("MCP-based AI system architecture. AI clients (Claude, ChatGPT, Copilot, IDEs and your own agents) send requests "
+                "through four stages: 01 Ingress, a Streamable HTTP endpoint; 02 Guardrails, an OAuth resource server, schema "
+                "validation and rate limits; 03 Orchestrator, a stateless MCP server, an error mapper and a confirmation step; "
+                "04 Memory and tools, your product API, token exchange and an idempotency store. These reach your product APIs, "
+                "databases, business tools and external services. 05 Observability spans every stage: per-tool latency and error "
+                "rate, an audit log of every write, wrong-tool and retry rates, and model evaluations on each release."),
+    },
     "budget": [
         ("Token validation (cached JWKS)", "1–5 ms", "Infra", "Validate locally; refresh keys in the background"),
         ("Schema validation", "< 2 ms", "Infra", "Done by the SDK before your handler runs"),
