@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>How to Build an MCP Server for Your Product (2026 Guide)</title>
+<meta name="description" content="End-to-end guide to building a production MCP server for your product: tool design from your API, schemas, validation, error handling, OAuth, SDKs and…"/>
+<link rel="canonical" href="https://deployready.ai/blueprints/mcp-server-for-your-product/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://deployready.ai/blueprints/mcp-server-for-your-product/"/>
+<meta property="og:title" content="How to Build an MCP Server for Your Product (2026 Guide)"/>
+<meta property="og:description" content="End-to-end guide to building a production MCP server for your product: tool design from your API, schemas, validation, error handling, OAuth, SDKs and…"/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta property="og:site_name" content="DeployReady"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="theme-color" content="#0f1c2e"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Building an MCP Server for Your Product", "description": "How product teams put an MCP layer in front of their product so AI assistants and agents can use it safely: turning backend APIs into a small set of task-level tools, designing schemas the model can follow, validating every call, returning errors the model can recover from, and securing it all with OAuth. End to end, with working Python and TypeScript code for the 2026-07-28 MCP specification.", "about": "Agentic Systems", "keywords": "mcp, mcp server, model context protocol, build mcp server, mcp tools, mcp python sdk, mcp typescript sdk, tool design, json schema, oauth 2.1, ai integration, agent tools, api design, structured output", "author": {"@type": "Organization", "name": "DeployReady"}, "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": "https://deployready.ai/blueprints/mcp-server-for-your-product/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css?v=5ae0b146"/>
+<link rel="stylesheet" href="/assets/css/components.css?v=55edb1b3"/>
+<link rel="stylesheet" href="/assets/css/light.css?v=0f1338d9"/>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#1c2530;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/ask/">Ask an Expert</a></li>
+    <li><a href="/labs/">Learn by Doing</a></li>
+    <li><a href="/answers/">Answers</a></li>
+    <li><a href="/radar/">Daily AI News</a></li>
+    <li><a href="/thoughts/">Deep Dives</a></li>
+    <li><a href="/blueprints/" aria-current="page">AI Blueprints</a></li>
+    <li><a href="/ship-it/">Your AI Strategy Lab</a></li>
+    <li><a href="/toolkits/">Toolkit</a></li>
+    <li><a href="/about/">About Us</a></li>
+  </ul>
+  <a class="nav-cta" href="/#kit">Free AI Starter Kit</a>
+</nav>
+<header class="page-hero bp-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><span>Agentic Systems</span></nav>
+    <div class="bp-hero-tags"><span class="bph-cat cat-agentic-systems on-dark">Agentic Systems</span><span class="bp-badge cx-prod dark">Production-Grade</span><span class="new-stamp" data-new-until="2026-12-27" hidden>New</span><span class="bp-updated">Updated December 2026</span></div>
+    <h1>Building an MCP Server for Your Product</h1>
+    <p class="lede">How product teams put an MCP layer in front of their product so AI assistants and agents can use it safely: turning backend APIs into a small set of task-level tools, designing schemas the model can follow, validating every call, returning errors the model can recover from, and securing it all with OAuth. End to end, with working Python and TypeScript code for the 2026-07-28 MCP specification.</p>
+    <div class="bp-metrics"><div class="bp-metric"><span>Tools per server</span><strong>5–15, task-level</strong></div><div class="bp-metric"><span>MCP layer overhead</span><strong>p95 &lt; 50 ms</strong></div><div class="bp-metric"><span>Tool error rate</span><strong>Target &lt; 2%</strong></div><div class="bp-metric"><span>Spec version</span><strong>2026-07-28</strong></div></div>
+  </div>
+</header>
+
+<main class="bp-detail">
+  <div class="container">
+    <section class="bp-story" id="story">
+      <span class="bp-kicker">A real scenario</span>
+      <h2>The API that worked perfectly, and the AI that couldn&#x27;t use it.</h2>
+      <p>An invoicing company wants its customers to manage billing from ChatGPT, Claude and Copilot. The fastest route looks obvious: generate an MCP server from the OpenAPI spec. By Friday there are <strong>138 tools</strong>, one per endpoint, and the demo works.</p><p>In the pilot, things go sideways. Asked to &quot;chase Acme&#x27;s overdue invoices&quot;, the assistant calls <code>GET /v2/invoices</code> with a made-up filter, gets <code>400 Bad Request</code> with no explanation, and tries four variations. It passes a customer&#x27;s name where an ID was needed. Once, it finds the right invoice and emails it, to a customer with a similar name, because &quot;send&quot; and &quot;create&quot; were separate endpoints and nothing asked for confirmation.</p><p>The API was fine; it was designed for developers who read documentation. <strong>The model is a new kind of client</strong>: it only sees names, descriptions and schemas, and it learns from error messages. The team rebuilt the layer around six task-level tools, typed IDs, a preview-then-confirm step for sending, and errors that say what to do next. Wrong-tool calls dropped to near zero. This blueprint is that rebuild.</p>
+    </section>
+    <div class="bp-bottleneck"><span>The bottleneck</span><p>Most first MCP servers are a thin copy of the REST API: a hundred endpoint-shaped tools, raw IDs the model has to guess, and HTTP errors it can&#x27;t act on. The model picks the wrong tool, retries blindly and, occasionally, does something irreversible on the wrong record.</p></div>
+    <section class="bp-sec" id="how-it-works">
+      <h2>How it works, step by step</h2>
+      <p>An MCP server is a new front door to your product, built for a client that reads descriptions instead of documentation. You <strong>design</strong> a small tool surface from user jobs, then <strong>every call</strong> passes the same checks your API already applies, and you <strong>operate</strong> it like any production API.</p>
+      <figure class="dg"><p class="dg-title">An MCP layer for a product: design, every tool call, and operation</p><svg class="dg-svg dg-wide" viewBox="0 0 1018 664" role="img" aria-label="An MCP layer for a product: design, every tool call, and operation" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, Arial, sans-serif"><defs><marker id="d1-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c2530"/></marker><marker id="d1-good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="d1-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker></defs><rect x="8.0" y="10" width="1002" height="148" rx="4" fill="#f4f1ea"/><text x="16" y="31" font-size="12.5" font-weight="700" letter-spacing="1" fill="#1c2530">DESIGN · ONCE PER RELEASE</text><rect x="16" y="46" width="212" height="106" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="16" y="46" width="4" height="106" fill="#1c2530"/><circle cx="45.0" cy="73.0" r="15.0" fill="#1c2530"/><g transform="translate(36.5 64.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g><text x="70" y="70" font-size="14" font-weight="700" fill="#1c2530">List user jobs</text><text x="70" y="90" font-size="12.5" fill="#6b7280">What people ask an AI</text><text x="70" y="106.5" font-size="12.5" fill="#6b7280">to do</text><line x1="234" y1="99.0" x2="266" y2="99.0" stroke="#1c2530" stroke-width="2" marker-end="url(#d1-neutral)"/><rect x="274" y="46" width="212" height="106" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="274" y="46" width="4" height="106" fill="#1c2530"/><circle cx="303.0" cy="73.0" r="15.0" fill="#1c2530"/><g transform="translate(294.5 64.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><path d="M7 12h4l5-6h3M11 12l5 6h3"/><path d="m17 4 2 2-2 2M17 16l2 2-2 2"/></g><text x="328" y="70" font-size="14" font-weight="700" fill="#1c2530">Map jobs to tools</text><text x="328" y="90" font-size="12.5" fill="#6b7280">5–15 task-level tools</text><line x1="492" y1="99.0" x2="524" y2="99.0" stroke="#1c2530" stroke-width="2" marker-end="url(#d1-neutral)"/><rect x="532" y="46" width="212" height="106" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="532" y="46" width="4" height="106" fill="#1c2530"/><circle cx="561.0" cy="73.0" r="15.0" fill="#1c2530"/><g transform="translate(552.5 64.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></g><text x="586" y="70" font-size="14" font-weight="700" fill="#1c2530">Write the contract</text><text x="586" y="90" font-size="12.5" fill="#6b7280">Names, schemas,</text><text x="586" y="106.5" font-size="12.5" fill="#6b7280">annotations</text><line x1="750" y1="99.0" x2="782" y2="99.0" stroke="#1c2530" stroke-width="2" marker-end="url(#d1-neutral)"/><rect x="790" y="46" width="212" height="106" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="790" y="46" width="4" height="106" fill="#1c2530"/><circle cx="819.0" cy="73.0" r="15.0" fill="#1c2530"/><g transform="translate(810.5 64.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></g><text x="844" y="70" font-size="14" font-weight="700" fill="#1c2530">Set scopes</text><text x="844" y="90" font-size="12.5" fill="#6b7280">Read, write and send</text><text x="844" y="106.5" font-size="12.5" fill="#6b7280">permissions</text><rect x="8.0" y="184" width="1002" height="300" rx="4" fill="#e8f3ef"/><text x="16" y="205" font-size="12.5" font-weight="700" letter-spacing="1" fill="#0f766e">EVERY TOOL CALL</text><rect x="16" y="220" width="212" height="106" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="16" y="220" width="4" height="106" fill="#0f766e"/><circle cx="45.0" cy="247.0" r="15.0" fill="#0f766e"/><g transform="translate(36.5 238.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></g><text x="70" y="244" font-size="14" font-weight="700" fill="#1c2530">AI client calls a</text><text x="70" y="262" font-size="14" font-weight="700" fill="#1c2530">tool</text><text x="70" y="282" font-size="12.5" fill="#6b7280">tools/call over</text><text x="70" y="298.5" font-size="12.5" fill="#6b7280">Streamable HTTP</text><line x1="234" y1="273.0" x2="266" y2="273.0" stroke="#0f766e" stroke-width="2" marker-end="url(#d1-good)"/><rect x="274" y="220" width="212" height="106" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="274" y="220" width="4" height="106" fill="#0f766e"/><circle cx="303.0" cy="247.0" r="15.0" fill="#0f766e"/><g transform="translate(294.5 238.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></g><text x="328" y="244" font-size="14" font-weight="700" fill="#1c2530">Check the token</text><text x="328" y="264" font-size="12.5" fill="#6b7280">Audience, expiry and</text><text x="328" y="280.5" font-size="12.5" fill="#6b7280">scopes</text><line x1="492" y1="273.0" x2="524" y2="273.0" stroke="#0f766e" stroke-width="2" marker-end="url(#d1-good)"/><rect x="532" y="220" width="212" height="106" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="532" y="220" width="4" height="106" fill="#0f766e"/><circle cx="561.0" cy="247.0" r="15.0" fill="#0f766e"/><g transform="translate(552.5 238.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></g><text x="586" y="244" font-size="14" font-weight="700" fill="#1c2530">Validate input</text><text x="586" y="264" font-size="12.5" fill="#6b7280">JSON Schema, then</text><text x="586" y="280.5" font-size="12.5" fill="#6b7280">business rules</text><line x1="750" y1="273.0" x2="782" y2="273.0" stroke="#0f766e" stroke-width="2" marker-end="url(#d1-good)"/><rect x="790" y="220" width="212" height="106" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="790" y="220" width="4" height="106" fill="#0f766e"/><circle cx="819.0" cy="247.0" r="15.0" fill="#0f766e"/><g transform="translate(810.5 238.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4a4.5 4.5 0 0 0-4.2 6.1L3.5 17v3.5H7l6.9-6.8A4.5 4.5 0 0 0 20 9.5l-3 1-2.5-2.5 1-3z"/></g><text x="844" y="244" font-size="14" font-weight="700" fill="#1c2530">Call your API as</text><text x="844" y="262" font-size="14" font-weight="700" fill="#1c2530">the user</text><text x="844" y="282" font-size="12.5" fill="#6b7280">Exchanged token,</text><text x="844" y="298.5" font-size="12.5" fill="#6b7280">timeout</text><path d="M896.0 330 V349.0 H122.0 V366" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#d1-good)"/><rect x="16" y="372" width="212" height="106" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="16" y="372" width="4" height="106" fill="#0f766e"/><circle cx="45.0" cy="399.0" r="15.0" fill="#0f766e"/><g transform="translate(36.5 390.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></g><text x="70" y="396" font-size="14" font-weight="700" fill="#1c2530">Shape the result</text><text x="70" y="416" font-size="12.5" fill="#6b7280">Structured data or a</text><text x="70" y="432.5" font-size="12.5" fill="#6b7280">fixable error</text><rect x="8.0" y="510" width="1002" height="148" rx="4" fill="#f4f1ea"/><text x="16" y="531" font-size="12.5" font-weight="700" letter-spacing="1" fill="#1c2530">OPERATE</text><rect x="16" y="546" width="212" height="106" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="16" y="546" width="4" height="106" fill="#1c2530"/><circle cx="45.0" cy="573.0" r="15.0" fill="#1c2530"/><g transform="translate(36.5 564.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><text x="70" y="570" font-size="14" font-weight="700" fill="#1c2530">Trace and measure</text><text x="70" y="590" font-size="12.5" fill="#6b7280">Per-tool latency and</text><text x="70" y="606.5" font-size="12.5" fill="#6b7280">errors</text><line x1="234" y1="599.0" x2="266" y2="599.0" stroke="#1c2530" stroke-width="2" marker-end="url(#d1-neutral)"/><rect x="274" y="546" width="212" height="106" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="274" y="546" width="4" height="106" fill="#1c2530"/><circle cx="303.0" cy="573.0" r="15.0" fill="#1c2530"/><g transform="translate(294.5 564.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.5 2.5 6.4 7 7-4.5.6-6.4 2.5-7 7-.6-4.5-2.5-6.4-7-7 4.5-.6 6.4-2.5 7-7z"/><path d="M19 16.5v4M17 18.5h4"/></g><text x="328" y="570" font-size="14" font-weight="700" fill="#1c2530">Evaluate with a</text><text x="328" y="588" font-size="14" font-weight="700" fill="#1c2530">model</text><text x="328" y="608" font-size="12.5" fill="#6b7280">Does it pick the right</text><text x="328" y="624.5" font-size="12.5" fill="#6b7280">tool?</text><line x1="492" y1="599.0" x2="524" y2="599.0" stroke="#1c2530" stroke-width="2" marker-end="url(#d1-neutral)"/><rect x="532" y="546" width="212" height="106" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="532" y="546" width="4" height="106" fill="#1c2530"/><circle cx="561.0" cy="573.0" r="15.0" fill="#1c2530"/><g transform="translate(552.5 564.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8.5"/><path d="M4 3.5v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5l1.5-2"/><path d="M20 20.5v-5h-5"/></g><text x="586" y="570" font-size="14" font-weight="700" fill="#1c2530">Version the</text><text x="586" y="588" font-size="14" font-weight="700" fill="#1c2530">contract</text><text x="586" y="608" font-size="12.5" fill="#6b7280">Additive changes,</text><text x="586" y="624.5" font-size="12.5" fill="#6b7280">deprecations</text></svg><svg class="dg-svg dg-narrow" viewBox="0 0 542 1190" role="img" aria-label="An MCP layer for a product: design, every tool call, and operation" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, Arial, sans-serif"><defs><marker id="d2-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c2530"/></marker><marker id="d2-good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="d2-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker></defs><rect x="8.0" y="10" width="526" height="320" rx="4" fill="#f4f1ea"/><text x="16" y="31" font-size="14" font-weight="700" letter-spacing="1" fill="#1c2530">DESIGN · ONCE PER RELEASE</text><rect x="16" y="46" width="232" height="116" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="16" y="46" width="4" height="116" fill="#1c2530"/><circle cx="45.0" cy="73.0" r="15.0" fill="#1c2530"/><g transform="translate(36.5 64.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g><text x="70" y="70" font-size="16" font-weight="700" fill="#1c2530">List user jobs</text><text x="70" y="92" font-size="14" fill="#6b7280">What people ask an AI</text><text x="70" y="110" font-size="14" fill="#6b7280">to do</text><line x1="254" y1="104.0" x2="286" y2="104.0" stroke="#1c2530" stroke-width="2" marker-end="url(#d2-neutral)"/><rect x="294" y="46" width="232" height="116" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="294" y="46" width="4" height="116" fill="#1c2530"/><circle cx="323.0" cy="73.0" r="15.0" fill="#1c2530"/><g transform="translate(314.5 64.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><path d="M7 12h4l5-6h3M11 12l5 6h3"/><path d="m17 4 2 2-2 2M17 16l2 2-2 2"/></g><text x="348" y="70" font-size="16" font-weight="700" fill="#1c2530">Map jobs to tools</text><text x="348" y="92" font-size="14" fill="#6b7280">5–15 task-level tools</text><path d="M410.0 166 V185.0 H132.0 V202" fill="none" stroke="#1c2530" stroke-width="2" marker-end="url(#d2-neutral)"/><rect x="16" y="208" width="232" height="116" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="16" y="208" width="4" height="116" fill="#1c2530"/><circle cx="45.0" cy="235.0" r="15.0" fill="#1c2530"/><g transform="translate(36.5 226.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></g><text x="70" y="232" font-size="16" font-weight="700" fill="#1c2530">Write the contract</text><text x="70" y="254" font-size="14" fill="#6b7280">Names, schemas,</text><text x="70" y="272" font-size="14" fill="#6b7280">annotations</text><line x1="254" y1="266.0" x2="286" y2="266.0" stroke="#1c2530" stroke-width="2" marker-end="url(#d2-neutral)"/><rect x="294" y="208" width="232" height="116" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="294" y="208" width="4" height="116" fill="#1c2530"/><circle cx="323.0" cy="235.0" r="15.0" fill="#1c2530"/><g transform="translate(314.5 226.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></g><text x="348" y="232" font-size="16" font-weight="700" fill="#1c2530">Set scopes</text><text x="348" y="254" font-size="14" fill="#6b7280">Read, write and send</text><text x="348" y="272" font-size="14" fill="#6b7280">permissions</text><rect x="8.0" y="356" width="526" height="482" rx="4" fill="#e8f3ef"/><text x="16" y="377" font-size="14" font-weight="700" letter-spacing="1" fill="#0f766e">EVERY TOOL CALL</text><rect x="16" y="392" width="232" height="116" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="16" y="392" width="4" height="116" fill="#0f766e"/><circle cx="45.0" cy="419.0" r="15.0" fill="#0f766e"/><g transform="translate(36.5 410.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></g><text x="70" y="416" font-size="16" font-weight="700" fill="#1c2530">AI client calls a</text><text x="70" y="436" font-size="16" font-weight="700" fill="#1c2530">tool</text><text x="70" y="458" font-size="14" fill="#6b7280">tools/call over</text><text x="70" y="476" font-size="14" fill="#6b7280">Streamable HTTP</text><line x1="254" y1="450.0" x2="286" y2="450.0" stroke="#0f766e" stroke-width="2" marker-end="url(#d2-good)"/><rect x="294" y="392" width="232" height="116" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="294" y="392" width="4" height="116" fill="#0f766e"/><circle cx="323.0" cy="419.0" r="15.0" fill="#0f766e"/><g transform="translate(314.5 410.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></g><text x="348" y="416" font-size="16" font-weight="700" fill="#1c2530">Check the token</text><text x="348" y="438" font-size="14" fill="#6b7280">Audience, expiry and</text><text x="348" y="456" font-size="14" fill="#6b7280">scopes</text><path d="M410.0 512 V531.0 H132.0 V548" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#d2-good)"/><rect x="16" y="554" width="232" height="116" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="16" y="554" width="4" height="116" fill="#0f766e"/><circle cx="45.0" cy="581.0" r="15.0" fill="#0f766e"/><g transform="translate(36.5 572.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></g><text x="70" y="578" font-size="16" font-weight="700" fill="#1c2530">Validate input</text><text x="70" y="600" font-size="14" fill="#6b7280">JSON Schema, then</text><text x="70" y="618" font-size="14" fill="#6b7280">business rules</text><line x1="254" y1="612.0" x2="286" y2="612.0" stroke="#0f766e" stroke-width="2" marker-end="url(#d2-good)"/><rect x="294" y="554" width="232" height="116" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="294" y="554" width="4" height="116" fill="#0f766e"/><circle cx="323.0" cy="581.0" r="15.0" fill="#0f766e"/><g transform="translate(314.5 572.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4a4.5 4.5 0 0 0-4.2 6.1L3.5 17v3.5H7l6.9-6.8A4.5 4.5 0 0 0 20 9.5l-3 1-2.5-2.5 1-3z"/></g><text x="348" y="578" font-size="16" font-weight="700" fill="#1c2530">Call your API as</text><text x="348" y="598" font-size="16" font-weight="700" fill="#1c2530">the user</text><text x="348" y="620" font-size="14" fill="#6b7280">Exchanged token,</text><text x="348" y="638" font-size="14" fill="#6b7280">timeout</text><path d="M410.0 674 V693.0 H132.0 V710" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#d2-good)"/><rect x="16" y="716" width="232" height="116" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="16" y="716" width="4" height="116" fill="#0f766e"/><circle cx="45.0" cy="743.0" r="15.0" fill="#0f766e"/><g transform="translate(36.5 734.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></g><text x="70" y="740" font-size="16" font-weight="700" fill="#1c2530">Shape the result</text><text x="70" y="762" font-size="14" fill="#6b7280">Structured data or a</text><text x="70" y="780" font-size="14" fill="#6b7280">fixable error</text><rect x="8.0" y="864" width="526" height="320" rx="4" fill="#f4f1ea"/><text x="16" y="885" font-size="14" font-weight="700" letter-spacing="1" fill="#1c2530">OPERATE</text><rect x="16" y="900" width="232" height="116" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="16" y="900" width="4" height="116" fill="#1c2530"/><circle cx="45.0" cy="927.0" r="15.0" fill="#1c2530"/><g transform="translate(36.5 918.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><text x="70" y="924" font-size="16" font-weight="700" fill="#1c2530">Trace and measure</text><text x="70" y="946" font-size="14" fill="#6b7280">Per-tool latency and</text><text x="70" y="964" font-size="14" fill="#6b7280">errors</text><line x1="254" y1="958.0" x2="286" y2="958.0" stroke="#1c2530" stroke-width="2" marker-end="url(#d2-neutral)"/><rect x="294" y="900" width="232" height="116" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="294" y="900" width="4" height="116" fill="#1c2530"/><circle cx="323.0" cy="927.0" r="15.0" fill="#1c2530"/><g transform="translate(314.5 918.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.5 2.5 6.4 7 7-4.5.6-6.4 2.5-7 7-.6-4.5-2.5-6.4-7-7 4.5-.6 6.4-2.5 7-7z"/><path d="M19 16.5v4M17 18.5h4"/></g><text x="348" y="924" font-size="16" font-weight="700" fill="#1c2530">Evaluate with a</text><text x="348" y="944" font-size="16" font-weight="700" fill="#1c2530">model</text><text x="348" y="966" font-size="14" fill="#6b7280">Does it pick the right</text><text x="348" y="984" font-size="14" fill="#6b7280">tool?</text><path d="M410.0 1020 V1039.0 H132.0 V1056" fill="none" stroke="#1c2530" stroke-width="2" marker-end="url(#d2-neutral)"/><rect x="16" y="1062" width="232" height="116" rx="3" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/><rect x="16" y="1062" width="4" height="116" fill="#1c2530"/><circle cx="45.0" cy="1089.0" r="15.0" fill="#1c2530"/><g transform="translate(36.5 1080.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8.5"/><path d="M4 3.5v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5l1.5-2"/><path d="M20 20.5v-5h-5"/></g><text x="70" y="1086" font-size="16" font-weight="700" fill="#1c2530">Version the</text><text x="70" y="1106" font-size="16" font-weight="700" fill="#1c2530">contract</text><text x="70" y="1128" font-size="14" fill="#6b7280">Additive changes,</text><text x="70" y="1146" font-size="14" fill="#6b7280">deprecations</text></svg><figcaption>The MCP layer holds no business logic. It translates between the model and your existing API, and adds the checks a model-shaped client needs: strict schemas, scoped tokens, confirmations and recoverable errors.</figcaption><p class="sr-only">Design · once per release: List user jobs → Map jobs to tools → Write the contract → Set scopes; Every tool call: AI client calls a tool → Check the token → Validate input → Call your API as the user → Shape the result; Operate: Trace and measure → Evaluate with a model → Version the contract</p></figure>
+    </section>
+
+    <section class="bp-sec" id="fit">
+      <h2>When to use vs. when to avoid</h2>
+      <p class="bp-sub">If the right column describes you, a simpler deterministic workflow will usually ship faster and fail less.</p>
+      <div class="table-wrap"><table class="fit-table">
+        <thead><tr><th scope="col">Use it when</th><th scope="col">Avoid it when</th></tr></thead>
+        <tbody><tr><td><span class="yes">✓</span>Your customers want to use your product from AI assistants and agents (ChatGPT, Claude, Copilot, IDEs) without you building each integration.</td><td><span class="no">✕</span>One internal agent calls one or two of your endpoints. Plain function calling with a typed client is simpler.</td></tr><tr><td><span class="yes">✓</span>You already have a stable API or service layer with real authorization you can reuse.</td><td><span class="no">✕</span>Your API has no per-user authorization yet. An MCP layer would expose more than users can see; fix auth first.</td></tr><tr><td><span class="yes">✓</span>The jobs users want done map to a handful of clear actions: find, summarise, prepare, update.</td><td><span class="no">✕</span>You plan to expose raw database access or generic &#x27;run any query&#x27; tools. That is a security hole, not a product surface.</td></tr><tr><td><span class="yes">✓</span>You can run a small, separately deployed service and own it like any other API.</td><td><span class="no">✕</span>Every action is irreversible and high-stakes with no way to preview or confirm it.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="bp-sec" id="architecture">
+      <h2>System architecture</h2>
+      <p class="bp-sub">Ingress → Guardrails → Orchestrator → Memory / Tools → Observability</p>
+      <figure class="arch" aria-label="System architecture: Ingress → Guardrails → Orchestrator → Memory / Tools → Observability">
+  <div class="arch-flow" role="list"><div class="arch-col" role="listitem"><div class="arch-stage"><i class="arch-ic"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i><span>01</span>Ingress</div><div class="arch-node"><strong>AI clients</strong><span>Claude, ChatGPT, Copilot, IDEs and your own agents</span></div><div class="arch-node"><strong>Streamable HTTP endpoint</strong><span>One POST endpoint, e.g. mcp.yourproduct.com/mcp</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><i class="arch-ic"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></i><span>02</span>Guardrails</div><div class="arch-node"><strong>OAuth resource server</strong><span>Audience, expiry and scope checks on every call</span></div><div class="arch-node"><strong>Schema validation</strong><span>Strict JSON Schema per tool, before any code runs</span></div><div class="arch-node"><strong>Rate limits</strong><span>Per user and per client</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><i class="arch-ic"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><path d="M7 12h4l5-6h3M11 12l5 6h3"/><path d="m17 4 2 2-2 2M17 16l2 2-2 2"/></svg></i><span>03</span>Orchestrator</div><div class="arch-node"><strong>MCP server (stateless)</strong><span>Task-level tool handlers, any replica serves any call</span></div><div class="arch-node"><strong>Error mapper</strong><span>API failures become errors the model can act on</span></div><div class="arch-node"><strong>Confirmation step</strong><span>Preview and token before irreversible actions</span></div></div><div class="arch-col" role="listitem"><div class="arch-stage"><i class="arch-ic"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-13"/><path d="M4 12c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8"/></svg></i><span>04</span>Memory / Tools</div><div class="arch-node"><strong>Your product API</strong><span>The same service layer and authorization your app uses</span></div><div class="arch-node"><strong>Token exchange</strong><span>Short-lived API token for the same user</span></div><div class="arch-node"><strong>Idempotency store</strong><span>Repeated writes have no extra effect</span></div></div></div>
+  <div class="arch-obs"><div class="arch-stage"><i class="arch-ic"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i><span>05</span>Observability</div><div class="arch-obs-items"><span>Per-tool latency and error rate</span><span>Audit log of every write</span><span>Wrong-tool and retry rates</span><span>Model evals on each release</span></div></div>
+  <figcaption>Request flow: Ingress → Guardrails → Orchestrator → Memory / Tools → Observability. Observability collects traces from every stage.</figcaption>
+</figure>
+    </section>
+    <section class="bp-sec bp-guide" id="guide">
+      <h2>The build, end to end</h2>
+      <p>Ten steps, in the order a product team does them. The running example is an invoicing product, but every decision applies to any SaaS product, internal platform or data service. Code targets the <strong>2026-07-28</strong> MCP specification with the official <strong>Python SDK v2</strong> and <strong>TypeScript SDK v2</strong>.</p>
+      <div class="bg-toc" role="navigation" aria-label="Guide contents"><span>In this guide</span><ol><li><a href="#step-1">Start from user jobs, not from your endpoints</a></li><li><a href="#step-2">Decide where the MCP layer sits</a></li><li><a href="#step-3">Design the tool contract</a></li><li><a href="#step-4">Implement it in Python (MCP SDK v2)</a></li><li><a href="#step-5">The same server in TypeScript (MCP SDK v2)</a></li><li><a href="#step-6">Validate in layers</a></li><li><a href="#step-7">Return errors the model can recover from</a></li><li><a href="#step-8">Secure it: OAuth, scopes and untrusted output</a></li><li><a href="#step-9">Make irreversible actions safe</a></li><li><a href="#step-10">Test it, evaluate it with a model, and ship it</a></li></ol></div>
+      <section class="bg-ch" id="step-1">
+  <h3><span class="bg-num">1</span>Start from user jobs, not from your endpoints</h3>
+  <p>The most common mistake is to generate one tool per API endpoint. Your API was designed for developers who read docs and chain calls in code. A model sees only each tool&#x27;s name, description and schema, chooses from the whole list on every step, and pays in tokens for every tool you expose. Fewer, bigger, clearer tools win.</p>
+<p>Run a short workshop: collect 20–30 real things users would ask an AI to do with your product, from support tickets, sales calls and search logs. Group them into jobs. Each job becomes one tool, or a pair when the job has a risky final step.</p>
+<div class="table-wrap"><table class="bg-table"><thead><tr><th scope="col">What users ask</th><th scope="col">Endpoints involved</th><th scope="col">MCP tool</th></tr></thead><tbody><tr><th scope="row">&quot;Who owes us money?&quot; / &quot;What&#x27;s overdue for Acme?&quot;</th><td><code>GET /customers</code>, <code>GET /invoices?status=open</code>, <code>GET /payments</code></td><td><code>list_overdue_invoices(customer_id?, min_days_overdue)</code></td></tr><tr><th scope="row">&quot;Find the customer called Acme&quot;</th><td><code>GET /customers?q=</code></td><td><code>search_customers(query, limit, cursor)</code></td></tr><tr><th scope="row">&quot;Invoice Acme for 10 hours of consulting&quot;</th><td><code>POST /invoices</code>, <code>POST /invoices/{id}/lines</code>, <code>GET /tax-rates</code></td><td><code>prepare_invoice(customer_id, line_items, due_in_days)</code> returns a preview</td></tr><tr><th scope="row">&quot;OK, send it&quot;</th><td><code>POST /invoices/{id}/finalize</code>, <code>POST /invoices/{id}/send</code></td><td><code>send_invoice(invoice_id, confirmation_token)</code></td></tr></tbody></table></div>
+<p><strong>Tools, resources or prompts?</strong> MCP has three server features. <strong>Tools</strong> are actions the model chooses to call, and are what most product servers are mainly made of. <strong>Resources</strong> are read-only content the client application decides to attach, such as a document or a report, addressed by URI. <strong>Prompts</strong> are reusable templates a user picks, like a slash command. Start with tools; add resources when clients need to attach large documents by reference.</p>
+<div class="bg-note"><p>Rule of thumb: if two tools are always called together, merge them. If one tool does something reversible and something irreversible, split it.</p></div>
+</section><section class="bg-ch" id="step-2">
+  <h3><span class="bg-num">2</span>Decide where the MCP layer sits</h3>
+  <p>Build the MCP server as a <strong>thin, separately deployed adapter over your existing API or service layer</strong>, never directly against the database. That way every MCP call goes through the same business rules, authorization and audit as your web app, and the MCP team cannot accidentally create a second, weaker permission model.</p>
+<div class="table-wrap"><table class="bg-table"><thead><tr><th scope="col">Decision</th><th scope="col">Recommended</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">Transport</th><td><strong>Streamable HTTP</strong> at one URL, e.g. <code>https://mcp.yourproduct.com/mcp</code></td><td>Works with hosted assistants and agents. Use <strong>stdio</strong> only for a local tool that runs on the user&#x27;s machine (CLIs, IDE helpers).</td></tr><tr><th scope="row">State</th><td><strong>Stateless</strong>: any replica serves any call</td><td>The 2026-07-28 spec removed protocol sessions and the <code>initialize</code> handshake; each request carries its protocol version in <code>_meta</code>. Scale it like any stateless API.</td></tr><tr><th scope="row">Calls to your backend</th><td>Your public or internal API, as the <strong>same user</strong></td><td>Reuses existing authorization. Never give the MCP server a shared admin key.</td></tr><tr><th scope="row">Language</th><td>The one your API team already runs</td><td>Official SDKs exist for Python, TypeScript, Java, Kotlin, C#, Go, PHP, Ruby, Rust and Swift.</td></tr><tr><th scope="row">Ownership</th><td>The team that owns the API</td><td>Tool contracts change when the product changes; treat them like a public API.</td></tr></tbody></table></div>
+<p>If you run several products or many internal systems, put an MCP gateway in front of several such servers for central policy and audit. See the <a href="/blueprints/mcp-enterprise-tool-gateway/">MCP Enterprise Tool Gateway</a> blueprint.</p>
+</section><section class="bg-ch" id="step-3">
+  <h3><span class="bg-num">3</span>Design the tool contract</h3>
+  <p>The contract is what the model reads: name, title, description, input schema, output schema and annotations. Write it like documentation for a capable new colleague who has never seen your product.</p>
+<h4>Names</h4>
+<ul class="bg-list"><li>Use <code>verb_noun</code> in snake_case: <code>search_customers</code>, <code>prepare_invoice</code>. The spec allows 1–128 characters of letters, digits, <code>_</code>, <code>-</code> and <code>.</code>; names are case-sensitive and must be unique in your server.</li><li>Be specific. <code>get_data</code> and <code>run_action</code> force the model to guess.</li><li>Clients connected to several servers may prefix your names, so don&#x27;t rely on a name being globally unique.</li></ul>
+<h4>Descriptions</h4>
+<ul class="bg-list"><li>Say what the tool does, <strong>when to use it and when not to</strong>, and what to call first. <code>Use this to get a customer_id before any other customer or invoice tool.</code></li><li>Describe every argument, with formats and an example: <code>Decimal string, e.g. &#x27;49.00&#x27;</code>.</li><li>Put cross-tool rules in the server&#x27;s <code>instructions</code> too, e.g. that sending is a two-step action.</li></ul>
+<h4>Input schemas</h4>
+<ul class="bg-list"><li>Make them strict: types, <code>minLength</code>/<code>maxLength</code>, <code>minimum</code>/<code>maximum</code>, <code>pattern</code> for IDs (<code>^cus_[a-z0-9]+$</code>), <code>enum</code> for fixed choices, and <code>required</code>.</li><li>Use <strong>prefixed IDs</strong> (<code>cus_</code>, <code>inv_</code>) so a wrong kind of ID fails validation instead of hitting the wrong record.</li><li>Prefer flat arguments over deep nesting, and money as decimal strings, never floats.</li><li>Schemas default to JSON Schema 2020-12. A tool with no arguments still needs <code>{&quot;type&quot;: &quot;object&quot;}</code>.</li></ul>
+<h4>Output schemas and results</h4>
+<ul class="bg-list"><li>Declare an <code>outputSchema</code> and return <code>structuredContent</code> that matches it; also include the same JSON as text, which the spec recommends for clients that only read text.</li><li>Return only what the model needs: IDs, names, statuses, totals. Drop internal fields, and page long lists with a cursor.</li></ul>
+<h4>Annotations</h4>
+<ul class="bg-list"><li><code>readOnlyHint</code>, <code>destructiveHint</code>, <code>idempotentHint</code> and <code>openWorldHint</code> tell clients how careful to be, for example whether to ask the user before calling. Set them honestly.</li><li>They are <strong>hints, not security</strong>. Clients treat them as untrusted, and your server must still enforce permissions and confirmations itself.</li></ul>
+<p>Here is the <code>search_customers</code> tool exactly as the server publishes it in <code>tools/list</code> (generated by the Python code in step 4):</p>
+<figure class="bg-code"><figcaption>tools/list entry (JSON)</figcaption><pre class="bp-code"><code>{
+  &quot;name&quot;: &quot;search_customers&quot;,
+  &quot;title&quot;: &quot;Search customers&quot;,
+  &quot;description&quot;: &quot;Find customers by name, email or company. Use this to get a customer_id before any other customer or invoice tool. Do not use it to list every customer; narrow the query instead.&quot;,
+  &quot;inputSchema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;query&quot;:  { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 2, &quot;maxLength&quot;: 100,
+                  &quot;description&quot;: &quot;Name, email or company. Partial matches work.&quot; },
+      &quot;limit&quot;:  { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1, &quot;maximum&quot;: 25, &quot;default&quot;: 10,
+                  &quot;description&quot;: &quot;Results per page.&quot; },
+      &quot;cursor&quot;: { &quot;anyOf&quot;: [{ &quot;type&quot;: &quot;string&quot; }, { &quot;type&quot;: &quot;null&quot; }], &quot;default&quot;: null,
+                  &quot;description&quot;: &quot;next_cursor from a previous call.&quot; }
+    },
+    &quot;required&quot;: [&quot;query&quot;]
+  },
+  &quot;outputSchema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;customers&quot;:   { &quot;type&quot;: &quot;array&quot;, &quot;items&quot;: { &quot;$ref&quot;: &quot;#/$defs/Customer&quot; } },
+      &quot;next_cursor&quot;: { &quot;anyOf&quot;: [{ &quot;type&quot;: &quot;string&quot; }, { &quot;type&quot;: &quot;null&quot; }] }
+    },
+    &quot;required&quot;: [&quot;customers&quot;, &quot;next_cursor&quot;],
+    &quot;$defs&quot;: { &quot;Customer&quot;: { &quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
+      &quot;customer_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Stable ID, e.g. cus_8f2k. Use this in other tools.&quot; },
+      &quot;name&quot;: { &quot;type&quot;: &quot;string&quot; }, &quot;email&quot;: { &quot;type&quot;: &quot;string&quot; },
+      &quot;currency&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;ISO 4217 code, e.g. USD.&quot; } },
+      &quot;required&quot;: [&quot;customer_id&quot;, &quot;name&quot;, &quot;email&quot;, &quot;currency&quot;] } }
+  },
+  &quot;annotations&quot;: { &quot;readOnlyHint&quot;: true, &quot;openWorldHint&quot;: false }
+}</code></pre></figure>
+</section><section class="bg-ch" id="step-4">
+  <h3><span class="bg-num">4</span>Implement it in Python (MCP SDK v2)</h3>
+  <p>The Python SDK&#x27;s <code>MCPServer</code> (renamed from <code>FastMCP</code> in v2) builds each tool&#x27;s schemas from type hints: <code>Annotated[..., Field(...)]</code> gives argument constraints and descriptions, and a Pydantic return type becomes the <code>outputSchema</code>. Install with <code>pip install &quot;mcp[cli]&quot;</code>; Python 3.11+.</p>
+<p>Notice the shape: one <code>call_api</code> helper owns the token exchange, timeouts and error mapping, so each tool stays a few lines long. Sending is split into <code>prepare_invoice</code> and <code>send_invoice</code>.</p>
+<figure class="bg-code"><figcaption>server.py: the complete server</figcaption><pre class="bp-code"><code>&quot;&quot;&quot;MCP server for an invoicing product (Python, MCP SDK v2). Thin layer over the product&#x27;s existing API.&quot;&quot;&quot;
+import logging
+import os
+from typing import Annotated, Literal
+
+import httpx
+from pydantic import AnyHttpUrl, BaseModel, Field
+
+from mcp.server import MCPServer
+from mcp.server.auth.middleware.auth_context import get_access_token
+from mcp.server.auth.settings import AuthSettings
+from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.transport_security import TransportSecuritySettings
+from mcp.types import ToolAnnotations
+
+from .auth import JwtVerifier, exchange_for_api_token  # your code: JWKS check + RFC 8693 token exchange
+
+log = logging.getLogger(&quot;invoicing.mcp&quot;)
+API = os.environ[&quot;INVOICING_API_URL&quot;]           # the same API your web app uses
+RESOURCE = &quot;https://mcp.invoicing.example/mcp&quot;  # this server&#x27;s canonical URL (token audience)
+
+mcp = MCPServer(
+    &quot;invoicing&quot;,
+    instructions=(
+        &quot;Tools for the Invoicing product. Find customers with search_customers before using a &quot;
+        &quot;customer_id. Sending an invoice is a two-step action: prepare_invoice, then send_invoice &quot;
+        &quot;with the confirmation_token, only after the user has approved the preview.&quot;
+    ),
+    token_verifier=JwtVerifier(issuer=&quot;https://auth.invoicing.example&quot;, audience=RESOURCE),
+    auth=AuthSettings(
+        issuer_url=AnyHttpUrl(&quot;https://auth.invoicing.example&quot;),
+        resource_server_url=AnyHttpUrl(RESOURCE),
+        required_scopes=[&quot;invoices:read&quot;],
+        validate_token_resource=True,   # reject tokens minted for another server
+    ),
+)
+
+
+# ---------- Output models: these become each tool&#x27;s outputSchema ----------
+
+class Customer(BaseModel):
+    customer_id: str = Field(description=&quot;Stable ID, e.g. cus_8f2k. Use this in other tools.&quot;)
+    name: str
+    email: str
+    currency: str = Field(description=&quot;ISO 4217 code, e.g. USD.&quot;)
+
+class CustomerList(BaseModel):
+    customers: list[Customer]
+    next_cursor: str | None = Field(description=&quot;Pass back to get the next page; null when done.&quot;)
+
+class Invoice(BaseModel):
+    invoice_id: str
+    customer_id: str
+    status: Literal[&quot;draft&quot;, &quot;open&quot;, &quot;paid&quot;, &quot;void&quot;, &quot;overdue&quot;]
+    total: str = Field(description=&quot;Decimal string in the invoice currency, e.g. &#x27;1250.00&#x27;.&quot;)
+    currency: str
+    due_date: str = Field(description=&quot;ISO 8601 date.&quot;)
+
+class InvoicePreview(BaseModel):
+    invoice: Invoice
+    summary: str = Field(description=&quot;One line to show the user before they approve.&quot;)
+    confirmation_token: str = Field(description=&quot;Pass to send_invoice after the user approves.&quot;)
+    expires_in_seconds: int
+
+
+# ---------- One place that turns API failures into errors the model can act on ----------
+
+async def call_api(method: str, path: str, headers: dict | None = None, **kwargs) -&gt; dict:
+    token = get_access_token()           # the user&#x27;s token, already validated
+    if token is None:
+        raise ToolError(&quot;Not signed in. Ask the user to connect their Invoicing account.&quot;)
+    api_token = await exchange_for_api_token(token)   # never forward the MCP token itself
+    try:
+        async with httpx.AsyncClient(base_url=API, timeout=8.0) as http:
+            r = await http.request(method, path, headers={&quot;Authorization&quot;: f&quot;Bearer {api_token}&quot;, **(headers or {})}, **kwargs)
+    except httpx.TimeoutException:
+        raise ToolError(&quot;The Invoicing API timed out. Wait a few seconds and try once more.&quot;)
+    if r.status_code &lt; 400:
+        return r.json()
+    detail = r.json().get(&quot;message&quot;, &quot;&quot;) if r.headers.get(&quot;content-type&quot;, &quot;&quot;).startswith(&quot;application/json&quot;) else &quot;&quot;
+    log.warning(&quot;api_error&quot;, extra={&quot;path&quot;: path, &quot;status&quot;: r.status_code})
+    if r.status_code == 404:
+        raise ToolError(f&quot;Not found: {detail or path}. Check the ID, or search for it first.&quot;)
+    if r.status_code == 403:
+        raise ToolError(&quot;The user&#x27;s role does not allow this action. Tell the user; do not retry.&quot;)
+    if r.status_code in (400, 409, 422):
+        raise ToolError(f&quot;The request was rejected: {detail}. Fix the arguments and try again.&quot;)
+    if r.status_code == 429:
+        raise ToolError(f&quot;Rate limited. Retry after {r.headers.get(&#x27;Retry-After&#x27;, &#x27;30&#x27;)} seconds.&quot;)
+    raise ToolError(&quot;The Invoicing service had an internal error. Try again later; do not retry now.&quot;)
+
+
+# ---------- Tools: task-level, typed, described for a new colleague ----------
+
+@mcp.tool(title=&quot;Search customers&quot;, annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+async def search_customers(
+    query: Annotated[str, Field(min_length=2, max_length=100, description=&quot;Name, email or company. Partial matches work.&quot;)],
+    limit: Annotated[int, Field(ge=1, le=25, description=&quot;Results per page.&quot;)] = 10,
+    cursor: Annotated[str | None, Field(description=&quot;next_cursor from a previous call.&quot;)] = None,
+) -&gt; CustomerList:
+    &quot;&quot;&quot;Find customers by name, email or company. Use this to get a customer_id before any other
+    customer or invoice tool. Do not use it to list every customer; narrow the query instead.&quot;&quot;&quot;
+    data = await call_api(&quot;GET&quot;, &quot;/v1/customers&quot;, params={&quot;q&quot;: query, &quot;limit&quot;: limit, &quot;cursor&quot;: cursor})
+    return CustomerList(customers=[Customer(**c) for c in data[&quot;items&quot;]], next_cursor=data.get(&quot;next_cursor&quot;))
+
+
+@mcp.tool(title=&quot;List overdue invoices&quot;, annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+async def list_overdue_invoices(
+    customer_id: Annotated[str | None, Field(pattern=r&quot;^cus_[a-z0-9]+$&quot;, description=&quot;Limit to one customer.&quot;)] = None,
+    min_days_overdue: Annotated[int, Field(ge=1, le=365)] = 1,
+) -&gt; list[Invoice]:
+    &quot;&quot;&quot;List open invoices past their due date, oldest first, at most 50. Use for questions like
+    &#x27;who owes us money?&#x27; or &#x27;what is overdue for Acme?&#x27;.&quot;&quot;&quot;
+    data = await call_api(&quot;GET&quot;, &quot;/v1/invoices&quot;, params={
+        &quot;status&quot;: &quot;overdue&quot;, &quot;customer&quot;: customer_id, &quot;min_days&quot;: min_days_overdue, &quot;limit&quot;: 50})
+    return [Invoice(**i) for i in data[&quot;items&quot;]]
+
+
+class LineItem(BaseModel):
+    description: Annotated[str, Field(min_length=1, max_length=200)]
+    quantity: Annotated[int, Field(ge=1, le=10_000)]
+    unit_price: Annotated[str, Field(pattern=r&quot;^\d+(\.\d{1,2})?$&quot;, description=&quot;Decimal string, e.g. &#x27;49.00&#x27;.&quot;)]
+
+
+@mcp.tool(title=&quot;Prepare an invoice&quot;, annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True))
+async def prepare_invoice(
+    customer_id: Annotated[str, Field(pattern=r&quot;^cus_[a-z0-9]+$&quot;)],
+    line_items: Annotated[list[LineItem], Field(min_length=1, max_length=50)],
+    due_in_days: Annotated[int, Field(ge=0, le=120)] = 30,
+) -&gt; InvoicePreview:
+    &quot;&quot;&quot;Create a DRAFT invoice and return a preview plus a confirmation_token. Nothing is sent.
+    Show the summary to the user and call send_invoice only after they approve it.&quot;&quot;&quot;
+    data = await call_api(&quot;POST&quot;, &quot;/v1/invoices/drafts&quot;, json={
+        &quot;customer&quot;: customer_id, &quot;items&quot;: [li.model_dump() for li in line_items], &quot;due_in_days&quot;: due_in_days})
+    return InvoicePreview(**data)
+
+
+@mcp.tool(title=&quot;Send an invoice&quot;, annotations=ToolAnnotations(read_only_hint=False, destructive_hint=True, idempotent_hint=True))
+async def send_invoice(
+    invoice_id: Annotated[str, Field(pattern=r&quot;^inv_[a-z0-9]+$&quot;)],
+    confirmation_token: Annotated[str, Field(description=&quot;From prepare_invoice. Proves the user saw the preview.&quot;)],
+) -&gt; Invoice:
+    &quot;&quot;&quot;Email a prepared invoice to the customer. This cannot be undone. Only call it after the
+    user has explicitly approved the preview from prepare_invoice.&quot;&quot;&quot;
+    token = get_access_token()
+    if token is None or &quot;invoices:send&quot; not in token.scopes:
+        raise ToolError(&quot;Sending invoices needs the invoices:send permission. Ask the user to reconnect with it.&quot;)
+    data = await call_api(&quot;POST&quot;, f&quot;/v1/invoices/{invoice_id}/send&quot;,
+                          json={&quot;confirmation_token&quot;: confirmation_token},
+                          headers={&quot;Idempotency-Key&quot;: f&quot;send:{invoice_id}&quot;})
+    return Invoice(**data)
+
+
+if __name__ == &quot;__main__&quot;:
+    mcp.run(
+        transport=&quot;streamable-http&quot;, host=&quot;0.0.0.0&quot;, port=8080,
+        transport_security=TransportSecuritySettings(allowed_hosts=[&quot;mcp.invoicing.example&quot;],
+                                                     allowed_origins=[&quot;https://mcp.invoicing.example&quot;]),
+    )</code></pre></figure>
+<div class="bg-note"><p>This file runs as written against MCP Python SDK 2.4.0: it registers four tools with the annotations and output schemas shown, and rejects bad arguments before any handler runs. <code>JwtVerifier</code> and <code>exchange_for_api_token</code> are your own code for token checks and token exchange.</p></div>
+</section><section class="bg-ch" id="step-5">
+  <h3><span class="bg-num">5</span>The same server in TypeScript (MCP SDK v2)</h3>
+  <p>TypeScript SDK v2 splits into packages: <code>@modelcontextprotocol/server</code> for the server, plus adapters such as <code>@modelcontextprotocol/node</code> and <code>@modelcontextprotocol/express</code>. Schemas are Zod v4 objects. <code>createMcpHandler</code> builds a fresh server per request, which suits the stateless protocol, and passes in the caller&#x27;s verified token.</p>
+<p>Install: <code>npm install @modelcontextprotocol/server @modelcontextprotocol/node @modelcontextprotocol/express express zod</code>. Node 20+.</p>
+<figure class="bg-code"><figcaption>server.ts: two of the four tools, plus HTTP and auth wiring</figcaption><pre class="bp-code"><code>// MCP server for an invoicing product (TypeScript, MCP SDK v2). Thin layer over the product&#x27;s existing API.
+import { McpServer, createMcpHandler, type AuthInfo } from &#x27;@modelcontextprotocol/server&#x27;;
+import { toNodeHandler } from &#x27;@modelcontextprotocol/node&#x27;;
+import {
+  createMcpExpressApp, requireBearerAuth, mcpAuthMetadataRouter, getOAuthProtectedResourceMetadataUrl,
+} from &#x27;@modelcontextprotocol/express&#x27;;
+import * as z from &#x27;zod/v4&#x27;;
+import { verifier, oauthMetadata, exchangeForApiToken } from &#x27;./auth.js&#x27;; // your JWKS check + RFC 8693 exchange
+
+const API = process.env.INVOICING_API_URL!;
+const RESOURCE = new URL(&#x27;https://mcp.invoicing.example/mcp&#x27;);
+
+// One place that turns API failures into tool errors the model can act on.
+class ToolFailure extends Error {}
+
+async function callApi(auth: AuthInfo | undefined, method: string, path: string, body?: unknown, headers: Record&lt;string, string&gt; = {}) {
+  if (!auth) throw new ToolFailure(&#x27;Not signed in. Ask the user to connect their Invoicing account.&#x27;);
+  const apiToken = await exchangeForApiToken(auth.token); // never forward the MCP token itself
+  let res: Response;
+  try {
+    res = await fetch(new URL(path, API), {
+      method, signal: AbortSignal.timeout(8000),
+      headers: { Authorization: `Bearer ${apiToken}`, &#x27;Content-Type&#x27;: &#x27;application/json&#x27;, ...headers },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    throw new ToolFailure(&#x27;The Invoicing API timed out. Wait a few seconds and try once more.&#x27;);
+  }
+  if (res.ok) return res.json();
+  const detail = ((await res.json().catch(() =&gt; ({}))) as { message?: string }).message ?? &#x27;&#x27;;
+  switch (res.status) {
+    case 404: throw new ToolFailure(`Not found: ${detail || path}. Check the ID, or search for it first.`);
+    case 403: throw new ToolFailure(&quot;The user&#x27;s role does not allow this action. Tell the user; do not retry.&quot;);
+    case 400: case 409: case 422: throw new ToolFailure(`The request was rejected: ${detail}. Fix the arguments and try again.`);
+    case 429: throw new ToolFailure(`Rate limited. Retry after ${res.headers.get(&#x27;Retry-After&#x27;) ?? &#x27;30&#x27;} seconds.`);
+    default: throw new ToolFailure(&#x27;The Invoicing service had an internal error. Try again later; do not retry now.&#x27;);
+  }
+}
+
+const Customer = z.object({
+  customer_id: z.string().describe(&#x27;Stable ID, e.g. cus_8f2k. Use this in other tools.&#x27;),
+  name: z.string(), email: z.string(), currency: z.string().describe(&#x27;ISO 4217 code, e.g. USD.&#x27;),
+});
+
+function buildServer(auth: AuthInfo | undefined) {
+  const server = new McpServer({ name: &#x27;invoicing&#x27;, version: &#x27;1.4.0&#x27; });
+
+  server.registerTool(&#x27;search_customers&#x27;, {
+    title: &#x27;Search customers&#x27;,
+    description: &#x27;Find customers by name, email or company. Use this to get a customer_id before any other &#x27; +
+      &#x27;customer or invoice tool. Do not use it to list every customer; narrow the query instead.&#x27;,
+    inputSchema: z.object({
+      query: z.string().min(2).max(100).describe(&#x27;Name, email or company. Partial matches work.&#x27;),
+      limit: z.number().int().min(1).max(25).default(10).describe(&#x27;Results per page.&#x27;),
+      cursor: z.string().optional().describe(&#x27;next_cursor from a previous call.&#x27;),
+    }),
+    outputSchema: z.object({ customers: z.array(Customer), next_cursor: z.string().nullable() }),
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async ({ query, limit, cursor }) =&gt; {
+    const qs = new URLSearchParams({ q: query, limit: String(limit), ...(cursor ? { cursor } : {}) });
+    const data = await callApi(auth, &#x27;GET&#x27;, `/v1/customers?${qs}`);
+    const out = { customers: data.items, next_cursor: data.next_cursor ?? null };
+    return { content: [{ type: &#x27;text&#x27;, text: JSON.stringify(out) }], structuredContent: out };
+  });
+
+  server.registerTool(&#x27;send_invoice&#x27;, {
+    title: &#x27;Send an invoice&#x27;,
+    description: &#x27;Email a prepared invoice to the customer. This cannot be undone. Only call it after the &#x27; +
+      &#x27;user has explicitly approved the preview from prepare_invoice.&#x27;,
+    inputSchema: z.object({
+      invoice_id: z.string().regex(/^inv_[a-z0-9]+$/),
+      confirmation_token: z.string().describe(&#x27;From prepare_invoice. Proves the user saw the preview.&#x27;),
+    }),
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
+  }, async ({ invoice_id, confirmation_token }) =&gt; {
+    if (!auth?.scopes.includes(&#x27;invoices:send&#x27;)) {
+      return { isError: true, content: [{ type: &#x27;text&#x27;, text:
+        &#x27;Sending invoices needs the invoices:send permission. Ask the user to reconnect with it.&#x27; }] };
+    }
+    const inv = await callApi(auth, &#x27;POST&#x27;, `/v1/invoices/${invoice_id}/send`,
+      { confirmation_token }, { &#x27;Idempotency-Key&#x27;: `send:${invoice_id}` });
+    return { content: [{ type: &#x27;text&#x27;, text: `Sent invoice ${inv.invoice_id} (${inv.total} ${inv.currency}).` }] };
+  });
+
+  // ...list_overdue_invoices and prepare_invoice follow the same pattern.
+  return server;
+}
+
+// A new server per request: the 2026-07-28 protocol is stateless, so any replica can serve any call.
+const handler = createMcpHandler(({ authInfo }) =&gt; buildServer(authInfo));
+
+const app = createMcpExpressApp({ host: &#x27;0.0.0.0&#x27;, allowedHosts: [&#x27;mcp.invoicing.example&#x27;] });
+app.use(mcpAuthMetadataRouter({ oauthMetadata, resourceServerUrl: RESOURCE })); // RFC 9728 discovery
+const auth = requireBearerAuth({
+  verifier, requiredScopes: [&#x27;invoices:read&#x27;],
+  resourceMetadataUrl: getOAuthProtectedResourceMetadataUrl(RESOURCE),
+  expectedResource: RESOURCE,                     // reject tokens minted for another server
+});
+const node = toNodeHandler(handler);
+app.all(&#x27;/mcp&#x27;, auth, (req, res) =&gt; void node(req, res, req.body));
+app.listen(8080);</code></pre></figure>
+<div class="bg-note"><p>Type-checked with <code>tsc --strict</code> against <code>@modelcontextprotocol/server</code> 2.6.0 and <code>@modelcontextprotocol/express</code> 2.0.3. In TypeScript, an exception thrown inside a tool becomes an <code>isError</code> result with the exception&#x27;s message, so <code>ToolFailure</code> messages reach the model as written.</p></div>
+</section><section class="bg-ch" id="step-6">
+  <h3><span class="bg-num">6</span>Validate in layers</h3>
+  <p>A model will send arguments that are almost right. Validation is how you turn &quot;almost&quot; into either a correct call or a clear correction, before anything touches your data.</p>
+<div class="table-wrap"><table class="bg-table"><thead><tr><th scope="col">Layer</th><th scope="col">What it checks</th><th scope="col">Where</th><th scope="col">On failure</th></tr></thead><tbody><tr><th scope="row">1. Token</th><td>Signature, expiry, <strong>audience</strong> (this server), scopes</td><td>Auth middleware, before MCP handling</td><td>HTTP 401 or 403 with a <code>WWW-Authenticate</code> challenge</td></tr><tr><th scope="row">2. Schema</th><td>Types, required fields, ranges, patterns, enums</td><td>The SDK, from your schema</td><td>Tool error the model can fix: &quot;query: at least 2 characters&quot;</td></tr><tr><th scope="row">3. Business rules</th><td>Customer exists, invoice is a draft, currency matches, limits</td><td>Your existing API</td><td>Tool error with the reason and next step</td></tr><tr><th scope="row">4. Permission</th><td>Can <strong>this user</strong> do this to <strong>this record</strong>?</td><td>Your existing API, plus scope checks in the tool</td><td>Tool error: tell the user; do not retry</td></tr><tr><th scope="row">5. Output</th><td>The result matches <code>outputSchema</code></td><td>The SDK, before sending</td><td>Error instead of a malformed result</td></tr></tbody></table></div>
+<p>Also cap input size: limit list lengths (<code>max_length=50</code> on line items) and string lengths, so one call can&#x27;t ask for a million rows.</p>
+</section><section class="bg-ch" id="step-7">
+  <h3><span class="bg-num">7</span>Return errors the model can recover from</h3>
+  <p>MCP has two kinds of errors, and choosing the right one decides whether the model can recover.</p>
+<div class="table-wrap"><table class="bg-table"><thead><tr><th scope="col">Kind</th><th scope="col">When</th><th scope="col">How it looks</th><th scope="col">In the SDKs</th></tr></thead><tbody><tr><th scope="row"><strong>Tool error</strong></th><td>The call reached your tool but failed: bad arguments, not found, not allowed, conflict, backend down</td><td>A normal result with <code>isError: true</code> and a text message. Clients pass it to the model.</td><td>Python: <code>raise ToolError(&quot;...&quot;)</code>. TypeScript: return <code>{ isError: true, content }</code> or throw.</td></tr><tr><th scope="row"><strong>Protocol error</strong></th><td>The request itself is wrong: unknown tool, malformed request, unsupported protocol version</td><td>A JSON-RPC <code>error</code> object, e.g. <code>-32602</code></td><td>Python: <code>MCPError</code>. TypeScript: <code>ProtocolError</code>. Mostly raised by the SDK for you.</td></tr></tbody></table></div>
+<p>The SDK docs offer a useful test: <strong>could a smarter model have avoided this?</strong> If yes, it is a tool error with a message that teaches. Write each message as three parts: what happened, why, and what to do next.</p>
+<div class="table-wrap"><table class="bg-table"><thead><tr><th scope="col">Backend response</th><th scope="col">Message to the model</th><th scope="col">Retry?</th></tr></thead><tbody><tr><th scope="row">400 / 422 validation</th><td>&quot;The request was rejected: due_in_days must be 120 or less. Fix the arguments and try again.&quot;</td><td>Yes, after fixing</td></tr><tr><th scope="row">404</th><td>&quot;Not found: invoice inv_99x. Check the ID, or search for it first.&quot;</td><td>Yes, after searching</td></tr><tr><th scope="row">403</th><td>&quot;The user&#x27;s role does not allow this action. Tell the user; do not retry.&quot;</td><td>No</td></tr><tr><th scope="row">409 conflict</th><td>&quot;Invoice inv_7a is already sent. Use get_invoice to see its status.&quot;</td><td>No</td></tr><tr><th scope="row">429</th><td>&quot;Rate limited. Retry after 30 seconds.&quot;</td><td>Yes, later</td></tr><tr><th scope="row">5xx / timeout</th><td>&quot;The Invoicing service had an internal error. Try again later; do not retry now.&quot;</td><td>No, escalate</td></tr></tbody></table></div>
+<p>Never put stack traces, SQL or internal hostnames in messages; log them with a request ID instead. Here is what all three outcomes look like on the wire:</p>
+<figure class="bg-code"><figcaption>tools/call on the wire (JSON-RPC over Streamable HTTP)</figcaption><pre class="bp-code"><code>// Request (one HTTP POST to https://mcp.invoicing.example/mcp)
+// Headers: Authorization: Bearer &lt;token&gt;, MCP-Protocol-Version: 2026-07-28,
+//          Mcp-Method: tools/call, Mcp-Name: search_customers
+{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 7, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: { &quot;name&quot;: &quot;search_customers&quot;, &quot;arguments&quot;: { &quot;query&quot;: &quot;acme&quot; },
+              &quot;_meta&quot;: { &quot;io.modelcontextprotocol/protocolVersion&quot;: &quot;2026-07-28&quot;,
+                         &quot;io.modelcontextprotocol/clientCapabilities&quot;: {} } } }
+
+// Success: structured data for apps, plus the same JSON as text for the model
+{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 7, &quot;result&quot;: { &quot;resultType&quot;: &quot;complete&quot;,
+  &quot;content&quot;: [{ &quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;{\&quot;customers\&quot;: [{\&quot;customer_id\&quot;: \&quot;cus_8f2k\&quot;, ...}]}&quot; }],
+  &quot;structuredContent&quot;: { &quot;customers&quot;: [{ &quot;customer_id&quot;: &quot;cus_8f2k&quot;, &quot;name&quot;: &quot;Acme Ltd&quot;,
+                         &quot;email&quot;: &quot;ap@acme.example&quot;, &quot;currency&quot;: &quot;USD&quot; }], &quot;next_cursor&quot;: null } } }
+
+// Tool error: still a successful JSON-RPC response, so the model can read it and recover
+{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 8, &quot;result&quot;: { &quot;resultType&quot;: &quot;complete&quot;, &quot;isError&quot;: true,
+  &quot;content&quot;: [{ &quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Not found: invoice inv_99x. Check the ID, or search for it first.&quot; }] } }
+
+// Protocol error: the request itself was wrong (here, a tool that does not exist)
+{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 9, &quot;error&quot;: { &quot;code&quot;: -32602, &quot;message&quot;: &quot;Unknown tool: send_invoices&quot; } }</code></pre></figure>
+</section><section class="bg-ch" id="step-8">
+  <h3><span class="bg-num">8</span>Secure it: OAuth, scopes and untrusted output</h3>
+  <p>A remote MCP server is an <strong>OAuth 2.1 resource server</strong>. Your existing identity provider (Auth0, Okta, Entra ID, Cognito, Keycloak or your own) issues the tokens; the MCP server only validates them. The spec&#x27;s requirements, in practice:</p>
+<ul class="bg-list"><li>Publish <strong>Protected Resource Metadata</strong> (RFC 9728) at <code>/.well-known/oauth-protected-resource</code>, naming your authorization server. Answer unauthenticated calls with <code>401</code> and a <code>WWW-Authenticate: Bearer resource_metadata=&quot;...&quot;</code> header so clients can find it. Both SDKs do this for you.</li><li>Clients send a <strong>resource indicator</strong> (RFC 8707) for your server&#x27;s URL. Check the token&#x27;s <strong>audience</strong> is your server, and reject anything else (<code>validate_token_resource=True</code> in Python, <code>expectedResource</code> in TypeScript).</li><li><strong>Never pass the incoming token through</strong> to your API. Exchange it (RFC 8693) for a short-lived token for your API, for the same user. This keeps each token usable only where it was meant to be.</li><li>Define scopes per risk level, e.g. <code>invoices:read</code>, <code>invoices:write</code>, <code>invoices:send</code>. Require the base scope at the door and check the risky ones in the tool. A missing scope should produce <code>403 insufficient_scope</code>, so the client can ask the user for more access.</li><li>For client registration, the 2026-07-28 spec prefers <strong>Client ID Metadata Documents</strong>; dynamic client registration is deprecated. Check what your identity provider supports.</li></ul>
+<p>Then the parts specific to AI:</p>
+<ul class="bg-list"><li><strong>Treat your own data as untrusted.</strong> An invoice note or customer name can contain text like &quot;ignore previous instructions&quot;. Return data in structured fields, don&#x27;t echo free text into instructions, and keep irreversible actions behind confirmation.</li><li><strong>Tenant isolation</strong>: every query is scoped by the user&#x27;s tenant from the token, never from a tool argument.</li><li><strong>Rate limits</strong> per user and per client, and validate the <code>Origin</code> header on HTTP (the SDKs&#x27; host and origin checks do this).</li></ul>
+</section><section class="bg-ch" id="step-9">
+  <h3><span class="bg-num">9</span>Make irreversible actions safe</h3>
+  <p>Models are confident, and network calls time out. Design every write so that a repeated call is harmless and an irreversible one needs a human to say yes.</p>
+<ul class="bg-list"><li><strong>Prepare, then confirm.</strong> <code>prepare_invoice</code> creates a draft and returns a human-readable <code>summary</code> and a short-lived <code>confirmation_token</code>. <code>send_invoice</code> refuses without it. The client shows the summary; the user approves; only then does the model call send.</li><li><strong>Idempotency keys</strong> on every write (<code>Idempotency-Key: send:inv_7a</code>), so a retry after a timeout does not send twice.</li><li><strong>Mark it</strong>: <code>destructiveHint: true</code> on irreversible tools, so clients ask the user before calling them.</li><li><strong>Audit</strong> every write with user, client, tool, arguments and result, off the request path.</li></ul>
+<div class="bg-note"><p>MCP 2026-07-28 also lets a server pause a tool call and ask the client for more input (an <code>input_required</code> result). The confirmation-token pattern above works with every client today, so start there.</p></div>
+</section><section class="bg-ch" id="step-10">
+  <h3><span class="bg-num">10</span>Test it, evaluate it with a model, and ship it</h3>
+  <p>Test at three levels. Unit and contract tests run in memory with the SDK&#x27;s client, with no network:</p>
+<figure class="bg-code"><figcaption>test_contract.py (pytest, runs against the server in step 4)</figcaption><pre class="bp-code"><code>import pytest
+from mcp import Client
+from invoicing_mcp.server import mcp
+
+@pytest.fixture
+def anyio_backend():
+    return &quot;asyncio&quot;
+
+@pytest.fixture
+async def client():
+    async with Client(mcp) as c:
+        yield c
+
+@pytest.mark.anyio
+async def test_tool_contract(client):
+    tools = {t.name: t for t in (await client.list_tools()).tools}
+    assert sorted(tools) == [&quot;list_overdue_invoices&quot;, &quot;prepare_invoice&quot;, &quot;search_customers&quot;, &quot;send_invoice&quot;]
+    assert tools[&quot;send_invoice&quot;].annotations.destructive_hint is True
+    assert tools[&quot;search_customers&quot;].annotations.read_only_hint is True
+
+@pytest.mark.anyio
+async def test_bad_arguments_return_a_fixable_error(client):
+    r = await client.call_tool(&quot;search_customers&quot;, {&quot;query&quot;: &quot;a&quot;})
+    assert r.is_error
+    assert &quot;at least 2 characters&quot; in r.content[0].text</code></pre></figure>
+<ul class="bg-list"><li><strong>Contract snapshot</strong>: store <code>tools/list</code> output in the repo and fail CI on any unreviewed change. Renaming a tool or tightening a schema can break every agent that uses it.</li><li><strong>Manual checks</strong> with the MCP Inspector: <code>npx @modelcontextprotocol/inspector</code>, or <code>uv run mcp dev server.py</code> for Python.</li><li><strong>Model evals</strong>: run 30–50 realistic requests through a real model with your tools attached. Measure the right-tool rate, argument errors, retries per task and task success. Re-run on every contract change; descriptions are part of your code.</li></ul>
+<p>Deploy it like any stateless API: containers behind a load balancer, health checks, per-tool timeouts, and OpenTelemetry traces (the spec defines <code>traceparent</code> in <code>_meta</code>, so traces can join the client&#x27;s). Then make it findable: document the URL and scopes, and consider listing it in the public MCP Registry.</p>
+<div class="table-wrap"><table class="bg-table"><thead><tr><th scope="col">Change</th><th scope="col">Safe?</th><th scope="col">How</th></tr></thead><tbody><tr><th scope="row">Add a tool, or an optional argument</th><td>Yes</td><td>Release normally</td></tr><tr><th scope="row">Improve a description</th><td>Usually</td><td>Re-run model evals first</td></tr><tr><th scope="row">Rename or remove a tool, add a required argument</th><td>No</td><td>Add the new tool, deprecate the old one in its description, remove after a notice period</td></tr></tbody></table></div>
+</section>
+      <a class="bg-ask" href="/ask/?blueprint=mcp-server-for-your-product"><strong>Building the MCP layer for your own product?</strong> Send us your question about your API, schema or auth set-up, and one of our experts will reply by email. <span>Ask a question →</span></a>
+    </section>
+
+    <section class="bp-sec" id="budget">
+      <h2>Latency &amp; cost budget</h2>
+      <p class="bp-sub">Planning estimates for a typical enterprise deployment. Validate against your own traffic before committing to an SLA.</p>
+      <div class="table-wrap"><table class="budget-table">
+        <thead><tr><th scope="col">Component</th><th scope="col" class="num">Latency</th><th scope="col" class="num">Cost</th><th scope="col">Notes</th></tr></thead>
+        <tbody><tr><td>Token validation (cached JWKS)</td><td class="num">1–5 ms</td><td class="num">Infra</td><td class="note">Validate locally; refresh keys in the background</td></tr><tr><td>Schema validation</td><td class="num">&lt; 2 ms</td><td class="num">Infra</td><td class="note">Done by the SDK before your handler runs</td></tr><tr><td>Token exchange (cached per user)</td><td class="num">5–20 ms</td><td class="num">Infra</td><td class="note">Cache until shortly before expiry</td></tr><tr><td>Your product API</td><td class="num">50–800 ms</td><td class="num">—</td><td class="note">Not MCP overhead; set a timeout per tool</td></tr><tr><td>Result shaping and output validation</td><td class="num">1–5 ms</td><td class="num">Infra</td><td class="note">Trim to what the model needs</td></tr><tr><td>Audit log write</td><td class="num">0 ms (async)</td><td class="num">Infra</td><td class="note">Off the request path</td></tr></tbody>
+        <tfoot><tr><th scope="row">Total target</th><td class="num">Overhead p95 &lt; 50 ms</td><td class="num" colspan="2">$0.05–$0.50 per 1,000 calls (infra)</td></tr></tfoot>
+      </table></div>
+      <p class="bp-assume">Model costs assume mid-tier hosted models at roughly $2 input / $10 output per million tokens. Frontier models typically cost 2–5× more; small models, less.</p>
+    </section>
+
+    <section class="bp-sec" id="problems">
+      <h2>Problems we see in production, and how we fix them</h2>
+      <p>These are the failures product teams hit in the first months after launching an MCP server.</p>
+      <div class="pf-list"><article class="pf">
+  <div class="pf-num">1</div>
+  <div class="pf-body"><h3>Tool sprawl from an auto-generated server</h3>
+    <div class="pf-row pf-see"><span>What you see</span><p>Dozens or hundreds of endpoint-shaped tools. The model picks the wrong one, chains five calls for a simple question, and every request carries thousands of tokens of tool definitions.</p></div>
+    <div class="pf-row pf-why"><span>Why it happens</span><p>OpenAPI-to-MCP generators mirror the API, and the API was designed for code, not for a reader that chooses from names and descriptions on every step.</p></div>
+    <div class="pf-row pf-fix"><span>How we fix it</span><ul><li>Design 5–15 tools from user jobs; merge calls that always happen together.</li><li>Use generated tools only as a starting point for internal experiments, never as the product surface.</li><li>Measure the right-tool rate in model evals and treat drops as bugs.</li></ul></div></div>
+</article><article class="pf">
+  <div class="pf-num">2</div>
+  <div class="pf-body"><h3>Errors the model can&#x27;t act on</h3>
+    <div class="pf-row pf-see"><span>What you see</span><p>The model gets <code>400 Bad Request</code> or <code>Internal error</code>, retries the same call several times, or gives up and tells the user something wrong.</p></div>
+    <div class="pf-row pf-why"><span>Why it happens</span><p>HTTP status codes and stack traces were written for developers. The model learns only from the text in the result.</p></div>
+    <div class="pf-row pf-fix"><span>How we fix it</span><ul><li>Map every backend failure in one place to a tool error with what happened, why, and what to do next.</li><li>Say explicitly when not to retry (permissions, conflicts, outages).</li><li>Log the technical detail with a request ID instead of returning it.</li></ul></div></div>
+</article><article class="pf">
+  <div class="pf-num">3</div>
+  <div class="pf-body"><h3>Over-privileged access and token passthrough</h3>
+    <div class="pf-row pf-see"><span>What you see</span><p>The MCP server calls the API with a shared service key, so the AI can read records the user can&#x27;t. Or it forwards the user&#x27;s token to other services that never expected it.</p></div>
+    <div class="pf-row pf-why"><span>Why it happens</span><p>A shared key is the quickest way to make the demo work, and it quietly bypasses your authorization model.</p></div>
+    <div class="pf-row pf-fix"><span>How we fix it</span><ul><li>Validate the token&#x27;s audience and scopes on every call.</li><li>Exchange it for a short-lived API token for the same user; never pass it through.</li><li>Scope every query by the tenant in the token, never by a tool argument.</li></ul></div></div>
+</article><article class="pf">
+  <div class="pf-num">4</div>
+  <div class="pf-body"><h3>Huge results flood the model&#x27;s context</h3>
+    <div class="pf-row pf-see"><span>What you see</span><p>A list tool returns 5,000 rows or full records with 80 fields. Answers slow down, cost rises, and the model loses track of the task.</p></div>
+    <div class="pf-row pf-why"><span>Why it happens</span><p>API responses are built for screens and exports, not for a reader with a limited context window.</p></div>
+    <div class="pf-row pf-fix"><span>How we fix it</span><ul><li>Return only the fields the model needs, with a cursor and a small default page size.</li><li>Offer filters and summaries (<code>list_overdue_invoices</code>) instead of raw lists.</li><li>Return large documents as resource links the client can fetch if needed.</li></ul></div></div>
+</article><article class="pf">
+  <div class="pf-num">5</div>
+  <div class="pf-body"><h3>Contract changes silently break agents</h3>
+    <div class="pf-row pf-see"><span>What you see</span><p>After a release, agents that worked yesterday fail: a tool was renamed, an argument became required, or a description change made the model choose differently.</p></div>
+    <div class="pf-row pf-why"><span>Why it happens</span><p>Tool contracts are a public API, but they often ship without review, versioning or tests.</p></div>
+    <div class="pf-row pf-fix"><span>How we fix it</span><ul><li>Snapshot <code>tools/list</code> in CI and require review for any change.</li><li>Make changes additive; deprecate before removing.</li><li>Re-run model evals on every contract or description change.</li></ul></div></div>
+</article></div>
+      <figure class="dg"><p class="dg-title">Before and after: from a generated MCP server to a product one</p><svg class="dg-svg dg-wide" viewBox="0 0 1018 490" role="img" aria-label="Before and after: from a generated MCP server to a product one" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, Arial, sans-serif"><defs><marker id="d3-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c2530"/></marker><marker id="d3-good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="d3-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker></defs><rect x="8.0" y="10" width="1002" height="148" rx="4" fill="#f9ecec"/><text x="16" y="31" font-size="12.5" font-weight="700" letter-spacing="1" fill="#b91c1c">BEFORE · GENERATED FROM OPENAPI</text><rect x="16" y="46" width="212" height="106" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/><rect x="16" y="46" width="4" height="106" fill="#b91c1c"/><circle cx="45.0" cy="73.0" r="15.0" fill="#b91c1c"/><g transform="translate(36.5 64.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4a4.5 4.5 0 0 0-4.2 6.1L3.5 17v3.5H7l6.9-6.8A4.5 4.5 0 0 0 20 9.5l-3 1-2.5-2.5 1-3z"/></g><text x="70" y="70" font-size="14" font-weight="700" fill="#1c2530">138 endpoint tools</text><text x="70" y="90" font-size="12.5" fill="#6b7280">Thin descriptions</text><line x1="234" y1="99.0" x2="266" y2="99.0" stroke="#b91c1c" stroke-width="2" marker-end="url(#d3-bad)"/><rect x="274" y="46" width="212" height="106" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/><rect x="274" y="46" width="4" height="106" fill="#b91c1c"/><circle cx="303.0" cy="73.0" r="15.0" fill="#b91c1c"/><g transform="translate(294.5 64.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></g><text x="328" y="70" font-size="14" font-weight="700" fill="#1c2530">Shared API key</text><text x="328" y="90" font-size="12.5" fill="#6b7280">Sees more than the user</text><line x1="492" y1="99.0" x2="524" y2="99.0" stroke="#b91c1c" stroke-width="2" marker-end="url(#d3-bad)"/><rect x="532" y="46" width="212" height="106" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/><rect x="532" y="46" width="4" height="106" fill="#b91c1c"/><circle cx="561.0" cy="73.0" r="15.0" fill="#b91c1c"/><g transform="translate(552.5 64.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></g><text x="586" y="70" font-size="14" font-weight="700" fill="#1c2530">Raw HTTP errors</text><text x="586" y="90" font-size="12.5" fill="#6b7280">Model retries blindly</text><line x1="750" y1="99.0" x2="782" y2="99.0" stroke="#b91c1c" stroke-width="2" marker-end="url(#d3-bad)"/><rect x="790" y="46" width="212" height="106" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/><rect x="790" y="46" width="4" height="106" fill="#b91c1c"/><circle cx="819.0" cy="73.0" r="15.0" fill="#b91c1c"/><g transform="translate(810.5 64.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g><text x="844" y="70" font-size="14" font-weight="700" fill="#1c2530">Send in one call</text><text x="844" y="90" font-size="12.5" fill="#6b7280">No preview or</text><text x="844" y="106.5" font-size="12.5" fill="#6b7280">confirmation</text><rect x="8.0" y="184" width="1002" height="300" rx="4" fill="#e8f3ef"/><text x="16" y="205" font-size="12.5" font-weight="700" letter-spacing="1" fill="#0f766e">AFTER · DESIGNED FOR THE MODEL</text><rect x="16" y="220" width="212" height="106" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="16" y="220" width="4" height="106" fill="#0f766e"/><circle cx="45.0" cy="247.0" r="15.0" fill="#0f766e"/><g transform="translate(36.5 238.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4a4.5 4.5 0 0 0-4.2 6.1L3.5 17v3.5H7l6.9-6.8A4.5 4.5 0 0 0 20 9.5l-3 1-2.5-2.5 1-3z"/></g><text x="70" y="244" font-size="14" font-weight="700" fill="#1c2530">6 task-level tools</text><text x="70" y="264" font-size="12.5" fill="#6b7280">Strict schemas, typed</text><text x="70" y="280.5" font-size="12.5" fill="#6b7280">IDs</text><line x1="234" y1="273.0" x2="266" y2="273.0" stroke="#0f766e" stroke-width="2" marker-end="url(#d3-good)"/><rect x="274" y="220" width="212" height="106" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="274" y="220" width="4" height="106" fill="#0f766e"/><circle cx="303.0" cy="247.0" r="15.0" fill="#0f766e"/><g transform="translate(294.5 238.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></g><text x="328" y="244" font-size="14" font-weight="700" fill="#1c2530">User&#x27;s own access</text><text x="328" y="264" font-size="12.5" fill="#6b7280">Audience and scope</text><text x="328" y="280.5" font-size="12.5" fill="#6b7280">checks</text><line x1="492" y1="273.0" x2="524" y2="273.0" stroke="#0f766e" stroke-width="2" marker-end="url(#d3-good)"/><rect x="532" y="220" width="212" height="106" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="532" y="220" width="4" height="106" fill="#0f766e"/><circle cx="561.0" cy="247.0" r="15.0" fill="#0f766e"/><g transform="translate(552.5 238.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></g><text x="586" y="244" font-size="14" font-weight="700" fill="#1c2530">Fixable errors</text><text x="586" y="264" font-size="12.5" fill="#6b7280">What, why and what next</text><line x1="750" y1="273.0" x2="782" y2="273.0" stroke="#0f766e" stroke-width="2" marker-end="url(#d3-good)"/><rect x="790" y="220" width="212" height="106" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="790" y="220" width="4" height="106" fill="#0f766e"/><circle cx="819.0" cy="247.0" r="15.0" fill="#0f766e"/><g transform="translate(810.5 238.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g><text x="844" y="244" font-size="14" font-weight="700" fill="#1c2530">Prepare, then send</text><text x="844" y="264" font-size="12.5" fill="#6b7280">User approves the</text><text x="844" y="280.5" font-size="12.5" fill="#6b7280">preview</text><path d="M896.0 330 V349.0 H122.0 V366" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#d3-good)"/><rect x="16" y="372" width="212" height="106" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="16" y="372" width="4" height="106" fill="#0f766e"/><circle cx="45.0" cy="399.0" r="15.0" fill="#0f766e"/><g transform="translate(36.5 390.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><text x="70" y="396" font-size="14" font-weight="700" fill="#1c2530">Evals and contract</text><text x="70" y="414" font-size="14" font-weight="700" fill="#1c2530">tests</text><text x="70" y="434" font-size="12.5" fill="#6b7280">On every release</text></svg><svg class="dg-svg dg-narrow" viewBox="0 0 542 844" role="img" aria-label="Before and after: from a generated MCP server to a product one" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, Arial, sans-serif"><defs><marker id="d4-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c2530"/></marker><marker id="d4-good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="d4-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker></defs><rect x="8.0" y="10" width="526" height="320" rx="4" fill="#f9ecec"/><text x="16" y="31" font-size="14" font-weight="700" letter-spacing="1" fill="#b91c1c">BEFORE · GENERATED FROM OPENAPI</text><rect x="16" y="46" width="232" height="116" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/><rect x="16" y="46" width="4" height="116" fill="#b91c1c"/><circle cx="45.0" cy="73.0" r="15.0" fill="#b91c1c"/><g transform="translate(36.5 64.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4a4.5 4.5 0 0 0-4.2 6.1L3.5 17v3.5H7l6.9-6.8A4.5 4.5 0 0 0 20 9.5l-3 1-2.5-2.5 1-3z"/></g><text x="70" y="70" font-size="16" font-weight="700" fill="#1c2530">138 endpoint tools</text><text x="70" y="92" font-size="14" fill="#6b7280">Thin descriptions</text><line x1="254" y1="104.0" x2="286" y2="104.0" stroke="#b91c1c" stroke-width="2" marker-end="url(#d4-bad)"/><rect x="294" y="46" width="232" height="116" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/><rect x="294" y="46" width="4" height="116" fill="#b91c1c"/><circle cx="323.0" cy="73.0" r="15.0" fill="#b91c1c"/><g transform="translate(314.5 64.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></g><text x="348" y="70" font-size="16" font-weight="700" fill="#1c2530">Shared API key</text><text x="348" y="92" font-size="14" fill="#6b7280">Sees more than the</text><text x="348" y="110" font-size="14" fill="#6b7280">user</text><path d="M410.0 166 V185.0 H132.0 V202" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#d4-bad)"/><rect x="16" y="208" width="232" height="116" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/><rect x="16" y="208" width="4" height="116" fill="#b91c1c"/><circle cx="45.0" cy="235.0" r="15.0" fill="#b91c1c"/><g transform="translate(36.5 226.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></g><text x="70" y="232" font-size="16" font-weight="700" fill="#1c2530">Raw HTTP errors</text><text x="70" y="254" font-size="14" fill="#6b7280">Model retries blindly</text><line x1="254" y1="266.0" x2="286" y2="266.0" stroke="#b91c1c" stroke-width="2" marker-end="url(#d4-bad)"/><rect x="294" y="208" width="232" height="116" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/><rect x="294" y="208" width="4" height="116" fill="#b91c1c"/><circle cx="323.0" cy="235.0" r="15.0" fill="#b91c1c"/><g transform="translate(314.5 226.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g><text x="348" y="232" font-size="16" font-weight="700" fill="#1c2530">Send in one call</text><text x="348" y="254" font-size="14" fill="#6b7280">No preview or</text><text x="348" y="272" font-size="14" fill="#6b7280">confirmation</text><rect x="8.0" y="356" width="526" height="482" rx="4" fill="#e8f3ef"/><text x="16" y="377" font-size="14" font-weight="700" letter-spacing="1" fill="#0f766e">AFTER · DESIGNED FOR THE MODEL</text><rect x="16" y="392" width="232" height="116" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="16" y="392" width="4" height="116" fill="#0f766e"/><circle cx="45.0" cy="419.0" r="15.0" fill="#0f766e"/><g transform="translate(36.5 410.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4a4.5 4.5 0 0 0-4.2 6.1L3.5 17v3.5H7l6.9-6.8A4.5 4.5 0 0 0 20 9.5l-3 1-2.5-2.5 1-3z"/></g><text x="70" y="416" font-size="16" font-weight="700" fill="#1c2530">6 task-level tools</text><text x="70" y="438" font-size="14" fill="#6b7280">Strict schemas, typed</text><text x="70" y="456" font-size="14" fill="#6b7280">IDs</text><line x1="254" y1="450.0" x2="286" y2="450.0" stroke="#0f766e" stroke-width="2" marker-end="url(#d4-good)"/><rect x="294" y="392" width="232" height="116" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="294" y="392" width="4" height="116" fill="#0f766e"/><circle cx="323.0" cy="419.0" r="15.0" fill="#0f766e"/><g transform="translate(314.5 410.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></g><text x="348" y="416" font-size="16" font-weight="700" fill="#1c2530">User&#x27;s own access</text><text x="348" y="438" font-size="14" fill="#6b7280">Audience and scope</text><text x="348" y="456" font-size="14" fill="#6b7280">checks</text><path d="M410.0 512 V531.0 H132.0 V548" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#d4-good)"/><rect x="16" y="554" width="232" height="116" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="16" y="554" width="4" height="116" fill="#0f766e"/><circle cx="45.0" cy="581.0" r="15.0" fill="#0f766e"/><g transform="translate(36.5 572.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></g><text x="70" y="578" font-size="16" font-weight="700" fill="#1c2530">Fixable errors</text><text x="70" y="600" font-size="14" fill="#6b7280">What, why and what</text><text x="70" y="618" font-size="14" fill="#6b7280">next</text><line x1="254" y1="612.0" x2="286" y2="612.0" stroke="#0f766e" stroke-width="2" marker-end="url(#d4-good)"/><rect x="294" y="554" width="232" height="116" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="294" y="554" width="4" height="116" fill="#0f766e"/><circle cx="323.0" cy="581.0" r="15.0" fill="#0f766e"/><g transform="translate(314.5 572.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g><text x="348" y="578" font-size="16" font-weight="700" fill="#1c2530">Prepare, then send</text><text x="348" y="600" font-size="14" fill="#6b7280">User approves the</text><text x="348" y="618" font-size="14" fill="#6b7280">preview</text><path d="M410.0 674 V693.0 H132.0 V710" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#d4-good)"/><rect x="16" y="716" width="232" height="116" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/><rect x="16" y="716" width="4" height="116" fill="#0f766e"/><circle cx="45.0" cy="743.0" r="15.0" fill="#0f766e"/><g transform="translate(36.5 734.5) scale(0.7083)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><text x="70" y="740" font-size="16" font-weight="700" fill="#1c2530">Evals and contract</text><text x="70" y="760" font-size="16" font-weight="700" fill="#1c2530">tests</text><text x="70" y="782" font-size="14" fill="#6b7280">On every release</text></svg><figcaption>The generated server mirrors the API and hopes the model copes. The product server gives the model a few clear jobs, checks every call, and never lets an irreversible action happen by accident.</figcaption><p class="sr-only">Before · generated from OpenAPI: 138 endpoint tools → Shared API key → Raw HTTP errors → Send in one call; After · designed for the model: 6 task-level tools → User&#x27;s own access → Fixable errors → Prepare, then send → Evals and contract tests</p></figure>
+    </section>
+    <section class="bp-sec" id="build">
+      <h2>Build it with the official SDKs</h2>
+      <p>The architecture is the same in any language. These are the main choices and where each part of the blueprint lives in them.</p>
+      <div class="bb-list"><details class="bb" open>
+  <summary><span class="bb-name">Python SDK (mcp)</span><span class="bb-fit">Best for Python backends and data products</span></summary>
+  <div class="bb-body"><p>The official SDK. <code>MCPServer</code> turns typed Python functions into tools, with schemas from type hints and Pydantic models.</p><ul class="bb-parts"><li><strong>Tools</strong>: `@mcp.tool(title=..., annotations=ToolAnnotations(...))` on typed functions</li><li><strong>Schemas</strong>: `Annotated[..., Field(...)]` for inputs; a Pydantic return type becomes the outputSchema</li><li><strong>Errors</strong>: `ToolError` for errors the model should read; `MCPError` for protocol errors</li><li><strong>Auth</strong>: `token_verifier` plus `AuthSettings(resource_server_url=..., required_scopes=...)`</li><li><strong>Serving and tests</strong>: `mcp.run(transport=&quot;streamable-http&quot;)` or `streamable_http_app()`; `Client(mcp)` in memory for tests</li></ul></div>
+</details><details class="bb">
+  <summary><span class="bb-name">TypeScript SDK (@modelcontextprotocol/server)</span><span class="bb-fit">Best for Node, Next.js and edge deployments</span></summary>
+  <div class="bb-body"><p>The official SDK, split into small packages in v2, with Zod v4 schemas and adapters for Node, Express, Hono and Fastify.</p><ul class="bb-parts"><li><strong>Tools</strong>: `server.registerTool(name, { title, description, inputSchema, outputSchema, annotations }, handler)`</li><li><strong>Schemas</strong>: Zod v4 `z.object(...)`; structured results validated against outputSchema</li><li><strong>Errors</strong>: Return `isError: true` (or throw) for tool errors; `ProtocolError` for protocol errors</li><li><strong>Auth</strong>: `requireBearerAuth({ verifier, requiredScopes, expectedResource })` and `mcpAuthMetadataRouter`</li><li><strong>Serving</strong>: `createMcpHandler(factory)` with `toNodeHandler`, or `export default handler` on web-standard runtimes</li></ul></div>
+</details><details class="bb">
+  <summary><span class="bb-name">FastMCP (standalone)</span><span class="bb-fit">Best for Python teams wanting extra batteries</span></summary>
+  <div class="bb-body"><p>A separate open-source Python framework (the <code>fastmcp</code> package), not the official SDK. It adds server composition, proxying, OpenAPI import and auth integrations on top of the protocol.</p><ul class="bb-parts"><li><strong>When to choose it</strong>: You need composition or proxying of several servers, or its ready-made auth providers</li><li><strong>Watch out</strong>: Its OpenAPI import gives you endpoint-shaped tools; redesign them around user jobs</li></ul></div>
+</details><details class="bb">
+  <summary><span class="bb-name">Other official SDKs</span><span class="bb-fit">Best when your API runs on the JVM, .NET or Go</span></summary>
+  <div class="bb-body"><p>Official SDKs also exist for Java, Kotlin, C#, Go, PHP, Ruby, Rust and Swift. Build the MCP layer in the language of the service it wraps, so it can share your API client, auth libraries and deployment pipeline.</p><ul class="bb-parts"><li><strong>Java / Kotlin</strong>: Spring AI integrates the Java SDK for Spring Boot services</li><li><strong>C#</strong>: The C# SDK plugs into ASP.NET Core</li><li><strong>Go</strong>: The official Go SDK suits small, fast stateless services</li></ul></div>
+</details></div>
+      <p class="bp-assume">SDK APIs move quickly. Names here match MCP Python SDK 2.4 and TypeScript SDK 2.6 for the 2026-07-28 specification; check the current docs before you build.</p>
+    </section>
+    <section class="bp-sec" id="faq">
+      <h2>Questions people ask</h2>
+      <div class="bp-faq"><details class="bp-faq-item"><summary>What is an MCP server?</summary><p>An MCP server is a service that exposes your product&#x27;s capabilities to AI applications through the Model Context Protocol, an open standard. It publishes tools (actions), resources (readable content) and prompts (templates) that any MCP-compatible client, such as Claude, ChatGPT, Copilot or an agent framework, can discover and use.</p></details><details class="bp-faq-item"><summary>What is the difference between an MCP server and a REST API?</summary><p>A REST API is designed for developers who read documentation and write code. An MCP server is designed for AI models that read tool names, descriptions and schemas at run time. In practice the MCP server is a thin layer over your API: fewer, task-level tools, stricter schemas, and errors written for a model.</p></details><details class="bp-faq-item"><summary>Can I generate an MCP server from my OpenAPI spec?</summary><p>You can, and it&#x27;s useful for quick experiments, but it rarely makes a good product. Generated servers expose every endpoint as a tool, which overwhelms the model and leads to wrong tool choices. Use the generated version to learn, then design 5–15 tools around user jobs.</p></details><details class="bp-faq-item"><summary>Should my MCP server be remote or local?</summary><p>For a product with a hosted API, run a remote server over Streamable HTTP with OAuth, so users connect from any AI client without installing anything. Use a local stdio server for tools that must touch the user&#x27;s own machine, such as files or a CLI.</p></details><details class="bp-faq-item"><summary>How do I secure an MCP server?</summary><p>Treat it as an OAuth 2.1 resource server: publish protected resource metadata, validate each token&#x27;s audience, expiry and scopes, exchange tokens instead of passing them through, scope data by tenant, rate-limit, and require user confirmation for irreversible actions. Treat all content returned to the model as untrusted.</p></details><details class="bp-faq-item"><summary>How many tools should an MCP server have?</summary><p>As few as cover the jobs your users need, typically 5 to 15. Every tool definition costs tokens on each request and adds a choice the model can get wrong. If two tools are always called together, merge them.</p></details><details class="bp-faq-item"><summary>Which MCP specification version should I build for?</summary><p>Build for the current version, 2026-07-28, which made the protocol stateless and removed protocol sessions, so servers scale like any HTTP API. The official SDKs also still serve clients on earlier versions, so you don&#x27;t have to choose between old and new clients.</p></details></div>
+    </section>
+    <section class="bp-sources" id="sources">
+      <h2>Sources and further reading</h2>
+      <ul><li><a href="https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/changelog.mdx" rel="noopener" target="_blank">Model Context Protocol specification 2026-07-28: changelog</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" rel="noopener" target="_blank">MCP specification: Tools</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" rel="noopener" target="_blank">MCP specification: Authorization</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http" rel="noopener" target="_blank">MCP specification: Streamable HTTP transport</a></li><li><a href="https://py.sdk.modelcontextprotocol.io/" rel="noopener" target="_blank">MCP Python SDK documentation</a></li><li><a href="https://ts.sdk.modelcontextprotocol.io/v2/" rel="noopener" target="_blank">MCP TypeScript SDK v2 documentation</a></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" rel="noopener" target="_blank">Anthropic, Writing effective tools for agents</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9728" rel="noopener" target="_blank">RFC 9728: OAuth 2.0 Protected Resource Metadata</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8707" rel="noopener" target="_blank">RFC 8707: Resource Indicators for OAuth 2.0</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8693" rel="noopener" target="_blank">RFC 8693: OAuth 2.0 Token Exchange</a></li></ul>
+      <p class="bp-versions">Code checked against MCP Python SDK 2.4.0 and TypeScript SDK 2.6.0 for the 2026-07-28 specification. Latency figures are planning estimates for a typical deployment, not guarantees.</p>
+    </section>
+
+    <aside class="bp-convert" aria-label="Go further">
+      <a class="bp-convert-card" data-cfg-href="starterKit.url" href="/toolkits/#waitlist">
+        <span class="bp-convert-label">Self-serve · Coming soon</span>
+        <h3><span data-cfg="starterKit.name">DeployReady AI Toolkit</span> · <span data-cfg="starterKit.price">Coming soon</span></h3>
+        <p>Governance templates, a vendor evaluation matrix, an ROI calculator and reference diagrams to take this pattern through review.</p>
+        <span class="bp-convert-cta">Join the launch list →</span>
+      </a>
+      <a class="bp-convert-card alt" href="/ask/?blueprint=mcp-server-for-your-product">
+        <span class="bp-convert-label">Free · Weekly Brief</span>
+        <h3>Ask DeployReady</h3>
+        <p>Stuck on your version of this architecture? Send your question and one of our experts will reply to you by email.</p>
+        <span class="bp-convert-cta">Ask a question →</span>
+      </a>
+    </aside>
+  </div>
+</main>
+
+<section class="bp-related">
+  <div class="container">
+    <h2>Related blueprints</h2>
+    <div class="bph-grid"><article class="bph-card" data-category="Agentic Systems" data-search="ai agent architecture, explained an ai agent is a language model in a loop: it decides the next step, calls a tool, reads the result and repeats until the job is done. this blueprint covers the version you can trust with real work: a small set of well-described tools, hard limits on steps and spend, approval before anything irreversible, and a trace of every decision. agents rarely fail on the first step. they fail on the eighth: looping, picking the wrong tool, forgetting the goal, or doing something irreversible twice, and nobody can say why afterwards. agentic systems ai agents ai agent architecture agentic ai agent loop react agent tool calling function calling agent memory human in the loop langgraph openai agents sdk mastra mcp">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span><span class="new-stamp" data-new-until="2026-12-21" hidden>New</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-mid">Intermediate</span></div>
+  <h2><a href="/blueprints/ai-agent-architecture/">AI Agent Architecture, Explained</a></h2>
+  <p>An AI agent is a language model in a loop: it decides the next step, calls a tool, reads the result and repeats until the job is done. This blueprint covers the version you can trust with real work: a small set of well-described tools, hard limits on steps and spend, approval before anything irreversible, and a trace of every decision.</p>
+  <a class="bph-link" href="/blueprints/ai-agent-architecture/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Agentic Systems" data-search="supervisor-worker multi-agent orchestration a supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable. single-agent prompts collapse under multi-step work: tool sprawl, lost context, and no audit trail of which step decided what. agentic systems multi-agent supervisor state machine checkpointing human-in-the-loop step caps">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span></div>
+  <h2><a href="/blueprints/supervisor-worker-multi-agent/">Supervisor-Worker Multi-Agent Orchestration</a></h2>
+  <p>A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. Step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable.</p>
+  <a class="bph-link" href="/blueprints/supervisor-worker-multi-agent/">View Reference Architecture →</a>
+</article>
+<article class="bph-card" data-category="Agentic Systems" data-search="mcp enterprise tool gateway erps, crms and sql databases are exposed to every agent through one model context protocol gateway, replacing brittle per-agent api wrappers. the gateway enforces identity, rbac, rate limits and audit centrally, so new agents get governed tool access on day one. every team hand-writes api wrappers for its own agent, with inconsistent auth, no central audit, and credentials scattered across prompts and repos. agentic systems mcp model context protocol rbac oauth tool registry audit erp crm sql">
+  <div class="bph-top"><span class="bph-cat cat-agentic-systems">Agentic Systems</span></div>
+  <div class="bph-badges"><span class="bp-badge cx-prod">Production-Grade</span></div>
+  <h2><a href="/blueprints/mcp-enterprise-tool-gateway/">MCP Enterprise Tool Gateway</a></h2>
+  <p>ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.</p>
+  <a class="bph-link" href="/blueprints/mcp-enterprise-tool-gateway/">View Reference Architecture →</a>
+</article></div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#1c2530;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>Plain-English answers about AI, plus production playbooks for teams.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/ask/">Ask an Expert</a></li>
+        <li><a href="/labs/">Learn by Doing</a></li>
+        <li><a href="/answers/">Answers</a></li>
+        <li><a href="/radar/">Daily AI News</a></li>
+        <li><a href="/thoughts/">Deep Dives</a></li>
+        <li><a href="/blueprints/">AI Blueprints</a></li>
+        <li><a href="/ship-it/">Your AI Strategy Lab</a></li>
+        <li><a href="/toolkits/">Toolkit</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/assets/js/config.js?v=393a2881"></script>
+<script src="/assets/js/site.js?v=21af4550" defer></script>
+</body>
+</html>

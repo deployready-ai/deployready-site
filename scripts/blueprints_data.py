@@ -16,7 +16,10 @@ CATEGORIES = ["Agentic Systems", "Voice AI", "Search & Recommendations", "Chat &
 
 STAGES = ["Ingress", "Guardrails", "Orchestrator", "Memory / Tools"]  # Observability renders as a bar beneath
 
+from bp_mcp_server import BLUEPRINT as _MCP_SERVER  # noqa: E402  (long build guide, own module)
+
 BLUEPRINTS = [
+    _MCP_SERVER,
     {
         "slug": "production-rag-architecture",
         "published": "2026-12-14",

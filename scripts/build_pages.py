@@ -319,12 +319,13 @@ def page_hub():
 
 
 def para(text):
-    """Blueprint prose: plain text with **bold** and `code`, paragraphs split on blank lines."""
+    """Blueprint prose: plain text with **bold**, `code` and [links](/on/this/site), paragraphs split on blank lines."""
     out = []
     for p in str(text).strip().split("\n\n"):
         t = e(" ".join(p.split()))
         t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
         t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
+        t = re.sub(r"\[([^\]]+)\]\((/[^)\s]*)\)", r'<a href="\2">\1</a>', t)  # [text](/site/path) only
         out.append(f"<p>{t}</p>")
     return "".join(out)
 
@@ -351,13 +352,62 @@ def bp_flow(b):
     </section>"""
 
 
+def guide_blocks(blocks):
+    """Blocks for a blueprint's step-by-step guide. Prose goes through para(), so **bold** and `code` work."""
+    out = []
+    for kind, val in blocks:
+        if kind == "p":
+            out.append(para(val))
+        elif kind == "h3":
+            out.append(f"<h4>{e(val)}</h4>")
+        elif kind in ("ul", "ol"):
+            items = "".join(f"<li>{para(i)[3:-4]}</li>" for i in val)
+            out.append(f'<{kind} class="bg-list">{items}</{kind}>')
+        elif kind == "table":  # {"head": [...], "rows": [[...]]}
+            head = "".join(f'<th scope="col">{e(h)}</th>' for h in val["head"])
+            rows = "".join("<tr>" + "".join(
+                (f'<th scope="row">{para(c)[3:-4]}</th>' if i == 0 else f"<td>{para(c)[3:-4]}</td>")
+                for i, c in enumerate(r)) + "</tr>" for r in val["rows"])
+            out.append(f'<div class="table-wrap"><table class="bg-table"><thead><tr>{head}</tr></thead>'
+                       f"<tbody>{rows}</tbody></table></div>")
+        elif kind == "code":  # (label, source)
+            label, src = val
+            out.append(f'<figure class="bg-code"><figcaption>{e(label)}</figcaption>'
+                       f'<pre class="bp-code"><code>{e(src.strip(chr(10)))}</code></pre></figure>')
+        elif kind == "note":
+            out.append(f'<div class="bg-note">{para(val)}</div>')
+    return "\n".join(out)
+
+
+def bp_guide(b):
+    """A long, numbered build guide with its own contents list (for blueprints that teach a build end to end)."""
+    if not b.get("guide"):
+        return ""
+    g = b["guide"]
+    toc, chapters = "", ""
+    for i, ch in enumerate(g["chapters"], 1):
+        cid = f"step-{i}"
+        toc += f'<li><a href="#{cid}">{e(ch["title"])}</a></li>'
+        chapters += f"""<section class="bg-ch" id="{cid}">
+  <h3><span class="bg-num">{i}</span>{e(ch["title"])}</h3>
+  {guide_blocks(ch["blocks"])}
+</section>"""
+    return f"""<section class="bp-sec bp-guide" id="guide">
+      <h2>{e(g.get("heading", "The build, end to end"))}</h2>
+      {para(g["intro"]) if g.get("intro") else ""}
+      <div class="bg-toc" role="navigation" aria-label="Guide contents"><span>In this guide</span><ol>{toc}</ol></div>
+      {chapters}
+      <a class="bg-ask" href="/ask/?blueprint={b['slug']}">{g.get("ask", "<strong>Building your own version of this?</strong> Send us your question and one of our experts will reply by email.")} <span>Ask a question →</span></a>
+    </section>"""
+
+
 def bp_problems(b):
     if not b.get("problems"):
         return ""
     pr = b["problems"]
     cards = ""
     for i, item in enumerate(pr["items"], 1):
-        fx = "".join(f"<li>{e(x)}</li>" for x in item["fixes"])
+        fx = "".join(f"<li>{para(x)[3:-4]}</li>" for x in item["fixes"])
         cards += f"""<article class="pf">
   <div class="pf-num">{i}</div>
   <div class="pf-body"><h3>{e(item["title"])}</h3>
@@ -475,6 +525,7 @@ def page_detail(b, draft_token=None):
       <p class="bp-sub">Ingress → Guardrails → Orchestrator → Memory / Tools → Observability</p>
       {diagram(b)}
     </section>
+    {bp_guide(b)}
 
     <section class="bp-sec" id="budget">
       <h2>Latency &amp; cost budget</h2>
