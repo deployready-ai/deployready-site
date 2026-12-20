@@ -428,7 +428,8 @@ def bp_problems(b):
     <div class="pf-row pf-why"><span>Why it happens</span>{para(item["why"])}</div>
     <div class="pf-row pf-fix"><span>How we fix it</span><ul>{fx}</ul></div></div>
 </article>"""
-    fig = DG.figure(pr["diagram"]) if pr.get("diagram") else ""
+    dg = pr.get("diagram")
+    fig = (image_figure(dg["image"]) if dg.get("image") else DG.figure(dg)) if dg else ""
     return f"""<section class="bp-sec" id="problems">
       <h2>{e(pr.get("heading", "Problems we see in production, and how we fix them"))}</h2>
       {para(pr["intro"]) if pr.get("intro") else ""}

@@ -379,6 +379,15 @@ The API was fine; it was designed for developers who read documentation. **The m
         ],
         "diagram": {
             "title": "Before and after: from a generated MCP server to a product one",
+            "image": {
+                "src": "/assets/img/blueprints/mcp-server-before-after.webp", "width": 1754, "height": 896,
+                "alt": ("Before and after: from a generated MCP server to a product one. Before, generated from OpenAPI: "
+                        "138 endpoint tools with thin descriptions, a shared API key that sees more than the user, raw HTTP "
+                        "errors so the model retries blindly, and send in one call with no preview or confirmation. After, "
+                        "designed for the model: 6 task-level tools with strict schemas and typed IDs, the user's own access "
+                        "with audience and scope checks, fixable errors that say what, why and what next, prepare then send "
+                        "so the user approves the preview, and evals and contract tests on every release."),
+            },
             "caption": "The generated server mirrors the API and hopes the model copes. The product server gives the model a few clear jobs, checks every call, and never lets an irreversible action happen by accident.",
             "lanes": [
                 {"label": "Before · generated from OpenAPI", "tone": "bad", "steps": [
