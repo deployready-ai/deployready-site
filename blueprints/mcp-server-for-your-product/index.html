@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/brand.css?v=5ae0b146"/>
 <link rel="stylesheet" href="/assets/css/components.css?v=55edb1b3"/>
-<link rel="stylesheet" href="/assets/css/light.css?v=ba543462"/>
+<link rel="stylesheet" href="/assets/css/light.css?v=1f041be5"/>
 </head>
 <body>
 <nav>
@@ -82,7 +82,6 @@
 
     <section class="bp-sec" id="architecture">
       <h2>System architecture</h2>
-      <p class="bp-sub">Ingress → Guardrails → Orchestrator → Memory / Tools → Observability</p>
       <figure class="bp-arch-img">
         <a href="/assets/img/blueprints/mcp-server-architecture.webp" target="_blank" rel="noopener"><img src="/assets/img/blueprints/mcp-server-architecture.webp" alt="MCP-based AI system architecture. AI clients (Claude, ChatGPT, Copilot, IDEs and your own agents) send requests through four stages: 01 Ingress, a Streamable HTTP endpoint; 02 Guardrails, an OAuth resource server, schema validation and rate limits; 03 Orchestrator, a stateless MCP server, an error mapper and a confirmation step; 04 Memory and tools, your product API, token exchange and an idempotency store. These reach your product APIs, databases, business tools and external services. 05 Observability spans every stage: per-tool latency and error rate, an audit log of every write, wrong-tool and retry rates, and model evaluations on each release." width="1752" height="897" loading="lazy" decoding="async"/></a>
         <figcaption>Tap or click the diagram to open it full size.</figcaption>

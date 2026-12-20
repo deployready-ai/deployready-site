@@ -40,6 +40,7 @@ from pydantic import BaseModel
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_pages as BP  # noqa: E402  (shared head, nav, footer, sitemap)
+import diagrams as DG  # noqa: E402  (illustrated diagrams for posts that store a lane spec)
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "thoughts"
@@ -507,9 +508,24 @@ def words(p: dict) -> int:
     return sum(len(re.findall(r"\w+", s["markdown"])) for s in p["sections"])
 
 
+def spec_svgs(d: dict) -> tuple[str, str]:
+    """A diagram stored as a lane spec is drawn by the Blueprint diagram code, in the site's current
+    illustrated style: (wide SVG, phone SVG). The caption stays under the figure, so it is not drawn inside."""
+    spec = {k: v for k, v in d["spec"].items() if k != "caption"}
+    strip = lambda svg: re.sub(r' aria-label="[^"]*"', "", svg, count=1)
+    return strip(DG._svg(spec, 3, False, tile_top=True)), strip(DG._svg(spec, 1, True))
+
+
 def figure(d: dict, n: int) -> str:
-    svg = d["svg"].replace("<svg ", f'<svg aria-label="{e(d["alt"])}" ', 1)
-    return (f'<figure class="th-figure" id="fig-{e(d["id"])}">{svg}'
+    if d.get("spec"):
+        wide, narrow = spec_svgs(d)
+        svg = (wide.replace("<svg ", f'<svg aria-label="{e(d["alt"])}" ', 1)
+               + narrow.replace("<svg ", f'<svg aria-label="{e(d["alt"])}" ', 1))
+        cls = "th-figure th-figure-ill"
+    else:
+        svg = d["svg"].replace("<svg ", f'<svg aria-label="{e(d["alt"])}" ', 1)
+        cls = "th-figure"
+    return (f'<figure class="{cls}" id="fig-{e(d["id"])}">{svg}'
             f'<figcaption><b>Figure {n}.</b> {e(d["caption"])}</figcaption></figure>')
 
 
@@ -630,7 +646,8 @@ def page_post(p: dict):
     BP.write(rel, page)
     if not draft:
         for d in p["diagrams"]:
-            BP.write(f"thoughts/{p['slug']}/{d['id']}.svg", d["svg"] + "\n")
+            svg = spec_svgs(d)[0] if d.get("spec") else d["svg"]
+            BP.write(f"thoughts/{p['slug']}/{d['id']}.svg", svg + "\n")
 
 
 def card(p: dict) -> str:

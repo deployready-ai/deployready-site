@@ -268,18 +268,34 @@ def image_figure(im):
       </figure>"""
 
 
+def node_icon(title, sub, stage):
+    """An icon for an architecture node: from its title, then its description, then its stage."""
+    for text in (title, sub):
+        name = DG._icon_for(text)
+        if name != "dot":
+            return name
+    return STAGE_ICONS.get(stage, "dot")
+
+
 def diagram(b):
+    """System architecture in the illustrated style: a request-flow strip, four coloured stage cards whose
+    nodes carry icons, and an observability band underneath. All of it is real HTML text."""
     d = b["diagram"]
     cols = ""
     for i, stage in enumerate(STAGES, 1):
-        nodes = "".join(f'<div class="arch-node"><strong>{e(n)}</strong><span>{e(sub)}</span></div>' for n, sub in d[stage])
-        cols += f'<div class="arch-col" role="listitem">{stage_head(i, stage)}{nodes}</div>'
-    obs = "".join(f"<span>{e(x)}</span>" for x in d["Observability"])
+        nodes = "".join(
+            f'<div class="arch-node"><i class="arch-nic">{DG.icon_svg(node_icon(n, sub, stage), 18)}</i>'
+            f'<div><strong>{e(n)}</strong><span>{e(sub)}</span></div></div>' for n, sub in d[stage])
+        cols += (f'<div class="arch-col arch-c{i}" role="listitem"><div class="arch-head"><span class="arch-num">{i:02d}</span>'
+                 f'{DG.icon_svg(STAGE_ICONS.get(stage, "dot"), 20)}<span>{e(stage)}</span></div>'
+                 f'<div class="arch-body">{nodes}</div></div>')
+    obs = "".join(f'<span><i>{DG.icon_svg(DG._icon_for(x) if DG._icon_for(x) != "dot" else "chart", 16)}</i>{e(x)}</span>'
+                  for x in d["Observability"])
     flow = " → ".join(STAGES + ["Observability"])
-    return f"""<figure class="arch" aria-label="System architecture: {e(flow)}">
+    return f"""<figure class="arch arch-ill" aria-label="System architecture: {e(flow)}">
+  <div class="arch-flowline"><span class="arch-pill">{DG.icon_svg("gear", 18)}Request flow</span><span class="arch-path">{e(flow)}</span></div>
   <div class="arch-flow" role="list">{cols}</div>
-  <div class="arch-obs">{stage_head(5, "Observability")}<div class="arch-obs-items">{obs}</div></div>
-  <figcaption>Request flow: {e(flow)}. Observability collects traces from every stage.</figcaption>
+  <div class="arch-obs"><div class="arch-obs-tile">{DG.icon_svg("eye", 22)}<span><b>05</b> Observability<small>Cross-cutting: every stage</small></span></div><div class="arch-obs-items">{obs}</div></div>
 </figure>"""
 
 
@@ -536,7 +552,6 @@ def page_detail(b, draft_token=None):
 
     <section class="bp-sec" id="architecture">
       <h2>System architecture</h2>
-      <p class="bp-sub">Ingress → Guardrails → Orchestrator → Memory / Tools → Observability</p>
       {diagram_image(b) or diagram(b)}
     </section>
     {bp_guide(b)}

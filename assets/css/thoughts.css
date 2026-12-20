@@ -115,3 +115,7 @@
   .th-next-after{border-left:0;border-top:1px solid rgba(255,255,255,0.1);}
   .th-next h2{font-size:24px;}
 }
+/* Illustrated diagrams (stored as lane specs): wide and phone versions, no frame */
+.th-figure-ill svg{border:0;background:none;border-radius:18px;box-shadow:0 10px 30px -18px rgba(76,29,149,.35);}
+.th-figure-ill .dg-narrow{display:none;}
+@media (max-width:760px){.th-figure-ill .dg-wide{display:none;}.th-figure-ill .dg-narrow{display:block;}}
