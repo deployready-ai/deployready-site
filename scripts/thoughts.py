@@ -10,14 +10,14 @@ only after human review.
 Flow
   1. generate: Claude researches what's being discussed in AI engineering right now (live
      web search), picks one topic not covered before, and writes a long technical post with
-     SVG diagrams, code where useful, and sources. Saved as content/thoughts/SLUG.json with
+     diagrams (described as lanes of steps and drawn in the site style), code where useful, and sources. Saved as content/thoughts/SLUG.json with
      status "draft" and rendered at an unlisted URL (/thoughts/drafts/TOKEN/) that search
      engines are told not to index.
   2. A person reads the draft, then runs "publish" (or "discard"). Only published posts
      appear on /thoughts/, in the sitemap and with comments.
 
 Safety: article text is model-written, never copied; sources must be URLs the research step
-actually found; raw HTML in the Markdown is not rendered; SVG diagrams are sanitised.
+actually found; raw HTML in the Markdown is not rendered; diagrams are drawn by our own code.
 
 Environment: ANTHROPIC_API_KEY (generate only), THOUGHTS_MODEL (default claude-opus-5-5).
 """
@@ -34,7 +34,7 @@ import sys
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import List
+from typing import List, Literal
 
 from pydantic import BaseModel
 
@@ -115,12 +115,30 @@ SEED_TOPICS = [
 
 # ─────────────────────────────────────────────────────────────── model ──
 
+IconName = Literal["doc", "sync", "layers", "alert", "chart", "chat", "check", "chip", "clock", "cross", "database",
+                   "eye", "filter", "gear", "lock", "mic", "rank", "route", "search", "send", "shield", "spark",
+                   "speaker", "tool", "user"]
+
+
+class Step(BaseModel):
+    title: str
+    detail: str
+    icon: IconName
+
+
+class Lane(BaseModel):
+    label: str
+    tone: Literal["neutral", "good", "bad"]
+    arrows: bool
+    steps: List[Step]
+
+
 class Diagram(BaseModel):
     id: str
     title: str
     caption: str
     alt: str
-    svg: str
+    lanes: List[Lane]
 
 
 class Section(BaseModel):
@@ -197,14 +215,14 @@ Fields:
 - takeaways: 4 to 6 practical, one-sentence actions.
 - sources: every URL you linked, as title and URL, only from the brief.
 
-Diagram rules (each "svg" field is a complete standalone SVG):
-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">, no width or height attributes.
-- Only rect, circle, ellipse, line, polyline, polygon, path, text, tspan, g, defs, marker, linearGradient, stop and title elements.
-- No scripts, no event attributes, no images, no foreignObject, no external links or fonts.
-- Colours: navy #0f1c2e, red #b91c1c, light red #fca5a5, warm grey #f9f8f7, border #e2ddd5, text #333333, green #15803d. White or #f9f8f7 background.
-- font-family="DM Sans, Arial, sans-serif"; labels 13 to 16px, titles 18 to 20px; every label must fit inside its box (keep labels short, use tspan for a second line).
-- Clean layout with consistent spacing and arrows with marker arrowheads. Nothing may overlap or run outside the viewBox.
-- id: d1, d2, d3. alt: a sentence describing the diagram for screen readers. caption: one sentence explaining what it shows."""
+Diagram rules. You do not draw diagrams: you describe each one as lanes of steps, and the site draws it in its house style.
+- title: "Topic: what the diagram shows", at most 60 characters. The part before the colon is shown in a darker colour.
+- lanes: 2 to 4 lanes, each a row of 2 to 5 steps. A lane is a stage, a layer, a group or one side of a comparison.
+- label: the lane's name, at most 45 characters, optionally "Name · short note".
+- tone: "good" for the recommended or fixed path, "bad" for the failure or anti-pattern, otherwise "neutral". A before/after comparison is one "bad" lane and one "good" lane.
+- arrows: true when the steps happen in order, false when they are a set of parallel items.
+- each step: title at most 24 characters, detail at most 40 characters, and the icon that best fits it.
+- id: d1, d2, d3. alt: a sentence describing the whole diagram for screen readers. caption: one sentence explaining what it shows."""
 
 
 # ───────────────────────────────────────────────────────────── storage ──
@@ -425,11 +443,11 @@ def cmd_generate(topic: str):
 
     diagrams = []
     for d in post.diagrams:
-        svg = sanitize_svg(d.svg)
-        if svg:
-            diagrams.append({"id": d.id.strip(), "title": d.title, "caption": d.caption, "alt": d.alt, "svg": svg})
+        spec = diagram_spec(d)
+        if spec:
+            diagrams.append({"id": d.id.strip(), "title": d.title, "caption": d.caption, "alt": d.alt, "spec": spec})
         else:
-            log(f"  dropped diagram {d.id}: SVG did not parse")
+            log(f"  dropped diagram {d.id}: no usable lanes")
 
     slug = slugify(post.slug or post.title)
     taken = {p["slug"] for p in posts}
@@ -502,6 +520,19 @@ def fmt_date(iso: str | None) -> str:
     if not iso:
         return "Draft"
     return datetime.fromisoformat(iso).strftime("%-d %B %Y")
+
+
+def diagram_spec(d: Diagram) -> dict | None:
+    """The writer's lanes as a spec for the illustrated diagram code: at most 4 lanes of 6 steps, text trimmed."""
+    cut = lambda t, n: (t.strip() if len(t.strip()) <= n else t.strip()[:n - 1].rstrip() + "…")
+    lanes = []
+    for lane in d.lanes[:4]:
+        steps = [[cut(st.title, 28), cut(st.detail, 48), st.icon] for st in lane.steps[:6] if st.title.strip()]
+        if steps:
+            lanes.append({"label": cut(lane.label, 60), "tone": lane.tone, "arrows": lane.arrows, "steps": steps})
+    if not lanes:
+        return None
+    return {"title": cut(d.title, 70), "lanes": lanes}
 
 
 def words(p: dict) -> int:

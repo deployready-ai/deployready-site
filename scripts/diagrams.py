@@ -221,10 +221,13 @@ def _svg(spec, cols, narrow, tile_top=False):
         y += 6
     sub = " • ".join(_split_label(l["label"])[0] for l in spec["lanes"])
     if lines:
-        y += 22 if not narrow else 18
-        out.append(f'<text x="{width / 2}" y="{y}" text-anchor="middle" font-size="{17 if not narrow else 14}" '
-                   f'font-weight="600" fill="{ACCENT}">{_e(sub)}</text>')
-        y += 18
+        y += 4
+        for sl in _wrap_all(sub, 44 if narrow else 110):  # phones: wrap the lane names instead of running off the edge
+            y += 18
+            out.append(f'<text x="{width / 2}" y="{y}" text-anchor="middle" font-size="{17 if not narrow else 14}" '
+                       f'font-weight="600" fill="{ACCENT}">{_e(sl)}</text>')
+            y += 4 if narrow else 6
+        y += 14
         out.append(f'<rect x="{width / 2 - 36}" y="{y}" width="72" height="5" rx="2.5" fill="url(#{uid}-bar)"/>')
         y += 30
     else:
