@@ -1,7 +1,39 @@
 {
-  "updated": "2026-12-19T15:56:32+00:00",
+  "updated": "2026-12-20T16:11:20+00:00",
   "count": 80,
   "items": [
+    {
+      "id": "c42d35410246",
+      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "source": "The Verge",
+      "published": "2026-12-20T11:59:15+00:00",
+      "news": {
+        "score": 8,
+        "category": "Fixes & Breakthroughs",
+        "takeaways": [
+          "OpenAI says its AI has solved the Birch and Swinnerton-Dyer conjecture, one of seven famous unsolved math problems, though the claim still needs independent verification.",
+          "If confirmed, it would be a major sign that AI can contribute original research to hard mathematics, a field that has long resisted automated progress."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "33dca34c4be4",
+      "title": "Patterns for building persistent agents",
+      "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+      "source": "LangChain Blog",
+      "published": "2026-12-19T17:04:47+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Review the six patterns for keeping agents running across sessions and evaluate which ones fit your current workflows before adopting the platform.",
+          "Pilot one pattern with logging and monitoring in place, and verify reliability and state handling before expanding it to production use."
+        ]
+      }
+    },
     {
       "id": "e8a3a402c6ac",
       "title": "Introducing GLM 5.4 on Amazon Bedrock",
@@ -209,6 +241,70 @@
       }
     },
     {
+      "id": "d7eea6b4346d",
+      "title": "Managed Agents is now in public beta",
+      "url": "https://www.langchain.com/blog/managed-deep-agents-is-now-in-public-beta",
+      "source": "LangChain Blog",
+      "published": "2026-12-18T16:13:17+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Evaluate the managed Deep Agents beta against your current self-hosted agent setup, focusing on durable execution, memory handling, and sandboxing for production workloads. Confirm what the beta covers before committing to it.",
+          "Check how evals and channels in the managed runtime would fit your monitoring and governance requirements, and watch for general availability terms before planning production rollout."
+        ]
+      }
+    },
+    {
+      "id": "7152d4e9f038",
+      "title": "August 2026: LangChain Newsletter — Managed Agents, LLM Gateway, and More",
+      "url": "https://www.langchain.com/blog/august-2026-langchain-newsletter",
+      "source": "LangChain Blog",
+      "published": "2026-12-18T16:12:33+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Evaluate the public beta Managed Agents offering against your existing agent hosting setup, checking operational responsibilities, reliability and data handling before any production use.",
+          "Review the LLM Gateway beta for centralised model access, and confirm logging, cost tracking and access controls meet your governance requirements before adoption."
+        ]
+      }
+    },
+    {
+      "id": "29a958750fc6",
+      "title": "How We Built Our Design Agent",
+      "url": "https://www.langchain.com/blog/design-agent",
+      "source": "LangChain Blog",
+      "published": "2026-12-18T16:12:27+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Review how the agent harness is structured, including how tools and brand constraints are wired into the agent, before adapting the pattern to internal workflows.",
+          "Plan for brand and quality checks on generated assets, since on-brand output depends on the harness rather than the model alone."
+        ]
+      }
+    },
+    {
+      "id": "74589fc0d1dd",
+      "title": "LangSmith BYOC is now available on AWS, Azure, and Google Cloud",
+      "url": "https://www.langchain.com/blog/langsmith-byoc-aws-gc-azure",
+      "source": "LangChain Blog",
+      "published": "2026-12-18T16:12:24+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise teams with data residency or security requirements should evaluate whether the bring-your-own-cloud deployment fits their AI observability and evaluation data controls.",
+          "Check the maturity level of each cloud option before planning production use, since the Azure and Google Cloud deployments are still in beta."
+        ]
+      }
+    },
+    {
       "id": "d714817ae2f9",
       "title": "OpenAI adds live video chat to ChatGPT",
       "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
@@ -349,6 +445,29 @@
         "takeaways": [
           "Limit agent permissions through tool configuration and access controls, for example read-only MCP tools, rather than relying on prompt wording, and require human sign-off for irreversible actions like production deployments.",
           "Measure agent impact from existing engineering data such as git history and issue resolution times, and standardize pipeline templates first so agents operate within a consistent, auditable structure."
+        ]
+      }
+    },
+    {
+      "id": "460b149b75d2",
+      "title": "Mistral takes aim at China’s open AI dominance with 2 new models",
+      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+      "source": "TechCrunch",
+      "published": "2026-12-17T18:29:37+00:00",
+      "news": {
+        "score": 8,
+        "category": "Model Launches",
+        "takeaways": [
+          "French AI startup Mistral released two smaller open-weight models that it says match Chinese rivals on performance and efficiency. Open-weight means the trained model files are publicly available for anyone to download and run.",
+          "For everyday readers this signals more competition in powerful AI tools that can be used freely, which may bring better options and lower costs over time."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Architecture",
+        "takeaways": [
+          "Evaluate whether these smaller open-weight models can meet your latency and cost targets, benchmarking them against your current hosted models on your own workloads before committing. Confirm licence terms allow your intended commercial use.",
+          "Plan for self-hosting or vendor flexibility by testing deployment, inference cost and data residency implications, since open-weight models shift operational responsibility to your team."
         ]
       }
     },
@@ -1267,118 +1386,6 @@
           "Plan the rollout across governance, system integration, user enablement and measurement together, revisiting each one as every new team or use case comes on board."
         ]
       }
-    },
-    {
-      "id": "34a2aa26c804",
-      "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
-      "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
-      "source": "TechCrunch",
-      "published": "2026-12-14T19:38:11+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "OpenAI has launched Skydive, a tool that lets people control their computer by speaking directly to its AI models, with a focus on high speed.",
-          "This could make computers easier and faster to use for people who prefer talking over typing or clicking, though details are limited in the available text."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "a88f38f77d6d",
-      "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
-      "source": "The Verge",
-      "published": "2026-12-14T19:00:00+00:00",
-      "news": {
-        "score": 8,
-        "category": "Tools & Features",
-        "takeaways": [
-          "OpenAI has added a faster computer-control mode called Skydive to ChatGPT's macOS app, letting it click through apps, edit files and work in browsers. OpenAI says it runs about 17 times faster than its earlier capability.",
-          "For everyday users, this means ChatGPT could handle multi-step computer tasks much more quickly, though the claims come from OpenAI and should be tested before relying on them."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "886889efae63",
-      "title": "re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands",
-      "url": "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-14T18:44:07+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Enterprise AI leaders should inventory which teams, accounts and models generate AI spend, since the post notes most organizations cannot see where AI money goes.",
-          "Review the new Amazon Bedrock Gateway controls, noting it is in gated preview, to assess centralized identity-linked governance and spend caps before scaling agent deployments."
-        ]
-      }
-    },
-    {
-      "id": "6766033d8d60",
-      "title": "Apple’s iOS 27.3 update expands Siri AI",
-      "url": "https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability",
-      "source": "The Verge",
-      "published": "2026-12-14T18:32:19+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "Apple released iOS 27.3, which lets its Siri AI assistant take more actions inside built-in apps like Messages, Mail, Music, Photos and Calendar rather than only answering questions.",
-          "For everyday iPhone users, this means voice requests can complete tasks across their own apps, making the assistant more useful day to day."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "75734eac2e26",
-      "title": "How we rebuilt LangSmith Chat into a persistent agent",
-      "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
-      "source": "LangChain Blog",
-      "published": "2026-12-14T18:19:22+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Agents in Production",
-        "takeaways": [
-          "Review how the post handles ongoing agent work, identity and tool permissions, and compare those patterns against your own agent deployments before adopting them. Confirm each tool is scoped to the least access the agent needs.",
-          "Adopt the evaluation approach the article describes for persistent agents, and set up monitoring for long-running sessions so failures are caught before they reach production users."
-        ]
-      }
-    },
-    {
-      "id": "d84290cc0bf0",
-      "title": "The AI clone economy",
-      "url": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/",
-      "source": "MIT Technology Review",
-      "published": "2026-12-14T18:07:49+00:00",
-      "news": {
-        "score": 7,
-        "category": "Society & Impact",
-        "takeaways": [
-          "Startup Brox pays doctors to be interviewed so it can build AI 'clones' that pharmaceutical companies query for market research instead of interviewing the physicians directly. The clones reportedly match real doctors' answers about 87% of the time, according to the company's internal study.",
-          "This shows AI is being used to simulate people's opinions and buying behavior for sale to businesses, raising questions about how predictable and commercially valuable our preferences really are."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "250fe17bbcbb",
-      "title": "Meet Skydive",
-      "url": "https://openai.com/index/meet-skydive",
-      "source": "OpenAI",
-      "published": "2026-12-14T18:00:00+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "OpenAI has introduced Skydive, a feature that lets ChatGPT view your Mac screen in real time and carry out actions on it while you give typed or spoken instructions. It can be steered as it works.",
-          "For everyday users this means ChatGPT can handle computer tasks directly rather than only answering questions, though it also means giving an AI access to what happens on your machine."
-        ]
-      },
-      "teams": null
     }
   ]
 }
