@@ -54,10 +54,17 @@ ICONS = """<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 # Hand-written titles where automatic shortening would lose the meaning (path -> title, max 60 chars).
 SEO_TITLES = {
     "/answers/use-ai-for-resume-and-job-search/": "How to Use AI to Find a Job and Tailor Your Resume (2027)",
+    "/answers/will-ai-take-my-job/": "Will AI Take My Job? What the 2026 Evidence Shows",
+    "/answers/learn-ai-with-no-coding/": "Learn AI With No Coding: Free Courses and a 30-Day Plan",
+    "/answers/students-use-ai-without-cheating/": "How Students Can Use AI Without Cheating (2026 Guide)",
+    "/answers/is-ai-a-good-career/": "Is AI a Good Career? Roles, Pay and How to Get In (2027)",
+    "/answers/ai-for-small-business/": "AI for Small Business: Best Uses, Costs and a 90-Day Plan",
+    "/answers/what-to-automate-first-small-business/": "What Should a Small Business Automate With AI First?",
+    "/answers/can-i-trust-ai-answers/": "Can You Trust AI Answers? Error Rates and How to Check",
     "/answers/which-ai-assistant-should-i-use/": "ChatGPT vs Claude vs Gemini vs Copilot: 2027 Buyer's Guide",
     "/blueprints/agentic-rag-self-correcting/": "Agentic RAG with Self-Correcting Retrieval | DeployReady",
-    "/answers/ai-chatbot-for-small-business/": "Should My Small Business Use an AI Chatbot? | DeployReady",
-    "/answers/use-ai-at-work-safely/": "Is It Safe to Use ChatGPT at Work? Risks for Company Data",
+    "/answers/ai-chatbot-for-small-business/": "AI Chatbot for Small Business: Costs, Risks and Setup",
+    "/answers/use-ai-at-work-safely/": "Is It Safe to Use ChatGPT at Work? Rules for Company Data",
     "/ask/": "Ask an AI Expert a Question, Free | DeployReady",
     "/blueprints/": "AI Architecture Blueprints for Production | DeployReady",
     "/thoughts/ai-data-security-protect-company-data/": "AI Data Security: How to Stop Company Data Leaking Into LLMs",
@@ -67,18 +74,18 @@ SEO_TITLES = {
 
 # Search-result descriptions written for Google, where the page's own summary would be cut off.
 SEO_DESCS = {
-    "/answers/will-ai-take-my-job/": "For most people, AI will change their job before it replaces it. Which jobs are most at risk, and simple ways to protect your career now.",
+    "/answers/will-ai-take-my-job/": "2026 research finds no rise in unemployment among AI-exposed workers, but slower hiring for young people. Check your own risk and what to do now.",
     "/answers/ai-skills-employers-want/": "The 8 AI skills employers hire for in 2027, by role, and how to prove each one. Plus the latest data on AI pay, entry-level jobs and a 30-day plan.",
-    "/answers/use-ai-for-resume-and-job-search/": "How to use AI to find the right roles, tailor your resume to each job, align LinkedIn, get past screening and prepare for AI interviews, with prompts and 2026 hiring data.",
-    "/answers/use-ai-at-work-safely/": "Yes, if you follow your employer's rules and keep confidential data out of consumer tools. What's risky, what's safe and how to protect company information.",
-    "/answers/learn-ai-with-no-coding/": "Start by using AI, not studying it. A simple step-by-step path to learn AI with no coding background, starting with a few weeks of real tasks.",
-    "/answers/students-use-ai-without-cheating/": "Use AI to help you learn, not to do the work you're assessed on. What's usually allowed, what counts as cheating and smart ways to study with AI.",
-    "/answers/is-ai-a-good-career/": "AI skills are in demand, but \"AI career\" covers many jobs. The main roles, from deeply technical to business-facing, and how to choose your path.",
-    "/answers/ai-for-small-business/": "The most useful ways a small business can use AI today, from emails and social posts to answering customer questions, and where to start first.",
-    "/answers/what-to-automate-first-small-business/": "Automate tasks that are frequent, repetitive, easy to check and low-risk. How to pick your first AI automation, and the mistakes to watch for.",
-    "/answers/ai-chatbot-for-small-business/": "An AI chatbot helps if you get lots of repetitive questions. When it's worth it for a small business, what it can't do and when to hand over to a person.",
+    "/answers/use-ai-for-resume-and-job-search/": "Use AI to find the right roles, tailor your resume, align LinkedIn, get past screening and prepare for AI interviews, with prompts and 2026 hiring data.",
+    "/answers/use-ai-at-work-safely/": "Personal vs work AI accounts, what you can and can't paste, the real risks with IBM breach data, and a 10-point checklist before using AI at work.",
+    "/answers/learn-ai-with-no-coding/": "Free and low-cost AI courses compared, a 30-day beginner plan, five starter projects and the skills to learn first, with no coding needed.",
+    "/answers/students-use-ai-without-cheating/": "What's allowed and what's cheating, seven ways to study with AI, how to disclose AI use, and how to protect yourself from AI detector mistakes.",
+    "/answers/is-ai-a-good-career/": "AI roles in demand, what they pay (BLS data), skills each needs, routes in by starting point, and an honest view of the entry-level market.",
+    "/answers/ai-for-small-business/": "Where small businesses use AI, what it costs by function, a 90-day plan, and lessons from Klarna and Air Canada. Based on 2026 survey data.",
+    "/answers/what-to-automate-first-small-business/": "Score your tasks to pick your first AI automation, the usual winners, a worked ROI example, a rollout plan, and what never to automate first.",
+    "/answers/ai-chatbot-for-small-business/": "When an AI chatbot is worth it, real pricing from Intercom, Zendesk and Tidio, lessons from Klarna and Air Canada, and a safe setup plan.",
     "/answers/which-ai-assistant-should-i-use/": "Prices, models, context windows, blind-test rankings and privacy defaults for ChatGPT, Claude, Gemini and Copilot, checked December 2026, with picks by need.",
-    "/answers/can-i-trust-ai-answers/": "AI can invent facts, quotes and sources that sound convincing. How to spot when AI is wrong, and quick checks before you rely on an answer.",
+    "/answers/can-i-trust-ai-answers/": "How often AI gets things wrong, by task, with 2025–26 research, warning signs, a 2-minute verification routine and prompts that reduce mistakes.",
     "/ask/": "Ask anything about AI and a real expert replies by email in plain English. Careers, studying, tools or your business. Free, no sign-up.",
 }
 
@@ -1137,8 +1144,22 @@ def first_sentences(text, n=2):
     return " ".join(parts[:n])
 
 
+LINK_MD = re.compile(r"\[([^\]]+)\]\((/[^)\s]*)\)")
+
+
+def il(text):
+    """Answer inline text: escaped, with [text](/site/path) links turned into real links."""
+    return LINK_MD.sub(r'<a href="\2">\1</a>', e(str(text)))
+
+
+def plain(text):
+    """Answer text for schema and search: [text](/path) links reduced to their text."""
+    return LINK_MD.sub(r"\1", str(text))
+
+
 def render_blocks(blocks):
-    """Answer body blocks. All text is escaped; ("links", ...) and ("sources", ...) take (text, href) pairs."""
+    """Answer body blocks. All text is escaped; [text](/site/path) links work in prose, lists, steps, tables,
+    notes and FAQ answers. ("links", ...) and ("sources", ...) take (text, href) pairs."""
     out = []
     for kind, val in blocks:
         if kind == "h":
@@ -1147,12 +1168,12 @@ def render_blocks(blocks):
         elif kind == "h3":
             out.append(f"<h3>{e(val)}</h3>")
         elif kind == "p":
-            out.append(f"<p>{e(val)}</p>")
+            out.append(f"<p>{il(val)}</p>")
         elif kind in ("ul", "ol"):
-            out.append(f"<{kind}>" + "".join(f"<li>{e(i)}</li>" for i in val) + f"</{kind}>")
+            out.append(f"<{kind}>" + "".join(f"<li>{il(i)}</li>" for i in val) + f"</{kind}>")
         elif kind == "steps":  # [(label, text)]
             out.append('<ol class="ans-steps">' + "".join(
-                f"<li><strong>{e(k)}</strong> {e(t)}</li>" for k, t in val) + "</ol>")
+                f"<li><strong>{e(k)}</strong> {il(t)}</li>" for k, t in val) + "</ol>")
         elif kind == "stats":  # [(number, label, source)]
             out.append('<div class="ans-stats">' + "".join(
                 f'<div class="ans-stat"><b>{e(n)}</b><span>{e(l)}</span><small>{e(src)}</small></div>'
@@ -1160,15 +1181,15 @@ def render_blocks(blocks):
         elif kind == "table":  # {"head": [...], "rows": [[...]]}; the first cell of each row is its header
             head = "".join(f'<th scope="col">{e(h)}</th>' for h in val["head"])
             rows = "".join("<tr>" + "".join(
-                (f'<th scope="row">{e(c)}</th>' if i == 0 else f'<td data-label="{e(val["head"][i])}">{e(c)}</td>')
+                (f'<th scope="row">{e(c)}</th>' if i == 0 else f'<td data-label="{e(val["head"][i])}">{il(c)}</td>')
                 for i, c in enumerate(r)) + "</tr>" for r in val["rows"])
             out.append(f'<div class="ans-table-wrap"><table class="ans-table"><thead><tr>{head}</tr></thead>'
                        f"<tbody>{rows}</tbody></table></div>")
         elif kind == "note":
-            out.append(f'<p class="ans-note">{e(val)}</p>')
+            out.append(f'<p class="ans-note">{il(val)}</p>')
         elif kind == "faq":  # [(question, answer)]; also added to the page's FAQPage schema
             out.append('<div class="ans-faq">' + "".join(
-                f"<details><summary>{e(q)}</summary><p>{e(x)}</p></details>" for q, x in val) + "</div>")
+                f"<details><summary>{e(q)}</summary><p>{il(x)}</p></details>" for q, x in val) + "</div>")
         elif kind == "links":  # [(text, href)]
             out.append('<ul class="ans-links">' + "".join(
                 f'<li><a href="{e(h)}">{e(t)}</a></li>' for t, h in val) + "</ul>")
@@ -1243,7 +1264,7 @@ def page_answer(a):
          "dateModified": a.get("modified", "2026-12-09"), "author": {"@type": "Organization", "name": "DeployReady"},
          "publisher": {"@type": "Organization", "name": "DeployReady"}},
         {"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}}
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(x)}}
             for q, x in [(a["q"], a["short"])] + next((v for k, v in a["body"] if k == "faq"), [])]}]}
     body = f"""<header class="page-hero ans-hero">
   <div class="container">

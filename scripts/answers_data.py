@@ -21,28 +21,112 @@ ANSWERS = [
     # ───────────────────────────── Job seekers & professionals ──
     {
         "slug": "will-ai-take-my-job",
-        "q": "Will AI take my job?",
+        "q": "Will AI take my job? What the 2026 evidence actually shows",
         "audience": "Job Seekers & Professionals",
-        "short": "For most people, AI will change their job before it replaces it. AI is good at specific tasks, not whole jobs. The people most at risk are those who do mainly repetitive, screen-based tasks and don't adapt. The best protection is to learn to use AI in your own work, so you become the person who gets more done with it.",
+        "updated": "December 2026",
+        "modified": "2026-12-21",
+        "minutes": 11,
+        "short": "Probably not in the next few years, but it will change it. The best 2026 research finds no rise in unemployment among workers most exposed to AI. The pressure shows up instead in hiring: young people starting out in AI-exposed jobs are finding it harder to get hired. Your risk depends on your tasks, not your job title. If most of your day is routine work done at a screen, start changing what you do now. If your work mixes judgment, people and expertise, AI is more likely to make you more productive than replace you.",
         "body": [
-            ("h", "Think in tasks, not jobs"),
-            ("p", "Every job is a bundle of tasks. AI can already draft emails, summarise documents, write first-draft code and answer routine questions. It is much weaker at judgement, relationships, accountability, physical work and handling situations it hasn't seen before. A useful exercise is to list the tasks in your week and mark which ones AI could help with."),
-            ("h", "Who is most and least exposed"),
+            ("stats", [
+                ("71%", "of US adults expect AI to mean fewer jobs over the next 20 years, up from 64% in 2024", "Pew Research Center, 2026"),
+                ("No rise", "in unemployment among the most AI-exposed workers since late 2022", "Anthropic labor market study, March 2026"),
+                ("14%", "drop in the job-finding rate for 22–25 year-olds in AI-exposed jobs, vs 2022", "Anthropic, March 2026"),
+                ("78M", "more jobs worldwide by 2030: 170M created, 92M displaced", "WEF Future of Jobs Report 2025"),
+            ]),
+            ("note", "Last checked 21 December 2026. This topic moves fast: we update this page as new research comes out."),
+
+            ("h", "The honest answer in one paragraph"),
+            ("p", "Fear is running well ahead of the data. Most Americans now expect AI to cost jobs, but studies of real employment data keep finding the same thing: no measurable rise in unemployment or fall in wages among the workers most exposed to AI. Anthropic's December 2026 report puts it plainly: \"AI has not visibly affected unemployment or wages.\" What has changed is the entry point. Young people trying to start careers in AI-exposed fields such as software, customer support and some office roles are being hired more slowly. So the risk today is less \"I'll be fired\" and more \"fewer people will be hired to do what I do\"."),
+
+            ("h", "What the research shows, side by side"),
+            ("table", {
+                "head": ["Source", "What it found", "What it means for you"],
+                "rows": [
+                    ["Anthropic Economic Index (Dec 2026)", "No visible effect on unemployment or wages. Productivity is growing faster in AI-exposed industries, by an estimated 0.3–1 percentage points a year.", "AI is making existing workers more productive, not mainly replacing them, so far."],
+                    ["Anthropic labor market study (Mar 2026)", "No systematic increase in unemployment for highly exposed workers. A 14% drop in the job-finding rate for 22–25 year-olds in exposed jobs; no drop for workers over 25.", "Experience protects you. Entry-level hiring is where the squeeze is."],
+                    ["Stanford Digital Economy Lab (Aug 2026)", "Employment of 22–25 year-olds in the most AI-exposed jobs is about 19% below where it would otherwise be.", "If you're starting out in an exposed field, you need more proof of skill than graduates did five years ago."],
+                    ["WEF Future of Jobs (2025)", "170 million jobs created and 92 million displaced by 2030, a net gain of 78 million. About 39% of core skills change by 2030.", "Jobs churn: tasks and skills change faster than whole occupations disappear."],
+                    ["Pew Research Center (2026)", "71% of US adults expect fewer jobs over 20 years; only 5% expect more.", "Public worry is high. That's a reason to plan, not to panic."],
+                ],
+            }),
+
+            ("h", "Why tasks matter more than job titles"),
+            ("p", "AI doesn't take jobs; it takes tasks. Every job is a bundle of tasks, and AI is much better at some than others. A paralegal, a marketer and a software developer all have tasks AI now does well, and tasks it still can't."),
+            ("table", {
+                "head": ["Task type", "AI exposure", "Examples"],
+                "rows": [
+                    ["Routine screen work with clear rules", "High: AI can often do it alone", "First drafts, data entry, summarising documents, standard code, answering common questions, translation."],
+                    ["Expert work with a checkable output", "Medium: AI speeds it up, people check it", "Analysis, research, reports, complex code, design, legal and financial drafting."],
+                    ["Judgment, relationships and accountability", "Low: AI assists at most", "Advising clients, managing people, negotiating, deciding under uncertainty, owning the result."],
+                    ["Physical, hands-on work in changing settings", "Low for now", "Nursing, trades, care work, field service, hospitality."],
+                ],
+            }),
+
+            ("h", "Check your own risk in 5 minutes"),
+            ("p", "Write down the 10 tasks that fill most of your week and estimate the hours for each. Then ask each question below:"),
+            ("steps", [
+                ("Could AI do this task today, with a person only checking?", "Try it: give the task to ChatGPT, Claude, Gemini or Copilot and see how close it gets. Mark the task high if it gets 80% of the way."),
+                ("Does the task need trust, relationships or accountability?", "If a client, patient or manager needs a person to own it, mark it lower."),
+                ("Is the task done at a screen with clear inputs and outputs?", "Those are the tasks moving fastest."),
+                ("Add up the hours.", "If more than half your week is high-exposure tasks, your role is likely to change significantly in the next few years. That's your signal to move up the value chain now."),
+            ]),
+            ("p", "Prompt to help: “Here is a list of my weekly tasks and hours [paste]. For each, rate how much current AI tools could do it (high, medium, low) and explain why. Then suggest which higher-value tasks I could move towards using the time saved.”"),
+
+            ("h", "Roles under the most and least pressure"),
+            ("table", {
+                "head": ["More pressure", "Less pressure or growing"],
+                "rows": [
+                    ["Entry-level software and QA roles focused on routine code", "Data scientists: BLS projects 35% growth from 2025 to 2035"],
+                    ["Tier-1 customer support and call centres", "Roles combining AI with field expertise: finance, law, health, marketing"],
+                    ["Basic content writing, translation and transcription", "Care, health and hands-on trades"],
+                    ["Data entry and routine admin", "AI and machine learning specialists, among the WEF's fastest-growing roles"],
+                    ["Junior research and report-drafting roles", "People who manage, sell, negotiate and advise"],
+                ],
+            }),
+            ("note", "\"More pressure\" doesn't mean these jobs disappear. It means fewer people do more with AI, and new hires are expected to bring stronger skills."),
+
+            ("h", "What to do now: a practical plan"),
+            ("steps", [
+                ("Become the person on your team who uses AI best.", "Workers who use AI well are the ones getting more productive. In Anthropic's survey, 84% of highly exposed workers said AI raises their productivity a lot or enormously."),
+                ("Move towards judgment and people.", "Take on the parts of your job AI can't do: client conversations, decisions, reviewing others' work, training colleagues."),
+                ("Get proof, not just certificates.", "Measure one thing AI helped you do better or faster, and write it down. That's your evidence in reviews and interviews."),
+                ("Build skills in a growing area next to yours.", "See which AI skills employers pay for in [the AI skills employers want in 2027](/answers/ai-skills-employers-want/)."),
+                ("Keep your network warm.", "If roles in your field shrink, the next job usually comes through people who know your work."),
+                ("Keep a financial buffer.", "Three to six months of expenses gives you time to retrain or move if your role changes faster than expected."),
+            ]),
+
+            ("h", "If you're just starting your career"),
+            ("p", "You're facing the hardest part of the shift: employers are hiring fewer juniors in AI-exposed fields and expect new hires to be useful sooner. What helps:"),
             ("ul", [
-                "More exposed: roles made up mostly of routine writing, data entry, basic support or simple analysis done at a screen.",
-                "Less exposed: roles built on trust, hands-on work, complex judgement, leadership or responsibility for outcomes.",
-                "Most roles sit in between: some tasks get automated, and the job shifts towards the parts AI can't do.",
+                "Aim for roles where AI helps people rather than replaces them, such as client-facing work, operations, healthcare and sales.",
+                "Show you can do the work AI can't: judgment, checking AI output, and working with people.",
+                "Build two or three small real-world projects where you used AI and measured the result.",
+                "Read our guide to [using AI to find a job](/answers/use-ai-for-resume-and-job-search/) for the full job-search method.",
             ]),
-            ("h", "What to do now"),
-            ("ol", [
-                "Use an AI assistant for one real task at work every day for two weeks, within your employer's rules.",
-                "Write down where it saves time and where it gets things wrong. That judgement is a skill in itself.",
-                "Learn the basics of prompting and checking AI output (see the related answers below).",
-                "Talk to your manager about how your team could use AI. People who lead the change are rarely the ones replaced by it.",
+
+            ("h", "Frequently asked questions"),
+            ("faq", [
+                ("Is AI causing layoffs right now?", "Some companies cite AI when cutting jobs, but the big studies of 2026 employment data find no systematic rise in unemployment among AI-exposed workers. Anthropic's December 2026 report says AI \"has not visibly affected unemployment or wages\". The clearer effect is slower hiring of young people in exposed fields."),
+                ("Which jobs are safest from AI?", "Jobs that combine judgment, relationships and accountability, or hands-on work in changing physical settings: healthcare, skilled trades, management, sales and advisory roles. Jobs that mix field expertise with AI skills are also in demand."),
+                ("Which jobs are most at risk from AI?", "Roles made mostly of routine screen tasks: basic writing and translation, data entry, routine admin, tier-1 customer support and routine coding. The risk is highest for entry-level positions in these fields."),
+                ("Should I change careers because of AI?", "Not necessarily. Most people are better off changing what they do within their field: using AI for routine tasks and moving towards the judgment and people parts of their job. Consider a bigger move if more than half your week is tasks AI can already do."),
+                ("Will AI create new jobs?", "Yes. The WEF expects 170 million new jobs by 2030 against 92 million displaced, including fast growth in AI, data and technology roles. Many new jobs will be existing roles that now require AI skills."),
+                ("How fast will this happen?", "Slower than headlines suggest, but faster for new hires than for experienced workers. Plan on your job changing over the next 2 to 5 years rather than disappearing overnight."),
             ]),
-            ("p", "Nobody can predict exactly how each job will change. Staying curious and practical is the most reliable strategy available."),
+
+            ("h", "Sources"),
+            ("sources", [
+                ("Anthropic: Economic Index report, Undercurrents (December 2026)", "https://www.anthropic.com/research/economic-index-december-2026-report"),
+                ("Anthropic: Labor market impacts of AI, a new measure (March 2026)", "https://www.anthropic.com/research/labor-market-impacts"),
+                ("Pew Research Center: Young adults increasingly wary of AI (August 2026)", "https://www.pewresearch.org/short-reads/2026/08/18/young-adults-in-the-us-are-increasingly-wary-of-ai-concerned-it-will-take-jobs/"),
+                ("Pew Research Center: What we learned about AI in 2026", "https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/"),
+                ("Stanford Digital Economy Lab: Canaries in the Coal Mine (August 2026 update)", "https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf"),
+                ("World Economic Forum: Future of Jobs Report 2025", "https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/"),
+                ("US Bureau of Labor Statistics: Data scientists, Occupational Outlook Handbook", "https://www.bls.gov/ooh/math/data-scientists.htm"),
+            ]),
         ],
-        "related": ["ai-skills-employers-want", "use-ai-at-work-safely", "is-ai-a-good-career"],
+        "related": ["ai-skills-employers-want", "use-ai-for-resume-and-job-search", "is-ai-a-good-career", "learn-ai-with-no-coding", "use-ai-at-work-safely"],
     },
     {
         "slug": "ai-skills-employers-want",
@@ -375,203 +459,676 @@ ANSWERS = [
         "slug": "use-ai-at-work-safely",
         "q": "Is it safe to use ChatGPT or other AI tools at work?",
         "audience": "Job Seekers & Professionals",
-        "short": "It can be, if you follow your employer's rules and protect sensitive information. The main risks are pasting confidential data into tools your company hasn't approved, and trusting output without checking it. Use approved tools, keep customer and company secrets out of personal accounts, and treat AI output as a draft you're responsible for.",
+        "updated": "December 2026",
+        "modified": "2026-12-21",
+        "minutes": 10,
+        "short": "Yes, if you use the tools your employer approves and keep sensitive data out of personal AI accounts. Personal plans of ChatGPT, Claude, Gemini and Copilot can use your chats to train their models by default; business plans don't. The real risk is \"shadow AI\": staff using personal tools for work. IBM found that 1 in 5 breached organisations had a breach involving shadow AI, adding about $670,000 to the cost. Check your company's policy, use the work account, and never paste customer, employee, financial or confidential data into a personal AI tool.",
         "body": [
-            ("h", "Check your company's policy first"),
-            ("p", "Many employers now have an AI policy, and some provide approved business versions of AI tools with stronger data protection. If there is no policy, ask your manager or IT team before using AI with work information."),
-            ("h", "Never paste these into an unapproved tool"),
-            ("ul", [
-                "Customer or employee personal data.",
-                "Passwords, keys or other credentials.",
-                "Confidential financials, contracts, plans or unreleased product details.",
-                "Anything covered by a confidentiality agreement or regulation.",
+            ("stats", [
+                ("1 in 5", "breached organisations reported a breach involving shadow AI (staff using unapproved AI tools)", "IBM Cost of a Data Breach, 2025"),
+                ("$670K", "extra breach cost for organisations with high levels of shadow AI", "IBM Cost of a Data Breach, 2025"),
+                ("97%", "of organisations with AI-related breaches had no proper AI access controls", "IBM Cost of a Data Breach, 2025"),
+                ("63%", "of breached organisations had no AI governance policy, or were still writing one", "IBM Cost of a Data Breach, 2025"),
             ]),
-            ("h", "Safe habits"),
-            ("ol", [
-                "Remove names and identifying details before asking for help with a document.",
-                "Check facts, numbers and quotes yourself. You are responsible for anything you send.",
-                "Say when AI helped produce something important, if your workplace expects it.",
-                "Check the data and privacy settings of any AI tool you use, including whether your chats can be used for training.",
-            ]),
-            ("p", "Used well, AI is a safe and powerful assistant. The problems almost always come from what people put in, or from trusting what comes out without checking."),
-        ],
-        "related": ["can-i-trust-ai-answers", "which-ai-assistant-should-i-use", "ai-skills-employers-want"],
-    },
+            ("note", "Last checked 21 December 2026 against each AI company's data and privacy pages."),
 
-    # ───────────────────────────── Students & learners ──
+            ("h", "The one rule that matters most"),
+            ("p", "Use your company's approved AI tool, signed in with your work account. Business plans like ChatGPT Business and Enterprise and Microsoft 365 Copilot with a work account don't use your data to train models by default, and your IT team can control and audit them. A personal account on the same product follows different rules."),
+
+            ("h", "Personal vs work accounts: what actually happens to your data"),
+            ("table", {
+                "head": ["Assistant", "Personal plan", "Business plan"],
+                "rows": [
+                    ["ChatGPT", "Chats can train models by default (Free, Plus, Pro). Turn off \"Improve the model for everyone\" in Data controls.", "Business, Enterprise and Edu: no training on your data by default."],
+                    ["Claude", "Chats can train models unless you turn off \"Model Improvement\" in Privacy settings. Incognito chats are never used.", "Team and Enterprise plans are covered by commercial terms."],
+                    ["Gemini", "Training depends on your Gemini activity settings; chats kept 18 months by default; reviewed chats up to 3 years.", "Work and school accounts follow Google Workspace data terms."],
+                    ["Copilot", "Signed-in personal accounts are used for training unless you opt out; kept 18 months by default.", "Microsoft 365 Copilot with a work (Entra ID) account is excluded from training."],
+                ],
+            }),
+            ("p", "More detail, including where to find each setting: [our AI assistant comparison](/answers/which-ai-assistant-should-i-use/)."),
+
+            ("h", "What you can and can't paste into AI"),
+            ("table", {
+                "head": ["", "Examples", "Personal AI account", "Approved work AI"],
+                "rows": [
+                    ["Green", "Public information, your own rough ideas, general questions, anonymised text", "Yes", "Yes"],
+                    ["Amber", "Internal documents, meeting notes, draft strategies, code", "No", "Yes, if policy allows"],
+                    ["Red", "Customer or patient data, employee records, passwords and keys, financial results before release, legal matters, anything under NDA", "Never", "Only if policy explicitly allows, and the tool is approved for that data"],
+                ],
+            }),
+            ("p", "When in doubt, anonymise: replace names, account numbers, company names and figures with placeholders before you paste."),
+
+            ("h", "The five real risks, and how to avoid each one"),
+            ("table", {
+                "head": ["Risk", "What can go wrong", "How to avoid it"],
+                "rows": [
+                    ["Data leaking", "Confidential information is kept or used for training by a personal account outside your company's control.", "Use the approved work tool; keep red data out; turn off training on personal accounts."],
+                    ["Wrong answers", "AI states false facts, numbers or legal points confidently, and you pass them on.", "Check every fact and figure that matters. See [can you trust AI answers](/answers/can-i-trust-ai-answers/)."],
+                    ["Copyright and ownership", "AI output may resemble existing work, or your contract may say how AI can be used for client work.", "Don't publish AI images or text as-is for important work; check your client contracts."],
+                    ["Hidden instructions", "Documents, emails or web pages can contain hidden text that steers AI tools, especially AI agents that take actions.", "Be careful letting AI act on outside content; keep a human approval step for sending, paying or deleting."],
+                    ["Breaking policy", "Using unapproved tools can breach company policy or regulations, even when your intentions are good.", "Read your AI policy; if there isn't one, ask your manager or IT before using AI on work data."],
+                ],
+            }),
+
+            ("h", "A 10-point checklist before you use AI for work"),
+            ("ol", [
+                "Does my company have an AI policy, and have I read it?",
+                "Am I using the approved tool, signed in with my work account?",
+                "Is any of this data red (customer, employee, financial, legal, confidential)?",
+                "Have I removed names and identifying details I don't need?",
+                "Is training turned off if this is a personal account and the data is green?",
+                "Will I check the facts, numbers and quotes before I use the output?",
+                "Am I allowed to use AI for this client or project under our contracts?",
+                "Would I be comfortable if my manager saw this conversation?",
+                "Is a person approving anything the AI sends, pays, deletes or publishes?",
+                "Should I tell my team or client that AI helped with this work?",
+            ]),
+
+            ("h", "If your company has no AI policy yet"),
+            ("p", "You're not alone: 63% of breached organisations in IBM's study had no AI governance policy or were still writing one. Until there is one:"),
+            ("ul", [
+                "Ask your manager or IT which tools are allowed, and get the answer in writing.",
+                "Treat everything except public information as off-limits for personal AI accounts.",
+                "Suggest a simple starting policy: approved tools, the green/amber/red data rule, and who to ask.",
+                "If you lead a team or business, our [AI data security deep dive](/thoughts/ai-data-security-protect-company-data/) explains how to set this up properly.",
+            ]),
+
+            ("h", "Frequently asked questions"),
+            ("faq", [
+                ("Can my employer see what I type into ChatGPT?", "On a company-managed business or enterprise plan, administrators can usually access and audit usage, depending on settings. On your personal account, your employer can't see your chats, but you may still be breaking company policy if you use it for work data."),
+                ("Is ChatGPT Enterprise or Microsoft Copilot safe for confidential data?", "They are designed for it: business plans don't train on your data by default and come with admin controls. Whether a specific kind of data is allowed is set by your company's policy, so check it."),
+                ("Is it okay to use AI to write emails at work?", "Yes, for most emails. Keep customer or confidential details out of personal tools, and read the email before sending: you're responsible for what it says."),
+                ("Does turning off training make a personal account safe for work data?", "No. It stops your chats being used for training, but they may still be stored, and the account sits outside your company's control. Use an approved work tool for anything internal."),
+                ("Do I need to tell people I used AI?", "It depends on your company and clients. Many organisations now expect disclosure for client deliverables and published content. If in doubt, say how AI was used and what you checked."),
+            ]),
+
+            ("h", "Sources"),
+            ("sources", [
+                ("IBM: Cost of a Data Breach Report 2025 press release (July 2025)", "https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls"),
+                ("OpenAI: Data controls FAQ", "https://help.openai.com/en/articles/7730893-data-controls-faq"),
+                ("Anthropic: Is my data used for model training?", "https://privacy.claude.com/en/articles/10023580"),
+                ("Google: Gemini Apps Privacy Hub", "https://support.google.com/gemini/answer/13594961"),
+                ("Microsoft: Privacy FAQ for Microsoft Copilot", "https://support.microsoft.com/en-us/topic/privacy-faq-for-microsoft-copilot-27b3a435-8dc9-4b55-9a4b-58eeb9647a7f"),
+            ]),
+        ],
+        "related": ["which-ai-assistant-should-i-use", "can-i-trust-ai-answers", "will-ai-take-my-job", "ai-skills-employers-want"],
+    },
     {
         "slug": "learn-ai-with-no-coding",
         "q": "How do I start learning AI with no coding background?",
         "audience": "Students & Learners",
-        "short": "Start by using AI, not studying it. Spend a few weeks using an AI assistant for real tasks, learn how to write good prompts and how AI gets things wrong, then pick a direction: using AI in your field, building simple no-code automations, or learning Python if you want to go technical. You don't need advanced maths to begin.",
+        "updated": "December 2026",
+        "modified": "2026-12-21",
+        "minutes": 10,
+        "short": "Start by using AI, not studying it. Pick one assistant, use it every day on real tasks for two weeks, and take one short free course alongside: Elements of AI, Anthropic's AI Fluency course or DeepLearning.AI's Generative AI for Everyone. Then build one small project that saves you real time. You don't need to code for most AI skills employers want. Learn prompting, checking output and protecting data first, and add no-code automation if you want more.",
         "body": [
-            ("h", "A simple four-step path"),
-            ("ol", [
-                "Use it daily (weeks 1–2): use an AI assistant for studying, writing and planning. Notice what it does well and badly.",
-                "Learn the core ideas (weeks 3–4): what a large language model is, why it makes mistakes, and what “training data”, “prompts” and “context” mean.",
-                "Build something small (month 2): automate one task with a no-code tool, or create a custom assistant for a subject you know well.",
-                "Choose your direction (month 3 onwards): go deeper as a power user in your field, or start learning Python and data skills for technical roles.",
+            ("stats", [
+                ("49%", "of US adults now use an AI chatbot, up from 33% in 2024", "Pew Research Center, 2026"),
+                ("62%", "average pay premium for jobs that ask for AI skills", "PwC Global AI Jobs Barometer, 2026"),
+                ("4 hrs", "is all Anthropic's free AI Fluency course takes", "Anthropic Academy"),
+                ("95%", "of UK undergraduates already use AI in some way", "HEPI Student AI Survey, 2026"),
             ]),
-            ("h", "Do you need to code?"),
-            ("p", "Not to use AI well, and not for many AI-related jobs in marketing, operations, education, design or business. Coding becomes important if you want to build AI products, work with data or become an engineer. Python is the usual first language."),
-            ("h", "Good habits while learning"),
+            ("note", "Course details checked 21 December 2026 on each provider's own site."),
+
+            ("h", "What \"learning AI\" means without code"),
+            ("p", "There are two kinds of AI skill. Using AI well means getting reliable results from tools like ChatGPT, Claude, Gemini and Copilot, checking them and fitting them into your work. Building AI means writing code to create AI systems. Almost every job now values the first; only technical roles need the second. You can go a long way, and get paid more, with no code at all."),
+            ("table", {
+                "head": ["Level", "What you can do", "Coding needed?"],
+                "rows": [
+                    ["1. User", "Write clear prompts, check answers, use AI for writing, research and analysis.", "No"],
+                    ["2. Power user", "Use files, projects, deep research and data analysis features; build repeatable prompts and custom assistants.", "No"],
+                    ["3. Automator", "Connect AI to your apps with no-code tools (Zapier, Make, Power Automate) so routine work runs itself.", "No"],
+                    ["4. Builder", "Build AI features and agents with code and APIs.", "Yes, Python helps"],
+                ],
+            }),
+
+            ("h", "The best free and low-cost courses to start"),
+            ("table", {
+                "head": ["Course", "Provider", "Time", "Cost", "Best for"],
+                "rows": [
+                    ["Elements of AI (Part 1)", "University of Helsinki & MinnaLearn", "Self-paced", "Free", "Understanding what AI is and isn't, with no maths or code"],
+                    ["AI Fluency: Framework and Foundations", "Anthropic", "About 4 hours, 14 lessons", "Free", "Working with AI well: delegation, describing tasks, checking output"],
+                    ["Generative AI for Everyone", "DeepLearning.AI (Andrew Ng)", "About 5 hours", "Free to watch; certificate with PRO", "How generative AI works and where it fits in work"],
+                    ["Google AI Essentials", "Google, on Coursera", "Under 5 hours", "$49/month after a 7-day trial", "A recognised certificate and practical workplace use"],
+                    ["OpenAI Academy", "OpenAI", "Varies by track", "Free to browse", "Tracks on applying AI at work and teaching with AI"],
+                ],
+            }),
+            ("p", "You don't need all of them. One course plus daily practice beats five courses with none."),
+
+            ("h", "A 30-day plan for complete beginners"),
+            ("steps", [
+                ("Week 1: Pick one assistant and use it daily.", "Use it for real things: emails, planning, explaining something you're reading. Our [assistant comparison](/answers/which-ai-assistant-should-i-use/) helps you choose; any free plan is fine."),
+                ("Week 2: Learn to prompt and check.", "Take one free course. Practise giving context, an example and a format. Check facts the AI gives you and keep notes on what it gets wrong."),
+                ("Week 3: Use the power features.", "Upload a long document and ask questions about it, analyse a small spreadsheet, try a deep research report and create a project with saved instructions."),
+                ("Week 4: Build one small project.", "Automate or speed up one task you do every week. Measure the time saved, and write up what you did, how you checked it and the result."),
+            ]),
+
+            ("h", "Five beginner projects that build real skills"),
             ("ul", [
-                "Keep a notes file of prompts that worked and mistakes you caught.",
-                "Learn by doing projects you care about, not just by watching courses.",
-                "Follow a few reliable sources rather than every AI headline.",
+                "A personal study or research assistant: a project with your notes and readings that quizzes you and explains what you got wrong.",
+                "A weekly report in 10 minutes: give AI a spreadsheet and a template and get a draft summary with charts, then check the numbers.",
+                "An email triage routine: a saved prompt that sorts, summarises and drafts replies to your messages.",
+                "A no-code automation: new form responses go to a spreadsheet, AI summarises them, and you get a daily digest by email.",
+                "A job-search kit: a master resume, a tailoring prompt and an interview coach. See our [job search guide](/answers/use-ai-for-resume-and-job-search/).",
+            ]),
+
+            ("h", "The skills to focus on, in order"),
+            ("ol", [
+                "Prompting: context, goal, examples, format, then refine.",
+                "Checking: spotting invented facts, wrong numbers and weak reasoning.",
+                "Data judgment: knowing what never to paste into an AI tool.",
+                "Working with files and data: documents, spreadsheets and images.",
+                "Workflow thinking: seeing which steps of a process AI can speed up.",
+                "No-code automation: connecting AI to the apps you already use.",
+            ]),
+            ("p", "These line up closely with what employers hire for; see [the AI skills employers want in 2027](/answers/ai-skills-employers-want/)."),
+
+            ("h", "When it's worth learning to code"),
+            ("p", "If you enjoy the automation stage and want to build AI tools for others, learn basic Python and how to call AI models through their APIs. That opens up technical roles. Our free [hands-on labs](/labs/) and [AI Blueprints](/blueprints/) show how real AI systems are built when you're ready."),
+
+            ("h", "Common mistakes"),
+            ("ul", [
+                "Collecting certificates instead of practising on real tasks.",
+                "Trusting AI output without checking it.",
+                "Learning ten tools a little instead of one tool well.",
+                "Waiting for the perfect course. Start today with a free assistant.",
+                "Pasting personal or work data into tools without checking the privacy settings.",
+            ]),
+
+            ("h", "Frequently asked questions"),
+            ("faq", [
+                ("Can I learn AI without maths or coding?", "Yes. Using AI well, which is what most employers want, needs no maths or code. Courses like Elements of AI and Anthropic's AI Fluency are written for complete beginners."),
+                ("How long does it take to learn AI as a beginner?", "You can be useful in a month: two weeks of daily use plus a short course, then one small project. Getting really good takes a few months of regular practice on real work."),
+                ("Which AI certificate is worth getting?", "A certificate helps a little; proof helps far more. If you want one, Google AI Essentials is widely recognised. Pair it with one real project where AI saved time or improved quality."),
+                ("Which AI tool should a beginner start with?", "Any major assistant's free plan: ChatGPT, Claude, Gemini or Copilot. Choose the one that fits the apps you already use, and stick with it for a month."),
+                ("Is it too late to learn AI?", "No. About half of US adults use chatbots, but far fewer use them well. Skills in prompting, checking output and automating work are still in short supply."),
+            ]),
+
+            ("h", "Sources"),
+            ("sources", [
+                ("Elements of AI (University of Helsinki & MinnaLearn)", "https://www.elementsofai.com/"),
+                ("Anthropic Academy: AI Fluency, Framework and Foundations", "https://academy.claude.com/courses/ai-fluency-framework-foundations"),
+                ("DeepLearning.AI: Generative AI for Everyone", "https://www.deeplearning.ai/courses/generative-ai-for-everyone"),
+                ("Google: AI Essentials", "https://grow.google/ai-essentials/"),
+                ("OpenAI Academy", "https://academy.openai.com"),
+                ("Pew Research Center: What we learned about AI in 2026", "https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/"),
+                ("PwC: 2026 Global AI Jobs Barometer", "https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html"),
             ]),
         ],
-        "related": ["is-ai-a-good-career", "students-use-ai-without-cheating", "which-ai-assistant-should-i-use"],
+        "related": ["ai-skills-employers-want", "is-ai-a-good-career", "which-ai-assistant-should-i-use", "students-use-ai-without-cheating"],
     },
     {
         "slug": "students-use-ai-without-cheating",
         "q": "How can students use AI without cheating?",
         "audience": "Students & Learners",
-        "short": "Use AI to help you learn, not to do the work you'll be assessed on. Explaining concepts, quizzing you, giving feedback on your draft and helping you plan are usually fine. Submitting AI-written work as your own usually isn't. Rules differ between schools and even between assignments, so always check, and say when you've used AI if you're asked to.",
+        "updated": "December 2026",
+        "modified": "2026-12-21",
+        "minutes": 10,
+        "short": "Use AI to help you learn, not to do the work you're being graded on. Explaining concepts, quizzing you, giving feedback on your draft and helping you plan are usually fine. Submitting AI-written work as your own is not. Rules differ by school and even by assignment, so check each one, and disclose how you used AI when asked. Keep your notes and drafts: AI detectors make mistakes, and your version history is your best defence.",
         "body": [
-            ("h", "Usually fine (check your rules)"),
-            ("ul", [
-                "Asking for a concept to be explained in simpler words, or with an example.",
-                "Getting quiz questions to test yourself before an exam.",
-                "Asking for feedback on the structure or clarity of a draft you wrote.",
-                "Planning a study timetable or breaking a big project into steps.",
-                "Checking your understanding: “Here's how I'd explain this. What have I got wrong?”",
+            ("stats", [
+                ("70%", "of US teens use AI for schoolwork", "Common Sense Media, 2026"),
+                ("94%", "of UK undergraduates use AI to help with assessed work", "HEPI Student AI Survey, 2026"),
+                ("12%", "of UK students put AI-generated text directly into assessed work, up from 3% in 2024", "HEPI, 2026"),
+                ("27%", "of US teens say a teacher has talked with them about using AI safely", "Common Sense Media, 2026"),
             ]),
-            ("h", "Usually not allowed"),
+            ("note", "Last checked 21 December 2026. Always follow your own school's and teacher's rules: they come first."),
+
+            ("h", "The simple test: is AI helping you learn, or doing the learning?"),
+            ("p", "An assignment exists to build and show a skill. If AI does the part that is being assessed, you skip the learning and misrepresent your work. If AI helps you understand, practise or improve work that's genuinely yours, it's usually a study aid, like a tutor."),
+
+            ("h", "What's usually okay, and what isn't"),
+            ("table", {
+                "head": ["", "Examples", "Usually"],
+                "rows": [
+                    ["Green", "Explaining a concept in simpler words; quizzing you before a test; making flashcards from your notes; suggesting a study plan; explaining why your answer to a practice problem was wrong", "Fine almost everywhere"],
+                    ["Amber", "Brainstorming topics; outlining an essay; feedback on your draft; checking grammar; finding sources to read", "Depends on the assignment: check the rules and disclose"],
+                    ["Red", "Writing your essay or answers; solving graded problems for you; paraphrasing AI text to hide it; using AI in a closed-book test; inventing sources", "Academic misconduct almost everywhere"],
+                ],
+            }),
+
+            ("h", "How students actually use AI"),
             ("ul", [
-                "Submitting AI-generated essays, answers or code as your own work.",
-                "Using AI during a test or exam unless it's explicitly permitted.",
-                "Paraphrasing AI text to hide where it came from.",
+                "Among US teens who use AI, 63% use it to get answers to schoolwork: 25% use those answers as-is, 31% rewrite them and 35% improve them (Common Sense Media, 2026).",
+                "66% of teen AI users say it helps them understand schoolwork, not just finish it faster.",
+                "In the UK, 95% of undergraduates use AI in some way, and 65% say assessment has changed substantially as a result (HEPI, 2026).",
+                "Only 36% of UK students feel encouraged by their university to use AI, and two in five UK universities have no AI policy students can easily find.",
             ]),
-            ("h", "Why it matters beyond the rules"),
-            ("p", "If AI does the thinking, you don't build the skill, and it shows later in exams, interviews and jobs. Used well, AI is like a patient tutor available at any hour. Used badly, it's a shortcut that leaves you less prepared."),
-            ("p", "When unsure, ask your teacher: “Can I use AI for this assignment, and how should I mention it?”"),
+            ("p", "The gap is clear: almost everyone uses AI, but few have been taught how to use it well. That's what the rest of this page is for."),
+
+            ("h", "Seven ways to study better with AI"),
+            ("steps", [
+                ("Turn it into a tutor, not an answer machine.", "Prompt: “I'm studying [topic] for [course]. Don't give me answers. Ask me questions one at a time, check my reasoning, and explain only what I get wrong.”"),
+                ("Explain it three ways.", "Ask for an explanation for a 12-year-old, then a normal one, then an expert one. Stop when it clicks."),
+                ("Test yourself.", "Paste your notes and ask for 10 exam-style questions with a mark scheme. Answer them first, then check."),
+                ("Get feedback, not rewrites.", "Prompt: “Here's my draft and the marking criteria. Tell me the three biggest weaknesses against the criteria. Don't rewrite it.”"),
+                ("Plan your time.", "Give it your deadlines and ask for a realistic study schedule with breaks."),
+                ("Read harder material.", "Upload a long reading and ask for a summary, key terms and the main argument, then read the original with that map."),
+                ("Practise speaking.", "Use voice mode to rehearse a presentation or oral exam, and ask for questions an examiner might ask."),
+            ]),
+
+            ("h", "How to disclose AI use"),
+            ("p", "If AI use is allowed, saying how you used it protects you. A short statement at the end works well:"),
+            ("p", "“I used Claude to explain the concept of opportunity cost and to quiz me while revising, and ChatGPT to check grammar in my final draft. All ideas, analysis and writing are my own.”"),
+            ("p", "Keep it factual: name the tool, what you used it for and what you did yourself."),
+
+            ("h", "AI detectors make mistakes: protect yourself"),
+            ("p", "AI-detection tools are not reliable proof. A Stanford study found detectors labelled 61% of essays written by non-native English speakers as AI-generated, even though people wrote all of them. Several universities, including Vanderbilt and the University of Waterloo, have switched off Turnitin's AI detector, and Turnitin itself says its score shouldn't be the only basis for action."),
+            ("ul", [
+                "Write in Google Docs or Word with version history on, so your drafts show how the work developed.",
+                "Keep your notes, outlines and sources.",
+                "Save any AI chats you used, so you can show what AI did and didn't do.",
+                "If you're accused, stay calm, ask what the evidence is, and offer your version history and to talk through your work.",
+            ]),
+
+            ("h", "Why skipping the learning hurts you"),
+            ("p", "Employers increasingly test what you can do in interviews and on the job, not just your grades. Entry-level roles are getting harder to land, and the people who stand out are those who can think, explain their reasoning and check AI's work. Using AI to skip learning trades a better grade now for a weaker position later. See [the AI skills employers want](/answers/ai-skills-employers-want/)."),
+
+            ("h", "Frequently asked questions"),
+            ("faq", [
+                ("Is using ChatGPT for homework cheating?", "It depends on how you use it and your school's rules. Using it to explain concepts or quiz you is usually fine. Having it write answers or essays you submit as your own is cheating at almost every school."),
+                ("Can teachers tell if I used AI?", "Sometimes, from writing that doesn't sound like you or references that don't exist, and some schools use detectors. But detectors often make mistakes, especially for non-native English writers, so the best protection is doing your own work and keeping your drafts."),
+                ("Should I cite AI in my work?", "If your school allows AI use, follow its citation rules, which often follow APA or MLA guidance. At a minimum, add a short note on which tool you used and what for."),
+                ("Can AI give me fake sources?", "Yes. AI can invent books, articles and quotes that look real. Always find and check every source yourself before citing it."),
+                ("What if my school has no AI policy?", "Ask your teacher before using AI on graded work, and disclose what you did. When in doubt, use AI only for green uses like explanations and practice."),
+            ]),
+
+            ("h", "Sources"),
+            ("sources", [
+                ("Common Sense Media: Teens in the AI Era, Schoolwork and Skills That Matter (August 2026)", "https://about.commonsensemedia.org/research/reports/teens-ai-era-schoolwork-and-skills-matter"),
+                ("HEPI: Student Generative AI Survey 2026 (March 2026)", "https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/"),
+                ("HEPI: Artificial intelligence policy area (UK university AI policies)", "https://www.hepi.ac.uk/policy-areas/artificial-intelligence/"),
+                ("Stanford HAI: AI detectors biased against non-native English writers", "https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers"),
+                ("Vanderbilt University: Why we're disabling Turnitin's AI detector", "https://www.vanderbilt.edu/brightspace/2023/08/16/guidance-on-ai-detection-and-why-were-disabling-turnitins-ai-detector/"),
+                ("University of Waterloo: Discontinuing Turnitin AI detection (September 2025)", "https://uwaterloo.ca/associate-vice-president-academic/discontinuing-use-ai-detection-functionality-turnitin"),
+            ]),
         ],
-        "related": ["learn-ai-with-no-coding", "can-i-trust-ai-answers", "is-ai-a-good-career"],
+        "related": ["learn-ai-with-no-coding", "can-i-trust-ai-answers", "ai-skills-employers-want", "which-ai-assistant-should-i-use"],
     },
     {
         "slug": "is-ai-a-good-career",
         "q": "Is AI a good career choice, and which roles exist?",
         "audience": "Students & Learners",
-        "short": "AI skills are in demand, but “AI career” covers many different jobs. Some are deeply technical, such as machine learning engineer or data scientist. Many are not, such as AI product manager, AI trainer, governance specialist or a role in your chosen field where you're the person who uses AI best. Pick the path that matches your strengths, not the hype.",
+        "updated": "December 2026",
+        "modified": "2026-12-21",
+        "minutes": 11,
+        "short": "Yes, for people who enjoy problem-solving and keep learning, but it's more competitive at entry level than the headlines suggest. Demand and pay are strong: the US projects 35% growth for data scientists over the next decade, and jobs that ask for AI skills pay about 62% more on average. Most openings are mid-level or senior, though, and junior hiring in AI-exposed tech roles has slowed. The safest route is to combine AI skills with expertise in a field, or build a portfolio of real projects if you're going technical.",
         "body": [
-            ("h", "Technical roles"),
-            ("ul", [
-                "Machine learning or AI engineer: builds and deploys AI systems. Needs strong programming.",
-                "Data scientist or analyst: works with data to find patterns and build models.",
-                "Data engineer: builds the pipelines that feed data to AI systems.",
+            ("stats", [
+                ("35%", "projected growth in US data scientist jobs, 2025–2035 (median pay $120,230)", "US Bureau of Labor Statistics"),
+                ("10%", "projected growth for US software developers, 2025–2035 (median pay $135,980)", "US Bureau of Labor Statistics"),
+                ("62%", "average pay premium for jobs that ask for AI skills", "PwC Global AI Jobs Barometer, 2026"),
+                ("~20%", "fall in US computing-major enrolment since 2024", "Anthropic Economic Index, Dec 2026"),
             ]),
-            ("h", "Less technical roles"),
-            ("ul", [
-                "AI product manager: decides what AI products should do and for whom.",
-                "AI governance, risk or policy specialist: makes sure AI is used safely and legally.",
-                "Content, training and evaluation specialist: tests AI systems and improves their answers.",
-                "Domain expert who uses AI: a marketer, teacher, accountant or designer who uses AI better than their peers. This is the largest group of all.",
-            ]),
-            ("h", "How to choose"),
-            ("ol", [
-                "If you enjoy maths and programming, explore the technical path and start with Python.",
-                "If you enjoy people, writing or strategy, combine your field with strong AI skills.",
-                "Try a small project in each direction before committing to a degree or course.",
-            ]),
-            ("p", "AI tools change fast, so the ability to keep learning is worth more than any single tool or course."),
-        ],
-        "related": ["learn-ai-with-no-coding", "ai-skills-employers-want", "will-ai-take-my-job"],
-    },
+            ("note", "Last checked 21 December 2026. Pay figures are US medians from official data unless stated."),
 
-    # ───────────────────────────── Small business ──
+            ("h", "The honest picture"),
+            ("p", "AI careers are well paid and growing, but the market has changed shape. Companies want people who can ship working AI systems, and many expect experience. Anthropic's research found a 14% drop in the job-finding rate for 22–25 year-olds in AI-exposed occupations since 2022, with no drop for older workers. At the same time, enrolment in computing majors has fallen by almost 20% since 2024, so the graduates who do push through face less competition than before. The opportunity is real for people who build proof of skill early."),
+
+            ("h", "Three kinds of AI career"),
+            ("table", {
+                "head": ["Path", "What you do", "Typical background"],
+                "rows": [
+                    ["Build AI", "Create AI systems: models, data pipelines, AI features and agents.", "Computer science, software engineering, maths, statistics"],
+                    ["Run and govern AI", "Make AI products work for customers and safely: product, evaluation, risk, policy, operations.", "Product, business, law, compliance, operations, domain experts"],
+                    ["Apply AI in a field", "Use AI to do a specialist job better: finance, health, marketing, law, education, design.", "Any field, plus strong AI user skills"],
+                ],
+            }),
+
+            ("h", "AI roles in demand, and what they need"),
+            ("table", {
+                "head": ["Role", "What the job involves", "Key skills", "Coding?"],
+                "rows": [
+                    ["AI / LLM engineer", "Builds products on top of AI models: retrieval, agents, evaluation, cost control.", "Python, APIs, RAG, evaluation, cloud", "Yes"],
+                    ["Machine learning engineer", "Trains, deploys and monitors models in production.", "Python, ML frameworks, MLOps, data engineering", "Yes"],
+                    ["Data scientist", "Analyses data and builds predictive models to answer business questions.", "Statistics, Python or R, SQL, communication", "Yes"],
+                    ["Data engineer", "Builds the data pipelines AI systems depend on.", "SQL, Python, cloud data platforms", "Yes"],
+                    ["AI product manager", "Decides what AI features to build and measures whether they work.", "Product sense, evaluation, user research, basic AI literacy", "Helpful, not required"],
+                    ["AI evaluation / quality specialist", "Tests AI outputs, builds test sets and catches failures before customers do.", "Domain expertise, attention to detail, data skills", "Some"],
+                    ["AI governance and risk", "Sets policies, manages AI risk, privacy and regulation.", "Law, compliance, risk, security, policy", "No"],
+                    ["Solutions / forward-deployed engineer", "Helps customers put AI into real workflows.", "Technical skills plus client communication", "Yes"],
+                    ["AI trainer / prompt and content specialist", "Writes examples and instructions that shape AI behaviour in a domain.", "Writing, domain expertise", "No"],
+                ],
+            }),
+
+            ("h", "What the pay looks like"),
+            ("ul", [
+                "Official US medians: data scientists $120,230 and software developers $135,980 (BLS, May 2025).",
+                "Specialist AI engineering roles pay more than those medians: analyses of 2026 job postings put typical advertised base pay for AI engineers at around $190,000 to $260,000 in the US, mostly for senior roles at tech companies.",
+                "Outside tech, the AI premium is about applying AI in your field: PwC finds jobs asking for AI skills pay about 62% more on average.",
+            ]),
+            ("note", "Posted pay ranges skew towards senior roles and big tech hubs. Entry-level and non-tech-hub salaries are much lower."),
+
+            ("h", "How to get in: routes by starting point"),
+            ("table", {
+                "head": ["You are…", "A realistic route"],
+                "rows": [
+                    ["A student in CS, maths or engineering", "Learn Python, ML basics and how to build with AI APIs. Ship 2–3 projects that solve real problems, with evaluation. Aim for internships."],
+                    ["A student in another field", "Become the AI expert in your field: law, health, finance, marketing. Learn AI tools deeply and do a project applying them to your subject."],
+                    ["A software developer", "Learn retrieval (RAG), agents, evaluation and cost control. Build one production-quality AI feature. Our [AI Blueprints](/blueprints/) show how."],
+                    ["A non-technical professional", "Move into AI product, evaluation, governance or AI-enabled roles in your field. Lead an AI project at your current job and measure the result."],
+                    ["A career changer with no tech background", "Start with [learning AI with no coding](/answers/learn-ai-with-no-coding/), then pick a path: no-code automation, AI operations, or learning Python for technical roles."],
+                ],
+            }),
+
+            ("h", "What makes candidates stand out in 2027"),
+            ("ul", [
+                "Shipped projects that real people use, not just tutorials or notebooks.",
+                "Evaluation: showing how you measured whether your AI system works.",
+                "Understanding cost, speed, security and privacy, not just accuracy.",
+                "Clear writing about what you built, the trade-offs and what went wrong.",
+                "Domain knowledge: AI plus finance, health, law or another field is rarer and more valuable than AI alone.",
+            ]),
+            ("p", "Our free [hands-on labs](/labs/) let you build real AI systems step by step, and the [Deep Dives](/thoughts/) cover production problems employers care about."),
+
+            ("h", "Risks to weigh"),
+            ("ul", [
+                "Entry-level competition: many postings want experience, and junior hiring in AI-exposed tech roles has slowed.",
+                "Fast change: tools and techniques change every few months, so you must keep learning.",
+                "Hype cycles: some AI roles and startups won't last. Skills that transfer (software, data, evaluation, domain expertise) protect you.",
+            ]),
+
+            ("h", "Frequently asked questions"),
+            ("faq", [
+                ("Do I need a degree to work in AI?", "For research roles, usually an advanced degree. For AI engineering, product and operations roles, a strong portfolio and experience can matter more than the degree, though many employers still prefer one."),
+                ("Is AI engineering still a good career if AI writes code?", "Yes, but the job is shifting from writing code to designing, evaluating and running AI systems. People who can make AI reliable, safe and affordable in production are in demand."),
+                ("What is the best AI job for non-technical people?", "AI product management, AI evaluation, AI governance and risk, and AI-enabled roles in your own field. Each values judgment and domain knowledge over coding."),
+                ("How much do AI jobs pay?", "In the US, the official median is $120,230 for data scientists and $135,980 for software developers. Advertised base pay for specialist AI engineers is often $190,000 to $260,000, mostly for senior roles."),
+                ("Is it too late to start a career in AI?", "No. Demand is still growing, and falling enrolment in computing majors means less competition from new graduates. Start with fundamentals and real projects now."),
+            ]),
+
+            ("h", "Sources"),
+            ("sources", [
+                ("US Bureau of Labor Statistics: Data scientists (Occupational Outlook Handbook)", "https://www.bls.gov/ooh/math/data-scientists.htm"),
+                ("US Bureau of Labor Statistics: Software developers (Occupational Outlook Handbook)", "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm"),
+                ("PwC: 2026 Global AI Jobs Barometer", "https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html"),
+                ("Anthropic: Economic Index report (December 2026)", "https://www.anthropic.com/research/economic-index-december-2026-report"),
+                ("Anthropic: Labor market impacts of AI (March 2026)", "https://www.anthropic.com/research/labor-market-impacts"),
+                ("AI Job Prep: AI engineer salary ranges from 1,383 job postings (2026)", "https://aijobprep.app/ai-engineer-salary"),
+                ("World Economic Forum: Future of Jobs Report 2025", "https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/"),
+            ]),
+        ],
+        "related": ["ai-skills-employers-want", "learn-ai-with-no-coding", "will-ai-take-my-job", "use-ai-for-resume-and-job-search"],
+    },
     {
         "slug": "ai-for-small-business",
-        "q": "How can AI help my small business?",
+        "q": "How can AI help my small business? Uses, costs and where to start",
         "audience": "Small Business",
-        "short": "AI is most useful to small businesses for everyday admin and communication: drafting emails and social posts, answering common customer questions, summarising documents, writing product descriptions and helping with bookkeeping. Start with one time-consuming task, try an affordable tool for a month, and measure the hours saved before you spend more.",
+        "updated": "December 2026",
+        "modified": "2026-12-21",
+        "minutes": 11,
+        "short": "AI helps most with the work that eats an owner's week: marketing content, customer replies, admin, research and making sense of your numbers. Most small businesses already use a chatbot, but few have built AI into how the business actually runs. That's where the gains are. Start with one repeated task that costs hours each week, use a $20-a-month assistant or the AI already in your software, measure the time saved, then expand. Keep a person in charge of anything customers see.",
         "body": [
-            ("h", "Common, low-risk uses"),
-            ("ul", [
-                "Marketing: first drafts of social posts, newsletters, ads and product descriptions.",
-                "Customer communication: templates and replies for frequent questions.",
-                "Admin: summarising long documents, emails and meeting notes.",
-                "Planning: business plans, pricing ideas and checklists, as a starting point.",
-                "Finance support: categorising expenses and explaining reports. Always check figures with your accountant.",
+            ("stats", [
+                ("66%", "of US small businesses use AI, up from 23% in 2023", "US Chamber of Commerce, 2026"),
+                ("14%", "of small businesses using AI say it's fully built into their core operations", "Goldman Sachs small business survey, 2026"),
+                ("~1 in 5", "US employer businesses used AI in a business function in early 2026", "US Census Bureau BTOS"),
+                ("84%", "of small businesses using AI cite efficiency and productivity as the main benefit", "Goldman Sachs, 2026"),
             ]),
-            ("h", "How to start"),
-            ("ol", [
-                "List the five tasks that take the most time each week.",
-                "Pick one that is repetitive and low-risk if it goes slightly wrong.",
-                "Try a general AI assistant for that task for a month.",
-                "Measure the time saved. If it's worth it, move on to the next task, or look at a specialist tool.",
-            ]),
-            ("h", "Watch out for"),
+            ("note", "Last checked 21 December 2026. Survey figures differ because they ask different questions: \"anyone in the business uses a chatbot\" counts far more firms than \"AI is part of how we produce goods or services\"."),
+
+            ("h", "The gap: everyone tries AI, few use it well"),
+            ("p", "Surveys of small business owners find two-thirds to three-quarters using AI. But the US Census Bureau, which asks whether AI is used in a business function, found only about 17–20% of employer businesses doing so in the first half of 2026, and Goldman Sachs found just 14% of AI-using small businesses have built it into core operations. In practice, most owners use a chatbot now and then. The businesses getting real value have picked specific, repeated tasks and changed how they're done."),
+
+            ("h", "Where small businesses actually use AI"),
+            ("p", "The most common uses, from the US Chamber of Commerce's Q4 2026 Small Business Index:"),
+            ("table", {
+                "head": ["Use", "Share of small businesses", "Examples"],
+                "rows": [
+                    ["Social media and content", "34%", "Posts, product descriptions, newsletters, ad variations, blog drafts"],
+                    ["Research and innovation", "29%", "Competitor research, new product ideas, market questions"],
+                    ["Data analysis and reporting", "25%", "Sales summaries, spotting trends in spreadsheets, cash-flow questions"],
+                    ["Administrative tasks", "24%", "Emails, scheduling, document drafting, meeting notes"],
+                ],
+            }),
+
+            ("h", "AI by business function: what to try, and what it costs"),
+            ("table", {
+                "head": ["Function", "Good first uses", "Typical tools", "Typical cost"],
+                "rows": [
+                    ["Marketing", "Social posts, product descriptions, email campaigns, ad copy variations", "ChatGPT, Claude, Gemini; Canva; your email platform's AI", "$0–$20/user/month"],
+                    ["Customer service", "Drafting replies, FAQs, a website chatbot for common questions", "Helpdesk AI (Intercom, Zendesk, Tidio)", "From about $1–$2 per resolved conversation, or plans from $33/month"],
+                    ["Sales", "Personalised follow-ups, call summaries, proposal drafts", "Your CRM's AI, a general assistant", "$0–$20/user/month"],
+                    ["Admin and operations", "Email triage, meeting notes, SOPs, scheduling", "Microsoft 365 Copilot or Gemini in Google Workspace", "Often included in your office plan"],
+                    ["Finance", "Categorising expenses, explaining reports, cash-flow questions", "Your accounting software's AI, a general assistant", "Usually included"],
+                    ["Hiring and HR", "Job ads, interview questions, onboarding guides, policies", "General assistant", "$0–$20/month"],
+                ],
+            }),
+
+            ("h", "What it costs to get started"),
             ("ul", [
-                "Putting customer personal data into tools without checking their privacy terms.",
-                "Publishing AI content without checking facts, prices and promises.",
-                "Paying for many overlapping subscriptions. One good general assistant covers a lot.",
+                "Free: the free plans of ChatGPT, Claude, Gemini and Copilot are enough to test most ideas.",
+                "About $20 per person per month: a paid assistant with more usage, file analysis and research. See [which assistant to choose](/answers/which-ai-assistant-should-i-use/).",
+                "Your existing software: Microsoft 365, Google Workspace, accounting, CRM and helpdesk tools increasingly include AI. Check what you already pay for first.",
+                "Customer-facing AI: chatbots usually charge per resolved conversation, so costs grow with use. See [should you use an AI chatbot](/answers/ai-chatbot-for-small-business/).",
+            ]),
+
+            ("h", "A 90-day plan to get real value"),
+            ("steps", [
+                ("Weeks 1–2: List your time sinks.", "Write down the tasks that take the most hours each week, who does them and how often. Pick the one that is repeated, text-based and low-risk."),
+                ("Weeks 3–4: Try it with a general assistant.", "Build a saved prompt or project for that task with examples of good output. Use it every time the task comes up."),
+                ("Month 2: Measure and standardise.", "Track time before and after, and quality (errors, customer responses). Write a one-page how-to so anyone on the team can use it."),
+                ("Month 3: Connect and expand.", "If it works, connect it to your tools (email, CRM, spreadsheets) and pick the next task. Our guide on [what to automate first](/answers/what-to-automate-first-small-business/) helps you choose."),
+            ]),
+
+            ("h", "Lessons from businesses that went too far"),
+            ("ul", [
+                "Klarna said in 2024 that its AI assistant did the work of 700 customer service agents, then in 2025 began hiring humans again after its CEO said the cost focus had led to \"lower quality\".",
+                "Air Canada was ordered to honour a refund policy its website chatbot made up. The tribunal rejected the argument that the chatbot was responsible for its own words.",
+                "The lesson: AI is great at drafts and first answers, but your business is responsible for what it says. Keep a person in charge of decisions, promises and anything sensitive.",
+            ]),
+
+            ("h", "Rules to keep you safe"),
+            ("ul", [
+                "Don't paste customer, employee or financial data into personal AI accounts; use business plans with training turned off.",
+                "Check facts, prices and promises before anything AI-written reaches a customer.",
+                "Tell customers when they're talking to AI, and always offer a way to reach a person.",
+                "Write a one-page AI policy for your team: approved tools, what data is off-limits, and who checks what. See [using AI at work safely](/answers/use-ai-at-work-safely/).",
+            ]),
+
+            ("h", "Frequently asked questions"),
+            ("faq", [
+                ("What is the best AI tool for a small business?", "Start with the AI in software you already pay for (Microsoft 365, Google Workspace, your accounting or CRM tool) plus one general assistant at about $20 a month. Add specialist tools only for a specific job, like a helpdesk chatbot."),
+                ("How much does AI cost for a small business?", "You can start free. Most small businesses spend about $20 per person per month on a general assistant. Customer-facing chatbots usually charge per resolved conversation, roughly $1 to $2 each."),
+                ("Will AI replace my staff?", "For most small businesses, AI takes over parts of jobs (drafting, admin, first replies) rather than whole roles. The bigger win is letting your team spend more time on customers and growth."),
+                ("What should I use AI for first?", "A task that is repeated often, mostly text, takes real time and is low-risk if a draft is imperfect, such as social posts, product descriptions, email replies or meeting notes."),
+                ("Is my business data safe in AI tools?", "On business plans with training turned off and good access controls, generally yes. On personal free accounts, assume chats may be stored and used for training. Keep sensitive data out of them."),
+            ]),
+
+            ("h", "Sources"),
+            ("sources", [
+                ("US Chamber of Commerce: Empowering Small Business, the impact of technology (2026)", "https://www.uschamber.com/assets/documents/Empowering-Small-Business-The-Impact-of-Technology-on-U.S.-Small-Business-Small-Business-Report-2026.pdf"),
+                ("US Chamber of Commerce & Justworks: Small Business Index Q4 2026", "https://www.uschamber.com/small-business/small-business-index-q4-2026/executive-summary"),
+                ("Goldman Sachs: Small businesses embrace AI, but need training and support (2026)", "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it"),
+                ("US Census Bureau: Large firms biggest AI users (May 2026)", "https://www.census.gov/library/stories/2026/05/ai-use-businesses.html"),
+                ("Klarna: AI assistant handles two-thirds of customer service chats (February 2024)", "https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/"),
+                ("Fortune: Klarna brings back humans after AI push (May 2025)", "https://fortune.com/2025/05/09/klarna-ai-humans-return-on-investment"),
             ]),
         ],
-        "related": ["what-to-automate-first-small-business", "ai-chatbot-for-small-business", "which-ai-assistant-should-i-use"],
+        "related": ["what-to-automate-first-small-business", "ai-chatbot-for-small-business", "which-ai-assistant-should-i-use", "use-ai-at-work-safely"],
     },
     {
         "slug": "what-to-automate-first-small-business",
         "q": "What should a small business automate with AI first?",
         "audience": "Small Business",
-        "short": "Automate tasks that are frequent, repetitive, easy to check and low-risk if they go slightly wrong. Good first candidates are replying to common enquiries, drafting marketing content, summarising emails and turning notes into documents. Leave anything involving money, legal commitments or sensitive customer decisions for later, and keep a person reviewing the output.",
+        "updated": "December 2026",
+        "modified": "2026-12-21",
+        "minutes": 9,
+        "short": "Automate the task that is repeated most, follows a pattern, costs the most hours, and does little harm if a draft is imperfect. For most small businesses that's one of: answering common customer questions, writing marketing content, email and admin, meeting notes, or turning spreadsheets into reports. Score your candidates, start with one, keep a person reviewing the output, and measure hours saved before moving on. Leave pricing, refunds, legal, hiring decisions and anything sensitive to people.",
         "body": [
-            ("h", "A quick test for any task"),
-            ("ul", [
-                "Does it happen every week?",
-                "Does it follow a similar pattern each time?",
-                "Can a person check the result in under a minute?",
-                "Would a small mistake be easy to fix?",
+            ("stats", [
+                ("34%", "of small businesses use AI for social media and content, the top use", "US Chamber of Commerce Small Business Index, Q4 2026"),
+                ("24%", "use it for administrative tasks", "US Chamber of Commerce Small Business Index, Q4 2026"),
+                ("14%", "of AI-using small businesses have it fully built into core operations", "Goldman Sachs, 2026"),
+                ("$0.99", "per resolved conversation for a leading AI customer-service agent", "Intercom pricing, Dec 2026"),
             ]),
-            ("p", "If you answer yes to all four, it's a good candidate."),
-            ("h", "Good first candidates"),
-            ("ul", [
-                "Drafting replies to frequent customer questions (hours, prices, availability).",
-                "Turning rough notes into quotes, proposals or job descriptions.",
-                "Writing and scheduling social media posts.",
-                "Summarising long emails, reviews or supplier documents.",
+
+            ("h", "The scoring method: pick your first task in 15 minutes"),
+            ("p", "List 10 tasks your business does every week. Score each from 1 to 5 on these four questions, then add the scores. The highest total is your first automation."),
+            ("table", {
+                "head": ["Question", "Score 5 when…", "Score 1 when…"],
+                "rows": [
+                    ["How often does it happen?", "Many times a day", "A few times a year"],
+                    ["How much time does it take each week?", "Several hours across the team", "Minutes"],
+                    ["How predictable is it?", "Same pattern every time, mostly text", "Every case is different and needs judgment"],
+                    ["How safe is an imperfect first draft?", "A person checks it before it matters", "Errors cost money, customers or legal trouble"],
+                ],
+            }),
+
+            ("h", "The usual winners for small businesses"),
+            ("table", {
+                "head": ["Task", "What to automate", "Keep human"],
+                "rows": [
+                    ["Customer FAQs", "Instant answers to hours, delivery, booking and common product questions from your own documents", "Complaints, refunds, exceptions, anything emotional"],
+                    ["Marketing content", "First drafts of social posts, product descriptions, newsletters and ad variations", "Final edit, brand voice, claims about price or results"],
+                    ["Email and admin", "Sorting the inbox, drafting replies, follow-ups and reminders", "Sending anything important without a read"],
+                    ["Meeting notes", "Transcripts, summaries and action lists", "Decisions and who owns them"],
+                    ["Reporting", "Weekly sales or operations summaries from spreadsheets, with charts", "Checking the numbers against the source"],
+                    ["Documents", "Quotes, proposals, SOPs and job ads from templates", "Prices, terms and legal wording"],
+                    ["Bookkeeping prep", "Categorising transactions and flagging unusual ones", "Final books and tax decisions"],
+                ],
+            }),
+
+            ("h", "Work out the return before you start"),
+            ("p", "A simple formula: hours saved per week × hourly cost × 52, minus the tool cost per year."),
+            ("p", "Example: a shop owner spends 5 hours a week answering the same customer emails. An AI drafting setup cuts that to 2 hours. At $30 an hour, that's 3 × $30 × 52 = $4,680 a year saved, against about $240 a year for a paid assistant: roughly a 19× return, before counting faster replies."),
+            ("note", "Measure honestly: include the time spent checking and fixing AI output. If checking takes as long as doing the task, it's not a good candidate yet."),
+
+            ("h", "How to roll it out, step by step"),
+            ("steps", [
+                ("Write down how the task is done today.", "Steps, examples of good output, common exceptions and rules. This becomes the AI's instructions."),
+                ("Start manual, with a saved prompt.", "Use a general assistant and a project or saved instructions. Run every instance of the task through it for two weeks."),
+                ("Measure.", "Time per task, edits needed and any errors, before and after."),
+                ("Connect it.", "Once it's reliable, use no-code tools (Zapier, Make, Power Automate) or your software's built-in AI so it runs automatically, still with a person reviewing."),
+                ("Reduce checking gradually.", "Move from checking everything to spot-checks only after weeks of consistently good results, and never for high-risk output."),
             ]),
-            ("h", "Leave for later"),
+
+            ("h", "Don't automate these first"),
             ("ul", [
-                "Anything that sends money or signs agreements automatically.",
-                "Final decisions about customers, such as refunds, credit or complaints.",
-                "Legal, tax or regulatory documents without professional review.",
+                "Pricing, refunds and anything that commits your business. Air Canada had to honour a refund policy its chatbot invented.",
+                "Legal, tax and medical advice to customers.",
+                "Hiring and firing decisions.",
+                "Messages to upset customers.",
+                "Anything involving sensitive personal data, until you have a business-grade tool and a clear policy.",
             ]),
-            ("p", "Start with AI drafting and a person approving. Once you trust the results, you can automate more steps."),
+
+            ("h", "Frequently asked questions"),
+            ("faq", [
+                ("What is the easiest thing to automate with AI?", "Drafting repeated text: social posts, product descriptions, email replies and meeting summaries. These are frequent, follow patterns and are easy for a person to check."),
+                ("Do I need a developer to automate with AI?", "No. Start with a general AI assistant and saved prompts, then use no-code tools or the AI built into your existing software. Bring in a developer only for custom integrations."),
+                ("How do I know if an automation is working?", "Track time per task, the number of edits needed and errors, before and after. If quality holds and time drops for a month, it's working."),
+                ("Should I automate customer service first?", "Only the predictable part: common questions answered from your own information, with an easy handoff to a person. See [should you use an AI chatbot](/answers/ai-chatbot-for-small-business/)."),
+            ]),
+
+            ("h", "Sources"),
+            ("sources", [
+                ("US Chamber of Commerce & Justworks: Small Business Index Q4 2026", "https://www.uschamber.com/small-business/small-business-index-q4-2026/executive-summary"),
+                ("Goldman Sachs: Small businesses embrace AI (2026)", "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it"),
+                ("Intercom: Pricing (Fin AI agent)", "https://www.intercom.com/pricing"),
+                ("Fortune: Klarna and Air Canada on AI in customer service (May 2025)", "https://fortune.com/2025/05/09/klarna-ai-humans-return-on-investment"),
+            ]),
         ],
-        "related": ["ai-for-small-business", "ai-chatbot-for-small-business", "can-i-trust-ai-answers"],
+        "related": ["ai-for-small-business", "ai-chatbot-for-small-business", "use-ai-at-work-safely"],
     },
     {
         "slug": "ai-chatbot-for-small-business",
         "q": "Should my small business use an AI chatbot for customer service?",
         "audience": "Small Business",
-        "short": "An AI chatbot can help if you get lots of repetitive questions, such as opening hours, delivery, pricing or bookings. It works best when it answers only from your own approved information and hands over to a person for anything else. If most of your enquiries are complex or emotional, a chatbot may frustrate customers more than it helps.",
+        "updated": "December 2026",
+        "modified": "2026-12-21",
+        "minutes": 10,
+        "short": "Yes, if you get many repeated questions and the chatbot answers only from your own up-to-date information, with an easy way to reach a person. No, if most of your enquiries are complex, emotional or high-value. Modern AI chatbots cost roughly $1 to $2 per conversation they resolve, so they pay off with volume. Your business is legally responsible for what the bot says: Air Canada had to honour a refund policy its chatbot invented.",
         "body": [
-            ("h", "When a chatbot makes sense"),
-            ("ul", [
-                "You answer the same questions many times a day.",
-                "Customers contact you outside opening hours.",
-                "Your answers are written down somewhere: FAQs, policies, price lists.",
+            ("stats", [
+                ("2.3M", "conversations handled by Klarna's AI assistant in its first month, two-thirds of its chats", "Klarna, 2024"),
+                ("2 min", "average resolution time with Klarna's AI vs 11 minutes before", "Klarna, 2024"),
+                ("2025", "the year Klarna started hiring humans again, citing \"lower quality\"", "Fortune, 2025"),
+                ("$0.99–$2", "typical price per AI-resolved conversation", "Intercom & Zendesk pricing, Dec 2026"),
             ]),
-            ("h", "How to set one up well"),
-            ("ol", [
-                "Write a clear FAQ and policy page first. The chatbot is only as good as the information it uses.",
-                "Choose a tool that answers only from your content, rather than from general knowledge.",
-                "Always offer an easy way to reach a person.",
-                "Tell customers they're talking to an AI assistant.",
-                "Review conversations weekly in the first month, and fix wrong or missing answers.",
-            ]),
-            ("h", "Risks to manage"),
+            ("note", "Prices checked 21 December 2026 on each vendor's pricing page."),
+
+            ("h", "Is a chatbot right for you? A quick test"),
+            ("table", {
+                "head": ["Good fit", "Poor fit"],
+                "rows": [
+                    ["Lots of repeated questions: hours, delivery, bookings, returns, how-to", "Few enquiries, each one different"],
+                    ["Answers already exist in your website, FAQs or policies", "Answers depend on judgment or negotiation"],
+                    ["Customers want quick answers outside business hours", "Customers expect a personal relationship"],
+                    ["Low cost of a wrong answer, with a person checking edge cases", "Mistakes could cost money, safety or legal trouble"],
+                ],
+            }),
+            ("p", "Rule of thumb: if more than half your enquiries are the same 20 questions, a chatbot can probably handle them."),
+
+            ("h", "What it costs"),
+            ("table", {
+                "head": ["Tool", "Pricing (Dec 2026)", "Notes"],
+                "rows": [
+                    ["Intercom Fin", "$0.99 per resolved conversation (outcome), plus helpdesk seats from $29/seat/month, or standalone with a monthly minimum", "You pay nothing if Fin can't answer"],
+                    ["Zendesk AI agents", "$1.50 per automated resolution (committed) or $2.00 pay-as-you-go; Suite Team from $55/agent/month includes 5 per agent", "Part of a full helpdesk"],
+                    ["Tidio (Lyro AI)", "Starter $33/month for 50 AI and human conversations; Growth from $63/month", "Simple setup for small websites"],
+                ],
+            }),
+            ("p", "Example: 600 chats a month, with the bot resolving 60% (360 chats) at $0.99 each, costs about $356 a month. If each of those chats took a person 6 minutes, that's 36 hours of work, roughly $1,000 at $28 an hour."),
+            ("note", "Resolution rates vary widely. Start with your own data: count how many enquiries are truly repetitive before trusting a vendor's average."),
+
+            ("h", "What the big cases teach"),
             ("ul", [
-                "Wrong promises about prices, refunds or delivery, which customers may hold you to.",
-                "Collecting personal data without proper privacy notices.",
-                "Frustrated customers stuck in a loop with no human option.",
+                "Klarna's AI assistant handled 2.3 million conversations in its first month, cut resolution time from 11 to 2 minutes and reported customer satisfaction on par with human agents. A year later its CEO said focusing on cost had led to \"lower quality\", and the company began hiring human agents again, promising customers \"there will be always a human if you want\".",
+                "In Moffatt v. Air Canada (2024), a chatbot told a customer he could claim a bereavement refund after travel. The policy didn't exist. The tribunal ruled Air Canada was responsible for its chatbot and had to pay.",
+                "The lesson: chatbots work well for volume, but customers must be able to reach a person, and the bot must answer only from information you've approved.",
+            ]),
+
+            ("h", "How to set one up safely"),
+            ("steps", [
+                ("Collect your real questions.", "Export 3 months of emails and chats and group them. The top 20 questions are your starting scope."),
+                ("Write the answers down.", "Turn them into clear FAQ pages and policies. The bot should answer only from these, not from general knowledge."),
+                ("Set limits.", "Tell the bot what it must never do: promise refunds, change prices, give legal or medical advice, or guess."),
+                ("Make handoff easy.", "One click or one word to reach a person, with the conversation passed along so the customer doesn't repeat themselves."),
+                ("Say it's AI.", "Tell customers they're talking to an AI assistant, and how to reach a human."),
+                ("Test before launch.", "Run 50 real past questions through it, including awkward ones, and fix wrong answers."),
+                ("Review weekly.", "Read a sample of conversations, check unanswered questions and update your content."),
+            ]),
+
+            ("h", "Metrics to track"),
+            ("table", {
+                "head": ["Metric", "What it tells you"],
+                "rows": [
+                    ["Resolution rate", "Share of conversations solved without a person"],
+                    ["Handoff rate and reasons", "Where the bot struggles, and which content to add"],
+                    ["Customer satisfaction (CSAT)", "Whether customers are happy with bot answers"],
+                    ["Wrong-answer rate", "From weekly reviews: the number that protects you from Air Canada-style problems"],
+                    ["Cost per resolution", "Whether it's still cheaper than the alternative"],
+                ],
+            }),
+
+            ("h", "Privacy and the law"),
+            ("ul", [
+                "Don't let the bot collect more personal data than it needs, and update your privacy notice to cover it.",
+                "Check where the vendor stores data and whether it trains on your conversations.",
+                "Some places require you to tell people when they're talking to a bot; being upfront is good practice everywhere.",
+            ]),
+
+            ("h", "Frequently asked questions"),
+            ("faq", [
+                ("How much does an AI chatbot cost for a small business?", "Typically $1 to $2 per conversation the AI resolves, or plans from about $33 a month for simple website chatbots. Costs grow with volume, so estimate from your real enquiry numbers."),
+                ("Can an AI chatbot replace my customer service staff?", "It can take over repetitive questions, but customers still need a person for complaints, exceptions and complex issues. Klarna went heavily AI-first, then started hiring humans again."),
+                ("Am I responsible for what my chatbot says?", "Yes. In Moffatt v. Air Canada, a tribunal ruled the airline was responsible for its chatbot's wrong information and had to pay the refund it promised."),
+                ("How do I stop a chatbot making things up?", "Make it answer only from your approved content, tell it to say \"I don't know\" and hand off when unsure, test it on real questions and review conversations every week."),
+                ("Should I tell customers they're talking to AI?", "Yes. It builds trust, is required in some places, and makes it natural to offer a human when needed."),
+            ]),
+
+            ("h", "Sources"),
+            ("sources", [
+                ("Klarna: AI assistant handles two-thirds of customer service chats in its first month (February 2024)", "https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/"),
+                ("Fortune: Klarna brings back humans after AI push (May 2025)", "https://fortune.com/2025/05/09/klarna-ai-humans-return-on-investment"),
+                ("Pinsent Masons: Air Canada chatbot case highlights AI liability risks", "https://www.pinsentmasons.com/en-gb/out-law/news/air-canada-chatbot-case-highlights-ai-liability-risks"),
+                ("Intercom: Pricing", "https://www.intercom.com/pricing"),
+                ("Zendesk: Pricing", "https://www.zendesk.com/pricing/"),
+                ("Tidio: Pricing", "https://www.tidio.com/pricing/"),
             ]),
         ],
-        "related": ["what-to-automate-first-small-business", "ai-for-small-business", "can-i-trust-ai-answers"],
+        "related": ["ai-for-small-business", "what-to-automate-first-small-business", "can-i-trust-ai-answers"],
     },
-
-    # ───────────────────────────── Everyone ──
     {
         "slug": "which-ai-assistant-should-i-use",
         "q": "ChatGPT, Claude, Gemini or Copilot: which AI assistant should you use in 2027?",
@@ -812,29 +1369,99 @@ ANSWERS = [
         "slug": "can-i-trust-ai-answers",
         "q": "Can I trust AI answers? How to spot when AI is wrong",
         "audience": "For Everyone",
-        "short": "Treat AI answers like advice from a confident, well-read friend who is sometimes wrong. AI can invent facts, quotes, sources and numbers that sound completely convincing; these are called hallucinations. Trust it more for drafting and explaining, and less for facts, figures, legal, medical or financial matters. Always check anything important against a reliable source.",
+        "updated": "December 2026",
+        "modified": "2026-12-21",
+        "minutes": 10,
+        "short": "Trust AI for drafting, explaining and brainstorming; verify it for facts, figures, sources and anything that matters. Even the best current models add unsupported details to roughly 1 in 15 document summaries, a major study found significant problems in 45% of AI answers about the news, and courts have now recorded about 2,500 cases of AI-invented material in legal filings. The fix is a habit: ask for sources, check the important claims yourself, and match how carefully you check to what a mistake would cost.",
         "body": [
-            ("h", "Warning signs"),
+            ("stats", [
+                ("45%", "of AI assistants' answers about the news had at least one significant issue", "EBU & BBC study, 2025"),
+                ("31%", "had serious sourcing problems: missing, misleading or wrong attributions", "EBU & BBC study, 2025"),
+                ("6.5–12%", "of document summaries by current flagship models contain unsupported content", "Vectara hallucination leaderboard, Nov 2026"),
+                ("2,470", "court decisions worldwide involving AI-invented material in filings, 1,639 in the US", "AI Hallucination Cases database, Dec 2026"),
+            ]),
+            ("note", "Last checked 21 December 2026."),
+
+            ("h", "Why AI gets things wrong"),
+            ("p", "AI assistants generate the most likely-sounding answer, not a checked fact. When they don't know, they often fill the gap with something plausible: a made-up statistic, a source that doesn't exist, an outdated detail. These are called hallucinations. Search and deep research features reduce them by grounding answers in real pages, but they also misread, misquote and cite the wrong source."),
+
+            ("h", "What the evidence says"),
+            ("table", {
+                "head": ["Study", "What it found"],
+                "rows": [
+                    ["EBU & BBC, News Integrity in AI Assistants (Oct 2025)", "Journalists from 22 broadcasters in 18 countries reviewed over 3,000 answers from ChatGPT, Copilot, Gemini and Perplexity: 45% had a significant issue, 31% had serious sourcing problems and 20% had major accuracy problems such as invented or outdated details."],
+                    ["Vectara hallucination leaderboard (Nov 2026)", "When summarising a short document they were given, current flagship models added unsupported content in about 6.5% to 12% of summaries, depending on the model."],
+                    ["AI Hallucination Cases database (Dec 2026)", "2,470 court and tribunal decisions worldwide, 1,639 in the US, where filings relied on AI-invented material such as fake case citations."],
+                ],
+            }),
+            ("note", "Error rates depend heavily on the task. Summarising a document you provide is much safer than asking about recent news or niche facts from memory."),
+
+            ("h", "How much to trust AI, by task"),
+            ("table", {
+                "head": ["Task", "Risk", "How much to check"],
+                "rows": [
+                    ["Rewriting, editing, tone", "Low", "Read it through"],
+                    ["Brainstorming and outlines", "Low", "Use your judgment"],
+                    ["Explaining well-known concepts", "Low–medium", "Check anything surprising"],
+                    ["Summarising a document you gave it", "Medium", "Spot-check key points against the original"],
+                    ["Facts, statistics, dates and quotes", "High", "Verify every one you'll use"],
+                    ["Recent news and events", "High", "Check a reliable news source"],
+                    ["Sources, citations and references", "High", "Open and read every source"],
+                    ["Medical, legal, financial or safety advice", "Very high", "Use as background only; confirm with a qualified professional"],
+                ],
+            }),
+
+            ("h", "Warning signs of a wrong answer"),
             ("ul", [
                 "Very specific numbers, dates or quotes with no source.",
-                "References to studies, books, laws or links you can't find.",
-                "Answers about very recent events.",
-                "A confident answer to a question that should be uncertain.",
+                "Sources, studies, books, laws or cases you can't find.",
+                "A link that leads to a page that doesn't say what the AI claimed.",
+                "A confident answer to a question that should be uncertain or debated.",
+                "Answers about very recent events, or anything after the model's knowledge cutoff.",
+                "A different answer when you ask the same question again.",
             ]),
-            ("h", "How to check quickly"),
-            ("ol", [
-                "Ask: “What are your sources, and how confident are you?”",
-                "Search for key facts in a trusted source.",
-                "Ask the same question in a different way, or in a different assistant, and compare the answers.",
-                "For anything that matters, such as health, money, legal or safety, confirm with a qualified professional.",
+
+            ("h", "A 2-minute verification routine"),
+            ("steps", [
+                ("Ask for sources.", "“Which sources support this? Give links, and tell me how confident you are in each claim.”"),
+                ("Open the sources.", "Check the page exists and actually says what the AI claimed. This catches most errors."),
+                ("Check the key claims.", "Search the 2–3 facts your decision depends on in trusted sources: official sites, reputable news, original research."),
+                ("Cross-check.", "Ask the question a different way, or ask a second assistant, and compare."),
+                ("Escalate when it matters.", "For health, money, legal or safety decisions, confirm with a qualified person."),
             ]),
+
+            ("h", "Prompts that reduce mistakes"),
+            ("ul", [
+                "“If you're not sure, say so. Don't guess.”",
+                "“Answer only from the document I've provided, and quote the passage you're relying on.”",
+                "“List the facts in your answer that I should verify, and how.”",
+                "“Use web search and cite a source for every statistic.”",
+            ]),
+
             ("h", "Where AI is most reliable"),
             ("ul", [
                 "Rewriting, summarising and explaining text you give it.",
-                "Brainstorming ideas and options.",
+                "Brainstorming ideas, options and questions to ask.",
                 "Structuring plans, documents and checklists.",
+                "First drafts that a knowledgeable person will review.",
             ]),
             ("p", "The rule of thumb: the more a mistake would cost you, the more carefully you should check."),
+
+            ("h", "Frequently asked questions"),
+            ("faq", [
+                ("How often does AI make things up?", "It depends on the task. In a large 2025 study, 45% of AI answers about the news had a significant issue. When summarising a document they were given, current top models added unsupported details in about 6.5% to 12% of summaries. Facts from memory and recent events are riskier than summarising text you provide."),
+                ("Which AI assistant is most accurate?", "No assistant is reliable enough to skip checking. Results vary by task and change with each model update. Using search or deep research features, and asking for sources, matters more than which assistant you pick. See [our assistant comparison](/answers/which-ai-assistant-should-i-use/)."),
+                ("Can AI give fake sources and citations?", "Yes. AI can invent books, articles, court cases and links that look real. Courts have recorded about 2,500 decisions involving AI-invented material in legal filings. Always open and read every source."),
+                ("Is AI with web search more accurate?", "Usually, because it can ground answers in real pages, but it can still misread or misattribute them. The EBU and BBC study found serious sourcing problems in 31% of answers."),
+                ("Can I use AI for medical or legal questions?", "Use it to understand terms and prepare questions, not to make decisions. Confirm anything important with a doctor, lawyer or other qualified professional."),
+            ]),
+
+            ("h", "Sources"),
+            ("sources", [
+                ("EBU: AI's systemic distortion of news (News Integrity in AI Assistants, October 2025)", "https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste"),
+                ("Vectara: Hallucination leaderboard (updated November 2026)", "https://github.com/vectara/hallucination-leaderboard"),
+                ("Damien Charlotin: AI Hallucination Cases database", "https://www.damiencharlotin.com/hallucinations/"),
+            ]),
         ],
         "related": ["which-ai-assistant-should-i-use", "use-ai-at-work-safely", "students-use-ai-without-cheating"],
     },
