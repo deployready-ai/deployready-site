@@ -53,6 +53,7 @@ ICONS = """<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 
 # Hand-written titles where automatic shortening would lose the meaning (path -> title, max 60 chars).
 SEO_TITLES = {
+    "/answers/use-ai-for-resume-and-job-search/": "How to Use AI to Find a Job and Tailor Your Resume (2027)",
     "/answers/which-ai-assistant-should-i-use/": "ChatGPT vs Claude vs Gemini vs Copilot: 2027 Buyer's Guide",
     "/blueprints/agentic-rag-self-correcting/": "Agentic RAG with Self-Correcting Retrieval | DeployReady",
     "/answers/ai-chatbot-for-small-business/": "Should My Small Business Use an AI Chatbot? | DeployReady",
@@ -68,7 +69,7 @@ SEO_TITLES = {
 SEO_DESCS = {
     "/answers/will-ai-take-my-job/": "For most people, AI will change their job before it replaces it. Which jobs are most at risk, and simple ways to protect your career now.",
     "/answers/ai-skills-employers-want/": "The 8 AI skills employers hire for in 2027, by role, and how to prove each one. Plus the latest data on AI pay, entry-level jobs and a 30-day plan.",
-    "/answers/use-ai-for-resume-and-job-search/": "Use AI as an editor and coach, not a ghostwriter. How to tailor your resume to each job, prepare for interviews and stand out to recruiters.",
+    "/answers/use-ai-for-resume-and-job-search/": "How to use AI to find the right roles, tailor your resume to each job, align LinkedIn, get past screening and prepare for AI interviews, with prompts and 2026 hiring data.",
     "/answers/use-ai-at-work-safely/": "Yes, if you follow your employer's rules and keep confidential data out of consumer tools. What's risky, what's safe and how to protect company information.",
     "/answers/learn-ai-with-no-coding/": "Start by using AI, not studying it. A simple step-by-step path to learn AI with no coding background, starting with a few weeks of real tasks.",
     "/answers/students-use-ai-without-cheating/": "Use AI to help you learn, not to do the work you're assessed on. What's usually allowed, what counts as cheating and smart ways to study with AI.",

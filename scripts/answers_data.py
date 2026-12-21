@@ -187,29 +187,189 @@ ANSWERS = [
     },
     {
         "slug": "use-ai-for-resume-and-job-search",
-        "q": "How can I use AI to write my resume and find a job?",
+        "q": "How can I use AI to find a job and tailor my resume in 2027?",
         "audience": "Job Seekers & Professionals",
-        "short": "Use AI as an editor and coach, not a ghostwriter. It's good at tailoring your resume to a job description, tightening wording, suggesting interview questions and practising answers with you. Never let it invent experience or skills, always check every line yourself, and remove personal details you don't need to share.",
+        "updated": "December 2026",
+        "modified": "2026-12-21",
+        "minutes": 14,
+        "short": "Use AI to aim better, not to apply more. Only about 3 in 100 applications reach a conversation, employers now screen with AI themselves, and 9 in 10 believe they've rejected real people because applications looked AI-generated. What works: use AI to find roles that fit, map your real evidence to each job's requirements, align your resume and LinkedIn, reach a human through referrals and outreach, and rehearse interviews. Never let it invent skills, and never paste in personal data you don't need to share.",
         "body": [
-            ("h", "Where AI helps most"),
-            ("ul", [
-                "Tailoring: paste a job description and your resume, and ask which of your experiences match and what's missing.",
-                "Wording: turn duties into achievements (“Reduced report time from 2 days to 3 hours”).",
-                "Cover letters: get a first draft, then rewrite it in your own voice.",
-                "Interview practice: ask it to play the interviewer for a specific role and give feedback on your answers.",
-                "Research: summarise a company's products, news and likely challenges before an interview.",
+            ("stats", [
+                ("3 in 100", "applications reach an interview", "Greenhouse, Fall 2026"),
+                ("77%", "of US job seekers used AI in their search in the past year", "Greenhouse candidate survey, 2026"),
+                ("58%", "of hiring managers now use AI to screen resumes, up from 35% in 2025", "Resume Genius, 2026"),
+                ("90%", "of US employers believe they turned away real candidates because applications looked fake or AI-generated", "Greenhouse employer survey, 2026"),
             ]),
-            ("h", "A prompt you can copy"),
-            ("p", "“Here is a job description and my resume. Act as a hiring manager for this role. List the 5 requirements that matter most, show where my resume proves each one, and suggest specific improvements. Do not invent any experience I don't have.”"),
-            ("h", "What to avoid"),
+            ("note", "Last checked 21 December 2026. Hiring is changing fast, so we re-check this page regularly."),
+
+            ("h", "What has changed: both sides now use AI"),
+            ("p", "Job seekers use AI to write and send more applications. Employers respond with AI to screen them, and with more suspicion. The result is a loop: 81% of US candidates were rejected from a job in the past year without speaking to anyone, and nearly a third say it happens often."),
+            ("p", "So the winning move is not more applications. It's fewer, sharper ones that clearly come from a real person with real evidence, plus a route to a human. Employers say the same: 85% want applications to reveal more about the candidate, and 54% would consider offering a live conversation earlier."),
+
+            ("h", "How your application is actually screened"),
+            ("table", {
+                "head": ["Stage", "What happens", "What it means for you"],
+                "rows": [
+                    ["1. Eligibility questions", "Yes/no questions set by the employer: work authorisation, licences, location, sometimes years of experience.", "This is the main place you can be rejected automatically. Answer honestly and only apply where you meet the hard requirements."],
+                    ["2. The applicant tracking system (ATS)", "Stores your application and lets recruiters search and rank candidates by skills and job titles.", "It mostly doesn't reject you by itself, but it decides whether you show up in searches. Use the job ad's exact terms for skills you really have."],
+                    ["3. AI screening", "58% of hiring managers now use AI to screen resumes. It summarises and compares you with the role.", "Clear, specific evidence (tools, results, numbers) is what AI and humans both pick up. Vague claims get averaged away."],
+                    ["4. Human review", "A recruiter skims shortlisted applications, often very quickly.", "The top third of your resume does the work. Lead with your most relevant evidence."],
+                    ["5. AI interview", "52% of employers already use AI interviews and 73% use or plan to within a year.", "Prepare as for a real interview. 70% of candidates who took one said it let them show their skills."],
+                    ["6. Human interviews", "57% of employers who changed their process because of fake applications added another human interview.", "Everything on your resume will be tested in conversation. Never claim what you can't explain."],
+                ],
+            }),
+
+            ("h", "The ATS myth vs. reality"),
+            ("table", {
+                "head": ["You may have heard", "What the evidence says"],
+                "rows": [
+                    ["\"75% of resumes are rejected by robots.\"", "This figure has no verifiable source. In interviews with 25 US recruiters, 23 said their ATS doesn't auto-reject on formatting or content; all of them used eligibility filters."],
+                    ["\"Stuff the resume with keywords.\"", "Recruiters search by skills, so the right terms matter, but 49% of employers have seen candidates claim skills they don't have, and they now test for it."],
+                    ["\"Hide keywords in white text for the AI.\"", "28% of employers say they've seen hidden text aimed at AI reviewers. It's a known trick, and being caught ends your application."],
+                    ["\"Fancy templates get you noticed.\"", "Columns, tables, text boxes and graphics can scramble how your resume is read. A clean, single-column layout is safest."],
+                    ["\"Apply to as many jobs as possible.\"", "Volume is why 97% of applications never reach a conversation. Tailored applications plus a referral beat mass applying."],
+                ],
+            }),
+
+            ("h", "Step 1: Find roles that actually fit"),
+            ("p", "Most people search only for their last job title. AI is good at showing you adjacent roles your experience already qualifies you for."),
             ("ul", [
-                "Invented achievements or skills. They fall apart in interviews and can cost you an offer.",
-                "Generic AI phrasing. Recruiters read a lot of it and recognise it quickly.",
-                "Sharing unnecessary personal data, such as your full address, ID numbers or references' contact details.",
+                "Map your options: give AI your resume and ask for 10 job titles you could apply for, grouped into same role, adjacent role and stretch role, with the skills each one needs.",
+                "Read job ads properly: paste an ad and ask which requirements are must-haves and which are nice-to-haves. Many people skip jobs they could get because they don't meet every line.",
+                "Build a target list: ask for 20 companies in your city or industry that hire for your role, then check each one yourself. AI's company lists are often out of date.",
+                "Use your job site's AI search: LinkedIn lets you describe the job you want in your own words, and shows how your skills match each posting. Its cover-letter help is a Premium feature.",
             ]),
-            ("p", "The goal is a resume that is clearly yours, just sharper and better targeted."),
+            ("p", "Prompt: “Here is my resume. Suggest 10 job titles I could realistically apply for: 4 that match my current role, 4 adjacent roles, and 2 stretch roles. For each, list the 3 skills employers expect and say which of them my resume already proves.”"),
+
+            ("h", "Step 2: Build a master resume with real evidence"),
+            ("p", "Before tailoring anything, build one long master document with every achievement you can prove. AI is a good interviewer for this: it asks the questions that pull out numbers you forgot."),
+            ("p", "Prompt: “Interview me about my last two jobs to find achievements for my resume. Ask one question at a time. For each task I mention, ask what changed because of my work: time saved, money, volume, quality or customer results. At the end, write each achievement as one line starting with a verb, with a number where I gave one. Don't add anything I didn't say.”"),
+
+            ("h", "Step 3: Tailor each application in 10 minutes"),
+            ("steps", [
+                ("Pull out the requirements.", "Paste the job ad and ask AI to list the 6 to 8 requirements that matter most, in order, using the ad's exact wording."),
+                ("Map your evidence.", "Ask it to match each requirement to a line in your master resume, and mark each one as strong, weak or missing."),
+                ("Fix the gaps honestly.", "For weak matches, rewrite the line to show the relevant part of what you did. For missing ones, either show related experience or accept the gap. Never invent it."),
+                ("Mirror the language.", "Where the ad says \"stakeholder management\" and you wrote \"worked with teams\", use their term, but only for skills you really have."),
+                ("Reorder for the top third.", "Put the most relevant 3 achievements at the top of your latest role, and adjust your summary to name the role you're applying for."),
+                ("Check it yourself.", "Read every line aloud. If you couldn't explain it in an interview, delete it."),
+            ]),
+            ("p", "Worked example for a marketing coordinator role that asks for \"campaign reporting\" and \"HubSpot\":"),
+            ("table", {
+                "head": ["Requirement in the ad", "Original line", "Tailored line"],
+                "rows": [
+                    ["Campaign reporting", "Responsible for marketing reports.", "Built a weekly campaign report for 6 channels, cutting reporting time from 4 hours to 1."],
+                    ["HubSpot", "Used various marketing tools.", "Ran email campaigns in HubSpot for 12,000 contacts, lifting open rates from 21% to 29%."],
+                    ["Cross-team work", "Worked with sales team.", "Agreed lead-scoring rules with sales, so 30% more leads were followed up within a day."],
+                ],
+            }),
+            ("p", "Prompt: “Here is a job ad and my resume. List the 8 requirements that matter most, using the ad's wording. For each, quote the line in my resume that proves it and rate it strong, weak or missing. Then suggest rewrites for weak lines using only facts in my resume. Do not add skills, tools or numbers I haven't given you.”"),
+
+            ("h", "Step 4: Align your LinkedIn profile"),
+            ("p", "Recruiters search LinkedIn by skills, titles and tools, and increasingly use AI to summarise and rank profiles. Specific tools and results give both the search and the AI something to find. Your profile should tell the same story as your resume."),
+            ("table", {
+                "head": ["Part of the profile", "What to do"],
+                "rows": [
+                    ["Headline", "Target role + specialism + proof, e.g. \"Marketing Coordinator · Email & HubSpot · Grew open rates 38%\". Not just your current title."],
+                    ["About", "4 to 6 short lines: who you help, what you're good at, two results, what you're looking for. First person, plain language."],
+                    ["Experience", "The same achievements as your resume, with the tools named. Recruiters search for tools."],
+                    ["Skills", "List the skills from the job ads you're targeting that you really have, most important first."],
+                    ["Consistency", "Same job titles and dates as your resume. Mismatches look suspicious now that employers worry about fake candidates."],
+                    ["Open to work", "Set the job titles and locations you want, so recruiter searches can find you."],
+                ],
+            }),
+            ("p", "Prompt: “Here is my resume and the type of role I want. Write 3 LinkedIn headline options under 220 characters, and an About section of 5 short lines in first person. Use only facts from my resume.”"),
+
+            ("h", "Step 5: Get to a human"),
+            ("p", "With most applications never reaching a conversation, a person who can put your name forward is worth more than any resume tweak. Nearly half of job seekers now look for a referral, and employers say they want to see more of the real candidate."),
+            ("ul", [
+                "Find people: former colleagues, alumni from your school, people in the team you'd join, and recruiters at your target companies.",
+                "Ask for a conversation, not a job: a short, specific message gets far more replies than \"please refer me\".",
+                "Use AI to draft, then rewrite it in your own words. Generic AI messages are easy to spot.",
+            ]),
+            ("p", "Prompt: “Draft a LinkedIn message of under 80 words to a [role] at [company]. Mention one specific thing about their team or work, one sentence on my relevant experience, and ask for a 15-minute chat about the team, not a referral. Friendly and direct, no flattery.”"),
+
+            ("h", "Step 6: Prepare for interviews, including AI interviews"),
+            ("steps", [
+                ("Research the company.", "Ask AI for a briefing on the company's products, customers, recent news and likely challenges, then check the facts on the company's own site and recent articles."),
+                ("Predict the questions.", "Paste the job ad and ask for the 12 questions you're most likely to get, including the hardest one about your weakest requirement."),
+                ("Build STAR stories.", "For each key requirement, prepare one story: situation, task, action, result. Ask AI to tighten them to under 2 minutes each."),
+                ("Run a mock interview.", "Ask AI to play the interviewer, one question at a time, and give honest feedback after each answer. Voice mode makes this much closer to the real thing."),
+                ("Prepare for AI interviews.", "Test your camera and sound, look at the camera, answer the question asked, and use a concrete example in every answer. Ask the employer how responses are reviewed."),
+                ("Prepare your questions.", "Ask about the team's biggest challenge this year and what success looks like after 90 days."),
+            ]),
+            ("p", "Prompt: “Act as the hiring manager for this role [paste the ad]. Interview me with one question at a time. After each answer, score it from 1 to 5 for relevance, evidence and clarity, and tell me exactly what would make it a 5.”"),
+
+            ("h", "Step 7: Offer and salary"),
+            ("ul", [
+                "Find the range: many job ads now include a pay range, and several US states require it. Use those, salary surveys and people in the field, not an AI guess.",
+                "Practise the conversation: ask AI to play the recruiter and push back on your number, so you rehearse staying calm and specific.",
+                "Negotiate more than salary: start date, remote days, learning budget, title and review timing.",
+            ]),
+            ("p", "Prompt: “I've been offered [salary] for [role] in [city]. The posted range was [range]. Help me write a short, polite reply that asks for [target], based on these three reasons: [your evidence]. Then play the recruiter and push back so I can practise.”"),
+
+            ("h", "What gets candidates rejected now"),
+            ("ul", [
+                "Claiming skills you don't have. 49% of employers have seen it, and many now add interviews to test it.",
+                "Hidden text or keyword tricks aimed at AI screeners. Employers know about them.",
+                "Identical AI-polished applications. Recruiters describe sifting through \"AI-polished resumes that all look the same\".",
+                "Mass applying to jobs you don't fit, which buries your good applications and burns your reputation with recruiters.",
+                "Dates, titles or skills that don't match between your resume, LinkedIn and what you say in interviews.",
+                "Letting an AI agent apply for you without checking. 69% of job seekers would use an AI agent in their search, but only 5% would let one apply on its own.",
+            ]),
+
+            ("h", "Watch out for job scams"),
+            ("p", "AI makes fake recruiters and job ads more convincing. Reported losses to job scams in the US topped $220 million in just the first half of 2024, from about 20,000 reports, compared with about 5,000 reports in all of 2023 (FTC)."),
+            ("ul", [
+                "You're asked to pay for training, equipment or \"processing\" before you start.",
+                "You get paid for simple online tasks, then asked to deposit money to unlock earnings. These \"task scams\" are one of the most common job scams.",
+                "The offer arrives without a real interview, often by text or messaging app.",
+                "The recruiter uses a personal email address or a domain that doesn't match the company.",
+                "You're asked for your Social Security number, bank details or ID before a written offer.",
+            ]),
+            ("p", "If in doubt, find the job on the company's own careers page and contact them through their official website."),
+
+            ("h", "Keep your personal data out"),
+            ("ul", [
+                "Remove your full address, phone number, ID numbers and references' details before pasting your resume into an AI tool. They aren't needed for editing.",
+                "Use a temporary or incognito chat for job-search work if you don't want it saved or used for training.",
+                "Check your assistant's training settings: our [AI assistant guide](/answers/which-ai-assistant-should-i-use/) shows where to turn training off in each one.",
+            ]),
+
+            ("h", "A 14-day job-search plan"),
+            ("steps", [
+                ("Days 1–2: Choose your targets.", "Use the role-mapping prompt, pick 2 job titles to focus on, and read 10 real ads for each to see what they ask for."),
+                ("Days 3–4: Build your master resume.", "Run the achievement interview and collect 15 to 25 evidence lines with numbers."),
+                ("Day 5: Align LinkedIn.", "Update your headline, About, experience and skills, and set Open to Work for your target titles."),
+                ("Days 6–7: Build a target list.", "Choose 20 companies and find 2 people at each one to contact."),
+                ("Days 8–12: Apply and reach out.", "Send 2 tailored applications a day using the 10-minute method, with an outreach message for each one."),
+                ("Days 13–14: Prepare and review.", "Build your STAR stories, run two mock interviews, and check which applications and messages got replies, then do more of what worked."),
+            ]),
+            ("p", "Want to know which skills to build while you search? See [the AI skills employers want in 2027](/answers/ai-skills-employers-want/)."),
+
+            ("h", "Frequently asked questions"),
+            ("faq", [
+                ("Is it okay to use AI to write my resume?", "Yes, as an editor and coach. 77% of US job seekers used AI in their search last year. The problem is not using AI; it's generic or invented content. Use AI to find and sharpen your real evidence, then make sure every line sounds like you and is something you can explain."),
+                ("Can employers tell if my resume was written by AI?", "Often they think they can: 90% of US employers believe they've rejected real candidates because applications looked fake or AI-generated. That's why specific, verifiable details matter: real numbers, named tools and results that only you could write."),
+                ("Do I still need keywords for the ATS?", "Yes, but only honest ones. Recruiters search candidates by skills and job titles, so use the job ad's exact terms for skills you really have. Most ATS software doesn't reject you on its own; the automatic rejections usually come from yes/no eligibility questions."),
+                ("Should I use auto-apply bots that send hundreds of applications?", "We'd avoid them. Volume is already why 97% of applications never reach a conversation, and mass-sent applications are exactly what employers are filtering out. Two tailored applications a day with a personal message will usually do better."),
+                ("How do I prepare for an AI interview?", "Treat it like a real interview: research the company, prepare STAR stories, and practise out loud with an AI mock interviewer. 48% of US job seekers took an AI interview last year, and 70% of them said it let them show their skills. It's fine to ask how your answers will be reviewed."),
+                ("Which AI tool is best for job searching?", "Any of the major assistants handles resumes, cover letters and interview practice on its free plan. Use your job site's own AI search to find roles. See our comparison of [ChatGPT, Claude, Gemini and Copilot](/answers/which-ai-assistant-should-i-use/)."),
+                ("How do I explain a career gap with AI's help?", "Ask AI to help you write one or two honest sentences about what you did during the gap (caring, study, health, freelance work, a project) and what you're ready for now. Keep it short and factual, and practise saying it out loud."),
+            ]),
+
+            ("h", "Sources"),
+            ("sources", [
+                ("Greenhouse: 2026 Future of Hiring Employer Report (Nov 2026)", "https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications"),
+                ("Greenhouse: 2026 Future of Hiring Candidate Report (Oct 2026)", "https://www.greenhouse.com/newsroom/6-in-10-job-seekers-are-rethinking-how-they-write-to-avoid-sounding-like-ai-even-as-most-use-it-in-their-search"),
+                ("Greenhouse: Hire Standard recruiting benchmarks (Fall 2026)", "https://www.greenhouse.com/recruiting-benchmarks"),
+                ("Resume Genius: 2026 Hiring Trends Report (survey of 1,500 US hiring managers)", "https://resumegenius.com/blog/job-hunting/hiring-trends-report-2026"),
+                ("HR.com / Enhancv: recruiter interviews on ATS auto-rejection (April 2026)", "https://www.hr.com/en/app/blog/2026/04/ats-rejection-myth-debunked-92-of-recruiters-confi_mntajhyq.html"),
+                ("FTC: Gamified job scams drive record losses (Dec 2024)", "https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2024/12/paying-get-paid-gamified-job-scams-drive-record-losses"),
+                ("LinkedIn Help: Search and apply for jobs (AI-powered job search, job match)", "https://www.linkedin.com/help/linkedin/topic/a153003"),
+            ]),
         ],
-        "related": ["ai-skills-employers-want", "can-i-trust-ai-answers", "will-ai-take-my-job"],
+        "related": ["ai-skills-employers-want", "which-ai-assistant-should-i-use", "will-ai-take-my-job", "can-i-trust-ai-answers", "use-ai-at-work-safely"],
     },
     {
         "slug": "use-ai-at-work-safely",
