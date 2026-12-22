@@ -73,11 +73,11 @@ def schema_text():
     return "".join(f'<text x="60" y="{170 + i * 18}" class="m" fill="#166534">{l}</text>' for i, l in enumerate(lines))
 
 
-def engine_note(x, y):
+def engine_note(x, y, lines=("stateful cyclic graph · checkpoint after every step", "loop cap 8 steps/turn · 2 tool retries · then escalate")):
     return (f'<g class="note"><g transform="translate({x},{y - 13}) scale(0.75)" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
             '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M16.8 8.2l-3.6 7.6M7.2 8.2l3.6 7.6"/></g>'
-            f'<text x="{x + 26}" y="{y}" class="m" fill="#3730a3">stateful cyclic graph · checkpoint after every step</text>'
-            f'<text x="{x + 26}" y="{y + 17}" class="m" fill="#3730a3">loop cap 8 steps/turn · 2 tool retries · then escalate</text></g>')
+            f'<text x="{x + 26}" y="{y}" class="m" fill="#3730a3">{lines[0]}</text>'
+            f'<text x="{x + 26}" y="{y + 17}" class="m" fill="#3730a3">{lines[1]}</text></g>')
 
 
 TEAL, VIOLET, INDIGO, GREEN, ORANGE = "#0d9488", "#7c3aed", "#4f46e5", "#15803d", "#c2410c"
@@ -449,7 +449,10 @@ VOICE_AGENT = {
     ],
 }
 
-ARCHITECTURES = [VOICE_AGENT]
+from refarch_multi import MULTI_AGENT  # noqa: E402
+
+VOICE_AGENT["related"].insert(0, ("Multi-agent orchestration (reference architecture)", MULTI_AGENT["path"]))
+ARCHITECTURES = [VOICE_AGENT, MULTI_AGENT]
 
 # shown on /toolkits/ as coming next, in this order
-NEXT = ["Multi-agent orchestration system", "Production RAG with evaluation", "Human-in-the-loop approval workflow", "LLM monitoring & evaluation stack"]
+NEXT = ["Production RAG with evaluation", "Human-in-the-loop approval workflow", "LLM monitoring & evaluation stack"]

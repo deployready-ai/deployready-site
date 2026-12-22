@@ -32,6 +32,37 @@ def table(head_cells, rows, cls=""):
     return f'<div class="ans-table-wrap"><table class="ans-table {cls}"><thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
 
 
+COPY_DEFAULT = {
+    "play": "Play one turn",
+    "hops_h2": "One turn, hop by hop",
+    "hops_intro": "The numbered badges in the diagram follow a single user turn. Use the tabs above to switch between the voice and text-only paths.",
+    "budget_h2": "End-to-end latency budget",
+    "budget_intro": ("Budgets to design against, not vendor benchmarks: measure every hop as its own span in your traces "
+                     "and alert on the hop that drifts, not only on the total."),
+    "problems_intro": ("The issues voice agent teams run into most once real callers arrive: misheard names and email addresses, "
+                       "long pauses while the agent thinks, cut-offs and made-up details. Each one lists what you notice, why it happens and the fixes that work."),
+    "problems_cta": ("Every deployment has its own edge cases: an unusual accent mix, a legacy phone system, a strict compliance rule. "
+                     "Describe what you're seeing and DeployReady practitioners will reply by email with ideas for your setup."),
+    "mail_subject": "Voice%20agent%20problem",
+}
+
+
+def section(x):
+    """An extra prose section: blocks of ("p", text), ("table", (head, rows)), ("stats", [(num, label, source, url)])."""
+    out = [f'    <section id="{x["id"]}">\n      <h2>{e(x["h2"])}</h2>']
+    for kind, v in x["blocks"]:
+        if kind == "p":
+            out.append(f"      <p>{e(v)}</p>")
+        elif kind == "table":
+            out.append("      " + table(v[0], v[1], "ra-x-table"))
+        elif kind == "stats":
+            out.append('      <div class="ra-stats">' + "".join(
+                f'<div class="ra-stat"><strong>{e(n)}</strong><span>{e(l)}</span><a href="{u}" rel="noopener">{e(src)}</a></div>'
+                for n, l, src, u in v) + "</div>")
+    out.append("    </section>\n")
+    return "\n".join(out)
+
+
 def page(a):
     R.check(a)
     modes = list(a["modes"])
@@ -54,11 +85,15 @@ def page(a):
         f'<p><strong>What you notice:</strong> {e(p["hear"])}</p><p><strong>Why it happens:</strong> {e(p["why"])}</p>'
         f'<p class="ra-fix-h">How to fix it</p><ul>' + "".join(f"<li>{e(f)}</li>" for f in p["fixes"]) + "</ul></details>"
         for i, p in enumerate(a.get("problems", [])))
+    c = dict(COPY_DEFAULT, **a.get("copy", {}))
+    if len(modes) < 2:
+        tabs = ""
+    extra = "".join(section(x) for x in a.get("sections", []))
     inv = "".join(f'<li><strong>{e(t)}.</strong> {e(d)}</li>' for t, d in a["invariants"])
     related = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in a["related"])
 
     schema = {"@context": "https://schema.org", "@type": "TechArticle", "headline": a["seo_title"],
-              "description": a["seo_desc"], "url": SITE + a["path"], "dateModified": "2026-12-21",
+              "description": a["seo_desc"], "url": SITE + a["path"], "dateModified": a.get("modified", "2026-12-21"),
               "proficiencyLevel": "Expert", "publisher": {"@type": "Organization", "name": "DeployReady", "url": SITE},
               "isPartOf": {"@type": "WebPage", "name": "DeployReady AI Toolkit", "url": SITE + "/toolkits/"}}
     body = f"""<header class="page-hero ra-hero">
@@ -67,7 +102,7 @@ def page(a):
     <span class="eyebrow">Reference architecture · v1.0</span>
     <h1>{a["h1"]}</h1>
     <p class="lede">{e(a["lede"])}</p>
-    <p class="meta">Checked 21 Dec 2026 · vendor-neutral: every product named has an alternative in the stack table</p>
+    <p class="meta">Checked {a.get("checked", "21 Dec 2026")} · vendor-neutral: every product named has an alternative in the stack table</p>
   </div>
 </header>
 <main class="ra-main">
@@ -75,7 +110,7 @@ def page(a):
     <div class="ra-toolbar">
       <div class="ra-tabs" role="tablist" aria-label="Diagram mode">{tabs}</div>
       <div class="ra-actions">
-        <button type="button" class="ra-btn" data-play>▶ Play one turn</button>
+        <button type="button" class="ra-btn" data-play data-label="▶ {c["play"]}">▶ {c["play"]}</button>
         <button type="button" class="ra-btn ghost" data-download>Download SVG</button>
       </div>
     </div>
@@ -86,10 +121,11 @@ def page(a):
 
   <div class="container ra-doc">
     <section id="hops">
-      <h2>One turn, hop by hop</h2>
-      <p>The numbered badges in the diagram follow a single user turn. Use the tabs above to switch between the voice and text-only paths.</p>
+      <h2>{c["hops_h2"]}</h2>
+      <p>{c["hops_intro"]}</p>
       {hop_tables}
     </section>
+{extra}
 
     <section id="components">
       <h2>Components, protocols and what happens when each one fails</h2>
@@ -98,23 +134,23 @@ def page(a):
     </section>
 
     <section id="latency">
-      <h2>End-to-end latency budget</h2>
-      <p>Budgets to design against, not vendor benchmarks: measure every hop as its own span in your traces and alert on the hop that drifts, not only on the total.</p>
+      <h2>{c["budget_h2"]}</h2>
+      <p>{c["budget_intro"]}</p>
       {budget_tables}
     </section>
 
     <section id="problems">
       <h2>Common problems in production, and how to fix them</h2>
-      <p>The issues voice agent teams run into most once real callers arrive: misheard names and email addresses, long pauses while the agent thinks, cut-offs and made-up details. Each one lists what you notice, why it happens and the fixes that work.</p>
+      <p>{c["problems_intro"]}</p>
       <div class="ra-probs">{probs}</div>
       <div class="ra-cta ra-cta-prob">
         <div>
           <h3>Seeing a problem that isn't on this list?</h3>
-          <p>Every deployment has its own edge cases: an unusual accent mix, a legacy phone system, a strict compliance rule. Describe what you're seeing and DeployReady practitioners will reply by email with ideas for your setup.</p>
+          <p>{c["problems_cta"]}</p>
         </div>
         <div class="ra-cta-btns">
           <a class="btn-primary" href="/ask/">Ask DeployReady</a>
-          <a class="ra-mail" href="mailto:info@deployready.ai?subject=Voice%20agent%20problem">or email info@deployready.ai</a>
+          <a class="ra-mail" href="mailto:info@deployready.ai?subject={c["mail_subject"]}">or email info@deployready.ai</a>
         </div>
       </div>
     </section>

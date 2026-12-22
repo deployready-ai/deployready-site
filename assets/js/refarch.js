@@ -52,7 +52,7 @@
     document.querySelectorAll('.ra-svg').forEach(clear);
     if (step) step.textContent = '';
     var b = document.querySelector('[data-play]');
-    if (b) b.textContent = '▶ Play one turn';
+    if (b) b.textContent = b.dataset.label;
   }
 
   var play = document.querySelector('[data-play]');

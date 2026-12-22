@@ -196,7 +196,7 @@ def markers():
     return "".join(out)
 
 
-def legend_svg(x, y, w, h, has_cancel):
+def legend_svg(x, y, w, h, has_cancel, cancel_label=None):
     out = [f'<g class="legend"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="#fff" stroke="{RULE}" filter="url(#sh)"/>',
            f'<text x="{x + 18}" y="{y + 28}" class="lh" fill="{INK2}">LEGEND</text>']
     ly = y + 50
@@ -206,7 +206,7 @@ def legend_svg(x, y, w, h, has_cancel):
         dash = f' stroke-dasharray="{v["dash"]}"' if v["dash"] else ""
         ms = f' marker-start="url(#m-{k}-s)"' if k == "stream" else ""
         out.append(f'<path d="M{x + 18} {ly}H{x + 66}" stroke="{v["color"]}" stroke-width="{v["w"]}"{dash} marker-end="url(#m-{k})"{ms}/>'
-                   f'<text x="{x + 78}" y="{ly - 3}" class="lg">{e(v["label"])}</text>'
+                   f'<text x="{x + 78}" y="{ly - 3}" class="lg">{e(cancel_label if k == "cancel" and cancel_label else v["label"])}</text>'
                    f'<text x="{x + 78}" y="{ly + 10}" class="m" fill="{MUTED}">{e(v["proto"])}</text>')
         ly += 30
     out.append(f'<circle cx="{x + 42}" cy="{ly}" r="10.5" fill="#0f172a"/><text x="{x + 42}" y="{ly + 3.8}" text-anchor="middle" class="hn">1</text>'
@@ -217,21 +217,23 @@ def legend_svg(x, y, w, h, has_cancel):
 
 def waterfall_svg(wf):
     x, y, w = wf["x"], wf["y"], wf["w"]
-    label_w, total = 190, wf["total"]
+    label_w, total, unit = 190, wf["total"], wf.get("unit", "ms")
     bx, bw = x + label_w, w - label_w - 70
     out = [f'<g class="wf"><text x="{x}" y="{y}" class="m" fill="{INK2}">{e(wf["title"])}</text>']
     # axis ticks
     for t in wf["ticks"]:
         tx = bx + bw * t / total
         out.append(f'<path d="M{tx:.1f} {y + 10}V{y + 14 + 18 * len(wf["spans"])}" stroke="{RULE}"/>'
-                   f'<text x="{tx:.1f}" y="{y + 26 + 18 * len(wf["spans"])}" text-anchor="middle" class="m" fill="{MUTED}">{t} ms</text>')
+                   f'<text x="{tx:.1f}" y="{y + 26 + 18 * len(wf["spans"])}" text-anchor="middle" class="m" fill="{MUTED}">{t} {unit}</text>')
     ry = y + 16
-    for (name, start, dur, color, opt) in wf["spans"]:
+    for span in wf["spans"]:
+        name, start, dur, color, opt = span[:5]
+        tag = span[5] if len(span) > 5 else f'{"+" if opt else ""}{dur} {unit}'
         sx, sw = bx + bw * start / total, max(3, bw * dur / total)
         out.append(f'<text x="{x}" y="{ry + 11}" class="m" fill="{INK2}">{e(name)}</text>')
         dash = ' stroke-dasharray="3 3" fill-opacity="0.25"' if opt else ""
         out.append(f'<rect x="{sx:.1f}" y="{ry + 2}" width="{sw:.1f}" height="12" rx="3" fill="{color}" stroke="{color}"{dash}/>')
-        out.append(f'<text x="{sx + sw + 6:.1f}" y="{ry + 12}" class="m" fill="{MUTED}">{"+" if opt else ""}{dur} ms</text>')
+        out.append(f'<text x="{sx + sw + 6:.1f}" y="{ry + 12}" class="m" fill="{MUTED}">{e(tag)}</text>')
         ry += 18
     out.append("</g>")
     return "".join(out)
@@ -270,7 +272,7 @@ def render(arch, mode):
         out.append(node_svg(n, layers[n["layer"]]))
     out.append(waterfall_svg(A["waterfall"]))
     lg = A["legend"]
-    out.append(legend_svg(lg["x"], lg["y"], lg["w"], lg["h"], any(d["kind"] == "cancel" for d in A["edges"])))
+    out.append(legend_svg(lg["x"], lg["y"], lg["w"], lg["h"], any(d["kind"] == "cancel" for d in A["edges"]), A.get("cancel_label")))
     out.append("</svg>")
     svg = "".join(out)
     # both modes sit in one page: give each its own filter, pattern and marker ids
