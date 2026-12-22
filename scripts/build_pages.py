@@ -23,6 +23,7 @@ import answers_data as A  # noqa: E402
 import labs_data as L  # noqa: E402
 import starter_kit_data as K  # noqa: E402
 import diagrams as DG  # noqa: E402
+import refarch_data as RA  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://deployready.ai"
@@ -1446,7 +1447,7 @@ def last_modified(url):
 
 def sitemap():
     urls = ["/", "/answers/"] + [f"/answers/{a['slug']}/" for a in A.ANSWERS] + ["/ask/", "/labs/", "/radar/", "/blueprints/"] + [f"/blueprints/{b['slug']}/" for b in BLUEPRINTS] + [
-        "/ship-it/", "/toolkits/", "/about/"]
+        "/ship-it/", "/toolkits/"] + [a["path"] for a in RA.ARCHITECTURES] + ["/about/"]
     thoughts_dir = ROOT / "content" / "thoughts"
     posts = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(thoughts_dir.glob("*.json"))] if thoughts_dir.exists() else []
     urls += ["/thoughts/"] + [f"/thoughts/{p['slug']}/" for p in posts if p.get("status") == "published"]
