@@ -49,6 +49,11 @@ def page(a):
         f'<div class="ra-budget" data-mode="{m}"{"" if i == 0 else " hidden"}>'
         + table(["Hop", "Budget", "Span to watch", "What usually breaks it"], a["budget"][m], "ra-budget-table") + "</div>"
         for i, m in enumerate(modes))
+    probs = "".join(
+        f'<details class="ra-prob"{" open" if i < 2 else ""}><summary>{e(p["title"])}</summary>'
+        f'<p><strong>What you notice:</strong> {e(p["hear"])}</p><p><strong>Why it happens:</strong> {e(p["why"])}</p>'
+        f'<p class="ra-fix-h">How to fix it</p><ul>' + "".join(f"<li>{e(f)}</li>" for f in p["fixes"]) + "</ul></details>"
+        for i, p in enumerate(a.get("problems", [])))
     inv = "".join(f'<li><strong>{e(t)}.</strong> {e(d)}</li>' for t, d in a["invariants"])
     related = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in a["related"])
 
@@ -96,6 +101,22 @@ def page(a):
       <h2>End-to-end latency budget</h2>
       <p>Budgets to design against, not vendor benchmarks: measure every hop as its own span in your traces and alert on the hop that drifts, not only on the total.</p>
       {budget_tables}
+    </section>
+
+    <section id="problems">
+      <h2>Common problems in production, and how to fix them</h2>
+      <p>The issues voice agent teams run into most once real callers arrive: misheard names and email addresses, long pauses while the agent thinks, cut-offs and made-up details. Each one lists what you notice, why it happens and the fixes that work.</p>
+      <div class="ra-probs">{probs}</div>
+      <div class="ra-cta ra-cta-prob">
+        <div>
+          <h3>Seeing a problem that isn't on this list?</h3>
+          <p>Every deployment has its own edge cases: an unusual accent mix, a legacy phone system, a strict compliance rule. Describe what you're seeing and DeployReady practitioners will reply by email with ideas for your setup.</p>
+        </div>
+        <div class="ra-cta-btns">
+          <a class="btn-primary" href="/ask/">Ask DeployReady</a>
+          <a class="ra-mail" href="mailto:info@deployready.ai?subject=Voice%20agent%20problem">or email info@deployready.ai</a>
+        </div>
+      </div>
     </section>
 
     <section id="invariants">

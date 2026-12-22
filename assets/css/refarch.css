@@ -49,3 +49,19 @@
   .ra-doc h2{font-size:24px;}
   .ra-svg{min-width:1280px;}
 }
+
+/* common problems */
+.ra-probs{display:grid;gap:12px;max-width:900px;}
+.ra-prob{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:4px 22px;}
+.ra-prob summary{cursor:pointer;font:600 18px Inter,system-ui,sans-serif;color:#0f172a;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;}
+.ra-prob summary::-webkit-details-marker{display:none;}
+.ra-prob summary::after{content:"+";color:#0f766e;font-weight:700;}
+.ra-prob[open] summary::after{content:"–";}
+.ra-prob p{font-size:15.5px;margin-bottom:10px;}
+.ra-prob .ra-fix-h{font-weight:600;color:#0f766e;margin:14px 0 6px;}
+.ra-prob ul{padding-left:20px;margin-bottom:16px;}
+.ra-prob li{line-height:1.65;color:#3d4650;margin-bottom:8px;font-size:15.5px;}
+.ra-cta-prob{margin-top:20px;max-width:900px;}
+.ra-cta-prob h3{font-size:21px;margin-bottom:6px;}
+.ra-cta-btns{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.ra-mail{font-size:13.5px;color:#0f766e;}
