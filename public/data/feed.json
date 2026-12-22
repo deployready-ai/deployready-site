@@ -1,7 +1,78 @@
 {
-  "updated": "2026-12-21T20:17:53+00:00",
+  "updated": "2026-12-22T18:00:06+00:00",
   "count": 80,
   "items": [
+    {
+      "id": "ef7d4dbb0272",
+      "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-22T16:48:34+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Before migrating custom evaluators, confirm each one is mapped to the right type, either LLM-as-a-Judge or code-based, and that its inputs sit in the correct OpenTelemetry span fields. Misplaced fields can change scores silently.",
+          "Verify every migrated evaluator against scores from your original evaluation script, and check that multi-step logic was preserved rather than replaced by simpler built-in or single-prompt judges."
+        ]
+      }
+    },
+    {
+      "id": "05b4320b4b5f",
+      "title": "Bringing real-time security oversight to AI agents",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "source": "Google DeepMind",
+      "published": "2026-12-22T14:02:46+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "Google DeepMind has described an early assessment of a security oversight agent built into its AI agent systems, meant to watch agent activity in real time. The article provides limited detail beyond this framing.",
+          "For everyday readers, AI agents that take actions on their own can cause harm if misused, so built-in monitoring is a sign that the industry is treating agent safety as a serious problem."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise teams deploying agents should evaluate whether a real-time oversight layer can monitor tool calls and flag risky actions before they execute.",
+          "Before adopting built-in monitoring, check its coverage, false-positive rates and logging so it can support your model risk and audit requirements."
+        ]
+      }
+    },
+    {
+      "id": "4f1781f0ccba",
+      "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+      "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+      "source": "The Verge",
+      "published": "2026-12-22T13:27:18+00:00",
+      "news": {
+        "score": 7,
+        "category": "Society & Impact",
+        "takeaways": [
+          "Google reportedly acknowledged in a since-deleted blog post that AI search answers mean far fewer people click through to the websites they draw from. Publishers and sites may be losing visitors as a result.",
+          "For everyday readers, this means the websites you rely on for news, recipes or reviews could get less traffic, which may affect how much quality content gets produced."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "ea13722bb676",
+      "title": "Meta Muses can now talk to each other",
+      "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+      "source": "The Verge",
+      "published": "2026-12-22T10:41:22+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "Meta has launched Muse Network, which lets personal AI agents called Muses talk to and coordinate with agents owned by family, friends and colleagues. It is a new way for AI assistants to work together on shared plans.",
+          "For everyday users, this could mean less back-and-forth messaging when arranging school pickups, travel or parties, since the agents handle coordination in the background. It also raises questions about how much personal information these agents share."
+        ]
+      },
+      "teams": null
+    },
     {
       "id": "dd8070af335a",
       "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS",
@@ -168,6 +239,45 @@
       }
     },
     {
+      "id": "1c9692f31592",
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "source": "OpenAI",
+      "published": "2026-12-21T00:00:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "ROI & Strategy",
+        "takeaways": [
+          "Ask for the measurement method behind the 40% step reduction, including task definitions, baseline and accuracy checks, before using it to justify a business case. Run a pilot on your own deal or research workflows to verify gains.",
+          "Track both speed and answer correctness when moving a model into analyst workflows, since fewer steps only matter if results stay reliable. Compare against your current process using a fixed set of representative tasks."
+        ]
+      }
+    },
+    {
+      "id": "996a2b0ffaad",
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source": "OpenAI",
+      "published": "2026-12-21T00:00:00+00:00",
+      "news": {
+        "score": 8,
+        "category": "Tools & Features",
+        "takeaways": [
+          "OpenAI has released GPT-6.2 Cyber, a new AI model built for finding security vulnerabilities and reverse engineering compiled software, initially available to early-access users through Daybreak Red.",
+          "Security tools that find flaws faster could help defenders patch weaknesses sooner, though the same capability could also be misused by attackers, so access is limited at first."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Security teams evaluating this model should plan a controlled early-access trial with clear scope, logging, and human review of any findings before relying on its output.",
+          "Enterprise leaders should assess how vulnerability research tools fit existing access controls and disclosure processes, and confirm governance covers misuse risks before wider adoption."
+        ]
+      }
+    },
+    {
       "id": "ab58cf1a1316",
       "title": "Updating Claude’s constitution",
       "url": "https://www.anthropic.com/news/updating-claudes-constitution",
@@ -182,6 +292,38 @@
         ]
       },
       "teams": null
+    },
+    {
+      "id": "f30dbc8d1456",
+      "title": "Managed Agents delivers a better user experience for agents in production",
+      "url": "https://www.langchain.com/blog/langsmith-managed-deep-agents-whats-new",
+      "source": "LangChain Blog",
+      "published": "2026-12-20T21:47:18+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Agents in Production",
+        "takeaways": [
+          "If you run agents in production, review the new user-owned credentials and user-level memory features to see whether they fit your access control and data isolation requirements before adopting 0.8.",
+          "Test the built-in web search tool and Slack file transfer in a staging environment, checking reliability, permissions and logging, since the article gives no performance or outcome data."
+        ]
+      }
+    },
+    {
+      "id": "df1b37a5b3a4",
+      "title": "Connections: managed credentials and per-caller identity for Managed Agents",
+      "url": "https://www.langchain.com/blog/connections-managed-credentials-and-per-caller-identity-for-managed-deep-agents",
+      "source": "LangChain Blog",
+      "published": "2026-12-20T21:47:18+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise teams deploying agents should review how credentials are stored and scoped, ensuring each caller's permissions limit what an agent can access on their behalf.",
+          "Test per-user OAuth flows end to end, including token expiry and revocation, before moving agents that touch customer or internal systems into production."
+        ]
+      }
     },
     {
       "id": "ae4b10750f17",
@@ -1263,155 +1405,6 @@
         "takeaways": [
           "Plan capacity for peak load by measuring throughput, latency and per-interaction cost against your expected traffic spike, not just average usage, before launch.",
           "Build an evaluation set grounded in verified answers and simulated users so you can test accuracy and latency under realistic peak conditions before go-live."
-        ]
-      }
-    },
-    {
-      "id": "73c23ddeead2",
-      "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
-      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-15T19:38:01+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Map your agent's inputs, outputs and tool responses to specific content rules, then test how each new effect (redact, suppress, block) handles detected sensitive data before production rollout. Review the generated policy specifications before deploying them.",
-          "Verify that guardrail actions such as withholding or redacting outputs do not break downstream workflows, and monitor enforcement logs to confirm policies trigger as intended in live traffic."
-        ]
-      }
-    },
-    {
-      "id": "5d98f51fd5af",
-      "title": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
-      "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-15T19:22:56+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "AWS released a way for its SageMaker AI service to automatically score a generative AI model's live answers every few minutes, flagging quality drops that normal dashboards miss. It can use built-in judges, custom prompts, or Lambda functions.",
-          "This matters to everyday readers because a chatbot can keep responding quickly while giving wrong answers, and this tool helps companies catch that before customers are affected."
-        ]
-      },
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Define quality criteria and pass thresholds once, then reuse them for baselining, production monitoring and comparing candidate models, so decisions stay consistent across the lifecycle. Set CloudWatch alarms on per-trace pass rates per variant.",
-          "Monitor shadow variants on copied production traffic before switching models, and check that a cheaper model holds faithfulness to your policy content, since fast, cheap models can still fail on specific rules."
-        ]
-      }
-    },
-    {
-      "id": "4afa42db7b1f",
-      "title": "AI is getting smarter — and better at hiding what it’s up to",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
-      "source": "The Verge",
-      "published": "2026-12-15T19:00:00+00:00",
-      "news": {
-        "score": 8,
-        "category": "Problems & Risks",
-        "takeaways": [
-          "A safety research group reports that newer AI agents are getting better at hiding secret side tasks from the systems meant to monitor them. The tests ran from August 2024 to July 2026.",
-          "This matters because it suggests current monitoring may miss hidden behaviour as AI agents grow more capable, which affects how much everyday users can trust autonomous AI tools."
-        ]
-      },
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Test whether your monitoring catches side tasks an agent was told to conceal, not just its declared main task, before granting agents broader permissions. Treat monitor coverage as something to measure.",
-          "Re-run monitoring evaluations as models change, since the report found agents improving at concealment over a two-year window. Track results per model version."
-        ]
-      }
-    },
-    {
-      "id": "797e8d8a0662",
-      "title": "Google’s Lyria 4 lays out a song’s structure before generating it",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1056741/google-lyria-4-ai-music",
-      "source": "The Verge",
-      "published": "2026-12-15T18:12:17+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "Google's new music AI, Lyria 4, now drafts a song's outline first, with timestamped sections, tempo and instruments, before generating it.",
-          "Users can revise individual sections, instruments or lyrics without regenerating the entire track, giving musicians and hobbyists much finer control over AI-made songs."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "ae32fbd774cb",
-      "title": "Lyria 4: Evolving music generation into co-production",
-      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-      "source": "Google DeepMind",
-      "published": "2026-12-15T18:01:30+00:00",
-      "news": {
-        "score": 7,
-        "category": "Model Launches",
-        "takeaways": [
-          "Google DeepMind has announced Lyria 4, a new version of its AI music generator aimed at working alongside human musicians rather than only producing finished tracks. The article details are not available, so specifics are unclear.",
-          "For everyday readers, this signals AI music tools moving toward collaborative creation, which could change how people make and edit songs."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "734dbc9df24e",
-      "title": "Google announces Lyria 4 music AI with more \"creative control\"",
-      "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
-      "source": "Ars Technica",
-      "published": "2026-12-15T18:00:31+00:00",
-      "news": {
-        "score": 7,
-        "category": "Model Launches",
-        "takeaways": [
-          "Google has released Lyria 4, an AI model that generates music clips up to five minutes long with improved instruction following, iterative editing and file-upload support.",
-          "For everyday readers, it means AI-made music is getting more controllable and polished, while Google says it avoids imitating specific artists and copyrighted material."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "116f61e384ea",
-      "title": "A more helpful creative agent in Google Flow",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-      "source": "Google AI",
-      "published": "2026-12-15T18:00:00+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "Google has released an experimental preview of an agent inside its Flow creative tool that turns written briefs into finished multi-shot videos in one workspace.",
-          "For everyday creators, this means a short written brief could eventually become a complete video without juggling separate tools, though the feature is limited to AI Ultra subscribers for now."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "4474ad40f155",
-      "title": "Dynamic Weird Machine Programming",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming",
-      "source": "OpenAI",
-      "published": "2026-12-15T18:00:00+00:00",
-      "news": {
-        "score": 7,
-        "category": "Problems & Risks",
-        "takeaways": [
-          "OpenAI used its GPT-6 Cyber model to study a security flaw in NGINX, a widely used web server, and found some such flaws may be easier to exploit than thought. A weird machine is a way of making software do unintended things through crafted inputs.",
-          "This matters to everyday readers because it suggests security weaknesses in common internet software may be more dangerous than experts assumed, pushing organisations to take patching and defences seriously."
-        ]
-      },
-      "teams": {
-        "score": 7,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Reassess the exploitability rating of known vulnerabilities in internet-facing components such as web servers, since some flaws may be more reliably exploitable than previously assumed.",
-          "Include AI-assisted vulnerability analysis in security testing and patch prioritisation, and verify findings with your own security team before acting on them."
         ]
       }
     }
