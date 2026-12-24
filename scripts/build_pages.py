@@ -495,15 +495,21 @@ def bp_faq(b):
     </section>"""
 
 
+BP_NOTE = ('<p class="bp-versions">Written with AI assistance from public sources and reviewed by the DeployReady team '
+           'before publishing. General technical information, not professional advice. Spot an error? Email '
+           '<a href="mailto:info@deployready.ai">info@deployready.ai</a>.</p>')
+
+
 def bp_sources(b):
     if not b.get("sources"):
-        return ""
+        return f'<section class="bp-sources" id="sources">{BP_NOTE}</section>'
     li = "".join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{e(t)}</a></li>' for t, u in b["sources"])
     ver = f'<p class="bp-versions">{e(b["versions"])}</p>' if b.get("versions") else ""
     return f"""<section class="bp-sources" id="sources">
       <h2>Sources and further reading</h2>
       <ul>{li}</ul>
       {ver}
+      {BP_NOTE}
     </section>"""
 
 

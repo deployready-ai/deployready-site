@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://deployready.ai/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://deployready.ai/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://deployready.ai/answers/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://deployready.ai/answers/will-ai-take-my-job/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://deployready.ai/answers/ai-skills-employers-want/</loc><lastmod>2026-12-21</lastmod></url>
@@ -18,15 +18,15 @@
   <url><loc>https://deployready.ai/labs/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://deployready.ai/radar/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://deployready.ai/blueprints/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://deployready.ai/blueprints/mcp-server-for-your-product/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://deployready.ai/blueprints/production-rag-architecture/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://deployready.ai/blueprints/ai-agent-architecture/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://deployready.ai/blueprints/supervisor-worker-multi-agent/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://deployready.ai/blueprints/mcp-enterprise-tool-gateway/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://deployready.ai/blueprints/streaming-voice-agent/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://deployready.ai/blueprints/hybrid-llm-reranking-recommendations/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://deployready.ai/blueprints/agentic-rag-self-correcting/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://deployready.ai/blueprints/ai-gateway-semantic-cache-guardrails/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://deployready.ai/blueprints/mcp-server-for-your-product/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://deployready.ai/blueprints/production-rag-architecture/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://deployready.ai/blueprints/ai-agent-architecture/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://deployready.ai/blueprints/supervisor-worker-multi-agent/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://deployready.ai/blueprints/mcp-enterprise-tool-gateway/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://deployready.ai/blueprints/streaming-voice-agent/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://deployready.ai/blueprints/hybrid-llm-reranking-recommendations/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://deployready.ai/blueprints/agentic-rag-self-correcting/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://deployready.ai/blueprints/ai-gateway-semantic-cache-guardrails/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://deployready.ai/ship-it/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://deployready.ai/toolkits/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://deployready.ai/toolkits/reference-architectures/realtime-voice-ai-agent/</loc><lastmod>2026-12-22</lastmod></url>
@@ -35,7 +35,7 @@
   <url><loc>https://deployready.ai/thoughts/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://deployready.ai/thoughts/ai-data-security-protect-company-data/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://deployready.ai/thoughts/prompt-injection-agent-internal-records/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://deployready.ai/privacy-policy.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://deployready.ai/terms-of-service.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://deployready.ai/cookie-policy.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://deployready.ai/privacy-policy.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://deployready.ai/terms-of-service.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://deployready.ai/cookie-policy.html</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>
