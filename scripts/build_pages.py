@@ -1453,7 +1453,7 @@ def last_modified(url):
 
 def sitemap():
     urls = ["/", "/answers/"] + [f"/answers/{a['slug']}/" for a in A.ANSWERS] + ["/ask/", "/labs/", "/radar/", "/blueprints/"] + [f"/blueprints/{b['slug']}/" for b in BLUEPRINTS] + [
-        "/ship-it/", "/toolkits/"] + [a["path"] for a in RA.ARCHITECTURES] + ["/about/"]
+        "/ship-it/", "/toolkits/"] + [a["path"] for a in RA.ARCHITECTURES] + ["/toolkits/governance/enterprise-ai-policy/", "/about/"]
     thoughts_dir = ROOT / "content" / "thoughts"
     posts = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(thoughts_dir.glob("*.json"))] if thoughts_dir.exists() else []
     urls += ["/thoughts/"] + [f"/thoughts/{p['slug']}/" for p in posts if p.get("status") == "published"]

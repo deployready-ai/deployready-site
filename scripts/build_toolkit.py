@@ -186,9 +186,164 @@ def page(a):
     write(a["path"].strip("/") + "/index.html", html_out)
 
 
+def steps(items, cls):
+    return f'<ol class="{cls}">' + "".join(
+        f'<li><span class="n">{e(n)}</span><strong>{e(t)}</strong><span>{e(d)}</span></li>' for n, t, d in items) + "</ol>"
+
+
+def policy_page():
+    import policy_data as P
+    p = P.POLICY
+    clauses = "".join(
+        f'<div class="pol-clause"><p class="pol-bad"><span>Vague</span>{e(v)}</p>'
+        f'<p class="pol-good"><span>Enforceable</span>{e(g)}</p><p class="pol-where">Enforced at: {e(w)}</p></div>'
+        for v, g, w in P.CLAUSES)
+    probs = "".join(
+        f'<details class="ra-prob"{" open" if i < 2 else ""}><summary>{e(x["title"])}</summary>'
+        f'<p><strong>What you notice:</strong> {e(x["hear"])}</p><p><strong>Why it happens:</strong> {e(x["why"])}</p>'
+        f'<p class="ra-fix-h">How to fix it</p><ul>' + "".join(f"<li>{e(f)}</li>" for f in x["fixes"]) + "</ul></details>"
+        for i, x in enumerate(P.PROBLEMS))
+    inv = "".join(f'<li><strong>{e(t)}.</strong> {e(d)}</li>' for t, d in P.INVARIANTS)
+    related = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in P.RELATED)
+    sources = "".join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{e(t)}</a></li>' for t, u in P.SOURCES)
+    fw_head = ["Framework", "From", "What it covers", "Use it in your policy for"]
+    toc = [("structure", "Policy structure"), ("clauses", "Enforceable clauses"), ("controls", "Clause-to-control map"),
+           ("code", "Policy as code"), ("tiers", "Risk tiers"), ("frameworks", "Frameworks"), ("tooling", "Guardrail tooling"),
+           ("problems", "Common problems")]
+    toc_html = "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in toc)
+
+    schema = {"@context": "https://schema.org", "@type": "TechArticle", "headline": p["seo_title"],
+              "description": p["seo_desc"], "url": SITE + p["path"], "dateModified": p["modified"],
+              "proficiencyLevel": "Expert", "publisher": {"@type": "Organization", "name": "DeployReady", "url": SITE},
+              "isPartOf": {"@type": "WebPage", "name": "DeployReady AI Toolkit", "url": SITE + "/toolkits/"}}
+    body = f"""<header class="page-hero ra-hero">
+  <div class="container">
+    <p class="crumbs"><a href="/toolkits/">Toolkit</a> · AI governance</p>
+    <span class="eyebrow">Governance template · free preview</span>
+    <h1>Enterprise AI policy, <em>enforced at runtime.</em></h1>
+    <p class="lede">A short policy leadership can approve in one meeting, where every \u201cmust\u201d maps to a control your AI gateway or tool-calling layer enforces and logs. Below: the 12-section structure, enforceable sample clauses, the clause-to-control map, a policy-as-code example, risk tiers, and the frameworks it lines up with for guardrails, data security and ethical AI.</p>
+    <p class="meta">Checked {p["checked"]} · vendor-neutral · not legal advice: have your legal and compliance teams review anything you adopt</p>
+  </div>
+</header>
+<main class="ra-main">
+  <div class="container ra-doc">
+    <div class="pol-toc" role="navigation" aria-label="On this page">{toc_html}</div>
+
+    <section id="why">
+      <h2>Why most AI policies fail, and the fix</h2>
+      <p>Most enterprise AI policies are long documents of principles that nobody can test. Staff can't tell what is allowed, engineers can't build to them, and auditors get no evidence. The fix is one design rule: keep the policy short and plain, and give every mandatory statement a control ID, an owner, an enforcement point and the evidence it leaves.</p>
+      <p>Principles and rules go in the policy. The specifics that change often (which models, which data classes, which tools and limits) live in registers and policy-as-code that the gateway and tool layer read, so they can change without re-approving the policy.</p>
+      {steps(P.FLOW, "pol-flow")}
+      {table(["Layer", "What it holds", "Who approves", "How often it changes"], P.LAYERS, "ra-x-table")}
+    </section>
+
+    <section id="structure">
+      <h2>The policy document: 12 sections, about 8 to 10 pages</h2>
+      <p>The structure below fits on a single table of contents. The control IDs in the last column are the hooks to the control catalogue; the rest of this page shows how each one is enforced.</p>
+      {table(["#", "Section", "What it says", "Length", "Control IDs"], P.SECTIONS, "pol-sec-table")}
+    </section>
+
+    <section id="clauses">
+      <h2>Writing clauses that can be enforced</h2>
+      <p>Each clause states one obligation, uses <strong>must</strong> or <strong>must not</strong>, names an owner, points to a register for the specifics, and carries a control ID. If a rule can't be checked by a system or an audit, write it as guidance instead.</p>
+      <div class="pol-clauses">{clauses}</div>
+    </section>
+
+    <section id="controls">
+      <h2>Clause-to-control map: gateway, tool layer and pipeline</h2>
+      <p>The AI gateway sees every model call, so it enforces data, model, security and cost rules. The tool layer (a tool or MCP gateway in front of your APIs) sees every action an agent takes, so it enforces permissions, limits and approvals. The delivery pipeline enforces the review rules before anything ships.</p>
+      {table(["Control", "Policy rule", "Enforcement point", "How it is enforced at runtime", "Evidence it leaves"], P.CONTROLS, "pol-ctl-table")}
+    </section>
+
+    <section id="code">
+      <h2>Policy as code: what runs at the gateway and tool layer</h2>
+      <p>At runtime, the gateway or tool layer asks a policy engine for a decision on every call and enforces the answer. Rules live in git, are reviewed like code and are tested in CI, and every decision records which control applied and which policy version was live.</p>
+      {steps(P.RUNTIME_STEPS, "pol-flow pol-flow-run")}
+      <h3>Gateway policy (illustrative configuration)</h3>
+      <p>Map these keys to your gateway's own configuration format. The comments carry the control IDs, which is what links a line of config to a clause in the approved policy.</p>
+      <pre class="pol-code"><code>{e(P.GATEWAY_YAML)}</code></pre>
+      <h3>Tool-call decision in Rego (Open Policy Agent)</h3>
+      <p>The tool layer sends the agent, tool and arguments; the policy returns <code>allow</code>, <code>needs_approval</code> or <code>deny</code> with the control IDs. The tool catalogue and agent allow-lists are loaded as data, so changing a limit is a register change, not a code change. Cedar is a good alternative if you prefer a policy language built for authorisation.</p>
+      <pre class="pol-code"><code>{e(P.REGO)}</code></pre>
+    </section>
+
+    <section id="tiers">
+      <h2>Risk tiers: what each tier must pass before launch</h2>
+      <p>Tiers keep low-risk use fast and put the effort where harm is possible. The runtime column is cumulative.</p>
+      {table(["Tier", "Typical examples", "Before launch", "Runtime controls"], P.TIERS, "ra-x-table")}
+    </section>
+
+    <section id="frameworks">
+      <h2>Frameworks the policy lines up with</h2>
+      <p>No single framework covers everything. Most enterprises anchor governance on the NIST AI RMF or ISO/IEC 42001, use the OWASP lists for security controls, and add the laws that apply where they operate. Use the crosswalk at the end to show auditors which framework each control family answers.</p>
+      <h3>Governance, risk and regulation</h3>
+      {table(fw_head, P.FW_GOVERNANCE, "ra-x-table")}
+      <h3>Security and guardrails</h3>
+      {table(fw_head, P.FW_SECURITY, "ra-x-table")}
+      <h3>Data security and privacy</h3>
+      {table(fw_head, P.FW_DATA, "ra-x-table")}
+      <h3>Ethical and responsible AI</h3>
+      {table(fw_head, P.FW_ETHICS, "ra-x-table")}
+      <h3>Crosswalk: control family to frameworks</h3>
+      {table(["Control family", "Frameworks it answers"], P.CROSSWALK, "ra-x-table")}
+    </section>
+
+    <section id="tooling">
+      <h2>Guardrail tooling: what to enforce the controls with</h2>
+      <p>Each slot has open-source and managed options. Pick by where your models run and what your security team already operates; the policy and control IDs stay the same whichever you choose.</p>
+      {table(["Slot", "Open source", "Managed"], P.TOOLING, "ra-x-table")}
+    </section>
+
+    <section id="invariants">
+      <h2>Five rules that keep the policy and the controls in sync</h2>
+      <ol class="ra-inv">{inv}</ol>
+    </section>
+
+    <section id="problems">
+      <h2>Common problems when the policy goes live, and how to fix them</h2>
+      <div class="ra-probs">{probs}</div>
+      <div class="ra-cta ra-cta-prob">
+        <div>
+          <h3>Working on a policy or a control we haven't covered?</h3>
+          <p>Every organisation has its own mix of regulators, vendors and legacy systems. Describe what you're working on and DeployReady practitioners will reply by email with ideas for your setup.</p>
+        </div>
+        <div class="ra-cta-btns">
+          <a class="btn-primary" href="/ask/">Ask DeployReady</a>
+          <a class="ra-mail" href="mailto:info@deployready.ai?subject=AI%20policy%20question">or email info@deployready.ai</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ra-cta">
+      <div>
+        <h2>The full template is coming to the Toolkit</h2>
+        <p>The editable policy, control catalogue, registers and risk-tiering worksheet are part of the AI Governance Policy Templates. Join the launch list to hear first.</p>
+      </div>
+      <a class="btn-primary" href="/toolkits/#waitlist">Join the launch list</a>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <p>Framework details were checked on each publisher's own page on {p["checked"]}. Laws and frameworks change: check the current text before you rely on a date.</p>
+      <ul class="ra-related">{sources}</ul>
+    </section>
+
+    <section id="related">
+      <h2>Go deeper</h2>
+      <ul class="ra-related">{related}</ul>
+    </section>
+  </div>
+</main>
+"""
+    html_out = head(p["seo_title"], p["seo_desc"], p["path"], schema=schema, og_type="article", extra=FONTS)
+    html_out += nav("toolkits") + body + footer()
+    write(p["path"].strip("/") + "/index.html", html_out)
+
+
 def main():
     for a in D.ARCHITECTURES:
         page(a)
+    policy_page()
     from stamp_assets import stamp
     print(f"  stamped asset versions in {stamp()} pages")
 
