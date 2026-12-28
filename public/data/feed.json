@@ -1,7 +1,101 @@
 {
-  "updated": "2026-12-27T17:24:19+00:00",
+  "updated": "2026-12-28T21:32:30+00:00",
   "count": 80,
   "items": [
+    {
+      "id": "27e5dd0797f3",
+      "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-28T18:05:17+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Route all agent calls to enterprise tools through one shared gateway that verifies the caller's identity and enforces permissions, instead of letting each team build its own connections.",
+          "Check that actions taken on a person's behalf run with that person's own downstream permissions, and log each tool call so security teams can trace who acted and how they were authenticated."
+        ]
+      }
+    },
+    {
+      "id": "eb2ba05f71bc",
+      "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-28T17:08:11+00:00",
+      "news": {
+        "score": 7,
+        "category": "Tools & Features",
+        "takeaways": [
+          "AWS has previewed a managed service that runs stateful, long-running AI agents using OpenAI models, handling the agent loop, session storage and execution on Amazon Bedrock. It lets developers build agents without writing and hosting that plumbing themselves.",
+          "For everyday readers, it means building multi-step AI assistants, such as one that checks invoices and revisits them later, becomes easier and more reliable to run in real business settings."
+        ]
+      },
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Evaluate whether the managed agent loop can replace in-house orchestration, and check how session state, context trimming and interruption recovery are handled before committing. Confirm tool execution stays on compute you control and that IAM permissions cover each agent.",
+          "Pilot a multi-session workflow, such as an invoice check that is re-run after a supplier correction, and monitor session persistence, tool failures and audit trails before expanding to production use."
+        ]
+      }
+    },
+    {
+      "id": "f775a3644901",
+      "title": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
+      "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-28T16:30:45+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Treat each foundation model ID as a versioned dependency with a tracked lifecycle, and subscribe to deprecation notices so migration work starts well before a Legacy or end-of-life date.",
+          "Design workloads so they can evaluate and switch to alternative models through routine, tested processes, rather than retrofitting many Regional endpoints under an urgent deadline."
+        ]
+      }
+    },
+    {
+      "id": "c31255950974",
+      "title": "2026 was the year that AI changed security forever",
+      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+      "source": "Ars Technica",
+      "published": "2026-12-28T13:00:38+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "Ars Technica reviews 2026 security stories, highlighting AI systems being hacked and AI helping find vulnerabilities and speed up attacks. It cites Meta's Muse agent, where a researcher found a zero-day flaw giving apps and terminal commands full control.",
+          "The piece matters to everyday readers because AI assistants with broad access to a device can expose users and bystanders to serious harm if their security fails."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "ee7dbe586347",
+      "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "source": "TechCrunch",
+      "published": "2026-12-27T19:32:22+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "Google says it is adding safeguards so its Gemini AI model will not weaken cryptography, the math that protects private data and communications. The change targets a specific security risk in how the model could behave.",
+          "For everyday users, this matters because encryption protects passwords, messages and payments, so AI tools that could undermine it would put personal information at risk."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Enterprise AI leaders should identify which model capabilities could weaken security controls in their own systems and define explicit guardrails or restrictions before deployment. Document these limits as part of model risk assessment.",
+          "Test deployed AI assistants against prompts that request insecure cryptographic changes or weakened security settings, and monitor outputs for such behaviour as part of ongoing evaluation."
+        ]
+      }
+    },
     {
       "id": "fc0b80cb7d7c",
       "title": "Study finds AI chatbots abandon safe medical advice when users push back",
@@ -1341,93 +1435,6 @@
           "Test agent outputs against known business figures for key KPIs and monitor for queries that run without errors but use mismatched definitions. Use these checks as evaluation gates before production rollout."
         ]
       }
-    },
-    {
-      "id": "dfd8b8a6f0d9",
-      "title": "Where to split large models across GPU nodes, Part 1: Training",
-      "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-17T16:07:20+00:00",
-      "news": null,
-      "teams": {
-        "score": 9,
-        "category": "Architecture",
-        "takeaways": [
-          "Verify that NCCL uses EFA on every multi-node training job and monitor EFA hardware counters, since a silent fallback to TCP sockets cost one test 64 percent of throughput.",
-          "Keep tensor parallelism inside each node and let data and pipeline parallelism cross nodes, then order ranks by network topology so the ring uses the shortest links."
-        ]
-      }
-    },
-    {
-      "id": "e875584a2c41",
-      "title": "Where to split large models across GPU nodes, Part 2: Inference",
-      "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-17T16:07:06+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Architecture",
-        "takeaways": [
-          "Replicate the model on each node when weights and KV cache fit, and only span nodes with pipeline parallelism when the model does not fit, keeping tensor parallelism inside each node.",
-          "Keep multi-node serving replicas under one network node and validate the EFA network stack before serving, since inter-node latency adds directly to time per token."
-        ]
-      }
-    },
-    {
-      "id": "8cf416be3e8f",
-      "title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
-      "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-17T16:02:12+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "Amazon SageMaker AI now includes an optimizer that uses an AI agent to guide customizing and hosting models, from testing baselines to fine-tuning and deployment. It works through Studio, the Python SDK, and coding agents.",
-          "Teams with limited specialist expertise can get help choosing fine-tuning methods, setting evaluation metrics, and deploying a best-performing model, with approval required before any costly step."
-        ]
-      },
-      "teams": {
-        "score": 8,
-        "category": "Agents in Production",
-        "takeaways": [
-          "Before investing in fine-tuning, establish a baseline by testing off-the-shelf models against your own evaluation metrics and quality bar. Use that baseline to judge whether customization is worth the cost.",
-          "Require explicit approval gates for any agent-created resources or spend, and track candidate models on a leaderboard before promoting one to a managed production endpoint."
-        ]
-      }
-    },
-    {
-      "id": "f15986585cb4",
-      "title": "Controlling and Tracing Durable Simulation Agents with OpenShell and NVIDIA NeMo Relay",
-      "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/",
-      "source": "NVIDIA Technical Blog",
-      "published": "2026-12-17T16:00:00+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Design long-running agents so that policy-denied actions pause for human approval and the agent's state survives sandbox failures, rather than failing outright.",
-          "Instrument agent runs with end-to-end tracing from the start so reviewers can audit every tool request, approval and outcome before signing off on production use."
-        ]
-      }
-    },
-    {
-      "id": "d1914c6140c3",
-      "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
-      "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
-      "source": "NVIDIA Technical Blog",
-      "published": "2026-12-17T16:00:00+00:00",
-      "news": {
-        "score": 7,
-        "category": "Fixes & Breakthroughs",
-        "takeaways": [
-          "NVIDIA describes a way to speed up image-generating AI models on its RTX graphics cards by compiling them with Torch-TensorRT-RTX, a tool that optimises code for the hardware.",
-          "Faster generation means users wait less for each image or video edit, which makes creative AI tools feel more responsive on everyday personal computers."
-        ]
-      },
-      "teams": null
     }
   ]
 }
