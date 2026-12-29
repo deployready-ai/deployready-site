@@ -1,7 +1,110 @@
 {
-  "updated": "2026-12-28T21:32:30+00:00",
+  "updated": "2026-12-29T18:53:08+00:00",
   "count": 80,
   "items": [
+    {
+      "id": "b24021b6f9c8",
+      "title": "Reuse Layer: What compounds when AI engineers leave the room",
+      "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-29T16:52:04+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Build a governed catalog of reusable AI components that records security-review status, summaries and usage history so teams can verify assets before reusing them.",
+          "Track reuse rate and the revenue each reusable asset influences, and check that AI coding agents draw from approved assets to keep cross-project consistency."
+        ]
+      }
+    },
+    {
+      "id": "1c94f3bb5a31",
+      "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-29T16:50:05+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Register each unattended agent as its own OAuth client in your identity provider, using short-lived tokens so no interactive sign-in is needed and access stays auditable in one system.",
+          "Grant model-service permissions only to the gateway's IAM role rather than to agents, so a compromised agent can be cut off by disabling its single OAuth client without touching IAM."
+        ]
+      }
+    },
+    {
+      "id": "b6c27b25661f",
+      "title": "5 Questions Engineering Leaders Should Ask to Drive ROI",
+      "url": "https://www.langchain.com/blog/engineering-leaders-roi",
+      "source": "LangChain Blog",
+      "published": "2026-12-29T16:00:02+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "ROI & Strategy",
+        "takeaways": [
+          "Track cost per merged pull request and cost per completed task for coding agents to judge whether spending is delivering measurable engineering output. Compare these figures across teams before expanding usage.",
+          "Work through the five leadership questions on coding agent spend with finance and engineering stakeholders before approving budgets. Set review checkpoints to revisit those figures as usage grows."
+        ]
+      }
+    },
+    {
+      "id": "91e4d69ff76f",
+      "title": "PlayStation has been training AI on your personal data for months",
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "source": "The Verge",
+      "published": "2026-12-29T13:57:14+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "Sony updated PlayStation's privacy policy to allow using automatically collected account data to train AI and machine learning models, with the change backdated to September 29th, 2026, though users were only told last week.",
+          "This matters to everyday gamers because their personal data may already have been used for AI training before they were informed, raising questions about consent and transparency."
+        ]
+      },
+      "teams": null
+    },
+    {
+      "id": "711573dcb633",
+      "title": "Anthropic removes Claude feature that silently scanned your devices",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "source": "The Verge",
+      "published": "2026-12-29T11:11:29+00:00",
+      "news": {
+        "score": 8,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "Anthropic removed a hidden module from its Claude Desktop app that quietly collected detailed data about users' computers, after a developer discovered it and critics called it spyware. Anthropic said it was a fraud prevention test.",
+          "The episode matters to everyday users because AI apps may gather sensitive device and security information without clear disclosure, so it is worth checking what permissions and data collection your tools perform."
+        ]
+      },
+      "teams": {
+        "score": 8,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Audit every AI desktop or endpoint client for undisclosed system queries and telemetry before approving it, and verify what device data it collects and transmits. Require vendor disclosure of any fraud or security scanning features.",
+          "Add vendor clauses requiring documented data collection, change notification and removal commitments, and monitor endpoint traffic and updates so undocumented modules are detected quickly."
+        ]
+      }
+    },
+    {
+      "id": "b026998ae9d7",
+      "title": "Eval Engineering Skill: Build Evals From Repo Context and Traces",
+      "url": "https://www.langchain.com/blog/towards-automating-eval-engineering",
+      "source": "LangChain Blog",
+      "published": "2026-12-29T03:12:48+00:00",
+      "news": null,
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Use repo and trace-derived evaluations to build a pre-release test suite for agents, and confirm the generated test cases cover your highest-risk workflows. Review each proposed eval with domain owners before treating it as sign-off evidence.",
+          "Keep generated Harbor tasks under version control and rerun them after every prompt, tool or model change. Monitor pass rates over time to catch regressions before they reach production."
+        ]
+      }
+    },
     {
       "id": "27e5dd0797f3",
       "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
@@ -1330,109 +1433,6 @@
         "takeaways": [
           "Benchmark your current code review pipeline on speed, token cost, and accepted bug findings before and after switching to newer models, rather than relying on the vendor's headline numbers.",
           "Track the share of review findings engineers actually act on, since the article ties model upgrades to that metric, and use it to judge whether the cost savings hold up in your own codebase."
-        ]
-      }
-    },
-    {
-      "id": "f17cd330eb80",
-      "title": "Build and refine dashboards through conversation in AWS Quick",
-      "url": "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-17T21:02:54+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Architecture",
-        "takeaways": [
-          "Pilot conversational dashboard editing on a non-critical weekly review, and check that the expressions Quick proposes match the intended metric definitions before publishing. Keep BI authors as reviewers of calculated fields.",
-          "Verify that Quick's warnings about changes that hide data are surfaced to report consumers, and establish a review step for new sheets generated from natural language prompts before leadership use."
-        ]
-      }
-    },
-    {
-      "id": "f9d7feb4f49c",
-      "title": "Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2",
-      "url": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-17T18:31:34+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Agents in Production",
-        "takeaways": [
-          "Limit agent permissions through tool configuration and access controls, for example read-only MCP tools, rather than relying on prompt wording, and require human sign-off for irreversible actions like production deployments.",
-          "Measure agent impact from existing engineering data such as git history and issue resolution times, and standardize pipeline templates first so agents operate within a consistent, auditable structure."
-        ]
-      }
-    },
-    {
-      "id": "460b149b75d2",
-      "title": "Mistral takes aim at China’s open AI dominance with 2 new models",
-      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
-      "source": "TechCrunch",
-      "published": "2026-12-17T18:29:37+00:00",
-      "news": {
-        "score": 8,
-        "category": "Model Launches",
-        "takeaways": [
-          "French AI startup Mistral released two smaller open-weight models that it says match Chinese rivals on performance and efficiency. Open-weight means the trained model files are publicly available for anyone to download and run.",
-          "For everyday readers this signals more competition in powerful AI tools that can be used freely, which may bring better options and lower costs over time."
-        ]
-      },
-      "teams": {
-        "score": 7,
-        "category": "Architecture",
-        "takeaways": [
-          "Evaluate whether these smaller open-weight models can meet your latency and cost targets, benchmarking them against your current hosted models on your own workloads before committing. Confirm licence terms allow your intended commercial use.",
-          "Plan for self-hosting or vendor flexibility by testing deployment, inference cost and data residency implications, since open-weight models shift operational responsibility to your team."
-        ]
-      }
-    },
-    {
-      "id": "513b8a967fa2",
-      "title": "How operations teams use AWS Quick to achieve operational excellence",
-      "url": "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/",
-      "source": "AWS Machine Learning Blog",
-      "published": "2026-12-17T18:12:48+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Agents in Production",
-        "takeaways": [
-          "Map which handoffs in your operations workflows are manual and time-consuming, then evaluate whether an automated flow with monitoring and alerting can reliably take over those steps.",
-          "Before relying on an automated flow, define thresholds, escalation routes and a human review point, and measure the hours saved against the failure cases you have not yet tested."
-        ]
-      }
-    },
-    {
-      "id": "54cf4cc6580f",
-      "title": "Flexible Floating Point Precision and Analysis in CCCL",
-      "url": "https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/",
-      "source": "NVIDIA Technical Blog",
-      "published": "2026-12-17T17:39:15+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Architecture",
-        "takeaways": [
-          "Before choosing float, double or emulated higher precision, run precision analysis on your numerical kernels to confirm the accuracy you actually need. Weigh that against the performance cost.",
-          "Benchmark emulated float-float and double-double paths on your target GPUs, since their speed and memory trade-offs determine whether they fit production workloads."
-        ]
-      }
-    },
-    {
-      "id": "beb6613493e0",
-      "title": "Ground Agents in Business Context with NVIDIA Auto-Ontology",
-      "url": "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/",
-      "source": "NVIDIA Technical Blog",
-      "published": "2026-12-17T17:00:00+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Architecture",
-        "takeaways": [
-          "Before deploying analytics agents, document and standardize metric definitions across finance, sales and operations so the agent queries the same logic your teams use. Treat the semantic layer as a core data asset to maintain.",
-          "Test agent outputs against known business figures for key KPIs and monitor for queries that run without errors but use mismatched definitions. Use these checks as evaluation gates before production rollout."
         ]
       }
     }
