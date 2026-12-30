@@ -29,7 +29,8 @@
         "how to reduce hallucinations in rag",
         "how to reduce hallucinations in llm"
       ],
-      "status": "planned"
+      "status": "drafted",
+      "slug": "how-to-reduce-hallucinations-in-rag"
     },
     {
       "topic": "AI voice agent architecture (STT → LLM → TTS)",

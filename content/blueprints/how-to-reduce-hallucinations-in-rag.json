@@ -1,0 +1,557 @@
+{
+  "slug": "how-to-reduce-hallucinations-in-rag",
+  "status": "draft",
+  "draft_token": "03b21e5f96c5",
+  "created": "2026-12-30T04:46:55+00:00",
+  "published": null,
+  "updated": "December 2026",
+  "topic": "Fixing hallucinations in a RAG system",
+  "title": "Fixing RAG Hallucinations, Explained",
+  "seo_title": "How to Reduce Hallucinations in RAG | DeployReady",
+  "seo_desc": "How to reduce hallucinations in RAG: version-aware ingestion, filtered hybrid retrieval, reranking, abstention, citations and a grounding check, with diagrams.",
+  "category": "Chat & RAG",
+  "complexity": "Production-Grade",
+  "summary": "Most RAG hallucinations are not the model inventing facts. They start upstream: the right passage was never retrieved, the index served an old version, or the prompt let the model improvise. This blueprint adds a chain of controls to a working RAG system: version-aware ingestion, filtered hybrid retrieval, reranking, an answer-or-abstain rule, a citation for each claim, a grounding check, and evaluation that scores retrieval and generation separately.",
+  "bottleneck": "The answer is fluent, confident and cited, and the citation is real. It just points to last year's policy, the v1 API docs or a near-duplicate, because nothing in the pipeline knew which version was current.",
+  "tags": [
+    "how to reduce hallucinations in rag",
+    "rag hallucinations",
+    "reduce hallucinations in llm",
+    "stale documents rag",
+    "grounding check",
+    "rag citations",
+    "hybrid search",
+    "reranking",
+    "metadata filtering",
+    "abstention",
+    "rag evaluation",
+    "ragas",
+    "amazon bedrock guardrails",
+    "cohere rerank"
+  ],
+  "story": {
+    "title": "The HR assistant that quoted the old leave policy, with a citation.",
+    "text": "Picture an HR assistant at a mid-size company. An employee asks how much parental leave they get. The assistant answers clearly: 15 days, and links the policy PDF. It looks exactly like a good answer should.\n\nThe policy was revised in March to 20 days. Both PDFs are in the index, and the old one's wording happens to match the question slightly better, so it wins. **Nobody notices for weeks, because the answer has a citation**, and a citation feels like proof.\n\nThe model did nothing wrong. It summarised the document it was given. The fix was upstream: tag every chunk with an effective date and a superseded flag when it is ingested, filter on them at query time, and show the document's date next to every citation. That chain of small controls is what this blueprint is about."
+  },
+  "metrics": [
+    [
+      "Candidates retrieved",
+      "50–100"
+    ],
+    [
+      "Passages to the model",
+      "5–8"
+    ],
+    [
+      "Answer time",
+      "p95 < 6 s"
+    ],
+    [
+      "Cost / 1,000 answers",
+      "$6–$20 + rerank"
+    ]
+  ],
+  "use": [
+    "You already have a working RAG assistant, and users report confident, cited answers that come from the wrong or outdated document.",
+    "Your documents change over time and old and new versions sit side by side: policies, API docs, price lists.",
+    "A wrong answer is costly enough that saying \"I don't know\" is better than guessing.",
+    "You can show citations and document dates to users, so they can check the answer themselves."
+  ],
+  "avoid": [
+    "Your corpus is small, has one version of everything and rarely changes: start with the baseline in Production RAG Architecture, Explained and add a grounding check later.",
+    "You haven't measured anything yet: build a small golden set and score retrieval and generation first, before adding controls blind.",
+    "Users need exact live facts such as a balance or today's price: query the system of record directly rather than retrieving text about it.",
+    "Users need answers in well under a second: a curated FAQ with owners and review dates is simpler than a full grounding chain."
+  ],
+  "flow": {
+    "heading": "How it works, step by step",
+    "intro": "Three lanes work together. **Keep the index honest** runs every time a source changes, so the index knows which version is current. **Answer a question** is the main path, with a filter, a reranker and a gate that can refuse to answer, and **Measure** tells you whether any change actually helped.",
+    "title": "Reducing RAG hallucinations: fresh index, gated answers, separate scores",
+    "caption": "Every passage the model sees carries its version and date. Every answer either cites its evidence and passes the grounding gate, or says it doesn't know.",
+    "lanes": [
+      {
+        "label": "Keep the index honest · on every source change",
+        "tone": "neutral",
+        "steps": [
+          [
+            "Source changes",
+            "Update trigger, not a nightly guess",
+            "sync"
+          ],
+          [
+            "Chunk with metadata",
+            "Version, effective date, status, ACL",
+            "doc"
+          ],
+          [
+            "Retire old versions",
+            "Flag as superseded, or delete",
+            "filter"
+          ],
+          [
+            "Watch connectors",
+            "Staleness and connector-health alerts",
+            "alert"
+          ]
+        ]
+      },
+      {
+        "label": "Answer a question · every request",
+        "tone": "good",
+        "steps": [
+          [
+            "Work out the version",
+            "Date, product version or region",
+            "user"
+          ],
+          [
+            "Filtered hybrid search",
+            "Keyword + vector, fused with RRF",
+            "search"
+          ],
+          [
+            "Rerank, then re-filter",
+            "Top 50–100 down to 5–8",
+            "rank"
+          ],
+          [
+            "Label the evidence",
+            "Date and version in every passage header",
+            "layers"
+          ],
+          [
+            "Answer or abstain",
+            "Cite each claim, or say I don't know",
+            "chat"
+          ],
+          [
+            "Grounding gate",
+            "Pass, retry once, abstain or hand off",
+            "shield"
+          ]
+        ]
+      },
+      {
+        "label": "Measure · on every change",
+        "tone": "neutral",
+        "steps": [
+          [
+            "Golden set in CI",
+            "Includes questions whose answers changed",
+            "check"
+          ],
+          [
+            "Score separately",
+            "Retrieval and generation, not one number",
+            "chart"
+          ],
+          [
+            "Watch the trends",
+            "Index staleness and abstain rate",
+            "eye"
+          ]
+        ]
+      }
+    ]
+  },
+  "diagram": {
+    "Ingress": [
+      [
+        "Chat or search assistant",
+        "Question plus the user's product version, region and ACL"
+      ]
+    ],
+    "Guardrails": [
+      [
+        "Answer-or-abstain prompt",
+        "Context only, a citation per claim, I don't know allowed"
+      ],
+      [
+        "Grounding gate",
+        "Managed check or LLM judge: answer versus context"
+      ],
+      [
+        "Untrusted-content handling",
+        "Retrieved text is data, never instructions"
+      ]
+    ],
+    "Orchestrator": [
+      [
+        "Query understanding",
+        "Turns a date or version into a hard metadata filter"
+      ],
+      [
+        "Hybrid retrieval + rerank",
+        "Keyword and vector, RRF, then rerank to the top 5–8"
+      ],
+      [
+        "Context assembler",
+        "Dedupes, labels sources with dates, surfaces conflicts"
+      ]
+    ],
+    "Memory / Tools": [
+      [
+        "Versioned index",
+        "doc_id, version, effective_date, status, ACL per chunk"
+      ],
+      [
+        "Incremental ingestion",
+        "Re-indexes on source updates, retires old versions"
+      ],
+      [
+        "Golden set",
+        "Real questions, incl. recently changed answers"
+      ]
+    ],
+    "Observability": [
+      "Index staleness by source",
+      "Abstain rate",
+      "Grounding check failures",
+      "Retrieval vs generation scores"
+    ]
+  },
+  "budget": [
+    [
+      "Ingestion and re-indexing",
+      "Async",
+      "Infrastructure",
+      "Runs on source updates, off the answer path"
+    ],
+    [
+      "Query understanding (rules or small model)",
+      "100–300 ms",
+      "< $0.0002",
+      "Rules first; a model only when the query is ambiguous"
+    ],
+    [
+      "Filtered hybrid search",
+      "50–150 ms",
+      "Infrastructure",
+      "Index every field you filter on"
+    ],
+    [
+      "Rerank 50–100 candidates",
+      "100–400 ms",
+      "Vendor pricing",
+      "Planning estimate; check your vendor's docs"
+    ],
+    [
+      "Generation with citations",
+      "1.5–3.5 s",
+      "$0.005–$0.015",
+      "Largest cost; grows with context size"
+    ],
+    [
+      "Grounding check",
+      "0.5–1 s",
+      "$0.001–$0.004",
+      "A retry adds a second retrieval and generation pass"
+    ]
+  ],
+  "budget_total": [
+    "p95 < 6 s (first pass)",
+    "$6–$20 per 1,000 answers, plus reranker fees"
+  ],
+  "problems": {
+    "heading": "Problems we see in production, and how we fix them",
+    "intro": "When a cited answer turns out to be wrong, the instinct is to blame the model. In our experience the cause is almost always earlier in the chain. These are the five failures we see most, in roughly the order they happen.",
+    "items": [
+      {
+        "title": "Confident answer from a superseded document",
+        "see": "The citation is real and the quote is accurate, but the content is out of date: last year's price list, the old leave policy, a retired API.",
+        "why": "Old and new versions are both embedded and read almost the same, so either can win. Often the index wasn't updated when the source changed, or the connector failed silently and nobody was told.",
+        "fixes": [
+          "Add version, effective-date and status metadata to every chunk at ingestion, and filter on them as hard filters at query time, not as words in the query.",
+          "Re-index incrementally on update triggers, and monitor connector health with alerts on staleness.",
+          "Add test questions whose answers changed recently, and show the document date next to every citation.",
+          "If you use a semantic cache (see AI Gateway, Semantic Caching & Policy-as-Code Guardrails), invalidate entries when their source changes; a cache can serve a stale answer long after the index is fixed."
+        ]
+      },
+      {
+        "title": "The right passage is never retrieved",
+        "see": "The model answers anyway, improvising from whatever came back. In a developer-docs assistant, for example, v1 pages outnumber v2 five to one and fill the top five results, so it recommends a deprecated endpoint (illustrative).",
+        "why": "First-stage recall is weak: chunk boundaries split the answer, pure vector search misses exact terms like IDs and error codes, or filters narrow the candidate set too far.",
+        "fixes": [
+          "Use hybrid keyword plus vector search, fused with reciprocal rank fusion (RRF, which merges two ranked lists by position).",
+          "Widen first-stage recall to 50–100 candidates, then let a reranker pick the best 5–8, and re-check version and date filters after reranking.",
+          "Fix chunk boundaries and check that your embedding model suits your domain; one vendor, Sphere, argues this is where most hallucinations die, though it is their view, not a measured result.",
+          "Create an index on every field you filter on; on large collections, unindexed filters can be slow. In Qdrant, check its docs on payload indexing."
+        ]
+      },
+      {
+        "title": "The model answers beyond the evidence",
+        "see": "Numbers and dates appear that are in none of the sources, or the answer blends retrieved text with the model's own memory.",
+        "why": "The prompt allows it, there is no way to decline, and nothing checks the answer against the context before it goes out.",
+        "fixes": [
+          "Use a context-only prompt that explicitly allows abstaining (declining to answer) and scales caution to retrieval confidence.",
+          "Require a citation for each claim, ideally through a native citations API rather than asking for footnotes in free text.",
+          "Add a grounding check that blocks or reroutes ungrounded answers: abstain, retry retrieval once, or hand off to a person.",
+          "Tune grounding thresholds on your own data; a value from a tutorial is a starting point, not a recommendation."
+        ]
+      },
+      {
+        "title": "Conflicting or duplicate sources in the context",
+        "see": "The answer mixes two policy versions, or gives a different answer each time the question is asked.",
+        "why": "Duplicates and near-duplicates take up context slots, and no passage carries a date, so the model has no way to tell old from new and silently picks one.",
+        "fixes": [
+          "Deduplicate and strip boilerplate before generation.",
+          "Label every passage with a stable source ID, its version and effective date in the header, and keep evidence separate from instructions.",
+          "Add a conflict rule to the prompt: prefer the latest effective version, or show both with dates and ask the user to clarify.",
+          "Test on contradictory and stale sources before each release."
+        ]
+      },
+      {
+        "title": "You can't tell whether a fix helped",
+        "see": "Complaints arrive as anecdotes, and the dashboard says quality is fine while users say it isn't.",
+        "why": "Retrieval and generation are scored together as one number, or not scored at all, so you can't see which half broke.",
+        "fixes": [
+          "Score them separately: Ragas faithfulness checks the answer's factual consistency against the retrieved context; context precision checks that relevant chunks rank high.",
+          "Run the golden set in CI on any change to chunking, embeddings, reranking, prompts or models, and include recency-sensitive questions.",
+          "Don't expect perfect scores: one small laptop-scale system measured faithfulness of 68–71% on two public datasets.",
+          "Remember faithfulness only compares the answer with what was retrieved; a faithful answer from a stale document still scores well, so pair it with freshness checks."
+        ]
+      }
+    ],
+    "diagram": {
+      "title": "Before and after: from a demo RAG bot to a grounded one",
+      "caption": "The demo version trusts whatever the search returns. The production version knows which version is current, checks its evidence and is allowed to say no.",
+      "lanes": [
+        {
+          "label": "Before · demo RAG",
+          "tone": "bad",
+          "steps": [
+            [
+              "Embed everything once",
+              "Old and new versions side by side",
+              "database"
+            ],
+            [
+              "Vector top 5",
+              "Exact IDs and codes missed",
+              "search"
+            ],
+            [
+              "Answer freely",
+              "No abstain path, no dates shown",
+              "alert"
+            ],
+            [
+              "Ship the answer",
+              "Citation looks right, nobody checks",
+              "cross"
+            ]
+          ]
+        },
+        {
+          "label": "After · production RAG",
+          "tone": "good",
+          "steps": [
+            [
+              "Versioned ingestion",
+              "Dates, status, re-index on change",
+              "sync"
+            ],
+            [
+              "Filtered hybrid search",
+              "Version filter, RRF, wide recall",
+              "filter"
+            ],
+            [
+              "Rerank and label",
+              "Top 5–8, dated, deduplicated",
+              "rank"
+            ],
+            [
+              "Cite or abstain",
+              "A citation per claim",
+              "chat"
+            ],
+            [
+              "Grounding gate",
+              "Block, retry once or hand off",
+              "shield"
+            ],
+            [
+              "Scored in CI",
+              "Retrieval and generation apart",
+              "chart"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "build": {
+    "heading": "Build it with LangGraph, Azure AI Search, Bedrock Guardrails or plain Python",
+    "intro": "This blueprint is the data, metadata and grounding layer that sits under any RAG system; for the baseline pipeline see Production RAG Architecture, Explained, and for a loop that re-searches on its own see Agentic RAG with Self-Correcting Retrieval & Citation Guardrails. Here is where each control lives in common tools.",
+    "note": "Framework APIs change often, and we could not confirm current versions here: check each package's docs before you build, including Ragas, whose metric imports appear to be moving from ragas.metrics to ragas.metrics.collections.",
+    "options": [
+      {
+        "name": "LangGraph with Claude citations",
+        "fit": "Best when you want the grounding gate as an explicit, testable graph",
+        "text": "LangGraph models the pipeline as nodes and edges with shared state, so generate, check, retry and abstain become visible branches. Claude's citations give you a source for each claim.",
+        "parts": [
+          [
+            "Pipeline",
+            "A StateGraph with add_node for retrieve, generate and check"
+          ],
+          [
+            "Grounding gate routing",
+            "add_conditional_edges after the check node: retry retrieval, answer or abstain, ending at END"
+          ],
+          [
+            "Claim-level citations",
+            "Claude search result content blocks, each with the source and title you provide"
+          ],
+          [
+            "Citations switch",
+            "citations: {\"enabled\": true} on each result; block-level citations use start_block_index and end_block_index"
+          ],
+          [
+            "Evaluation",
+            "Ragas faithfulness and context_precision, with scores traced in Langfuse"
+          ]
+        ]
+      },
+      {
+        "name": "Azure AI Search and Cohere Rerank",
+        "fit": "Best when you want hybrid retrieval and reranking as managed services",
+        "text": "Azure AI Search runs keyword and vector queries in one request, merges them with RRF and can pass the result to its semantic ranker. Cohere Rerank is an alternative reranker you can call yourself.",
+        "parts": [
+          [
+            "Hybrid search",
+            "A hybrid query combining keyword and vector queries in one request"
+          ],
+          [
+            "Fusion and rerank",
+            "RRF merges matches, then the semantic ranker reorders them"
+          ],
+          [
+            "Recall width",
+            "The k and maxTextRecallSize parameters; the docs example sends 50 text matches to RRF"
+          ],
+          [
+            "Version filters",
+            "Metadata filters on version, status and effective date in the same query"
+          ],
+          [
+            "Alternative reranker",
+            "co.rerank() on Cohere's v2 API; check the docs for current model names"
+          ]
+        ]
+      },
+      {
+        "name": "Amazon Bedrock Guardrails",
+        "fit": "Best when you want a managed grounding check instead of your own judge",
+        "text": "Contextual grounding checks score an answer against its source passages and the user's question, and can filter answers that fail.",
+        "parts": [
+          [
+            "Grounding gate",
+            "Contextual grounding checks in a guardrail"
+          ],
+          [
+            "Two scores",
+            "Grounding (supported by the sources) and relevance (answers the question)"
+          ],
+          [
+            "Thresholds",
+            "One tutorial uses 0.7 for both; tune on your own golden set"
+          ],
+          [
+            "Standalone check",
+            "ApplyGuardrail on the answer and its passages; check field names in the API reference"
+          ],
+          [
+            "Tiers",
+            "A Standard tier was announced in October 2026; check languages and differences"
+          ]
+        ]
+      },
+      {
+        "name": "Plain Python",
+        "fit": "Best for seeing the whole control chain in one place",
+        "text": "The sketch shows the order of the controls. `hybrid_search`, `rerank`, `llm` and `grounding_check` stand for your own search client, reranker, model client and managed check or LLM judge.",
+        "parts": [
+          [
+            "Version filter",
+            "Built from the query and user context, applied as a hard filter"
+          ],
+          [
+            "Retrieval",
+            "Hybrid search with RRF, reranked, filters re-checked"
+          ],
+          [
+            "Context",
+            "Deduplicated passages labelled with source, version and date"
+          ],
+          [
+            "Gate",
+            "Grounding check with one wider retry, then hand-off"
+          ]
+        ],
+        "code": "def answer(question, user):\n    flt = {\"version\": infer_version(question, user),  # hard filter, not query text\n           \"status\": \"current\", \"acl\": user.groups}\n\n    def retrieve(k):\n        cands = hybrid_search(question, filters=flt, k=k)  # keyword + vector, RRF\n        top = [p for p in rerank(question, cands) if matches(p.meta, flt)][:8]\n        return label(dedupe(top))  # [S1] title · version · date; flags conflicts\n\n    ctx = retrieve(k=100)\n    draft, check = None, None\n    for attempt in range(2):\n        if not ctx:\n            return abstain(\"I couldn't find a current document for this.\")\n        draft = llm.answer(question, ctx, rules=CITE_EACH_CLAIM_OR_ABSTAIN)\n        if draft.abstained:\n            return draft\n        check = grounding_check(draft.text, ctx)  # managed check or LLM judge\n        if check.passed:\n            return show_dates(draft, ctx)\n        ctx = retrieve(k=200)                     # one wider retry\n    return handoff(question, draft, check)"
+      }
+    ]
+  },
+  "faq": [
+    [
+      "How do you reduce hallucinations in RAG?",
+      "Treat it as a chain, not a prompt tweak. Keep the index fresh and version-aware, retrieve with filtered hybrid search and a reranker, label every passage with its date, let the model say \"I don't know\", require a citation per claim and check the answer against the context before it goes out. Then score retrieval and generation separately so you know which link broke."
+    ],
+    [
+      "Why does my RAG chatbot give outdated answers?",
+      "Usually because old and new versions of a document are both in the index and look similar, so the old one sometimes ranks higher. Connectors that fail silently and indexes that aren't updated on change make it worse. Add version, effective-date and status metadata, filter on them, re-index on update triggers and alert on staleness."
+    ],
+    [
+      "Does RAG eliminate hallucinations?",
+      "No. It reduces them by giving the model evidence, but the model can still answer beyond that evidence, and retrieval can hand it the wrong evidence. That is why you also need abstention, citations, a grounding check and evaluation."
+    ],
+    [
+      "How do you make a RAG system say \"I don't know\"?",
+      "Tell the model explicitly to answer only from the supplied context and that \"I don't know\" is an acceptable answer. Back it up in code: abstain when no passage survives your filters, and when the grounding check fails after one retry. Watch the abstain rate; a sudden rise often means an ingestion problem."
+    ],
+    [
+      "What is a grounding check, and how is it different from faithfulness evaluation?",
+      "A grounding check runs live on every answer and blocks or reroutes ones not supported by the retrieved context, for example Bedrock Guardrails' contextual grounding checks or an LLM judge. Faithfulness, as Ragas defines it, measures the same idea offline across a test set so you can compare versions. Neither can tell that the retrieved document itself was out of date."
+    ],
+    [
+      "How do you reduce hallucinations in LLMs without fine-tuning?",
+      "In application code, the practical levers are retrieval (RAG), grounding the answer in that evidence, allowing the model to abstain, and evaluating continuously. Model-level fixes such as fine-tuning are a separate, much larger project. For most teams, better retrieval and a grounding gate deliver far more for the effort."
+    ]
+  ],
+  "sources": [
+    [
+      "How to Reduce Hallucinations in RAG Systems (Galtea)",
+      "https://galtea.ai/blog/reduce-rag-hallucinations"
+    ],
+    [
+      "RAG Hallucination Prevention (Sphere)",
+      "https://www.sphereinc.com/blogs/rag-hallucination-prevention"
+    ],
+    [
+      "Create a Hybrid Query - Azure AI Search",
+      "https://learn.microsoft.com/en-us/azure/search/hybrid-search-how-to-query"
+    ],
+    [
+      "Search results - Claude Platform Docs",
+      "https://platform.claude.com/docs/en/build-with-claude/search-results"
+    ],
+    [
+      "Create your guardrail - Amazon Bedrock",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html"
+    ],
+    [
+      "Build a custom RAG agent with LangGraph - Docs by LangChain",
+      "https://docs.langchain.com/oss/python/langgraph/agentic-rag"
+    ],
+    [
+      "Evaluation of RAG pipelines with Ragas - Langfuse",
+      "https://langfuse.com/guides/cookbook/evaluation_of_rag_with_ragas"
+    ]
+  ],
+  "versions": "Figures are planning estimates for a typical deployment using mid-tier hosted models, not guarantees. Validate with your own workload.",
+  "model": "claude-opus-5-5",
+  "review_notes": [],
+  "cost_usd": 0.71,
+  "brief": "Fewer calls.\nTOPIC: Fixing hallucinations in a RAG system\n\nResearch limits: my search quota ran out before I could check some version numbers. Anything marked UNCONFIRMED below needs checking against the official docs before publication.\n\nANGLE\n- Audience: engineers and tech leads who already have a working RAG chatbot or search assistant. Users now report fluent, cited, confident answers that come from the wrong document or a superseded version (an old policy, an old API, last year's price list).\n- Core problem: most of these \"hallucinations\" aren't the model inventing facts. Sources say the usual causes are upstream. \nThe answer-bearing passage was never retrieved, the index served a stale version, or the prompt let the model improvise.\n The Blueprint treats the problem as a chain of controls: version-aware ingestion, filtered hybrid retrieval, reranking, an answer-or-abstain gate, claim-level citations, a grounding check, and evaluation that scores retrieval and generation separately.\n- Search targets: \"how to reduce hallucinations in rag\" fits the whole pipeline. \"How to reduce hallucinations in llm\" needs a short section saying RAG, grounding, abstention and evaluation are the practical levers in application code. Model-level fixes such as fine-tuning are out of scope.\n- Do not repeat these existing Blueprints. Link to them instead:\n  - Production RAG Architecture, Explained, for the baseline pipeline.\n  - Agentic RAG with Self-Correcting Retrieval & Citation Guardrails, for the loop-based approach. Position this Blueprint as the upstream data and metadata layer plus the grounding gate.\n  - AI Gateway, Semantic Caching & Policy-as-Code Guardrails. Warn that a semantic cache can itself serve stale answers.\n\nSTORY IDEAS\n1. An HR assistant at a mid-size company tells an employee they get 15 days of parental leave and quotes the policy PDF. The policy was revised in March to 20 days. Both versions are in the index, and the old PDF's text matches the question slightly better. Nobody notices for weeks because the answer has a citation. The fix is to add effective_date and a superseded flag at ingestion, filter on them at query time, and show the document date next to every citation.\n2. A developer-docs assistant for a SaaS API recommends a deprecated endpoint with confidence. The v1 docs outnumber the v2 docs in the index 5 to 1, so v1 chunks fill the top 5. After the team adds a version filter inferred from the user's SDK version, a reranker, and an abstain rule (\"I only found v1 docs for this\"), support tickets about wrong instructions fall. Don't state a ticket number unless you can cite one. Label this scenario as illustrative.\n\nARCHITECTURE\nFlow: sources → ingestion → index → query understanding → retrieval → rerank → context assembly → generation → grounding check → response → evaluation and monitoring.\n\n1. Ingestion and freshness.\n   - Every chunk carries doc_id, version, effective_date, superseded_by or status, source_url, ingested_at and ACL.\n   - Re-index incrementally on update triggers.\n   - Delete or flag superseded versions.\n   - Source: \nPrevention is operational: incremental re-indexing on update triggers, connector-health monitoring, and staleness alerts.\n\n   - Source: \nTrack ingestion time and source version, and test questions whose answers changed recently.\n\n2. Query understanding.\n   - Extract an applicable date or version from the query or user context, for example the user's product version or region.\n   - Apply it as a hard metadata filter, not as text in the query.\n   - Galtea recommends this: \nif the system can't tell current from historical material, add an explicit retrieval rule for the applicable date or version.\n\n3. Retrieval. Run hybrid keyword plus vector search with metadata filters, and fuse the results with RRF. Sphere says \nhybrid search, fixed chunk boundaries, reranking, and a domain-matched embedding model are where most hallucinations die.\n Treat this as one vendor's view, not a measured result.\n4. Rerank. A cross-encoder or hosted reranker takes the top 50 to 100 candidates down to the top 5 to 8. Re-check the version and date filters after reranking.\n5. Context assembly.\n   - Galtea advises \nlabelling every passage with a stable source identifier and enough metadata to distinguish similar documents.\n\n   - Keep evidence separate from instructions, and drop duplicates and boilerplate.\n   - Put doc date and version in the passage header so the model can see them.\n   - If two retrieved passages conflict, surface both with dates or ask for clarification. Don't let the model silently pick one.\n6. Generation. Answer only from the context. Require a citation per claim. Explicitly permit \"I don't know.\" Calibrate caution to retrieval confidence, and treat retrieved text as untrusted input (prompt injection through documents).\n7. Grounding gate. Check the answer against the context, either with a managed check or with an LLM judge. If it fails, abstain, retry retrieval once, or hand off to a human.\n8. Evaluation and monitoring.\n   - Keep a golden set that includes questions whose answers changed.\n   - Score retrieval and generation separately.\n   - Alert on index staleness and on a rising abstain rate.\n\nPROBLEMS AND FIXES\n1. Confident answer from a superseded document.\n   - What teams see: the citation is real, but the content is out of date.\n   - Why it happens: old and new versions are both embedded and similar, the index isn't updated when the source changes, and the connector fails silently.\n   - Fixes:\n     - Add version, effective-date and status metadata, and filter on them.\n     - Re-index incrementally and monitor connector health.\n     - Alert on staleness.\n     - Build test questions whose answers changed recently.\n     - Invalidate any semantic cache entries when the source changes.\n   - Sources: https://galtea.ai/blog/reduce-rag-hallucinations and https://www.sphereinc.com/blogs/rag-hallucination-prevention.\n2. The right passage is never retrieved.\n   - What teams see: the model improvises an answer.\n   - Why it happens: weak first-stage recall, bad chunk boundaries, exact terms (IDs, error codes) missed by pure vector search, or filters narrowing the candidate set too far.\n   - Fixes:\n     - Use hybrid search with RRF.\n     - Widen first-stage recall, then rerank.\n     - Fix chunking.\n     - Check embeddings against the domain.\n     - Create payload indexes on every filtered field. One practitioner note warns that unindexed filters on large collections are slow and can hurt recall. It is a GitHub skills-library file, so treat it as weak evidence and check it against the Qdrant docs.\n3. The model answers beyond the evidence.\n   - What teams see: unsupported numbers and dates, or a blend of retrieved text and the model's own memory.\n   - Why it happens: the prompt allows it, there is no abstention path, and there is nothing to check the answer against the context.\n   - Fixes:\n     - Use a context-only prompt with an explicit abstain option.\n     - Require claim-level citations through a native citations API.\n     - Add a grounding check that blocks or reroutes ungrounded answers. Tune its thresholds on your own data.\n4. Conflicting or duplicate sources in the context.\n   - What teams see: the answer mixes two policy versions, or flips between runs.\n   - Why it happens: duplicates and near-duplicates take context slots, and no passage carries a date.\n   - Fixes: deduplicate before generation, show dates in the passage header, add a conflict rule to the prompt (prefer latest effective version, or flag the conflict), and test on contradictory and stale sources. Galtea's pre-release list names these cases.\n5. You can't tell whether a fix helped.\n   - What teams see: anecdotal complaints, and metrics that don't match what users report.\n   - Why it happens: retrieval and generation quality are scored together, or not at all.\n   - Fixes:\n     - Measure the two separately. Ragas defines faithfulness as \nfactual consistency of the generated answer against the given context.\n\n     - Use context precision to check that relevant chunks rank high.\n     - Run the golden set in CI on any change to chunking, embeddings, reranking, prompts or models.\n     - Add recency-sensitive questions.\n     - Caution: faithfulness only checks the answer against what was retrieved. It can't catch a faithful answer drawn from a stale document. That is why freshness controls and metadata filters are needed alongside it. This is my analysis, not a sourced claim.\n\nFRAMEWORKS AND TOOLS\nVersions: I confirmed none from a version page. Check each package's release page before publication.\n\nA. Orchestration with LangGraph (LangChain docs)\n- Docs: https://docs.langchain.com/oss/python/langgraph/agentic-rag. Version: UNCONFIRMED.\n- Confirmed names: \nthe tutorial covers the Graph API, including state, nodes, edges and conditional edges.\n The Qdrant tutorial uses StateGraph, add_node and add_conditional_edges, with END (https://qdrant.tech/documentation/tutorials-build-essentials/agentic-rag-langgraph/).\n- Use it for the grounding-gate loop: generate → check → (retry retrieval | answer | abstain).\n\nB. Anthropic Claude API for claim-level citations\n- Docs: https://platform.claude.com/docs/en/build-with-claude/search-results and https://platform.claude.com/docs/en/build-with-claude/citations.\n- \nSearch result content blocks let Claude cite your own content, and each citation carries the source and title you provided.\n\n- Set citations: {\"enabled\": true} on the result. Block-level citation uses start_block_index and end_block_index.\n- Citation types for supplied documents include content_block_location, per a third-party summary (vincentschmalbach.com). Verify this in the official docs.\n- Model names and SDK version: not checked.\n\nC. Retrieval and rerank\n- Azure AI Search:\n  - Docs: https://learn.microsoft.com/en-us/azure/search/hybrid-search-how-to-query.\n  - \nHybrid queries combine keyword and vector queries in one request.\n\n  - In hybrid queries, \nmatching documents pass to RRF for merged results, and then to the semantic ranker.\n\n  - Parameters named in the docs: k and maxTextRecallSize.\n  - The relevance overview lists \"hybrid search with semantic ranker\", and agentic retrieval as a preview. Check its status.\n- Cohere Rerank:\n  - Docs: https://docs.cohere.com/docs/reranking-with-cohere.\n  - Page covers the v2 API, which is the default. The call is co.rerank().\n  - Current model names: NOT CONFIRMED. Look up the model list.\n- Qdrant:\n  - Payload filtering runs during the HNSW search, according to a comparison blog (myengineeringpath.dev).\n  - Confirm this in Qdrant's own docs: https://qdrant.tech/documentation/.\n- Pinecone:\n  - Supports metadata filtering.\n  - I found no official Pinecone page.\n\nD. Managed grounding check: Amazon Bedrock Guardrails\n- Docs: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html.\n- Contextual grounding checks \nhelp detect and filter hallucinations in responses that are not grounded in the source information or are irrelevant to the user's query.\n\n- Two scores: grounding and relevance.\n- A Standard tier was announced in October 2026: https://aws.amazon.com/about-aws/whats-new/2026/10/bedrock-guardrails-grounding-standard/. Read it for tier differences and supported languages.\n- Exact ApplyGuardrail request field names: NOT CONFIRMED. Check them in the API reference.\n\nE. Evaluation with Ragas\n- The metrics are faithfulness, answer_relevancy, context_precision and context_recall.\n- A DEV Community article (dev.to) shows imports from ragas.metrics.collections, with llm_factory and embedding_factory. That suggests a recent API change from the older ragas.metrics imports.\n- The official docs and version need checking (docs.ragas.io). I did not retrieve them.\n- Langfuse cookbook for tracing Ragas scores: https://langfuse.com/guides/cookbook/evaluation_of_rag_with_ragas.\n\nOptional: LlamaIndex has faithfulness evaluators, but I did not retrieve its docs. Don't include it without checking.\n\nNUMBERS\n- Bedrock Guardrails: \nthe sample tutorial uses grounding and relevance thresholds of 0.7.\n https://www.krishnaik.in/ai-tutorials/ai-security/amazon-bedrock-guardrails. This is a tutorial's setting, not a recommendation. Tell readers to tune thresholds on their own data.\n- Azure hybrid example: the docs' example sends 50 text matches to RRF, then to the semantic ranker. https://learn.microsoft.com/en-us/azure/search/hybrid-search-how-to-query. This is an example parameter, not a benchmark.\n- Ragas on a laptop-scale RAG: faithfulness of 68–71% on SciFact and FiQA, 200 samples each. https://arxiv.org/pdf/2602.03731. It is a small, specialised system, so use it only as an example that faithfulness is well below 100%.\n- A pull request widened first-stage recall from 20 to 100 candidates alongside adding metadata filters (effective_date, jurisdiction, version_tag). https://github.com/BhaveshKhaple/legalvault-ai/pull/30. It's a small hobby repo and states no quality gain. Don't present it as evidence of improvement.\n- No source I found gives a latency, cost or percentage-reduction figure for hallucination fixes. Don't invent one. If the writer wants a reranker latency or cost figure, it must be checked against vendor docs.\n\nQUESTIONS PEOPLE ASK\nPhrased as the \"people also ask\" style. I did not capture a live PAA list, so these are inferred from the search targets and the sources.\n- How do you reduce hallucinations in RAG?\n- Why does my RAG chatbot give outdated answers?\n- How do you keep a RAG index up to date?\n- Does RAG eliminate hallucinations? (Sphere: no, it reduces them.)\n- How do you make a RAG system say \"I don't know\"?\n- How do you add citations to RAG answers?\n- What is a grounding check, and how is it different from faithfulness evaluation?\n- Does reranking reduce hallucinations?\n- How do you measure hallucination in RAG? (Ragas faithfulness, context precision.)\n- How do you handle conflicting documents in RAG?\n- How do you reduce hallucinations in LLMs without fine-tuning?\n- Is hybrid search better than vector search for RAG?\n\nSOURCES\nHow to Reduce Hallucinations in RAG Systems | https://galtea.ai/blog/reduce-rag-hallucinations\nRAG Hallucination Prevention | https://www.sphereinc.com/blogs/rag-hallucination-prevention\nEvaluation of RAG pipelines with Ragas - Langfuse | https://langfuse.com/guides/cookbook/evaluation_of_rag_with_ragas\nRagas: how to actually measure your RAG pipeline - DEV Community | https://dev.to/m_t_ramkrushna/ragas-how-to-actually-measure-your-rag-pipeline-faithfulness-context-precisionrecall-relevancy-26\nCUBO: Self-Contained RAG on Consumer Laptops | https://arxiv.org/pdf/2602.03731\nAmazon Bedrock Guardrails now supports Standard tier for contextual grounding checks | https://aws.amazon.com/about-aws/whats-new/2026/10/bedrock-guardrails-grounding-standard/\nCreate your guardrail - Amazon Bedrock | https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html\nAmazon Bedrock Guardrails tutorial (Krish Naik) | https://www.krishnaik.in/ai-tutorials/ai-security/amazon-bedrock-guardrails\nMaster Reranking with Cohere Models | https://docs.cohere.com/docs/reranking-with-cohere\nReranking - quickstart (Cohere) | https://docs.cohere.com/docs/reranking-quickstart\nCitations - Claude Platform Docs | https://platform.claude.com/docs/en/build-with-claude/citations\nSearch results - Claude Platform Docs | https://platform.claude.com/docs/en/build-with-claude/search-results\nHow Do Claude API Citations Differ for Web Search and Your Own Documents? | https://www.vincentschmalbach.com/claude-citations-web-search-vs-supplied-documents/\nBuild a custom RAG agent with LangGraph - Docs by LangChain | https://docs.langchain.com/oss/python/langgraph/agentic-rag\nAgentic RAG with LangGraph and Qdrant | https://qdrant.tech/documentation/tutorials-build-essentials/agentic-rag-langgraph/\nCreate a Hybrid Query - Azure AI Search | https://learn.microsoft.com/en-us/azure/search/hybrid-search-how-to-query\nRelevance and Ranking Overview - Azure AI Search | https://learn.microsoft.com/en-us/azure/search/search-relevance-overview\nPinecone vs Qdrant (2026) | https://myengineeringpath.dev/tools/pinecone-vs-qdrant/\nqdrant-collections-and-payload-filters (skills-library) | https://github.com/Wavefront-Labs/skills-library/blob/main/skills/computing-software/ai-ml-engineering/llm-application-engineering/qdrant-collections-and-payload-filters.md\nlegalvault-ai PR #30: metadata filters + widen first-stage recall | https://github.com/BhaveshKhaple/legalvault-ai/pull/30\n\nGaps for the writer or editor to close before publishing:\n- Current versions of LangGraph, the Anthropic SDK, Ragas and the Cohere SDK.\n- Current Cohere rerank model names.\n- Bedrock ApplyGuardrail field names.\n- Official Ragas docs.\n- Any real incident write-up. Both sources I used are vendor and consultancy blogs, and I found no named postmortem or GitHub issue on stale-document answers. The story ideas are therefore framed as illustrative."
+}
