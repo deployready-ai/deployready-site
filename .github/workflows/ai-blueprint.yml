@@ -33,12 +33,12 @@ jobs:
         if: env.HAS_KEY != 'true'
         run: echo "::notice::ANTHROPIC_API_KEY secret is not set; skipping."
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: env.HAS_KEY == 'true'
         with:
           ref: main
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: env.HAS_KEY == 'true'
         with:
           python-version: "3.12"

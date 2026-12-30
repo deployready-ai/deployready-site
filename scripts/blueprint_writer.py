@@ -199,7 +199,7 @@ SOURCES: one per line as "Title | URL", only pages you actually found with searc
 
 Be accurate. Never invent API names, figures, products or URLs. If you could not confirm a name in official docs, say so."""
 
-WRITER_SYSTEM = """You are the lead writer of DeployReady's "AI Blueprints": production reference architectures for engineers, architects and technical leaders. Write one Blueprint from the research brief, in the structured format requested.
+WRITER_SYSTEM = """You are the lead writer of DeployReady's "AI Blueprints": production reference architectures for engineers, architects and technical leaders. Write one Blueprint from the research brief, as JSON in the format requested.
 
 Voice: human and story-led, like a senior engineer who has run this in production explaining it to a colleague over coffee. Open with a short, specific scenario the reader recognises. Plain English, short sentences, jargon explained the first time it appears. Write as "we" or "DeployReady"; never name or invent individual authors. No hype words (revolutionary, game-changing, unlock, delve, landscape, seamless). Use British-neutral spelling (summarise, optimise). No politics, regulation or legal cases.
 
@@ -292,21 +292,39 @@ def example_json() -> str:
     return json.dumps(keep, ensure_ascii=False, indent=1)
 
 
+def parse_blueprint(text: str) -> Blueprint:
+    """The JSON object in the reply (ignoring any code fence or stray words), checked against the schema."""
+    return Blueprint.model_validate_json(text[text.find("{"):text.rfind("}") + 1])
+
+
 def write(client, brief: str) -> Blueprint:
-    system = WRITER_SYSTEM.replace("{icons}", ", ".join(ICON_NAMES)).replace("{example}", example_json())
-    TH._check_budget("writing", TH.write_worst(len(brief) + len(system)))
-    with client.messages.stream(
-        model=TH.MODEL, max_tokens=TH.WRITE_MAX_TOKENS, output_config={"effort": "medium"},
-        system=[{"type": "text", "text": system}],
-        messages=[{"role": "user", "content": f"Research brief:\n\n{brief}\n\nWrite the Blueprint now."}],
-        output_format=Blueprint,
-    ) as stream:
-        resp = stream.get_final_message()
-    log(f"  writing: stop={resp.stop_reason} in={resp.usage.input_tokens} out={resp.usage.output_tokens}")
-    TH._record(resp, TH.MODEL)
-    if resp.stop_reason in ("refusal", "max_tokens") or resp.parsed_output is None:
-        raise SystemExit(f"Writing failed (stop_reason={resp.stop_reason}).")
-    return resp.parsed_output
+    # The schema goes in the prompt, not in output_format: it is too large for the API to compile
+    # ("compiled grammar is too large"), so the reply is validated here and repaired once if needed.
+    schema = json.dumps(Blueprint.model_json_schema(), separators=(",", ":"))
+    system = (WRITER_SYSTEM.replace("{icons}", ", ".join(ICON_NAMES)).replace("{example}", example_json())
+              + "\n\nReply with one JSON object and nothing else: no code fence, no commentary. "
+              + "It must match this JSON Schema, including every required field:\n" + schema)
+    messages = [{"role": "user", "content": f"Research brief:\n\n{brief}\n\nWrite the Blueprint now."}]
+    sent = len(brief) + len(system)
+    for attempt in (1, 2):
+        TH._check_budget("writing", TH.write_worst(sent))
+        with client.messages.stream(model=TH.MODEL, max_tokens=TH.WRITE_MAX_TOKENS, output_config={"effort": "medium"},
+                                    system=system, messages=messages) as stream:
+            resp = stream.get_final_message()
+        log(f"  writing: stop={resp.stop_reason} in={resp.usage.input_tokens} out={resp.usage.output_tokens}")
+        TH._record(resp, TH.MODEL)
+        if resp.stop_reason in ("refusal", "max_tokens"):
+            raise SystemExit(f"Writing failed (stop_reason={resp.stop_reason}).")
+        text = "".join(b.text for b in resp.content if b.type == "text")
+        try:
+            return parse_blueprint(text)
+        except ValueError as err:  # pydantic's ValidationError is a ValueError
+            log(f"  attempt {attempt}: the reply did not match the schema:\n{str(err)[:2000]}")
+            messages += [{"role": "assistant", "content": resp.content},
+                         {"role": "user", "content": "That did not match the schema:\n" + str(err)[:4000]
+                                                     + "\n\nSend the whole corrected JSON object."}]
+            sent += len(text) + 4000
+    raise SystemExit("Writing failed: the reply did not match the Blueprint schema after one retry.")
 
 
 def steps(ss: list[Step]) -> list:
