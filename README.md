@@ -39,9 +39,9 @@
 python3 scripts/build_pages.py   # after editing scripts/answers_data.py or scripts/blueprints_data.py
 ```
 
-### New Blueprints, twice a week (`.github/workflows/ai-blueprint.yml`)
+### New Blueprints, once a week (`.github/workflows/ai-blueprint.yml`)
 
-Every Monday and Thursday, `scripts/blueprint_writer.py` takes the first `planned` topic from `content/blueprints-backlog.json` (edit it freely to reorder, add or remove topics), researches it with web search, and writes a draft in the Blueprint template: story, step-by-step and before/after diagrams, architecture, budget, problems and fixes, "build it with", FAQ and sources. The draft goes to `content/blueprints/SLUG.json` and an unlisted, noindex page at `/blueprints/drafts/TOKEN/`, and an issue labelled `ai-blueprint` links to it. Run **Actions → Publish AI Blueprint** with the slug to publish or discard it. The model writes only data; the diagrams are drawn by `scripts/diagrams.py`, which also picks each step's icon. Budget per run: `BLUEPRINT_BUDGET_USD` (default $3).
+Every Monday, `scripts/blueprint_writer.py` takes the first `planned` topic from `content/blueprints-backlog.json` (edit it freely to reorder, add or remove topics), researches it with web search, and writes a draft in the Blueprint template: story, step-by-step and before/after diagrams, architecture, budget, problems and fixes, "build it with", FAQ and sources. The draft goes to `content/blueprints/SLUG.json` and an unlisted, noindex page at `/blueprints/drafts/TOKEN/`, and an issue labelled `ai-blueprint` links to it. Run **Actions → Publish AI Blueprint** with the slug to publish or discard it. The model writes only data; the diagrams are drawn by `scripts/diagrams.py`, which also picks each step's icon. Budget per run: `BLUEPRINT_BUDGET_USD` (default $3).
 
 ```bash
 python scripts/blueprint_writer.py generate [--topic "Voice agents with Pipecat"]   # needs ANTHROPIC_API_KEY

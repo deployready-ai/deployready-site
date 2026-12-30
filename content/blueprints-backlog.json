@@ -1,5 +1,5 @@
 {
-  "_note": "Blueprint topic queue, in order. The twice-weekly writer takes the first 'planned' topic. Edit freely: reorder, add or remove. Statuses: planned, drafted, published.",
+  "_note": "Blueprint topic queue, in order. The weekly writer takes the first 'planned' topic. Edit freely: reorder, add or remove. Statuses: planned, drafted, published.",
   "topics": [
     {
       "topic": "Production RAG architecture, explained with diagrams",

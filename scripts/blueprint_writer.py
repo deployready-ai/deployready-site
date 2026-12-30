@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AI Blueprints writer: a new architecture Blueprint twice a week, drafted by Claude and
+"""AI Blueprints writer: a new architecture Blueprint once a week, drafted by Claude and
 published only after human review.
 
     python scripts/blueprint_writer.py generate [--topic "Voice agent with Pipecat"]
@@ -391,10 +391,8 @@ def to_site(bp: Blueprint, found: set[str]) -> tuple[dict, list[str]]:
 
 
 def last_slot(today: date) -> date:
-    """The most recent scheduled day: Monday or Thursday."""
-    while today.weekday() not in (0, 3):
-        today -= timedelta(days=1)
-    return today
+    """The most recent scheduled day: Monday."""
+    return today - timedelta(days=today.weekday())
 
 
 def is_due() -> bool:

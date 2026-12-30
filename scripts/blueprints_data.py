@@ -877,7 +877,7 @@ Nothing in the model was wrong. It did exactly what a reasonable person might do
 ]
 
 
-# ── Blueprints written by the twice-weekly writer (scripts/blueprint_writer.py) ──
+# ── Blueprints written by the weekly writer (scripts/blueprint_writer.py) ──
 # Each lives in content/blueprints/SLUG.json. Published ones join the list above (newest first);
 # drafts render only at an unlisted review URL.
 import json as _json  # noqa: E402
