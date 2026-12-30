@@ -1,9 +1,9 @@
 {
   "slug": "how-to-reduce-hallucinations-in-rag",
-  "status": "draft",
+  "status": "published",
   "draft_token": "03b21e5f96c5",
   "created": "2026-12-30T04:46:55+00:00",
-  "published": null,
+  "published": "2026-12-30T04:57:03+00:00",
   "updated": "December 2026",
   "topic": "Fixing hallucinations in a RAG system",
   "title": "Fixing RAG Hallucinations, Explained",
