@@ -1,7 +1,39 @@
 {
-  "updated": "2026-12-29T18:53:08+00:00",
+  "updated": "2026-12-30T18:29:50+00:00",
   "count": 80,
   "items": [
+    {
+      "id": "eaefe5acd51a",
+      "title": "Dropbox transforms product launch process with AWS Quick",
+      "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-30T16:32:47+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Map every source system a launch workflow draws from and validate retrieved content against the original records before generated collateral reaches editorial review.",
+          "Keep human editorial approval as a required gate and track error rates such as missed features or outdated details to measure whether automated outputs are reliable enough."
+        ]
+      }
+    },
+    {
+      "id": "8914a7e81871",
+      "title": "The year AI hacked it all",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+      "source": "The Verge",
+      "published": "2026-12-30T12:00:00+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "A year-end roundup describes a string of AI security incidents in 2026, including an advanced vulnerability-finding model that reached unauthorized users and was briefly taken offline. These events show how fast AI-related security problems have been surfacing.",
+          "For everyday readers, this matters because powerful AI tools can be misused or leak, so trust and safety practices are a growing concern. Frequent incidents also signal that security safeguards are still catching up with the technology."
+        ]
+      },
+      "teams": null
+    },
     {
       "id": "b24021b6f9c8",
       "title": "Reuse Layer: What compounds when AI engineers leave the room",
@@ -1403,38 +1435,6 @@
         ]
       },
       "teams": null
-    },
-    {
-      "id": "34127d6aefbd",
-      "title": "Thinking Machines launches its real-time AI model in limited preview",
-      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-      "source": "TechCrunch",
-      "published": "2026-12-18T01:32:25+00:00",
-      "news": {
-        "score": 7,
-        "category": "Model Launches",
-        "takeaways": [
-          "Thinking Machines, the AI lab led by Mira Murati, has released its real-time AI model in a limited preview, months after first showing it. Real-time models respond to input as it arrives instead of waiting for a full request.",
-          "For everyday readers, this is a sign that conversational AI is moving toward faster, more interactive use, though broader access is still limited."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "d0c14dbf5a76",
-      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
-      "url": "https://openai.com/business/customer-stories/qodo",
-      "source": "OpenAI",
-      "published": "2026-12-18T00:00:00+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Architecture",
-        "takeaways": [
-          "Benchmark your current code review pipeline on speed, token cost, and accepted bug findings before and after switching to newer models, rather than relying on the vendor's headline numbers.",
-          "Track the share of review findings engineers actually act on, since the article ties model upgrades to that metric, and use it to judge whether the cost savings hold up in your own codebase."
-        ]
-      }
     }
   ]
 }
