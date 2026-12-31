@@ -53,6 +53,10 @@ The homepage shows three Blueprint tiles: anything published in the last 7 days 
 
 The toolkit banner text and link on blueprint pages (`starterKit`) live in `assets/js/config.js` and are applied at page load, so changing them needs no rebuild. Questions from `/ask/` go to `askIntakeEndpoint`, or to the Web3Forms inbox; visitors who tick the opt-in are also subscribed to the newsletter.
 
+### New in AI, explained (`.github/workflows/ai-explainer.yml`)
+
+Every two weeks, `scripts/explainer_writer.py` picks one new release (the first `planned` entry in `content/explainers-queue.json`, else one it finds by searching the web), writes a short explainer and **publishes it without review** at `/blueprints/new/`. It saves nothing unless it found an official source. To remove one, run **Actions → Publish AI explainer** with the slug and `discard`. Tick `review_first` on a manual run to hold a draft instead. Budget per run: `EXPLAINER_BUDGET_USD` (default $1.50).
+
 ## Radar pipeline
 
 ```bash

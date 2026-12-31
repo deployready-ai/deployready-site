@@ -326,7 +326,7 @@ def page_hub():
     <p class="lede">Each blueprint covers when to use the pattern (and when something simpler is better), a system diagram, a realistic latency and cost budget, and the failure modes that take it down in production.</p>
   </div>
 </header>
-
+{bp_tabs("arch")}
 <div class="radar-controls">
   <div class="container">
     <div class="pills" id="bpPills" role="group" aria-label="Filter by category">{pills}</div>
@@ -511,6 +511,114 @@ def bp_sources(b):
       {ver}
       {BP_NOTE}
     </section>"""
+
+
+# ──────────────────────────────────────────────────── New in AI, explained ──
+# Written by scripts/explainer_writer.py into content/explainers/SLUG.json.
+
+EXPLAINER_DIR = ROOT / "content" / "explainers"
+def new_note(x):
+    by = ("reviewed before publishing" if x.get("reviewed") else "published automatically")
+    return ("Written with AI from the official documentation and other public sources, and " + by + ". We have not "
+            "tested this release ourselves. Check the sources before you rely on it.")
+
+
+def load_explainers():
+    items = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(EXPLAINER_DIR.glob("*.json"))]
+    pub = sorted((x for x in items if x["status_page"] == "published"), key=lambda x: x["published"], reverse=True)
+    return pub, [x for x in items if x["status_page"] == "draft"]
+
+
+def bp_tabs(active):
+    """Switch between the two kinds of Blueprint page. Hidden until there is a published explainer."""
+    if not load_explainers()[0]:
+        return ""
+    def tab(href, label, key):
+        cur = ' aria-current="page"' if key == active else ""
+        return f'<a href="{href}"{cur}>{label}</a>'
+    return ('<div class="bp-tabs" role="navigation" aria-label="Blueprint sections"><div class="container">'
+            + tab("/blueprints/", "Architectures", "arch") + tab("/blueprints/new/", "New in AI, explained", "new")
+            + "</div></div>")
+
+
+def page_new_hub():
+    pub = load_explainers()[0]
+    cards = "".join(f"""<article class="bph-card">
+  <div class="bph-top"><span class="bph-cat">{e(x['vendor'])}</span>{new_stamp(x.get('published'))}</div>
+  <h2><a href="/blueprints/new/{x['slug']}/">{e(x['name'])}</a></h2>
+  <p>{e(x['one_line'])}</p>
+  <p class="nx-meta">{e(x['status'])} · checked {e(x['checked'])}</p>
+  <a class="bph-link" href="/blueprints/new/{x['slug']}/">Read the explainer →</a>
+</article>""" for x in pub) or '<div class="empty"><h3>The first explainer is on its way.</h3></div>'
+    body = f"""<header class="page-hero">
+  <div class="container">
+    <span class="eyebrow">AI Blueprints</span>
+    <h1>New in AI, <em>explained.</em></h1>
+    <p class="lede">New tools, frameworks and models in a few minutes each: what they are, what they are good for, when to skip them and how to start.</p>
+  </div>
+</header>
+{bp_tabs("new")}
+<main class="radar-body">
+  <div class="container">
+    <div class="bph-grid">{cards}</div>
+  </div>
+</main>
+"""
+    schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "New in AI, explained",
+              "url": f"{SITE}/blueprints/new/"}
+    extra = "" if pub else '<meta name="robots" content="noindex"/>\n'
+    write("blueprints/new/index.html", head("New in AI, Explained: Tools and Models | DeployReady",
+          "New AI tools, frameworks and models explained: what each is, what it is good for, when to skip it and how to start.",
+          "/blueprints/new/", schema, extra=extra) + nav("blueprints") + body + footer())
+
+
+def page_explainer(x, draft_token=None):
+    path = f"/blueprints/new/drafts/{draft_token}/" if draft_token else f"/blueprints/new/{x['slug']}/"
+    def ul(items):
+        return "<ul>" + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"
+    steps = "".join(f"<li><strong>{e(t)}</strong><p>{e(d)}</p>" + (f'<pre class="bp-code"><code>{e(c)}</code></pre>' if c else "") + "</li>"
+                    for t, d, c in x["steps"])
+    alts = "".join(f"<li><strong>{e(n)}.</strong> {e(t)}</li>" for n, t in x["alternatives"])
+    srcs = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in x["sources"])
+    related = next((b for b in BLUEPRINTS if b["slug"] == x.get("blueprint_slug")), None)
+    rel = f' <a href="/blueprints/{related["slug"]}/">See the Blueprint: {e(related["title"])} →</a>' if related else ""
+    banner = ('<div class="bp-draft-banner">Draft for review. Not published, not linked from the site, '
+              'and hidden from search engines.</div>\n') if draft_token else ""
+    body = banner + f"""<header class="page-hero bp-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><a href="/blueprints/new/">New in AI</a></nav>
+    <h1>{e(x['name'])}</h1>
+    <p class="lede">{e(x['one_line'])}</p>
+    <ul class="nx-facts"><li><span>By</span>{e(x['vendor'])}</li><li><span>Status</span>{e(x['status'])}</li><li><span>Licence</span>{e(x['licence'])}</li><li><span>Checked on</span>{e(x['checked'])}</li></ul>
+    <p class="nx-meta">{e(x['status_note'])}</p>
+  </div>
+</header>
+<main class="bp-detail nx">
+  <div class="container">
+    <section class="bp-sec"><h2>The problem it solves</h2><p>{e(x['problem'])}</p>{ul(x['value'])}</section>
+    <section class="bp-sec nx-two"><div><h2>Use it when</h2>{ul(x['use_when'])}</div><div><h2>Skip it when</h2>{ul(x['skip_when'])}</div></section>
+    <section class="bp-sec"><h2>How to start</h2><ol class="nx-steps">{steps}</ol></section>
+    <section class="bp-sec"><h2>Where it fits</h2><p>{e(x['fits'])}{rel}</p></section>
+    <section class="bp-sec nx-two"><div><h2>Alternatives</h2><ul>{alts}</ul></div><div><h2>Known limits</h2>{ul(x['limits'])}</div></section>
+    <section class="bp-sources"><h2>Sources</h2><ul>{srcs}</ul><p class="bp-versions">{e(new_note(x))}</p></section>
+  </div>
+</main>
+"""
+    schema = {"@context": "https://schema.org", "@type": "TechArticle", "headline": x["name"], "description": x["one_line"],
+              "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": SITE + path}
+    extra = '<meta name="robots" content="noindex, nofollow"/>\n' if draft_token else ""
+    write(path.lstrip("/") + "index.html",
+          head(x["seo_title"], x["seo_desc"], path, schema, "article", extra) + nav("blueprints") + body + footer())
+
+
+def page_explainers():
+    shutil.rmtree(ROOT / "blueprints" / "new", ignore_errors=True)  # so discarded drafts disappear
+    pub, drafts = load_explainers()
+    page_new_hub()
+    for x in pub:
+        page_explainer(x)
+    for x in drafts:
+        page_explainer(x, x["draft_token"])
 
 
 def page_detail(b, draft_token=None):
@@ -1456,7 +1564,8 @@ def last_modified(url):
 
 
 def sitemap():
-    urls = ["/", "/answers/"] + [f"/answers/{a['slug']}/" for a in A.ANSWERS] + ["/ask/", "/labs/", "/radar/", "/blueprints/"] + [f"/blueprints/{b['slug']}/" for b in BLUEPRINTS] + [
+    urls = ["/", "/answers/"] + [f"/answers/{a['slug']}/" for a in A.ANSWERS] + ["/ask/", "/labs/", "/radar/", "/blueprints/"] + [f"/blueprints/{b['slug']}/" for b in BLUEPRINTS] + (
+        ["/blueprints/new/"] + [f"/blueprints/new/{x['slug']}/" for x in load_explainers()[0]] if load_explainers()[0] else []) + [
         "/ship-it/", "/toolkits/"] + [a["path"] for a in RA.ARCHITECTURES] + ["/toolkits/governance/enterprise-ai-policy/", "/about/"]
     thoughts_dir = ROOT / "content" / "thoughts"
     posts = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(thoughts_dir.glob("*.json"))] if thoughts_dir.exists() else []
@@ -1517,6 +1626,7 @@ def main():
     shutil.rmtree(ROOT / "blueprints" / "drafts", ignore_errors=True)
     for b in DRAFTS:
         page_detail(b, b["draft_token"])
+    page_explainers()
     page_ask()
     page_labs()
     page_starter_kit()

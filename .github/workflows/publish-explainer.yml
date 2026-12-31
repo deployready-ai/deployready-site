@@ -1,0 +1,73 @@
+name: Publish AI explainer
+
+# Publishes a held New in AI draft, or discards (removes) a draft or a published explainer.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Slug of the draft (from the review issue)"
+        required: true
+      action:
+        description: "What to do with the draft"
+        required: true
+        type: choice
+        options: [publish, discard]
+        default: publish
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ai-blueprint
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: ${{ inputs.action }}
+        id: run
+        env:
+          SLUG: ${{ inputs.slug }}
+          ACTION: ${{ inputs.action }}
+        run: python scripts/explainer_writer.py "$ACTION" --slug "$SLUG"
+
+      - name: Commit
+        env:
+          SLUG: ${{ inputs.slug }}
+          ACTION: ${{ inputs.action }}
+        run: |
+          git config user.name "deployready-blueprints[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A   # everything the rebuild changed, or the pull below refuses to run
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git commit -m "Explainer: $ACTION $SLUG"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Close the review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ inputs.slug }}
+          ACTION: ${{ inputs.action }}
+          URL: ${{ steps.run.outputs.url }}
+        run: |
+          for n in $(gh issue list --label ai-explainer --state open --json number,body --jq ".[] | select(.body | contains(\"$SLUG\")) | .number"); do
+            if [ "$ACTION" = "publish" ]; then msg="Published: $URL"; else msg="Draft discarded; a queued release goes back in the queue."; fi
+            gh issue close "$n" --comment "$msg"
+          done

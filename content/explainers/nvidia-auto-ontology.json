@@ -1,0 +1,90 @@
+{
+  "slug": "nvidia-auto-ontology",
+  "status_page": "published",
+  "reviewed": false,
+  "draft_token": "2b9f71380279",
+  "created": "2026-12-31T17:07:58+00:00",
+  "published": "2026-12-31T17:07:58+00:00",
+  "checked": "2026-12-31",
+  "topic": "NVIDIA Auto Ontology",
+  "name": "NVIDIA Auto Ontology",
+  "vendor": "NVIDIA",
+  "seo_title": "NVIDIA Auto Ontology Explained: Setup and Limits",
+  "seo_desc": "NVIDIA Auto Ontology drafts a semantic layer from your database metadata and serves it to AI agents. What it does, how to start and its limits.",
+  "one_line": "An open library that drafts a business-meaning layer from your database metadata and serves it to AI agents.",
+  "status": "Available",
+  "status_note": "Code is public on NVIDIA's GitHub. NVIDIA announced it on 21 October 2026 and described it in detail on 17 December 2026.",
+  "licence": "Apache 2.0",
+  "problem": "An agent that writes database queries sees table and column names, not what your business means by them. Sales and finance may count customers or calculate revenue differently. Auto Ontology drafts an ontology, a map of business terms to tables, columns and calculations, for agents to read.",
+  "value": [
+    "Drafts the ontology from schemas, metadata and query history, so experts start from a draft rather than a blank page.",
+    "Serves the same definitions to many agents, through read-only MCP tools or a REST API.",
+    "Ships an evaluation toolkit to compare answers with and without the ontology on your own questions."
+  ],
+  "use_when": [
+    "Questions about your data vary widely.",
+    "Teams or systems define the same term differently.",
+    "Several agents need the same definitions."
+  ],
+  "skip_when": [
+    "You have one small, well-modelled database and a fixed set of questions.",
+    "No business expert can review and certify the draft.",
+    "You need answers from documents: the chat agent does not do that yet."
+  ],
+  "steps": [
+    [
+      "Get the prerequisites",
+      "Docker with Compose v2, uv, and an NVIDIA API key from build.nvidia.com. On Linux, use Docker Engine 28.0 or later.",
+      ""
+    ],
+    [
+      "Clone and configure",
+      "In .env, set DEFAULT_MODELS_API_KEY, AUTH_SECRET, APP_URL, CONNECTION_STRINGS and the three passwords (database, admin and pgAdmin), and fill or delete the per-model key placeholders. The repository's README lists each one.",
+      "git clone https://github.com/NVIDIA/auto-ontology.git && cd auto-ontology\ncp .env.example .env"
+    ],
+    [
+      "Load the sample database",
+      "The quickstart uses Microsoft's Wide World Importers sample, loaded with a script from NVIDIA's evaluation repository.",
+      "docker compose up -d --wait postgres\ngit clone https://github.com/NVIDIA/auto-ontology-eval.git ../auto-ontology-eval\n(cd ../auto-ontology-eval && uv sync && cp .env.example .env && \\\n  POSTGRES_PASSWORD='<the same password>' \\\n  uv run python scripts/seed/seed_wwi.py --database-name wideworldimporters --drop)"
+    ],
+    [
+      "Start it and ask a question",
+      "Open http://localhost:3000, sign in as the admin, turn on Semantic Compilation under Settings, Configurations, then ask a question in Chat.",
+      "docker compose up -d --build"
+    ]
+  ],
+  "fits": "It sits between your databases and your agents: the agent looks up what a term means before it writes a query. NVIDIA's first use case is structured data (text-to-SQL).",
+  "blueprint_slug": "mcp-enterprise-tool-gateway",
+  "alternatives": [
+    [
+      "Plain text-to-SQL with the schema",
+      "Less to run, and NVIDIA says it may be enough for a small, well-modelled source."
+    ],
+    [
+      "A semantic layer you already have",
+      "Keep it. NVIDIA says Auto Ontology complements existing layers and can exchange definitions through Apache Ossie YAML."
+    ]
+  ],
+  "limits": [
+    "By default, models run on NVIDIA's hosted API, so check what schema and data details may be sent there before connecting real data. Self-hosted and other compatible endpoints can be configured.",
+    "The output is a first draft. NVIDIA says experts must test, refine and certify it, and agents can still pick the wrong context or write incorrect SQL.",
+    "Text-to-SQL is the only use case today.",
+    "Hard questions remain hard: NVIDIA reports first place on the BEAVER benchmark with 14.1% execution accuracy (with Claude Opus 5.5, as of 10 December 2026). Its benchmark results compare whole systems, not the ontology alone."
+  ],
+  "sources": [
+    [
+      "NVIDIA Auto Ontology repository and README",
+      "https://github.com/NVIDIA/auto-ontology"
+    ],
+    [
+      "NVIDIA Technical Blog: Ground Agents in Business Context",
+      "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/"
+    ],
+    [
+      "NVIDIA Blog: Agent Toolkit expands",
+      "https://blogs.nvidia.com/blog/enterprise-platforms-agent-toolkit/"
+    ]
+  ],
+  "review_notes": [],
+  "cost_usd": 0
+}

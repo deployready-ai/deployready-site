@@ -51,6 +51,7 @@ SITE = TH.SITE
 TH.MODEL = os.environ.get("BLUEPRINT_MODEL") or "claude-opus-5-5"
 TH.RESEARCH_MODEL = os.environ.get("BLUEPRINT_RESEARCH_MODEL") or "claude-sonnet-5-5"
 TH.RUN_BUDGET_USD = float(os.environ.get("BLUEPRINT_BUDGET_USD") or 3.00)
+TH.BUDGET_VAR = "BLUEPRINT_BUDGET_USD"
 TH.MAX_SEARCHES = 8
 TH.WRITE_MAX_TOKENS = 32000
 log, gh_output, norm_url, now_iso, slugify = TH.log, TH.gh_output, TH.norm_url, TH.now_iso, TH.slugify
@@ -258,7 +259,7 @@ def month_year() -> str:
 
 # ─────────────────────────────────────────────────────────── generate ──
 
-def research(client, topic: str) -> tuple[str, set[str]]:
+def research(client, topic: str, system: str = RESEARCH_SYSTEM) -> tuple[str, set[str]]:
     today = datetime.now(timezone.utc).strftime("%d %B %Y")
     messages = [{"role": "user", "content": f"Today is {today}.\n\n{topic}\n\nResearch now, then write the brief."}]
     tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": TH.MAX_SEARCHES}]
@@ -266,7 +267,7 @@ def research(client, topic: str) -> tuple[str, set[str]]:
     prev_input = 0
     for _ in range(TH.MAX_RESEARCH_TURNS):
         TH._check_budget("a research turn", TH.research_turn_worst(prev_input) + TH.write_worst(40000))
-        with client.messages.stream(model=TH.RESEARCH_MODEL, max_tokens=TH.RESEARCH_MAX_TOKENS, system=RESEARCH_SYSTEM,
+        with client.messages.stream(model=TH.RESEARCH_MODEL, max_tokens=TH.RESEARCH_MAX_TOKENS, system=system,
                                     tools=tools, messages=messages, output_config={"effort": "medium"}) as stream:
             resp = stream.get_final_message()
         log(f"  research turn: stop={resp.stop_reason} in={resp.usage.input_tokens} out={resp.usage.output_tokens}")

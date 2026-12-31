@@ -1,0 +1,103 @@
+name: New in AI - explainer (every two weeks)
+
+# Every second Wednesday, Claude picks one new AI release (from content/explainers-queue.json, else by
+# searching the web), writes a short explainer and publishes it. Remove one with "Publish AI explainer"
+# (action: discard). Tick "review_first" on a manual run to hold it as a draft instead.
+on:
+  schedule:
+    - cron: "11 6 * * 3,4"   # weekly trigger; the script skips unless two weeks have passed. Thursday retries
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional release name (leave empty to let it choose)"
+        required: false
+        default: ""
+      review_first:
+        description: "Hold as a draft for review instead of publishing"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ai-blueprint
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - name: Skip until the API key is configured
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::ANTHROPIC_API_KEY secret is not set; skipping."
+
+      - uses: actions/checkout@v5
+        if: env.HAS_KEY == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        if: env.HAS_KEY == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        if: env.HAS_KEY == 'true'
+        run: pip install -r scripts/requirements.txt
+
+      - name: Research and write the explainer
+        id: gen
+        if: env.HAS_KEY == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EXPLAINER_BUDGET_USD: ${{ vars.EXPLAINER_BUDGET_USD }}
+          TOPIC: ${{ inputs.topic }}
+          IF_DUE: ${{ github.event_name == 'schedule' && '--if-due' || '' }}
+          REVIEW: ${{ inputs.review_first && '--review-first' || '' }}
+        run: python scripts/explainer_writer.py generate --topic "$TOPIC" $IF_DUE $REVIEW
+
+      - name: Commit
+        if: env.HAS_KEY == 'true' && steps.gen.outputs.skip != 'true'
+        env:
+          TITLE: ${{ steps.gen.outputs.title }}
+          STATE: ${{ steps.gen.outputs.state }}
+        run: |
+          git config user.name "deployready-blueprints[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Explainer $STATE: $TITLE"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Open a notice issue
+        if: env.HAS_KEY == 'true' && steps.gen.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.gen.outputs.title }}
+          STATE: ${{ steps.gen.outputs.state }}
+          SLUG: ${{ steps.gen.outputs.slug }}
+          URL: ${{ steps.gen.outputs.url }}
+          COST: ${{ steps.gen.outputs.cost }}
+          NOTES: ${{ steps.gen.outputs.notes }}
+        run: |
+          gh label create ai-explainer --color 1D4ED8 --description "New in AI explainer" --force
+          cat > body.md <<BODY
+          **New in AI** explainer, $STATE: $URL
+          (It may take a minute or two to appear while the site redeploys.)
+
+          **Slug:** \`$SLUG\` · **Cost:** \$$COST
+          **Notes:** $NOTES
+
+          Worth a look: is the status still right, and do the "How to start" commands match the official docs?
+
+          To remove it (or publish a held draft): **Actions → Publish AI explainer → Run workflow**, enter the slug and choose **discard** or **publish**.
+          BODY
+          gh issue create --title "Explainer $STATE: $TITLE" --label ai-explainer --body-file body.md

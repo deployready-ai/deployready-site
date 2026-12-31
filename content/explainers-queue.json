@@ -1,0 +1,5 @@
+{
+  "_note": "Optional. Releases you want explained, in order; the writer takes the first 'planned' one, otherwise it chooses by itself. Add a name and the maker's site under 'official'. 'skip' lists releases never to choose.",
+  "releases": [],
+  "skip": []
+}

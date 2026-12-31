@@ -92,10 +92,13 @@ def research_turn_worst(prev_input: int) -> float:
         + MAX_SEARCHES * WEB_SEARCH_USD
 
 
+BUDGET_VAR = "THOUGHTS_BUDGET_USD"   # the setting each writer tells you to raise
+
+
 def _check_budget(step: str, worst: float) -> None:
     if SPEND["usd"] + worst > RUN_BUDGET_USD:
         raise SystemExit(f"Stopping before {step}: spent ${SPEND['usd']:.2f}, this step could cost up to ${worst:.2f}, "
-                         f"budget ${RUN_BUDGET_USD:.2f}. Nothing was published. Raise THOUGHTS_BUDGET_USD if needed.")
+                         f"budget ${RUN_BUDGET_USD:.2f}. Nothing was published. Raise {BUDGET_VAR} if needed.")
 
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
