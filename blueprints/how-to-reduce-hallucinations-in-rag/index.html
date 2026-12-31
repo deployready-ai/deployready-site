@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/css/brand.css?v=5ae0b146"/>
+<link rel="stylesheet" href="/assets/css/brand.css?v=afd6c4fb"/>
 <link rel="stylesheet" href="/assets/css/components.css?v=55edb1b3"/>
 <link rel="stylesheet" href="/assets/css/light.css?v=1f041be5"/>
 </head>
@@ -50,7 +50,9 @@
     <div class="bp-hero-tags"><span class="bph-cat cat-chat-rag on-dark">Chat &amp; RAG</span><span class="bp-badge cx-prod dark">Production-Grade</span><span class="new-stamp" data-new-until="2027-01-06" hidden>New</span><span class="bp-updated">Updated December 2026</span></div>
     <h1>Fixing RAG Hallucinations, Explained</h1>
     <p class="lede">Most RAG hallucinations are not the model inventing facts. They start upstream: the right passage was never retrieved, the index served an old version, or the prompt let the model improvise. This blueprint adds a chain of controls to a working RAG system: version-aware ingestion, filtered hybrid retrieval, reranking, an answer-or-abstain rule, a citation for each claim, a grounding check, and evaluation that scores retrieval and generation separately.</p>
-    <div class="bp-metrics"><div class="bp-metric"><span>Candidates retrieved</span><strong>50–100</strong></div><div class="bp-metric"><span>Passages to the model</span><strong>5–8</strong></div><div class="bp-metric"><span>Answer time</span><strong>p95 &lt; 6 s</strong></div><div class="bp-metric"><span>Cost / 1,000 answers</span><strong>$6–$20 + rerank</strong></div></div>
+    <div class="bp-metrics-head"><h2>At a glance: planning targets</h2>
+      <p>Estimates for the production design on this page, not measured results. <a href="#budget">See the latency and cost budget</a>.</p></div>
+    <div class="bp-metrics"><div class="bp-metric"><span>Candidates retrieved</span><strong>50–100</strong><p>Passages the search pulls from your documents for each question.</p></div><div class="bp-metric"><span>Passages to the model</span><strong>5–8</strong><p>The best of those after reranking. The answer is written from these.</p></div><div class="bp-metric"><span>Answer time</span><strong>p95 &lt; 6 s</strong><p>95 in 100 answers arrive within 6 seconds. A retry takes longer.</p></div><div class="bp-metric"><span>Cost / 1,000 answers</span><strong>$6–$20</strong><p>Model fees. Reranker and infrastructure costs are extra.</p></div></div>
   </div>
 </header>
 

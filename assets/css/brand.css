@@ -208,8 +208,14 @@ footer a:hover{color:#fff;}
 .bp-hero h1{font-size:46px;}
 .bp-hero-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px;}
 .bp-hero-tags .bp-badge{margin:0;}
+.bp-hero .lede{max-width:940px;}
+.bp-metrics-head{margin-top:32px;}
+.bp-metrics-head h2{font-size:21px;margin-bottom:4px;}
+.bp-metrics-head p{font-size:13.5px;line-height:1.6;}
+.bp-metrics-head a{color:inherit;text-decoration:underline;}
+.bp-metric p{font-size:12.5px;line-height:1.55;margin-top:6px;}
 .bp-updated{font-size:12px;color:rgba(255,255,255,0.45);margin-left:6px;}
-.bp-metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px;border:1px solid rgba(255,255,255,0.12);border-radius:0;overflow:hidden;background:rgba(255,255,255,0.03);}
+.bp-metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;border:1px solid rgba(255,255,255,0.12);border-radius:0;overflow:hidden;background:rgba(255,255,255,0.03);}
 .bp-metric{padding:16px 20px;border-right:1px solid rgba(255,255,255,0.1);}
 .bp-metric:last-child{border-right:0;}
 .bp-metric span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:6px;}

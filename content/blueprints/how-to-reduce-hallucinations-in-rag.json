@@ -36,19 +36,23 @@
   "metrics": [
     [
       "Candidates retrieved",
-      "50–100"
+      "50–100",
+      "Passages the search pulls from your documents for each question."
     ],
     [
       "Passages to the model",
-      "5–8"
+      "5–8",
+      "The best of those after reranking. The answer is written from these."
     ],
     [
       "Answer time",
-      "p95 < 6 s"
+      "p95 < 6 s",
+      "95 in 100 answers arrive within 6 seconds. A retry takes longer."
     ],
     [
       "Cost / 1,000 answers",
-      "$6–$20 + rerank"
+      "$6–$20",
+      "Model fees. Reranker and infrastructure costs are extra."
     ]
   ],
   "use": [

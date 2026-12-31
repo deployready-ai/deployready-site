@@ -515,7 +515,9 @@ def bp_sources(b):
 
 def page_detail(b, draft_token=None):
     path = f"/blueprints/drafts/{draft_token}/" if draft_token else f"/blueprints/{b['slug']}/"
-    metrics = "".join(f'<div class="bp-metric"><span>{e(k)}</span><strong>{e(v)}</strong></div>' for k, v in b["metrics"])
+    # Each metric is [label, value] or [label, value, one line saying what it means].
+    metrics = "".join(f'<div class="bp-metric"><span>{e(k)}</span><strong>{e(v)}</strong>'
+                      + "".join(f"<p>{e(n)}</p>" for n in note) + "</div>" for k, v, *note in b["metrics"])
     rows = "".join(f'<tr><td><span class="yes">✓</span>{e(u)}</td><td><span class="no">✕</span>{e(a)}</td></tr>'
                    for u, a in zip(b["use"], b["avoid"]))
     budget = "".join(f'<tr><td>{e(c)}</td><td class="num">{e(l)}</td><td class="num">{e(cost)}</td><td class="note">{e(n)}</td></tr>'
@@ -546,6 +548,8 @@ def page_detail(b, draft_token=None):
     <div class="bp-hero-tags"><span class="bph-cat cat-{cat_slug(b['category'])} on-dark">{e(b['category'])}</span>{badges(b, dark=True)}{new_stamp(b.get('published'))}<span class="bp-updated">Updated {e(b.get('updated', UPDATED))}</span></div>
     <h1>{e(b['title'])}</h1>
     <p class="lede">{e(b['summary'])}</p>
+    <div class="bp-metrics-head"><h2>At a glance: planning targets</h2>
+      <p>Estimates for the production design on this page, not measured results. <a href="#budget">See the latency and cost budget</a>.</p></div>
     <div class="bp-metrics">{metrics}</div>
   </div>
 </header>

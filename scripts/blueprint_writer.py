@@ -97,6 +97,7 @@ class Architecture(BaseModel):
 class Metric(BaseModel):
     label: str
     value: str
+    note: str
 
 
 class BudgetRow(BaseModel):
@@ -214,7 +215,7 @@ Field rules:
 - bottleneck: one or two sentences on how this kind of system usually fails.
 - tags: 8 to 14 lowercase search phrases and component names.
 - story_title: one short, vivid sentence. story_text: 3 short paragraphs separated by a blank line; **bold** allowed for the key fact.
-- metrics: exactly 4 headline figures (short label, short value).
+- metrics: exactly 4 headline planning targets (short label, short value, and note: one plain sentence of at most 90 characters saying what the figure means to someone who has not read the page).
 - use and avoid: exactly 4 each, one sentence each. "avoid" points to the simpler alternative.
 - flow: the step-by-step diagram. heading "How it works, step by step"; intro 2 or 3 sentences with **bold** lane names; 2 or 3 lanes, each with 3 to 6 steps. Step title at most 24 characters, detail at most 45 characters. Tones: neutral for set-up or background pipelines, good for the main path.
 - icon (on every step): one of {icons}. Choose the one that best fits the step.
@@ -347,7 +348,7 @@ def to_site(bp: Blueprint, found: set[str]) -> tuple[dict, list[str]]:
         "category": bp.category, "complexity": bp.complexity, "summary": bp.summary.strip(),
         "bottleneck": bp.bottleneck.strip(), "tags": [t.strip().lower() for t in bp.tags][:14],
         "story": {"title": bp.story_title.strip(), "text": bp.story_text.strip()},
-        "metrics": [[m.label, m.value] for m in bp.metrics][:4],
+        "metrics": [[m.label, m.value, m.note] for m in bp.metrics][:4],
         "use": bp.use[:4], "avoid": bp.avoid[:4],
         "flow": {"heading": bp.flow.heading, "intro": bp.flow.intro, "title": bp.flow.title, "caption": bp.flow.caption,
                  "lanes": [{"label": ln.label, "tone": ln.tone, "steps": steps(ln.steps)} for ln in bp.flow.lanes]},
