@@ -1,0 +1,107 @@
+{
+  "slug": "amazon-bedrock-managed-agents-for-openai",
+  "status_page": "draft",
+  "reviewed": false,
+  "draft_token": "ee2a0b265a18",
+  "created": "2026-12-31T17:14:38+00:00",
+  "published": null,
+  "checked": "2026-12-31",
+  "topic": "Amazon Bedrock Managed Agents for OpenAI",
+  "name": "Amazon Bedrock Managed Agents for OpenAI",
+  "vendor": "AWS (built on OpenAI's agent harness)",
+  "seo_title": "Amazon Bedrock Managed Agents for OpenAI, explained",
+  "seo_desc": "Amazon Bedrock Managed Agents for OpenAI runs OpenAI's Codex agent loop as a managed AWS service in preview. What it does, when to use it and its limits.",
+  "one_line": "A preview AWS service that runs OpenAI's Codex agent loop on Amazon Bedrock, while the agent's tools run on compute you control.",
+  "status": "Preview",
+  "status_note": "As of AWS's blog post of around 28 December 2026, the service is in public preview in select AWS Regions, following a limited preview announced in April 2026.",
+  "licence": "Not stated",
+  "problem": "Teams building long-running agents that remember earlier steps usually have to build and operate the agent loop themselves. The agent loop is the cycle of calling the model, running tools and feeding results back, and it needs somewhere safe to keep conversation state. AWS says Bedrock Managed Agents for OpenAI (BMA) runs that loop for you, calls the model on Amazon Bedrock, keeps the conversation and compacts long context.",
+  "value": [
+    "AWS says the agent loop and session history run on Bedrock, so you do not operate them yourself.",
+    "AWS says inference and session state stay inside AWS, and access is controlled through IAM.",
+    "Tools run in your own environment, such as your own AgentCore Gateway or container."
+  ],
+  "use_when": [
+    "You already run on AWS and want OpenAI's Codex-style agents without running the agent loop yourself.",
+    "Your governance rules require model inference and conversation state to stay inside your AWS account.",
+    "You want tool execution on compute you control, with access managed by IAM roles."
+  ],
+  "skip_when": [
+    "You need a stable, generally available service with published quotas, SLAs and long-term pricing.",
+    "Your chosen AWS Region is not on the supported list, or you cannot set up IAM roles.",
+    "You want to use models other than OpenAI's, or an agent harness other than Codex."
+  ],
+  "steps": [
+    [
+      "Read the overview and concepts",
+      "Start with the AWS Bedrock User Guide page for BMA. It explains who runs what: the loop and session history on Bedrock, inference under your session role, and MCP tools in your own gateway.",
+      ""
+    ],
+    [
+      "Check prerequisites and Region",
+      "A secondary write-up lists Python 3.12 or later, AWS CLI v2, the openai[bedrock] package at 3.29.0 or later, boto3, two IAM identities and access to a supported OpenAI model in your Region. Confirm these, and the Region list, against the AWS pages before you rely on them.",
+      ""
+    ],
+    [
+      "Create an agent and a session",
+      "AWS's blog uses the OpenAI Python SDK with the Amazon Bedrock provider. You create an agent once with POST /openai/v1/agents, which stores the model, instructions, tools and IAM role, then create a session with POST /openai/v1/agents/sessions. The blog has the full code and install step.",
+      ""
+    ],
+    [
+      "Give the agent compute",
+      "To let the agent run commands, follow the AgentCore Runtime guide. Per that page, your container runs codex exec-server, which connects out to BMA, and the guide provides a Dockerfile and sample code.",
+      ""
+    ]
+  ],
+  "fits": "BMA sits in the orchestration layer of an agent system: AWS runs the loop and stores state, while your tools sit behind your own AgentCore Gateway or container. It suits teams designing a single-agent architecture on AWS where tool access is tightly controlled.",
+  "blueprint_slug": "ai-agent-architecture",
+  "alternatives": [
+    [
+      "Amazon Bedrock AgentCore",
+      "BMA builds on AgentCore for its runtime and gateway. Using AgentCore directly gives more control, but you take on more of the agent loop yourself."
+    ],
+    [
+      "Build the loop yourself with the OpenAI SDKs or Codex",
+      "This gives full control and is not tied to a preview service, but you run the loop, state and context handling yourself."
+    ],
+    [
+      "LangSmith Managed Agents v0.10 (LangChain)",
+      "LangChain says this release adds browser use and async subagents. We have not looked into it in depth."
+    ]
+  ],
+  "limits": [
+    "It is a preview, available in select Regions only, so APIs and Regions may change.",
+    "Requests are signed with SigV4 and authorised by IAM, not an OpenAI API key, so you need AWS IAM setup first.",
+    "Tool execution runs on compute you provide and pay for. During the preview, a secondary source citing AWS says there is no separate BMA charge, but standard model inference and AWS resource costs still apply.",
+    "It is tied to OpenAI models and the Codex harness. We found no independent benchmarks, post-preview pricing, SLAs or published quotas."
+  ],
+  "sources": [
+    [
+      "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+      "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+    ],
+    [
+      "Amazon Bedrock Managed Agents for OpenAI (BMA) (preview) – Amazon Bedrock User Guide",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html"
+    ],
+    [
+      "Get started with Amazon Bedrock Managed Agents (with OpenAI) on AgentCore Runtime",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-bma.html"
+    ],
+    [
+      "Amazon Bedrock now offers OpenAI models, Codex, and Managed Agents (Limited Preview)",
+      "https://aws.amazon.com/about-aws/whats-new/2026/04/bedrock-openai-models-codex-managed-agents/"
+    ],
+    [
+      "AWS Launches Bedrock Managed Agents for OpenAI in Preview (secondary)",
+      "https://letsdatascience.com/news/aws-launches-bedrock-managed-agents-for-openai-in-preview-51bbe92d"
+    ],
+    [
+      "AWS Bedrock Managed Agents Runs the Codex Loop for You (secondary)",
+      "https://dev.to/paullovelace/aws-bedrock-managed-agents-runs-the-codex-loop-for-you-no-separate-preview-fee-but-tools-stay-on-52gj"
+    ]
+  ],
+  "review_notes": [],
+  "cost_usd": 0.3,
+  "brief": "Let me read the docs pages fully.\nRELEASE:\nAmazon Bedrock Managed Agents for OpenAI (BMA), made by AWS and built on OpenAI's agent harness. I chose it as the most searchable release from the last 14 days that you can try and that has official documentation. It also has lasting use, because it is a new service, not a version bump.\n\n- **What it is:** \nBMA runs OpenAI's Codex agent loop as a managed capability on Amazon Bedrock. Inference and session state stay on Bedrock, and tool execution stays on compute you control.\n\n- **Date:** AWS's announcement blog post was indexed as published about 3 days before 31 Dec 2026, so roughly 28 Dec. I did not see an exact date on the page.\n- **History:** this is not the first appearance. AWS announced \nOpenAI models, Codex and Managed Agents powered by OpenAI as three offerings in limited preview\n in an April 2026 \"What's New\" post. The December post covers the new public preview.\n\nSTATUS:\nPreview. The current AWS user guide page is titled \"(preview)\", and the AgentCore guide also says it is in preview. The newest official information I found is the AWS blog post from about 28 Dec 2026. A secondary source says \nit is in preview in select AWS Regions\n, and AWS points to its Supported Regions and Endpoints page for the list. I did not check that list myself.\n\nPricing, as reported by a secondary source that cites AWS: \nthere is no separate charge for BMA during the preview\n. You still pay standard rates for OpenAI model inference and for the AWS resources your agents use. I found no licence terms and no post-preview pricing.\n\nPROBLEM AND VALUE:\nTeams building long-running, stateful agents usually have to build and run the agent loop themselves. AWS says BMA \nruns the agent loop, calls the model on Amazon Bedrock, and keeps the conversation\n. AWS also says it handles \ncompacting long context\n.\n\nAWS's docs say the split of responsibilities is:\n- The API and agent loop run on Bedrock, operated by AWS.\n- Session history stays on Bedrock until you delete the session.\n- Model inference runs as your session role.\n- AgentCore Gateway MCP tools run in your own gateway.\n\nThe pitch is governance: inference and state stay inside AWS, and commands run in your own environment. These are AWS's claims. I did not test them.\n\nHOW TO START:\nOnly what the official pages show. I did not see an exact install command in the excerpts I retrieved, so I am not quoting one.\n\n1. Read the overview and concepts: https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html\n2. The AWS blog's \"Getting started\" section says to \ncreate a session with no execution environment\n. It gives this flow, which AWS describes as using the OpenAI Python SDK with the Amazon Bedrock provider:\n   - Create an agent once with `POST /openai/v1/agents`. This stores the model, instructions, tools and IAM role, and returns an `agent_id`.\n   - Create a session with `POST /openai/v1/agents/sessions`.\n   - In Python, the blog's code uses `from openai import OpenAI`, `from openai.providers import bedrock`, and `client.beta.agents`.\n   - The endpoint is `https://bedrock.{region}.amazonaws.com/openai/v1`.\n   - The blog gives the full code and the install step: https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/\n3. To give the agent compute, follow the AgentCore Runtime guide. Per that page, the container runs `codex exec-server`, which connects out to BMA. The guide has a Dockerfile and sample code: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-bma.html\n\nPrerequisites, from a secondary write-up of AWS's example: Python 3.12 or later, AWS CLI v2, and the `openai[bedrock]` package at version 3.29.0 or later. You also need boto3, two IAM identities, and access to a supported OpenAI model in your Region. Check these against the AWS pages before relying on them.\n\nLIMITS:\n- It is a preview, so APIs and Regions can change. It is available in select Regions only.\n- Requests are signed with SigV4 and authorised by IAM, not an OpenAI API key. That means you need AWS IAM setup first.\n- Tool execution runs on compute you provide and pay for. That compute is not part of the managed loop.\n- It is tied to OpenAI models and the Codex harness.\n- I found no independent benchmarks, post-preview pricing, SLAs or published quotas. One secondary article says AWS did not publish some operational numbers. I found no substantive criticism beyond that.\n\nALTERNATIVES:\n- LangChain's managed agents. LangSmith Managed Agents v0.10 \nadds browser use and async subagents\n. This was in the news feed; I did not research it further.\n- Amazon Bedrock AgentCore, which BMA builds on for runtime and gateway.\n- Building the loop yourself with the OpenAI SDKs or Codex.\n- Anthropic's Claude models on AWS (Opus 5.6 and Sonnet 5.6 were in the news feed). I did not compare these.\n\nSOURCES:\nIntroducing Amazon Bedrock Managed Agents for OpenAI (preview) | https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/\nAmazon Bedrock Managed Agents for OpenAI (BMA) (preview) – Amazon Bedrock User Guide | https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html\nGet started with Amazon Bedrock Managed Agents (with OpenAI) on AgentCore Runtime | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-bma.html\nAmazon Bedrock now offers OpenAI models, Codex, and Managed Agents (Limited Preview) | https://aws.amazon.com/about-aws/whats-new/2026/04/bedrock-openai-models-codex-managed-agents/\nAWS Launches Bedrock Managed Agents for OpenAI in Preview (secondary) | https://letsdatascience.com/news/aws-launches-bedrock-managed-agents-for-openai-in-preview-51bbe92d\nAWS Bedrock Managed Agents Runs the Codex Loop for You (secondary) | https://dev.to/paullovelace/aws-bedrock-managed-agents-runs-the-codex-loop-for-you-no-separate-preview-fee-but-tools-stay-on-52gj\nManaged Agents v0.10: Browser Use and Async Subagents | https://www.langchain.com/blog/managed-deep-agents-browser-use-and-asynchronous-subagents"
+}

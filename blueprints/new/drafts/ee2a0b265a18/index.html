@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Amazon Bedrock Managed Agents for OpenAI, explained</title>
+<meta name="description" content="Amazon Bedrock Managed Agents for OpenAI runs OpenAI&#x27;s Codex agent loop as a managed AWS service in preview. What it does, when to use it and its limits."/>
+<link rel="canonical" href="https://deployready.ai/blueprints/new/drafts/ee2a0b265a18/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://deployready.ai/blueprints/new/drafts/ee2a0b265a18/"/>
+<meta property="og:title" content="Amazon Bedrock Managed Agents for OpenAI, explained"/>
+<meta property="og:description" content="Amazon Bedrock Managed Agents for OpenAI runs OpenAI&#x27;s Codex agent loop as a managed AWS service in preview. What it does, when to use it and its limits."/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta property="og:site_name" content="DeployReady"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="theme-color" content="#0f1c2e"/>
+<meta name="robots" content="noindex, nofollow"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Amazon Bedrock Managed Agents for OpenAI", "description": "A preview AWS service that runs OpenAI's Codex agent loop on Amazon Bedrock, while the agent's tools run on compute you control.", "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": "https://deployready.ai/blueprints/new/drafts/ee2a0b265a18/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css?v=43dda150"/>
+<link rel="stylesheet" href="/assets/css/components.css?v=55edb1b3"/>
+<link rel="stylesheet" href="/assets/css/light.css?v=04d03b35"/>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#1c2530;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/ask/">Ask an Expert</a></li>
+    <li><a href="/answers/">Answers</a></li>
+    <li><a href="/blueprints/" aria-current="page">AI Blueprints</a></li>
+    <li><a href="/radar/">Daily AI News</a></li>
+    <li><a href="/thoughts/">Deep Dives</a></li>
+    <li><a href="/ship-it/">AI Strategy Lab</a></li>
+    <li><a href="/labs/">Learn by Doing</a></li>
+    <li><a href="/toolkits/">Toolkit</a></li>
+    <li><a href="/about/">About Us</a></li>
+  </ul>
+  <a class="nav-cta" href="/answers/will-ai-take-my-job/#check-your-own-risk-in-5-minutes">Check My Job Risk</a>
+</nav>
+<div class="bp-draft-banner">Draft for review. Not published, not linked from the site, and hidden from search engines.</div>
+<header class="page-hero bp-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><a href="/blueprints/new/">New in AI</a></nav>
+    <h1>Amazon Bedrock Managed Agents for OpenAI</h1>
+    <p class="lede">A preview AWS service that runs OpenAI&#x27;s Codex agent loop on Amazon Bedrock, while the agent&#x27;s tools run on compute you control.</p>
+    <ul class="nx-facts"><li><span>By</span>AWS (built on OpenAI&#x27;s agent harness)</li><li><span>Status</span>Preview</li><li><span>Licence</span>Not stated</li><li><span>Checked on</span>2026-12-31</li></ul>
+    <p class="nx-meta">As of AWS&#x27;s blog post of around 28 December 2026, the service is in public preview in select AWS Regions, following a limited preview announced in April 2026.</p>
+  </div>
+</header>
+<main class="bp-detail nx">
+  <div class="container">
+    <section class="bp-sec"><h2>The problem it solves</h2><p>Teams building long-running agents that remember earlier steps usually have to build and operate the agent loop themselves. The agent loop is the cycle of calling the model, running tools and feeding results back, and it needs somewhere safe to keep conversation state. AWS says Bedrock Managed Agents for OpenAI (BMA) runs that loop for you, calls the model on Amazon Bedrock, keeps the conversation and compacts long context.</p><ul><li>AWS says the agent loop and session history run on Bedrock, so you do not operate them yourself.</li><li>AWS says inference and session state stay inside AWS, and access is controlled through IAM.</li><li>Tools run in your own environment, such as your own AgentCore Gateway or container.</li></ul></section>
+    <section class="bp-sec nx-two"><div><h2>Use it when</h2><ul><li>You already run on AWS and want OpenAI&#x27;s Codex-style agents without running the agent loop yourself.</li><li>Your governance rules require model inference and conversation state to stay inside your AWS account.</li><li>You want tool execution on compute you control, with access managed by IAM roles.</li></ul></div><div><h2>Skip it when</h2><ul><li>You need a stable, generally available service with published quotas, SLAs and long-term pricing.</li><li>Your chosen AWS Region is not on the supported list, or you cannot set up IAM roles.</li><li>You want to use models other than OpenAI&#x27;s, or an agent harness other than Codex.</li></ul></div></section>
+    <section class="bp-sec"><h2>How to start</h2><ol class="nx-steps"><li><strong>Read the overview and concepts</strong><p>Start with the AWS Bedrock User Guide page for BMA. It explains who runs what: the loop and session history on Bedrock, inference under your session role, and MCP tools in your own gateway.</p></li><li><strong>Check prerequisites and Region</strong><p>A secondary write-up lists Python 3.12 or later, AWS CLI v2, the openai[bedrock] package at 3.29.0 or later, boto3, two IAM identities and access to a supported OpenAI model in your Region. Confirm these, and the Region list, against the AWS pages before you rely on them.</p></li><li><strong>Create an agent and a session</strong><p>AWS&#x27;s blog uses the OpenAI Python SDK with the Amazon Bedrock provider. You create an agent once with POST /openai/v1/agents, which stores the model, instructions, tools and IAM role, then create a session with POST /openai/v1/agents/sessions. The blog has the full code and install step.</p></li><li><strong>Give the agent compute</strong><p>To let the agent run commands, follow the AgentCore Runtime guide. Per that page, your container runs codex exec-server, which connects out to BMA, and the guide provides a Dockerfile and sample code.</p></li></ol></section>
+    <section class="bp-sec"><h2>Where it fits</h2><p>BMA sits in the orchestration layer of an agent system: AWS runs the loop and stores state, while your tools sit behind your own AgentCore Gateway or container. It suits teams designing a single-agent architecture on AWS where tool access is tightly controlled. <a href="/blueprints/ai-agent-architecture/">See the Blueprint: AI Agent Architecture, Explained →</a></p></section>
+    <section class="bp-sec nx-two"><div><h2>Alternatives</h2><ul><li><strong>Amazon Bedrock AgentCore.</strong> BMA builds on AgentCore for its runtime and gateway. Using AgentCore directly gives more control, but you take on more of the agent loop yourself.</li><li><strong>Build the loop yourself with the OpenAI SDKs or Codex.</strong> This gives full control and is not tied to a preview service, but you run the loop, state and context handling yourself.</li><li><strong>LangSmith Managed Agents v0.10 (LangChain).</strong> LangChain says this release adds browser use and async subagents. We have not looked into it in depth.</li></ul></div><div><h2>Known limits</h2><ul><li>It is a preview, available in select Regions only, so APIs and Regions may change.</li><li>Requests are signed with SigV4 and authorised by IAM, not an OpenAI API key, so you need AWS IAM setup first.</li><li>Tool execution runs on compute you provide and pay for. During the preview, a secondary source citing AWS says there is no separate BMA charge, but standard model inference and AWS resource costs still apply.</li><li>It is tied to OpenAI models and the Codex harness. We found no independent benchmarks, post-preview pricing, SLAs or published quotas.</li></ul></div></section>
+    <section class="bp-sources"><h2>Sources</h2><ul><li><a href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/" target="_blank" rel="noopener">Introducing Amazon Bedrock Managed Agents for OpenAI (preview)</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html" target="_blank" rel="noopener">Amazon Bedrock Managed Agents for OpenAI (BMA) (preview) – Amazon Bedrock User Guide</a></li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-bma.html" target="_blank" rel="noopener">Get started with Amazon Bedrock Managed Agents (with OpenAI) on AgentCore Runtime</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/04/bedrock-openai-models-codex-managed-agents/" target="_blank" rel="noopener">Amazon Bedrock now offers OpenAI models, Codex, and Managed Agents (Limited Preview)</a></li><li><a href="https://letsdatascience.com/news/aws-launches-bedrock-managed-agents-for-openai-in-preview-51bbe92d" target="_blank" rel="noopener">AWS Launches Bedrock Managed Agents for OpenAI in Preview (secondary)</a></li><li><a href="https://dev.to/paullovelace/aws-bedrock-managed-agents-runs-the-codex-loop-for-you-no-separate-preview-fee-but-tools-stay-on-52gj" target="_blank" rel="noopener">AWS Bedrock Managed Agents Runs the Codex Loop for You (secondary)</a></li></ul><p class="bp-versions">Written with AI from the official documentation and other public sources, and published automatically. We have not tested this release ourselves. Check the sources before you rely on it.</p></section>
+  </div>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#1c2530;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>Plain-English answers about AI, plus production playbooks for teams.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/ask/">Ask an Expert</a></li>
+        <li><a href="/labs/">Learn by Doing</a></li>
+        <li><a href="/answers/">Answers</a></li>
+        <li><a href="/radar/">Daily AI News</a></li>
+        <li><a href="/thoughts/">Deep Dives</a></li>
+        <li><a href="/blueprints/">AI Blueprints</a></li>
+        <li><a href="/ship-it/">AI Strategy Lab</a></li>
+        <li><a href="/toolkits/">Toolkit</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/assets/js/config.js?v=393a2881"></script>
+<script src="/assets/js/site.js?v=21af4550" defer></script>
+</body>
+</html>
