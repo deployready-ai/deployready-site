@@ -52,7 +52,7 @@
     <p class="lede">An AI agent is a language model in a loop: it decides the next step, calls a tool, reads the result and repeats until the job is done. This blueprint covers the version you can trust with real work: a small set of well-described tools, hard limits on steps and spend, approval before anything irreversible, and a trace of every decision.</p>
     <div class="bp-metrics-head"><h2>At a glance: planning targets</h2>
       <p>Estimates for the production design on this page, not measured results. <a href="#budget">See the latency and cost budget</a>.</p></div>
-    <div class="bp-metrics"><div class="bp-metric"><span>Steps per task</span><strong>3–8 typical</strong></div><div class="bp-metric"><span>Task time</span><strong>p95 &lt; 30 s</strong></div><div class="bp-metric"><span>Cost / 1,000 tasks</span><strong>$20–$80</strong></div><div class="bp-metric"><span>Step cap</span><strong>15 per task</strong></div></div>
+    <div class="bp-metrics"><div class="bp-metric"><span>Steps per task</span><strong>3–8 typical</strong><p>Rounds of deciding, acting and reading the result in one task.</p></div><div class="bp-metric"><span>Task time</span><strong>p95 &lt; 30 s</strong><p>95 in 100 tasks finish within 30 seconds, not counting approvals.</p></div><div class="bp-metric"><span>Cost / 1,000 tasks</span><strong>$20–$80</strong><p>Estimated model fees. Tools and infrastructure are extra.</p></div><div class="bp-metric"><span>Step cap</span><strong>15 per task</strong><p>A hard limit, so a confused agent stops instead of looping.</p></div></div>
   </div>
 </header>
 

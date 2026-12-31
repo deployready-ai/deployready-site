@@ -52,7 +52,7 @@
     <p class="lede">Retrieval-augmented generation (RAG) answers questions from your own documents. This blueprint covers the version that survives real users: clean ingestion, hybrid search, a reranker, answers with citations, and a grounding check that says &quot;I don&#x27;t know&quot; instead of guessing.</p>
     <div class="bp-metrics-head"><h2>At a glance: planning targets</h2>
       <p>Estimates for the production design on this page, not measured results. <a href="#budget">See the latency and cost budget</a>.</p></div>
-    <div class="bp-metrics"><div class="bp-metric"><span>Retrieval</span><strong>&lt; 300 ms</strong></div><div class="bp-metric"><span>Answer</span><strong>p95 &lt; 4 s</strong></div><div class="bp-metric"><span>Cost / 1,000 answers</span><strong>$5–$15</strong></div><div class="bp-metric"><span>Grounded answers</span><strong>target &gt; 95%</strong></div></div>
+    <div class="bp-metrics"><div class="bp-metric"><span>Retrieval</span><strong>&lt; 300 ms</strong><p>Time to find the passages that the answer is written from.</p></div><div class="bp-metric"><span>Answer</span><strong>p95 &lt; 4 s</strong><p>95 in 100 answers are complete within 4 seconds.</p></div><div class="bp-metric"><span>Cost / 1,000 answers</span><strong>$5–$15</strong><p>Estimated model and reranker fees. Search infrastructure is extra.</p></div><div class="bp-metric"><span>Grounded answers</span><strong>target &gt; 95%</strong><p>Share of answers where the retrieved passages back every claim.</p></div></div>
   </div>
 </header>
 

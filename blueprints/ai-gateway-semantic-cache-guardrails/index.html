@@ -52,7 +52,7 @@
     <p class="lede">Every model call in the enterprise goes through one gateway, which routes across providers with automatic failover, redacts PII, enforces policy-as-code, and charges token spend back to departments. A semantic cache answers repeat questions without a model call, cutting cost and latency.</p>
     <div class="bp-metrics-head"><h2>At a glance: planning targets</h2>
       <p>Estimates for the production design on this page, not measured results. <a href="#budget">See the latency and cost budget</a>.</p></div>
-    <div class="bp-metrics"><div class="bp-metric"><span>Gateway overhead</span><strong>p95 &lt; 60 ms</strong></div><div class="bp-metric"><span>Cache hit response</span><strong>&lt; 50 ms</strong></div><div class="bp-metric"><span>Cache hit rate</span><strong>15–40% (FAQ-style traffic)</strong></div><div class="bp-metric"><span>Provider failover</span><strong>&lt; 2 s</strong></div></div>
+    <div class="bp-metrics"><div class="bp-metric"><span>Gateway overhead</span><strong>p95 &lt; 60 ms</strong><p>Time the gateway adds in 95 of 100 requests. Model time is extra.</p></div><div class="bp-metric"><span>Cache hit response</span><strong>&lt; 50 ms</strong><p>A repeated question is answered from the cache, with no model call.</p></div><div class="bp-metric"><span>Cache hit rate</span><strong>15–40% (FAQ-style traffic)</strong><p>Share of requests the cache can answer. Varies with your traffic.</p></div><div class="bp-metric"><span>Provider failover</span><strong>&lt; 2 s</strong><p>Time to switch to another model provider when one fails.</p></div></div>
   </div>
 </header>
 

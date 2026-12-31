@@ -52,7 +52,7 @@
     <p class="lede">A supervisor model breaks a task down, routes each sub-task to a specialised worker agent, and merges the results. Step caps, durable state checkpoints and human approval gates keep autonomy bounded and auditable.</p>
     <div class="bp-metrics-head"><h2>At a glance: planning targets</h2>
       <p>Estimates for the production design on this page, not measured results. <a href="#budget">See the latency and cost budget</a>.</p></div>
-    <div class="bp-metrics"><div class="bp-metric"><span>Routing decision</span><strong>&lt; 1.5 s</strong></div><div class="bp-metric"><span>Task completion</span><strong>p95 &lt; 45 s</strong></div><div class="bp-metric"><span>Cost / 1,000 tasks</span><strong>$40–$120</strong></div><div class="bp-metric"><span>Step cap</span><strong>12 per task</strong></div></div>
+    <div class="bp-metrics"><div class="bp-metric"><span>Routing decision</span><strong>&lt; 1.5 s</strong><p>Time for the supervisor to plan and pick which worker goes next.</p></div><div class="bp-metric"><span>Task completion</span><strong>p95 &lt; 45 s</strong><p>95 in 100 tasks finish within 45 seconds, not counting approvals.</p></div><div class="bp-metric"><span>Cost / 1,000 tasks</span><strong>$40–$120</strong><p>Estimated model fees. Tools and infrastructure are extra.</p></div><div class="bp-metric"><span>Step cap</span><strong>12 per task</strong><p>A hard limit, so agents cannot keep delegating in circles.</p></div></div>
   </div>
 </header>
 

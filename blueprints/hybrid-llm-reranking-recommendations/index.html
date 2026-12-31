@@ -52,7 +52,7 @@
     <p class="lede">Vector and keyword retrieval pull a few hundred candidates in milliseconds, business rules filter them, and an LLM re-ranks a short list using live session intent, cart state and inventory. A cached fast path keeps pages responsive while the LLM layer handles ambiguous, intent-heavy queries.</p>
     <div class="bp-metrics-head"><h2>At a glance: planning targets</h2>
       <p>Estimates for the production design on this page, not measured results. <a href="#budget">See the latency and cost budget</a>.</p></div>
-    <div class="bp-metrics"><div class="bp-metric"><span>Candidate retrieval</span><strong>p95 &lt; 40 ms</strong></div><div class="bp-metric"><span>Fast-path response</span><strong>p95 &lt; 300 ms</strong></div><div class="bp-metric"><span>LLM re-rank</span><strong>p95 &lt; 1.2 s (async)</strong></div><div class="bp-metric"><span>Cost / 1,000 requests</span><strong>$0.50–$3</strong></div></div>
+    <div class="bp-metrics"><div class="bp-metric"><span>Candidate retrieval</span><strong>p95 &lt; 40 ms</strong><p>Time to pull a few hundred possible items from the catalogue.</p></div><div class="bp-metric"><span>Fast-path response</span><strong>p95 &lt; 300 ms</strong><p>The page gets recommendations without waiting for the LLM.</p></div><div class="bp-metric"><span>LLM re-rank</span><strong>p95 &lt; 1.2 s (async)</strong><p>The LLM reorders the shortlist in the background.</p></div><div class="bp-metric"><span>Cost / 1,000 requests</span><strong>$0.50–$3</strong><p>Estimated running cost, mostly LLM re-ranking.</p></div></div>
   </div>
 </header>
 

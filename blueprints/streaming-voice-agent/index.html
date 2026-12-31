@@ -52,7 +52,7 @@
     <p class="lede">Telephony or WebRTC audio streams through speech-to-text, a fast turn manager and LLM, and text-to-speech, with every stage overlapping. Barge-in handling lets callers interrupt naturally while each turn stays inside an 800 ms voice-to-voice budget.</p>
     <div class="bp-metrics-head"><h2>At a glance: planning targets</h2>
       <p>Estimates for the production design on this page, not measured results. <a href="#budget">See the latency and cost budget</a>.</p></div>
-    <div class="bp-metrics"><div class="bp-metric"><span>Voice-to-voice</span><strong>p50 &lt; 800 ms</strong></div><div class="bp-metric"><span>LLM time to first token</span><strong>&lt; 350 ms</strong></div><div class="bp-metric"><span>Barge-in stop</span><strong>&lt; 150 ms</strong></div><div class="bp-metric"><span>Cost / 1,000 calls</span><strong>$150–$400 (4 min avg)</strong></div></div>
+    <div class="bp-metrics"><div class="bp-metric"><span>Voice-to-voice</span><strong>p50 &lt; 800 ms</strong><p>Half of replies start within 800 ms of the caller finishing.</p></div><div class="bp-metric"><span>LLM time to first token</span><strong>&lt; 350 ms</strong><p>Wait before the model starts producing its reply.</p></div><div class="bp-metric"><span>Barge-in stop</span><strong>&lt; 150 ms</strong><p>How quickly the agent goes quiet when the caller interrupts.</p></div><div class="bp-metric"><span>Cost / 1,000 calls</span><strong>$150–$400 (4 min avg)</strong><p>Speech, model and phone charges for calls averaging four minutes.</p></div></div>
   </div>
 </header>
 

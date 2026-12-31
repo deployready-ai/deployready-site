@@ -52,7 +52,7 @@
     <p class="lede">How product teams put an MCP layer in front of their product so AI assistants and agents can use it safely: turning backend APIs into a small set of task-level tools, designing schemas the model can follow, validating every call, returning errors the model can recover from, and securing it all with OAuth. End to end, with working Python and TypeScript code for the 2026-07-28 MCP specification.</p>
     <div class="bp-metrics-head"><h2>At a glance: planning targets</h2>
       <p>Estimates for the production design on this page, not measured results. <a href="#budget">See the latency and cost budget</a>.</p></div>
-    <div class="bp-metrics"><div class="bp-metric"><span>Tools per server</span><strong>5–15, task-level</strong></div><div class="bp-metric"><span>MCP layer overhead</span><strong>p95 &lt; 50 ms</strong></div><div class="bp-metric"><span>Tool error rate</span><strong>Target &lt; 2%</strong></div><div class="bp-metric"><span>Spec version</span><strong>2026-07-28</strong></div></div>
+    <div class="bp-metrics"><div class="bp-metric"><span>Tools per server</span><strong>5–15, task-level</strong><p>A few tools that each do a whole job, not one per API endpoint.</p></div><div class="bp-metric"><span>MCP layer overhead</span><strong>p95 &lt; 50 ms</strong><p>Time the MCP layer adds in 95 of 100 calls. Your API&#x27;s time is extra.</p></div><div class="bp-metric"><span>Tool error rate</span><strong>Target &lt; 2%</strong><p>Aim for fewer than 2 failed tool calls in every 100.</p></div><div class="bp-metric"><span>Spec version</span><strong>2026-07-28</strong><p>The Model Context Protocol release the code on this page targets.</p></div></div>
   </div>
 </header>
 

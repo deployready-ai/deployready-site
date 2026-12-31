@@ -91,10 +91,10 @@ In the pilot, things go sideways. Asked to "chase Acme's overdue invoices", the 
 The API was fine; it was designed for developers who read documentation. **The model is a new kind of client**: it only sees names, descriptions and schemas, and it learns from error messages. The team rebuilt the layer around six task-level tools, typed IDs, a preview-then-confirm step for sending, and errors that say what to do next. Wrong-tool calls dropped to near zero. This blueprint is that rebuild.""",
     },
     "metrics": [
-        ("Tools per server", "5–15, task-level"),
-        ("MCP layer overhead", "p95 < 50 ms"),
-        ("Tool error rate", "Target < 2%"),
-        ("Spec version", "2026-07-28"),
+        ("Tools per server", "5–15, task-level", "A few tools that each do a whole job, not one per API endpoint."),
+        ("MCP layer overhead", "p95 < 50 ms", "Time the MCP layer adds in 95 of 100 calls. Your API's time is extra."),
+        ("Tool error rate", "Target < 2%", "Aim for fewer than 2 failed tool calls in every 100."),
+        ("Spec version", "2026-07-28", "The Model Context Protocol release the code on this page targets."),
     ],
     "use": [
         "Your customers want to use your product from AI assistants and agents (ChatGPT, Claude, Copilot, IDEs) without you building each integration.",
