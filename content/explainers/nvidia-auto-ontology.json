@@ -15,21 +15,16 @@
   "status": "Available",
   "status_note": "Code is public on NVIDIA's GitHub. NVIDIA announced it on 21 October 2026 and described it in detail on 17 December 2026.",
   "licence": "Apache 2.0",
-  "problem": "An agent that writes database queries sees table and column names, not what your business means by them. Sales and finance may count customers or calculate revenue differently. Auto Ontology drafts an ontology, a map of business terms to tables, columns and calculations, for agents to read.",
-  "value": [
-    "Drafts the ontology from schemas, metadata and query history, so experts start from a draft rather than a blank page.",
-    "Serves the same definitions to many agents, through read-only MCP tools or a REST API.",
-    "Ships an evaluation toolkit to compare answers with and without the ontology on your own questions."
-  ],
+  "problem": "An agent that writes database queries sees table and column names, not what your business means by them. It can write SQL that runs cleanly and still answers the wrong question. Auto Ontology drafts an ontology, a map of business terms to tables, columns, joins and calculations, which the agent looks up before it writes a query.",
   "use_when": [
-    "Questions about your data vary widely.",
-    "Teams or systems define the same term differently.",
-    "Several agents need the same definitions."
+    "People ask varied questions about your data, so you cannot write and test a query for each one in advance.",
+    "Teams or systems use the same word differently, such as “customer” or “revenue”, and agents must follow one agreed meaning.",
+    "Several agents or assistants query the same data, and you want to maintain the definitions once rather than in every prompt."
   ],
   "skip_when": [
-    "You have one small, well-modelled database and a fixed set of questions.",
-    "No business expert can review and certify the draft.",
-    "You need answers from documents: the chat agent does not do that yet."
+    "You have one small, well-modelled database and a fixed set of questions. NVIDIA says direct SQL may be enough.",
+    "Nobody who knows the business can review the draft. An unreviewed ontology can repeat a wrong assumption in every answer.",
+    "Your answers live in documents. The chat agent does not answer from uploaded documents yet."
   ],
   "steps": [
     [
@@ -83,8 +78,57 @@
     [
       "NVIDIA Blog: Agent Toolkit expands",
       "https://blogs.nvidia.com/blog/enterprise-platforms-agent-toolkit/"
+    ],
+    [
+      "Auto Ontology architecture notes",
+      "https://github.com/NVIDIA/auto-ontology/blob/main/docs/architecture.md"
     ]
   ],
   "review_notes": [],
-  "cost_usd": 0
+  "cost_usd": 0,
+  "challenges": [
+    {
+      "title": "Column names do not say what the data means",
+      "example": "Say a table has columns called amt, amt_net and dt_eff. Someone asks for last month’s sales. The agent has to guess which amount and which date count.",
+      "solution": "During the build it samples up to 1,000 rows per table, profiles the values and infers date formats. A language model then writes a description for each column and names business terms with synonyms, so “sales” can lead to the right column.",
+      "your_part": "These descriptions are a model’s guesses. Someone who knows the data needs to read and correct them."
+    },
+    {
+      "title": "Joins are undeclared, or there is more than one",
+      "example": "Say a customer record holds both a delivery city and a postal city. “Revenue in Pennsylvania” changes depending on which one the query joins.",
+      "solution": "Declared keys are used first. Where none exists, it searches for likely matches, asks a model to choose and checks the choice against real values: the link needs matching rows and a target key without duplicates. Where several links compete, one becomes the default.",
+      "your_part": "Check the default join is the one your business means. In NVIDIA’s own sample query it is the delivery city."
+    },
+    {
+      "title": "Teams calculate the same metric differently",
+      "example": "Say sales counts revenue when an order is placed and finance when it is invoiced. Two agents give two numbers and both look right.",
+      "solution": "Reviewed SQL can be saved under a business term. Every agent that looks up the term gets the same calculation, and each term links back to its source tables and columns.",
+      "your_part": "You decide which definition is right; NVIDIA’s docs do not say how it would settle a conflict for you. Marking a term as certified is a label only and does not change what the agent retrieves. Automatic metric SQL is off by default."
+    },
+    {
+      "title": "A query runs but the answer is wrong",
+      "example": "Say the agent filters on state = “Pennsylvania” while the column stores “PA”. The query returns nothing, and a careless agent reports zero sales.",
+      "solution": "When a filter matches nothing, a check sends the stored values back to the model so it can fix the query. Another check flags joins that would count rows twice. Table and column names are verified, and unknown ones get the closest real name suggested.",
+      "your_part": "The checks are narrow: the double-counting one only covers some single-column joins. Test with questions whose correct answers you already know."
+    }
+  ],
+  "walkthroughs": [
+    {
+      "question": "What was revenue for the USB food flash drive - sushi roll in Pennsylvania in June 2015?",
+      "steps": [
+        "The agent looks up the business terms involved: invoice line (revenue), stock item, state and invoice.",
+        "It joins invoice line to invoice, customer, city and state.",
+        "It checks the filter values against the data, then runs the query."
+      ],
+      "outcome": "NVIDIA’s README shows $588.80, from 3 invoice lines."
+    },
+    {
+      "question": "What was the return on ad spend for the same product in June 2015?",
+      "steps": [
+        "The agent, connected through MCP, searches for “ad spend”.",
+        "It finds no term, because the sample database holds no advertising data."
+      ],
+      "outcome": "In NVIDIA’s example it computes no figure. It offers June 2015 revenue instead and asks whether another source tracks ad spend."
+    }
+  ]
 }

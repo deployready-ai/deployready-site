@@ -580,6 +580,13 @@ def page_explainer(x, draft_token=None):
                     for t, d, c in x["steps"])
     alts = "".join(f"<li><strong>{e(n)}.</strong> {e(t)}</li>" for n, t in x["alternatives"])
     srcs = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in x["sources"])
+    cases = "".join(f'''<article class="nx-case"><h3>{e(c['title'])}</h3>
+      <dl><dt>Example</dt><dd>{e(c['example'])}</dd><dt>How it helps</dt><dd>{e(c['solution'])}</dd><dt>Still on you</dt><dd>{e(c['your_part'])}</dd></dl></article>'''
+                    for c in x["challenges"])
+    walks = "".join(f'''<article class="nx-case"><h3>“{e(w['question'])}”</h3><ol>{"".join(f"<li>{e(t)}</li>" for t in w["steps"])}</ol>
+      <p><strong>Result:</strong> {e(w['outcome'])}</p></article>''' for w in x["walkthroughs"])
+    if walks:
+        walks = f'<section class="bp-sec"><h2>Worked examples</h2><p>From the maker’s own documentation; we have not reproduced them.</p>{walks}</section>'
     related = next((b for b in BLUEPRINTS if b["slug"] == x.get("blueprint_slug")), None)
     rel = f' <a href="/blueprints/{related["slug"]}/">See the Blueprint: {e(related["title"])} →</a>' if related else ""
     banner = ('<div class="bp-draft-banner">Draft for review. Not published, not linked from the site, '
@@ -595,7 +602,8 @@ def page_explainer(x, draft_token=None):
 </header>
 <main class="bp-detail nx">
   <div class="container">
-    <section class="bp-sec"><h2>The problem it solves</h2><p>{e(x['problem'])}</p>{ul(x['value'])}</section>
+    <section class="bp-sec"><h2>The problem it solves</h2><p>{e(x['problem'])}</p>{cases}</section>
+    {walks}
     <section class="bp-sec nx-two"><div><h2>Use it when</h2>{ul(x['use_when'])}</div><div><h2>Skip it when</h2>{ul(x['skip_when'])}</div></section>
     <section class="bp-sec"><h2>How to start</h2><ol class="nx-steps">{steps}</ol></section>
     <section class="bp-sec"><h2>Where it fits</h2><p>{e(x['fits'])}{rel}</p></section>
