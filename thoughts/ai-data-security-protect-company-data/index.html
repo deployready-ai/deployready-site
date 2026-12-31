@@ -188,7 +188,16 @@
     if found.tier == 5:
         audit_log(user, request_id, &quot;blocked: Tier 5&quot;)
         raise Blocked(&quot;Please remove payment or account details and try again.&quot;)
-</code></pre></section><section class="th-sec" id="stopping-llm-data-leakage-in-answers"><h2>Stopping LLM data leakage in answers</h2><p>Most teams put all their effort into what goes into the model and send whatever comes out straight to the user. But a model can reveal sensitive information even when the prompt was clean. It can infer something from context, retrieval can pull in a document the user shouldn't see, or it can repeat a detail from earlier in the conversation. <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener">OWASP lists sensitive information disclosure</a> among the top risks for language-model applications.</p>
+</code></pre>
+<h3>How do I stop users sending protected health information to an LLM?</h3>
+<p>Check every request on your own servers before it reaches the model, and do not rely on users or on the system prompt.</p>
+<ol>
+<li><strong>Put one gateway in front of every model call</strong>, so no app or script can skip the check.</li>
+<li><strong>Detect health information</strong> with patterns for record and insurance numbers, plus a classifier for diagnoses, treatments and medicines written in ordinary words. Include uploaded files and retrieved documents, not just the chat box.</li>
+<li><strong>Block the whole request</strong>, and tell the user why and where to take it instead: an approved route or a person.</li>
+<li><strong>Log the event, not the content</strong>: who, when, which app and the rule that fired.</li>
+<li><strong>Test with realistic examples</strong> and track what slips through. No detector catches everything, so also train users and limit which tools they can use.</li>
+</ol></section><section class="th-sec" id="stopping-llm-data-leakage-in-answers"><h2>Stopping LLM data leakage in answers</h2><p>Most teams put all their effort into what goes into the model and send whatever comes out straight to the user. But a model can reveal sensitive information even when the prompt was clean. It can infer something from context, retrieval can pull in a document the user shouldn't see, or it can repeat a detail from earlier in the conversation. <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener">OWASP lists sensitive information disclosure</a> among the top risks for language-model applications.</p>
 <p>Two output checks close the gap:</p>
 <ol>
 <li><strong>Filter.</strong> Turn sensitive specifics into general statements. "Account A-2291 generated $340,000 this quarter" becomes "This account is a significant revenue contributor", unless the user is entitled to the detail.</li>

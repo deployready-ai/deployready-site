@@ -24,7 +24,7 @@ ANSWERS = [
         "q": "Will AI take my job? What the 2026 evidence actually shows",
         "audience": "Job Seekers & Professionals",
         "updated": "December 2026",
-        "modified": "2026-12-21",
+        "modified": "2026-12-31",
         "minutes": 11,
         "short": "Probably not in the next few years, but it will change it. The best 2026 research finds no rise in unemployment among workers most exposed to AI. The pressure shows up instead in hiring: young people starting out in AI-exposed jobs are finding it harder to get hired. Your risk depends on your tasks, not your job title. If most of your day is routine work done at a screen, start changing what you do now. If your work mixes judgment, people and expertise, AI is more likely to make you more productive than replace you.",
         "body": [
@@ -52,7 +52,7 @@ ANSWERS = [
             }),
 
             ("h", "Why tasks matter more than job titles"),
-            ("p", "AI doesn't take jobs; it takes tasks. Every job is a bundle of tasks, and AI is much better at some than others. A paralegal, a marketer and a software developer all have tasks AI now does well, and tasks it still can't."),
+            ("p", "AI doesn't take jobs; it takes tasks. Every job is a bundle of tasks, and AI is much better at some than others. A paralegal, a marketer and a software developer all have tasks AI now does well, and tasks it still can't. If you are thinking of moving towards AI work itself, see [is AI a good career](/answers/is-ai-a-good-career/)."),
             ("table", {
                 "head": ["Task type", "AI exposure", "Examples"],
                 "rows": [
@@ -558,7 +558,7 @@ ANSWERS = [
         "q": "How do I start learning AI with no coding background?",
         "audience": "Students & Learners",
         "updated": "December 2026",
-        "modified": "2026-12-21",
+        "modified": "2026-12-31",
         "minutes": 10,
         "short": "Start by using AI, not studying it. Pick one assistant, use it every day on real tasks for two weeks, and take one short free course alongside: Elements of AI, Anthropic's AI Fluency course or DeepLearning.AI's Generative AI for Everyone. Then build one small project that saves you real time. You don't need to code for most AI skills employers want. Learn prompting, checking output and protecting data first, and add no-code automation if you want more.",
         "body": [
@@ -624,7 +624,7 @@ ANSWERS = [
             ("p", "These line up closely with what employers hire for; see [the AI skills employers want in 2027](/answers/ai-skills-employers-want/)."),
 
             ("h", "When it's worth learning to code"),
-            ("p", "If you enjoy the automation stage and want to build AI tools for others, learn basic Python and how to call AI models through their APIs. That opens up technical roles. Our free [hands-on labs](/labs/) and [AI Blueprints](/blueprints/) show how real AI systems are built when you're ready."),
+            ("p", "If you enjoy the automation stage and want to build AI tools for others, learn basic Python and how to call AI models through their APIs. That opens up technical roles. Our free [hands-on labs](/labs/) and [AI Blueprints](/blueprints/) show how real AI systems are built when you're ready. To see how those tools fit together, start with our [AI agent architecture diagrams](/blueprints/ai-agent-architecture/). Weighing it as a job? Read [is AI a good career](/answers/is-ai-a-good-career/)."),
 
             ("h", "Common mistakes"),
             ("ul", [

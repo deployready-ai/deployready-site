@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>MCP Enterprise Tool Gateway | DeployReady</title>
-<meta name="description" content="ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway…"/>
+<title>Enterprise MCP Gateway: Architecture and Design</title>
+<meta name="description" content="An enterprise MCP gateway gives every AI agent governed access to ERP, CRM and SQL tools, with identity, RBAC, rate limits and audit in one place."/>
 <link rel="canonical" href="https://deployready.ai/blueprints/mcp-enterprise-tool-gateway/"/>
 <meta property="og:type" content="article"/>
 <meta property="og:url" content="https://deployready.ai/blueprints/mcp-enterprise-tool-gateway/"/>
-<meta property="og:title" content="MCP Enterprise Tool Gateway | DeployReady"/>
-<meta property="og:description" content="ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway…"/>
+<meta property="og:title" content="Enterprise MCP Gateway: Architecture and Design"/>
+<meta property="og:description" content="An enterprise MCP gateway gives every AI agent governed access to ERP, CRM and SQL tools, with identity, RBAC, rate limits and audit in one place."/>
 <meta property="og:image" content="https://deployready.ai/og-image.png"/>
 <meta property="og:site_name" content="DeployReady"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta name="theme-color" content="#0f1c2e"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MCP Enterprise Tool Gateway", "description": "ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.", "about": "Agentic Systems", "keywords": "MCP, Model Context Protocol, RBAC, OAuth, tool registry, audit, ERP, CRM, SQL", "author": {"@type": "Organization", "name": "DeployReady"}, "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": "https://deployready.ai/blueprints/mcp-enterprise-tool-gateway/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MCP Enterprise Tool Gateway", "description": "ERPs, CRMs and SQL databases are exposed to every agent through one enterprise MCP (Model Context Protocol) gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.", "about": "Agentic Systems", "keywords": "MCP, Model Context Protocol, RBAC, OAuth, tool registry, audit, ERP, CRM, SQL", "author": {"@type": "Organization", "name": "DeployReady"}, "publisher": {"@type": "Organization", "name": "DeployReady"}, "mainEntityOfPage": "https://deployready.ai/blueprints/mcp-enterprise-tool-gateway/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -49,7 +49,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/blueprints/">Blueprints</a><span>/</span><span>Agentic Systems</span></nav>
     <div class="bp-hero-tags"><span class="bph-cat cat-agentic-systems on-dark">Agentic Systems</span><span class="bp-badge cx-prod dark">Production-Grade</span><span class="bp-updated">Updated December 2026</span></div>
     <h1>MCP Enterprise Tool Gateway</h1>
-    <p class="lede">ERPs, CRMs and SQL databases are exposed to every agent through one Model Context Protocol gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.</p>
+    <p class="lede">ERPs, CRMs and SQL databases are exposed to every agent through one enterprise MCP (Model Context Protocol) gateway, replacing brittle per-agent API wrappers. The gateway enforces identity, RBAC, rate limits and audit centrally, so new agents get governed tool access on day one.</p>
     <div class="bp-metrics-head"><h2>At a glance: planning targets</h2>
       <p>Estimates for the production design on this page, not measured results. <a href="#budget">See the latency and cost budget</a>.</p></div>
     <div class="bp-metrics"><div class="bp-metric"><span>Gateway overhead</span><strong>p95 &lt; 50 ms</strong><p>Time the gateway adds in 95 of 100 calls. Backend time is extra.</p></div><div class="bp-metric"><span>Backend tool call</span><strong>Target &lt; 1.5 s</strong><p>Time for the ERP, CRM or database behind the gateway to respond.</p></div><div class="bp-metric"><span>Infra / 1,000 calls</span><strong>$0.05–$0.30</strong><p>Cost of running the gateway itself. Model fees are not included.</p></div><div class="bp-metric"><span>Audit coverage</span><strong>100% of calls</strong><p>Every tool call is logged.</p></div></div>
@@ -112,7 +112,10 @@
 </article></div>
     </section>
     
-    
+    <section class="bp-sec" id="faq">
+      <h2>Questions people ask</h2>
+      <div class="bp-faq"><details class="bp-faq-item"><summary>What is an enterprise MCP gateway?</summary><p>A single service that sits between AI agents and company systems. Agents discover and call tools through it using the Model Context Protocol, and it applies identity, permissions, rate limits and audit logging to every call.</p></details><details class="bp-faq-item"><summary>How is an MCP gateway different from an API gateway?</summary><p>An API gateway routes requests to endpoints. An MCP gateway also publishes a catalogue of task-level tools that a model can understand, checks the arguments the model produces, and decides which tools each user and agent may use.</p></details><details class="bp-faq-item"><summary>How does authentication work through the gateway?</summary><p>The gateway exchanges the user&#x27;s sign-in token for a short-lived backend credential, so the agent acts with that user&#x27;s permissions. Avoid one shared admin account, which lets an agent read records the user can&#x27;t.</p></details><details class="bp-faq-item"><summary>Does an MCP gateway add much latency?</summary><p>It shouldn&#x27;t. Our planning target is under 50 ms at p95 for the gateway itself, with cached token exchange and in-process policy checks. The backend system usually takes far longer.</p></details><details class="bp-faq-item"><summary>When don&#x27;t you need an MCP gateway?</summary><p>When one agent calls one or two stable APIs, a typed client is simpler. A gateway earns its place once several agents or teams share the same systems.</p></details></div>
+    </section>
     <section class="bp-sources" id="sources"><p class="bp-versions">Written with AI assistance from public sources and reviewed by the DeployReady team before publishing. General technical information, not professional advice. Spot an error? Email <a href="mailto:info@deployready.ai">info@deployready.ai</a>.</p></section>
 
     <aside class="bp-convert" aria-label="Go further">

@@ -76,12 +76,12 @@ SEO_TITLES = {
 # Search-result descriptions written for Google, where the page's own summary would be cut off.
 SEO_DESCS = {
     "/answers/will-ai-take-my-job/": "2026 research finds no rise in unemployment among AI-exposed workers, but slower hiring for young people. Check your own risk and what to do now.",
-    "/answers/ai-skills-employers-want/": "The 8 AI skills employers hire for in 2027, by role, and how to prove each one. Plus the latest data on AI pay, entry-level jobs and a 30-day plan.",
+    "/answers/ai-skills-employers-want/": "Employers want people who prompt clearly, check AI output, protect data and redesign workflows. The 8 AI skills by role, and how to prove each.",
     "/answers/use-ai-for-resume-and-job-search/": "Use AI to find the right roles, tailor your resume, align LinkedIn, get past screening and prepare for AI interviews, with prompts and 2026 hiring data.",
     "/answers/use-ai-at-work-safely/": "Personal vs work AI accounts, what you can and can't paste, the real risks with IBM breach data, and a 10-point checklist before using AI at work.",
     "/answers/learn-ai-with-no-coding/": "Free and low-cost AI courses compared, a 30-day beginner plan, five starter projects and the skills to learn first, with no coding needed.",
     "/answers/students-use-ai-without-cheating/": "What's allowed and what's cheating, seven ways to study with AI, how to disclose AI use, and how to protect yourself from AI detector mistakes.",
-    "/answers/is-ai-a-good-career/": "AI roles in demand, what they pay (BLS data), skills each needs, routes in by starting point, and an honest view of the entry-level market.",
+    "/answers/is-ai-a-good-career/": "Yes, if you like problem-solving and keep learning, though entry level is competitive. AI roles, pay from BLS data, skills and routes in.",
     "/answers/ai-for-small-business/": "Where small businesses use AI, what it costs by function, a 90-day plan, and lessons from Klarna and Air Canada. Based on 2026 survey data.",
     "/answers/what-to-automate-first-small-business/": "Score your tasks to pick your first AI automation, the usual winners, a worked ROI example, a rollout plan, and what never to automate first.",
     "/answers/ai-chatbot-for-small-business/": "When an AI chatbot is worth it, real pricing from Intercom, Zendesk and Tidio, lessons from Klarna and Air Canada, and a safe setup plan.",
