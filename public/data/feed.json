@@ -1,7 +1,87 @@
 {
-  "updated": "2026-12-30T18:29:50+00:00",
+  "updated": "2026-12-31T18:49:51+00:00",
   "count": 80,
   "items": [
+    {
+      "id": "409a095bc867",
+      "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+      "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-31T17:56:15+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Audit migrated on-premises volumes for unused provisioned capacity, since gp3 and io2 bill on size while gp3a and io2a bill on stored data.",
+          "Compare performance pricing and workload patterns before switching volume types, as the cheapest option depends on more than unused capacity."
+        ]
+      }
+    },
+    {
+      "id": "5d38687d9cc2",
+      "title": "Samsung Account AIOps: Practical use cases and expanding autonomy with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-31T15:38:20+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Scope agent permissions in stages, starting with read-only analysis and expanding to approved operations only after human-supervised validation, with humans retaining final sign-off on production changes.",
+          "Provide operators with multiple interfaces such as a web console and chat channel that route to the same orchestrator, and trace every agent action to keep operations auditable."
+        ]
+      }
+    },
+    {
+      "id": "4e230cbb3fa6",
+      "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-31T15:38:00+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Organise operational agents in a hierarchy with specialised roles for incident analysis, change tracking, security and cost work, rather than one general-purpose agent. Read the full post for the constraints and safe-expansion approach described.",
+          "Plan for dependency-spanning incidents by giving agents access to evidence across regions, accounts and microservices. Part 2 of the series covers how the system is used in practice and its next steps toward autonomy."
+        ]
+      }
+    },
+    {
+      "id": "d7759425874d",
+      "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-30T23:30:18+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Architecture",
+        "takeaways": [
+          "Run a recommendation job against your own traffic profile on a HyperPod EKS cluster to get benchmarked serving configurations before choosing deployment settings.",
+          "Pick one optimization goal (throughput, TTFT or cost) per model and compare the ranked measurements, so you can justify instance and tensor parallelism choices with data."
+        ]
+      }
+    },
+    {
+      "id": "58bff79232dc",
+      "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "published": "2026-12-30T19:26:23+00:00",
+      "news": null,
+      "teams": {
+        "score": 8,
+        "category": "Agents in Production",
+        "takeaways": [
+          "Expose operational data to agents through an MCP server with scoped, read-only access to the warehouse, and validate that answers match what analysts would compute before rollout. Measure response time and error rates from the start.",
+          "Map each agent capability to a clear business metric such as SLA breach risk or driver ranking, and track whether dispatcher decisions actually change. Use that evidence to justify expanding the tool surface."
+        ]
+      }
+    },
     {
       "id": "eaefe5acd51a",
       "title": "Dropbox transforms product launch process with AWS Quick",
@@ -1355,86 +1435,6 @@
           "Check the maturity level of each cloud option before planning production use, since the Azure and Google Cloud deployments are still in beta."
         ]
       }
-    },
-    {
-      "id": "d714817ae2f9",
-      "title": "OpenAI adds live video chat to ChatGPT",
-      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
-      "source": "TechCrunch",
-      "published": "2026-12-18T16:00:00+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "OpenAI has added a live video chat feature to ChatGPT, powered by a newly introduced model called GPT-Live-1.2. Users can now talk with the assistant through live video rather than only text or voice.",
-          "For everyday users this means the assistant can respond to what it sees through the camera in real time, which opens new ways to get help with tasks. The article provides few details beyond this, so capabilities and limits remain unclear."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "2d01740fb775",
-      "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
-      "source": "The Verge",
-      "published": "2026-12-18T13:00:03+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "Anthropic says teams of its Claude AI agents generated tens of thousands of potential biology discoveries by analyzing public genomics data. The company wants human scientists to test these hypotheses in real labs.",
-          "For everyday readers, this shows AI being used to propose scientific ideas at large scale, but every claim still needs real-world experimental verification before it counts as a discovery."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "7937d54a3be5",
-      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-      "url": "https://openai.com/index/human-oversight-of-ai-research",
-      "source": "OpenAI",
-      "published": "2026-12-18T11:30:00+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Measure how often human reviewers actually catch consequential decisions made by agents in your workflows, rather than assuming review happens because a checkpoint exists. Build that measurement into your oversight design.",
-          "Define which agent decisions require explicit human sign-off, such as experiment design or data choices, and log them so audits can verify oversight was effective."
-        ]
-      }
-    },
-    {
-      "id": "d7e1ba763c15",
-      "title": "How we built Intelligent UI in ChatGPT",
-      "url": "https://openai.com/index/how-we-built-intelligent-ui",
-      "source": "OpenAI",
-      "published": "2026-12-18T08:00:00+00:00",
-      "news": {
-        "score": 7,
-        "category": "Tools & Features",
-        "takeaways": [
-          "OpenAI describes how it built a new interface system in ChatGPT, using a new response format, a server-side compiler, a client runtime, and renderers native to each platform. The details come from the article's summary; the full text was not available.",
-          "For everyday users, this suggests ChatGPT answers may become more interactive and better tailored to each device, though the exact features are not confirmed here."
-        ]
-      },
-      "teams": null
-    },
-    {
-      "id": "3aeade938fba",
-      "title": "Introducing GPT-Live-1.2 with full-duplex video",
-      "url": "https://openai.com/index/introducing-gpt-live-1-2",
-      "source": "OpenAI",
-      "published": "2026-12-18T08:00:00+00:00",
-      "news": {
-        "score": 8,
-        "category": "Model Launches",
-        "takeaways": [
-          "OpenAI released GPT-Live-1.2, a model that processes video and audio simultaneously, so it can watch what you share while talking with you. It is available in ChatGPT and through the OpenAI API.",
-          "For everyday users, this means the assistant can respond to what it sees in real time during a conversation, rather than waiting for you to describe or upload something first."
-        ]
-      },
-      "teams": null
     }
   ]
 }
