@@ -75,7 +75,7 @@ SEO_TITLES = {
 
 # Search-result descriptions written for Google, where the page's own summary would be cut off.
 SEO_DESCS = {
-    "/answers/will-ai-take-my-job/": "2026 research finds no rise in unemployment among AI-exposed workers, but slower hiring for young people. Check your own risk and what to do now.",
+    "/answers/will-ai-take-my-job/": "2026 research finds no clear rise in unemployment among AI-exposed workers, but slower hiring for young people. Check your own risk and what to do now.",
     "/answers/ai-skills-employers-want/": "Employers want people who prompt clearly, check AI output, protect data and redesign workflows. The 8 AI skills by role, and how to prove each.",
     "/answers/use-ai-for-resume-and-job-search/": "Use AI to find the right roles, tailor your resume, align LinkedIn, get past screening and prepare for AI interviews, with prompts and 2026 hiring data.",
     "/answers/use-ai-at-work-safely/": "Personal vs work AI accounts, what you can and can't paste, the real risks with IBM breach data, and a 10-point checklist before using AI at work.",
@@ -165,7 +165,7 @@ def nav(active=""):
     {li('/toolkits/', 'Toolkit', 'toolkits')}
     {li('/about/', 'About Us', 'about')}
   </ul>
-  <a class="nav-cta" href="/#kit">Free AI Starter Kit</a>
+  <a class="nav-cta" href="/answers/will-ai-take-my-job/#check-your-own-risk-in-5-minutes">Check My Job Risk</a>
 </nav>
 """
 

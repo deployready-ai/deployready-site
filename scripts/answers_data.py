@@ -26,25 +26,25 @@ ANSWERS = [
         "updated": "December 2026",
         "modified": "2026-12-31",
         "minutes": 11,
-        "short": "Probably not in the next few years, but it will change it. The best 2026 research finds no rise in unemployment among workers most exposed to AI. The pressure shows up instead in hiring: young people starting out in AI-exposed jobs are finding it harder to get hired. Your risk depends on your tasks, not your job title. If most of your day is routine work done at a screen, start changing what you do now. If your work mixes judgment, people and expertise, AI is more likely to make you more productive than replace you.",
+        "short": "Probably not in the next few years, but it will change it. The best 2026 research finds no clear rise in unemployment among workers most exposed to AI. The pressure shows up instead in hiring: young people starting out in AI-exposed jobs are finding it harder to get hired. Your risk depends on your tasks, not your job title. If most of your day is routine work done at a screen, start changing what you do now. If your work mixes judgment, people and expertise, AI is more likely to make you more productive than replace you.",
         "body": [
             ("stats", [
                 ("71%", "of US adults expect AI to mean fewer jobs over the next 20 years, up from 64% in 2024", "Pew Research Center, 2026"),
-                ("No rise", "in unemployment among the most AI-exposed workers since late 2022", "Anthropic labor market study, March 2026"),
-                ("14%", "drop in the job-finding rate for 22–25 year-olds in AI-exposed jobs, vs 2022", "Anthropic, March 2026"),
+                ("No clear rise", "in unemployment among the most AI-exposed workers since late 2022", "Anthropic labor market study, March 2026"),
+                ("14%", "drop in the job-finding rate for 22–25 year-olds in AI-exposed jobs, vs 2022 (barely statistically significant)", "Anthropic, March 2026"),
                 ("78M", "more jobs worldwide by 2030: 170M created, 92M displaced", "WEF Future of Jobs Report 2025"),
             ]),
             ("note", "Last checked 21 December 2026. This topic moves fast: we update this page as new research comes out."),
 
             ("h", "The honest answer in one paragraph"),
-            ("p", "Fear is running well ahead of the data. Most Americans now expect AI to cost jobs, but studies of real employment data keep finding the same thing: no measurable rise in unemployment or fall in wages among the workers most exposed to AI. Anthropic's December 2026 report puts it plainly: \"AI has not visibly affected unemployment or wages.\" What has changed is the entry point. Young people trying to start careers in AI-exposed fields such as software, customer support and some office roles are being hired more slowly. So the risk today is less \"I'll be fired\" and more \"fewer people will be hired to do what I do\"."),
+            ("p", "Fear is running well ahead of the data. Most Americans now expect AI to cost jobs, but studies of real employment data keep finding the same thing: no clear rise in unemployment or fall in wages among the workers most exposed to AI. Anthropic's December 2026 report puts it plainly: \"AI has not visibly affected unemployment or wages.\" What has changed is the entry point. Young people trying to start careers in AI-exposed fields such as software, customer support and some office roles are being hired more slowly. So the risk today is less \"I'll be fired\" and more \"fewer people will be hired to do what I do\"."),
 
             ("h", "What the research shows, side by side"),
             ("table", {
                 "head": ["Source", "What it found", "What it means for you"],
                 "rows": [
                     ["Anthropic Economic Index (Dec 2026)", "No visible effect on unemployment or wages. Productivity is growing faster in AI-exposed industries, by an estimated 0.3–1 percentage points a year.", "AI is making existing workers more productive, not mainly replacing them, so far."],
-                    ["Anthropic labor market study (Mar 2026)", "No systematic increase in unemployment for highly exposed workers. A 14% drop in the job-finding rate for 22–25 year-olds in exposed jobs; no drop for workers over 25.", "Experience protects you. Entry-level hiring is where the squeeze is."],
+                    ["Anthropic labor market study (Mar 2026)", "No systematic increase in unemployment for highly exposed workers. A 14% drop in the job-finding rate for 22–25 year-olds in exposed jobs, which the authors call barely statistically significant; no drop for workers over 25.", "Experience protects you. Entry-level hiring is where the squeeze is."],
                     ["Stanford Digital Economy Lab (Aug 2026)", "Employment of 22–25 year-olds in the most AI-exposed jobs is about 19% below where it would otherwise be.", "If you're starting out in an exposed field, you need more proof of skill than graduates did five years ago."],
                     ["WEF Future of Jobs (2025)", "170 million jobs created and 92 million displaced by 2030, a net gain of 78 million. About 39% of core skills change by 2030.", "Jobs churn: tasks and skills change faster than whole occupations disappear."],
                     ["Pew Research Center (2026)", "71% of US adults expect fewer jobs over 20 years; only 5% expect more.", "Public worry is high. That's a reason to plan, not to panic."],
@@ -750,7 +750,7 @@ ANSWERS = [
         "q": "Is AI a good career choice, and which roles exist?",
         "audience": "Students & Learners",
         "updated": "December 2026",
-        "modified": "2026-12-21",
+        "modified": "2026-12-31",
         "minutes": 11,
         "short": "Yes, for people who enjoy problem-solving and keep learning, but it's more competitive at entry level than the headlines suggest. Demand and pay are strong: the US projects 35% growth for data scientists over the next decade, and jobs that ask for AI skills pay about 62% more on average. Most openings are mid-level or senior, though, and junior hiring in AI-exposed tech roles has slowed. The safest route is to combine AI skills with expertise in a field, or build a portfolio of real projects if you're going technical.",
         "body": [
@@ -763,7 +763,7 @@ ANSWERS = [
             ("note", "Last checked 21 December 2026. Pay figures are US medians from official data unless stated."),
 
             ("h", "The honest picture"),
-            ("p", "AI careers are well paid and growing, but the market has changed shape. Companies want people who can ship working AI systems, and many expect experience. Anthropic's research found a 14% drop in the job-finding rate for 22–25 year-olds in AI-exposed occupations since 2022, with no drop for older workers. At the same time, enrolment in computing majors has fallen by almost 20% since 2024, so the graduates who do push through face less competition than before. The opportunity is real for people who build proof of skill early."),
+            ("p", "AI careers are well paid and growing, but the market has changed shape. Companies want people who can ship working AI systems, and many expect experience. Anthropic's research found a 14% drop in the job-finding rate for 22–25 year-olds in AI-exposed occupations since 2022 (a barely significant result), with no drop for older workers. At the same time, enrolment in computing majors has fallen by almost 20% since 2024, so the graduates who do push through face less competition than before. The opportunity is real for people who build proof of skill early."),
 
             ("h", "Three kinds of AI career"),
             ("table", {
