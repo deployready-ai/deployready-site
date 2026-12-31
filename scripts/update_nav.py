@@ -8,8 +8,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NAV = [("/ask/", "Ask an Expert"), ("/labs/", "Learn by Doing"), ("/answers/", "Answers"), ("/radar/", "Daily AI News"), ("/thoughts/", "Deep Dives"), ("/blueprints/", "AI Blueprints"), ("/ship-it/", "Your AI Strategy Lab"), ("/toolkits/", "Toolkit"), ("/about/", "About Us")]
-FOOTER_LABELS = {"/ask/": "Ask an Expert", "/labs/": "Learn by Doing", "/answers/": "Answers", "/radar/": "Daily AI News", "/thoughts/": "Deep Dives", "/blueprints/": "AI Blueprints", "/ship-it/": "Your AI Strategy Lab", "/toolkits/": "Toolkit"}
+NAV = [("/ask/", "Ask an Expert"), ("/answers/", "Answers"), ("/blueprints/", "AI Blueprints"), ("/radar/", "Daily AI News"), ("/thoughts/", "Deep Dives"), ("/ship-it/", "AI Strategy Lab"), ("/labs/", "Learn by Doing"), ("/toolkits/", "Toolkit"), ("/about/", "About Us")]
+FOOTER_LABELS = {"/ask/": "Ask an Expert", "/labs/": "Learn by Doing", "/answers/": "Answers", "/radar/": "Daily AI News", "/thoughts/": "Deep Dives", "/blueprints/": "AI Blueprints", "/ship-it/": "AI Strategy Lab", "/toolkits/": "Toolkit"}
 NAV_UL = re.compile(r'(<ul class="nav-links"[^>]*>)(.*?)(\s*</ul>)', re.S)
 FOOTER = re.compile(r"<footer.*?</footer>", re.S)
 

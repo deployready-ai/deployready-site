@@ -156,12 +156,12 @@ def nav(active=""):
   <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
     {li('/ask/', 'Ask an Expert', 'ask')}
-    {li('/labs/', 'Learn by Doing', 'labs')}
     {li('/answers/', 'Answers', 'answers')}
+    {li('/blueprints/', 'AI Blueprints', 'blueprints')}
     {li('/radar/', 'Daily AI News', 'radar')}
     {li('/thoughts/', 'Deep Dives', 'thoughts')}
-    {li('/blueprints/', 'AI Blueprints', 'blueprints')}
-    {li('/ship-it/', 'Your AI Strategy Lab', 'shipit')}
+    {li('/ship-it/', 'AI Strategy Lab', 'shipit')}
+    {li('/labs/', 'Learn by Doing', 'labs')}
     {li('/toolkits/', 'Toolkit', 'toolkits')}
     {li('/about/', 'About Us', 'about')}
   </ul>
@@ -185,7 +185,7 @@ def footer(scripts=""):
         <li><a href="/radar/">Daily AI News</a></li>
         <li><a href="/thoughts/">Deep Dives</a></li>
         <li><a href="/blueprints/">AI Blueprints</a></li>
-        <li><a href="/ship-it/">Your AI Strategy Lab</a></li>
+        <li><a href="/ship-it/">AI Strategy Lab</a></li>
         <li><a href="/toolkits/">Toolkit</a></li>
       </ul></div>
       <div><h4>Company</h4><ul>
