@@ -1,7 +1,46 @@
 {
-  "updated": "2026-12-31T18:49:51+00:00",
+  "updated": "2027-01-01T18:53:36+00:00",
   "count": 80,
   "items": [
+    {
+      "id": "953292800cf8",
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source": "The Verge",
+      "published": "2027-01-01T16:56:47+00:00",
+      "news": {
+        "score": 7,
+        "category": "Problems & Risks",
+        "takeaways": [
+          "Anthropic, the maker of the Claude chatbot, says it accidentally sent chat titles and location data to Sift, a third-party fraud prevention company, for over two years.",
+          "For everyday users, this means private chat metadata and location information may have been shared with an outside firm without their knowledge, raising privacy concerns about AI apps."
+        ]
+      },
+      "teams": {
+        "score": 7,
+        "category": "Governance & Risk",
+        "takeaways": [
+          "Audit every third-party data integration in AI products to confirm vendors receive only the fields they genuinely need, and document the justification for each.",
+          "Treat metadata such as chat titles and device or location signals as sensitive data, and verify data-sharing settings and logs regularly to catch unintended transfers early."
+        ]
+      }
+    },
+    {
+      "id": "c0d9030908fd",
+      "title": "AI is coming up with math that even experts find strange",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "source": "TechCrunch",
+      "published": "2026-12-31T19:27:58+00:00",
+      "news": {
+        "score": 7,
+        "category": "Fixes & Breakthroughs",
+        "takeaways": [
+          "AI systems are reportedly generating novel mathematical ideas that even human experts find unusual. This suggests AI may be moving beyond recombining known knowledge into original discovery.",
+          "For everyday readers, this hints that AI could help solve long-standing problems in science and other fields. It also raises questions about how much to trust machine-generated results."
+        ]
+      },
+      "teams": null
+    },
     {
       "id": "409a095bc867",
       "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
@@ -1401,38 +1440,6 @@
         "takeaways": [
           "Evaluate the public beta Managed Agents offering against your existing agent hosting setup, checking operational responsibilities, reliability and data handling before any production use.",
           "Review the LLM Gateway beta for centralised model access, and confirm logging, cost tracking and access controls meet your governance requirements before adoption."
-        ]
-      }
-    },
-    {
-      "id": "29a958750fc6",
-      "title": "How We Built Our Design Agent",
-      "url": "https://www.langchain.com/blog/design-agent",
-      "source": "LangChain Blog",
-      "published": "2026-12-18T16:12:27+00:00",
-      "news": null,
-      "teams": {
-        "score": 7,
-        "category": "Agents in Production",
-        "takeaways": [
-          "Review how the agent harness is structured, including how tools and brand constraints are wired into the agent, before adapting the pattern to internal workflows.",
-          "Plan for brand and quality checks on generated assets, since on-brand output depends on the harness rather than the model alone."
-        ]
-      }
-    },
-    {
-      "id": "74589fc0d1dd",
-      "title": "LangSmith BYOC is now available on AWS, Azure, and Google Cloud",
-      "url": "https://www.langchain.com/blog/langsmith-byoc-aws-gc-azure",
-      "source": "LangChain Blog",
-      "published": "2026-12-18T16:12:24+00:00",
-      "news": null,
-      "teams": {
-        "score": 8,
-        "category": "Governance & Risk",
-        "takeaways": [
-          "Enterprise teams with data residency or security requirements should evaluate whether the bring-your-own-cloud deployment fits their AI observability and evaluation data controls.",
-          "Check the maturity level of each cloud option before planning production use, since the Azure and Google Cloud deployments are still in beta."
         ]
       }
     }
