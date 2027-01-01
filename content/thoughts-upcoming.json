@@ -4,7 +4,8 @@
     {
       "topic": "Context rot: why AI gets worse the more you tell it",
       "teaser": "Long chats and huge documents should make AI smarter. Often they make it worse. What is going on inside the model, and how the best teams work around it.",
-      "status": "planned"
+      "status": "drafted",
+      "slug": "find-your-rot-point-testing-context-decay"
     },
     {
       "topic": "Hallucinations: how to catch AI making things up",

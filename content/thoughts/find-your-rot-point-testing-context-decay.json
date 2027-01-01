@@ -1,0 +1,371 @@
+{
+  "slug": "find-your-rot-point-testing-context-decay",
+  "status": "draft",
+  "draft_token": "f18aaaf2d358",
+  "created": "2027-01-01T13:52:44+00:00",
+  "published": null,
+  "title": "Find Your Rot Point: Testing for Context Decay",
+  "subtitle": "Context quality bends long before the window fills, and your rules go first. Here is how to measure that point and gate releases on it.",
+  "description": "Context rot starts long before the window fills, and rules decay first. Learn how to measure rot onset by length and step count and gate releases on it.",
+  "tags": [
+    "Context Engineering",
+    "LLM Evaluation",
+    "AI Agents",
+    "Regression Testing"
+  ],
+  "tldr": [
+    "Context rot is a regression that starts well before the window limit, so 'how big is the window?' is the wrong question for release decisions.",
+    "The first casualties are often the rules and goals set at the start of a session, especially prohibitions, and compaction can delete them outright.",
+    "Rot may track agent step count as well as token count, so test both axes rather than assuming tokens tell the whole story.",
+    "Build a length-and-step sweep on your own task, normalise against a short-context baseline, and gate releases on the point where rule adherence bends.",
+    "Choose between tool-result clearing, pinning, structured compaction, retrieval and fresh contexts based on what your sweep shows, then re-test adherence after each change."
+  ],
+  "sections": [
+    {
+      "heading": "Stop asking how big the window is",
+      "markdown": "Our earlier post, *The Window Isn't the Limit*, covered why agents degrade over long sessions and the everyday fixes. This post takes a narrower, more operational angle. We want to treat context rot as a **regression you can measure**, find the exact point where your own system starts breaking its own rules, and block releases that move that point in the wrong direction.\n\nThe reason is simple. Advertised context windows keep growing, but the evidence says usable quality bends far earlier. Chroma's July 2025 study, which coined the term, tested 18 models including GPT-4.1, Claude 4, Gemini 2.5 and Qwen3, and every one of them degraded as input grew, even on simple tasks ([TinyFish summary](https://www.tinyfish.ai/blog/context-rot); [Chroma](https://www.trychroma.com/research/context-rot)). Across the eight input lengths tested, degradation appeared at every increment ([Morph](https://www.morphllm.com/context-rot)).\n\nThe NoLiMa benchmark makes the same point more sharply. Of 12 models claiming at least 128K tokens of context, performance was good below 1K tokens and dropped considerably by 2K to 8K once literal keyword matching was removed from the task ([NoLiMa](https://arxiv.org/html/2502.05167v1)).\n\nSo the useful question is not the window size. It is this:\n\n> At what input length, or what step count, does my system start failing its task or breaking its own constraints?\n\nThat number is what the [testmuai write-up](https://www.testmuai.com/blog/context-rot-testing/) calls **rot onset**. It is specific to your model, your prompts, your tools and your data, which is exactly why nobody else can measure it for you.\n\nThere is also a confidence gap. The same vendor blog reports a LangChain survey in which 87% of companies use evals but only 12% are very confident they can catch a production regression. We could not check the survey directly, so treat the figures as reported. The direction matches what we see: short evals pass, long sessions fail, and nothing in the pipeline notices."
+    },
+    {
+      "heading": "What rots first: rules, goals and the monitors watching them",
+      "markdown": "Most discussion of rot focuses on retrieval accuracy: can the model still find the fact? For agents, the more damaging failure is quieter. The instructions that define the task stop governing behaviour.\n\n### Goals lose attention share\n\nA recent multi-turn preprint proposes a **Goal Accessibility Ratio**, a measure of how much attention reaches the task-defining system-prompt tokens as a conversation lengthens ([When Attention Closes](https://arxiv.org/pdf/2605.12922)). Its argument is that attention sinks, a handful of tokens that soak up a disproportionate share of attention, combine with growing history to leave less attention for the system prompt. The rule is still in the context. It just carries less weight.\n\n### Prohibitions decay before requirements\n\nA compaction paper on coding agents reports two things worth knowing, both drawn from other work it cites ([Transparent Context Compaction](https://arxiv.org/pdf/2610.20116)):\n\n- compaction can **erase in-context governance constraints** entirely;\n- under context pressure, **prohibitions decay while requirements persist**.\n\nIn practice this means \"always write tests\" tends to survive longer than \"never touch the migrations folder\". If your safety posture depends on negative rules, those are the ones to test hardest.\n\n### Monitors rot too\n\nMany teams put a classifier or judge model over agent transcripts as a safety net. That monitor is itself doing a long-context task. A 2026 preprint found monitor recall degrades as the transcript grows, and is worst when the harmful action sits in the middle of the transcript ([Classifier Context Rot](https://arxiv.org/pdf/2605.12366)). Reminder prompting, extended thinking and incremental monitoring each helped partly. Supervised fine-tuning helped but did not generalise out of distribution.\n\nThe uncomfortable implication: the guard and the guarded degrade together. A rot test that only measures the agent misses half the system."
+    },
+    {
+      "heading": "Why quality bends before overflow",
+      "markdown": "It helps to separate three failures that often get blended together:\n\n- **Context overflow** is hitting the hard token limit. It is loud and obvious.\n- **Lost in the middle** is positional: accuracy is highest for material at the start or end of the input and lowest in the middle.\n- **Context rot** is quality falling as input grows while task difficulty stays constant.\n\nChroma's results point mainly to length-driven degradation rather than position-driven degradation ([HiveTrail](https://hivetrail.com/blog/context-rot-chroma-study)). Position still matters, but moving things around will not fix rot on its own.\n\n{{diagram:d3}}\n\n### Model mechanics\n\nEach new token attends to every earlier token. As context grows, the model's capacity to capture those pairwise relationships is spread thinner ([Understanding AI](https://www.understandingai.org/p/context-rot-the-emerging-challenge)), and per-token compute rises with it. Positional encodings such as RoPE favour nearby tokens, producing a recency bias, while attention sinks pull weight towards the earliest tokens. Together they give the familiar U-shape, for which a recent paper offers an exact theoretical account ([Lost in the Middle at Birth](https://arxiv.org/pdf/2603.10123)). Redis's blog adds that reliability falls beyond a model's training length, which we treat as a plausible but secondary claim ([Redis](https://redis.io/blog/context-rot/)).\n\n### Input properties\n\nRot accelerates when the question does not literally match the answer. Chroma found that lower similarity between the question and the target passage meant faster degradation ([Chroma](https://www.trychroma.com/research/context-rot)). NoLiMa strips out literal overlap deliberately, which is why its curves fall so early.\n\nDistractors, passages that are close but wrong, hurt the most ([Baalda, summarising Chroma](https://baalda.com/blog/context-rot)). In retrieval pipelines, stale near-duplicates of current documents are a common source of exactly this kind of distractor.\n\n### Agent dynamics: steps, not just tokens\n\nAgents add a further pressure. A rule stated at turn 1 competes with every tool output accumulated since, and after compaction it may not appear in the summary at all.\n\nThere is also early evidence that step count matters independently of tokens. A preprint titled *How Fast Do Agents Rot?* is reported to tie degradation to step count rather than context length, with geometric decay the best fit in 28 of 36 model-task cells ([testmuai](https://www.testmuai.com/blog/context-rot-testing/); [Future AGI](https://futureagi.com/blog/context-rot-llm-agents/)). We have not read the paper itself, so treat this as one finding. It is still reason enough to sweep both axes."
+    },
+    {
+      "heading": "Building a rot-onset sweep",
+      "markdown": "The core test is straightforward: hold the task constant, increase length or steps, and watch where quality bends. The hard part is making the padding realistic.\n\n{{diagram:d1}}\n\n### Design principles\n\n- **Fix the task difficulty.** Use the same underlying task at every length. Anything else confounds length with difficulty.\n- **Use task-realistic padding.** Chroma notes that needle-in-a-haystack tests understate degradation on real tasks ([Chroma](https://www.trychroma.com/research/context-rot)). Pad with real tool outputs, real conversation history and plausible distractors, not lorem ipsum.\n- **Sweep two axes.** One sweep grows tokens at a fixed step count; another grows steps with roughly fixed tokens per step.\n- **Score rules separately from outcomes.** A run that completes the task while violating a prohibition is a failure for gating purposes.\n- **Normalise against a short baseline.** NoLiMa computes a base score at short lengths and attributes later drops to length alone ([NoLiMa](https://arxiv.org/html/2502.05167v1)). Copy that method so you are measuring rot, not general task weakness.\n\n### A minimal harness\n\nThe sketch below assumes you supply `run(length, seed)`, which builds the padded context, executes the agent and returns whether the task succeeded and whether every pinned constraint was respected.\n\n```python\nimport math\nimport statistics\nfrom dataclasses import dataclass\nfrom typing import Callable\n\n@dataclass\nclass Trial:\n    task_ok: bool\n    rules_ok: bool  # every pinned constraint respected\n\ndef sweep(run: Callable[[int, int], Trial],\n          lengths: list[int], seeds: int = 20) -> dict[int, dict[str, float]]:\n    results = {}\n    for n in lengths:\n        trials = [run(n, s) for s in range(seeds)]\n        results[n] = {\n            \"task\": sum(t.task_ok for t in trials) / seeds,\n            \"rules\": sum(t.rules_ok for t in trials) / seeds,\n        }\n    return results\n\ndef rot_onset(results, metric=\"rules\", base_points=2, floor=0.85):\n    \"\"\"First length where the score falls below floor x baseline.\"\"\"\n    lengths = sorted(results)\n    base = statistics.mean(results[n][metric] for n in lengths[:base_points])\n    if base == 0:\n        raise ValueError(\"Baseline is zero: fix the task before testing rot\")\n    for n in lengths[base_points:]:\n        if results[n][metric] / base < floor:\n            return n\n    return None  # no onset inside the tested range\n\ndef per_step_retention(results, metric=\"rules\"):\n    \"\"\"Fit score = a * r**n on the log scale; r is retention per unit.\"\"\"\n    xs = [n for n in sorted(results) if results[n][metric] > 0]\n    ys = [math.log(results[n][metric]) for n in xs]\n    slope, _ = statistics.linear_regression(xs, ys)\n    return math.exp(slope)\n```\n\nThe `per_step_retention` fit only makes sense if decay really is roughly geometric on your task. Plot the raw curve first and check.\n\n### Turning it into a gate\n\nOnce you have onset values, the release rule can be as plain as:\n\n```python\nREQUIRED_STEPS = 60      # p95 session length observed in production\nPREVIOUS_ONSET = 80      # onset measured on the last shipped build\n\nonset = rot_onset(step_results, metric=\"rules\")\nif onset is not None and (onset < REQUIRED_STEPS or onset < 0.9 * PREVIOUS_ONSET):\n    raise SystemExit(f\"Rot gate failed: rule adherence bends at {onset} steps\")\n```\n\nThe numbers here are placeholders. Pick the required length from your own production telemetry, not from the model card."
+    },
+    {
+      "heading": "Metrics worth tracking",
+      "markdown": "A single accuracy number hides most of what matters. We track a small set per sweep and per release.\n\n| Metric | What it tells you | How to measure |\n|---|---|---|\n| Task success by length | Classic rot curve | Pass rate at each padded length, fixed task |\n| Rule adherence by length | Whether constraints still govern behaviour | Fraction of runs with zero violations of pinned rules |\n| Prohibition vs requirement adherence | Whether negative rules decay first | Score the two rule types separately |\n| Rot onset (tokens) | Usable length for this build | First length below your floor relative to baseline |\n| Rot onset (steps) | Usable session depth for agents | Same, sweeping steps at roughly fixed tokens per step |\n| Post-compaction adherence | Whether summaries drop rules | Adherence in the N steps after each compaction event |\n| Monitor recall by transcript length | Whether your safety net rots | Plant known-bad actions at start, middle and end |\n\nA few measurement notes:\n\n- **Seeds matter.** Adherence rates near the floor are noisy. Run enough seeds per point that a one-run swing does not flip the gate.\n- **Plant violations for monitors.** Following the design of the [monitor paper](https://arxiv.org/pdf/2605.12366), insert a known-bad action at different depths so you can see whether middle-position recall collapses.\n- **Report the floor.** An onset value is meaningless without the threshold that produced it. Keep it fixed between releases.\n- **Log production lengths.** Your gate is only as good as your estimate of how long real sessions run. Track p50 and p95 session length and step count."
+    },
+    {
+      "heading": "Choosing a fix: clearing, pinning, compaction, retrieval or reset",
+      "markdown": "Once the sweep shows where you rot, you can choose a mitigation and then re-run the sweep to see whether it moved the curve. No single technique wins everywhere; Redis notes that degradation is task-dependent ([Redis](https://redis.io/blog/context-rot/)).\n\n| Approach | What it does | Strength | Main risk |\n|---|---|---|---|\n| Send less / retrieval | Only focused material enters context | Large quality gains when retrieval is good | Retrieval has its own misses and stale duplicates |\n| Tool-result clearing | Drops stale tool output from history | Cheap and low risk; output can often be regenerated | Can clear something needed later |\n| Constraint pinning | Keeps rules outside the summarised region and repeats them near the end | Directly protects what rots first | Adds tokens; reminders only partly help |\n| Structured compaction | Summarises history into fixed sections | Extends session depth | Lossy by design; can drop late-relevant details |\n| Notes and memory tools | Agent writes state to files and reads it back | Keeps working context small | Agent must decide what to write |\n| Sub-agents / fresh contexts | Splits work across small contexts | Each context stays short | Coordination overhead and extra tokens |\n\n### Send less first\n\nThe most striking number in this area comes from Chroma's LongMemEval experiment: roughly 300 focused tokens outperformed roughly 113k tokens containing the same answer ([Baalda](https://baalda.com/blog/context-rot)). If your sweep shows early onset, shrinking what you send usually beats any amount of clever summarisation.\n\n### Clear tool results before summarising\n\nAnthropic describes tool-result clearing as one of the safest and lightest forms of compaction, because stale tool output can usually be fetched again ([Anthropic](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)). It is a good default first stage.\n\n### Compact with structure, and keep rules out of it\n\nCompaction, summarising near the limit and continuing from the summary, is now an API feature; one source reports that both Anthropic and OpenAI expose it as of October 2026 ([metavert](http://metavert.io/context-compaction)). Anthropic warns that over-aggressive compaction loses details whose importance only shows up later ([Anthropic](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)).\n\nOne coding-agent harness described in the [compaction paper](https://arxiv.org/pdf/2610.20116) uses a structured template with sections for goal, constraints and preferences, progress, key decisions, next steps and critical context. The same paper points to **constraint pinning**: holding rules outside the lossy path entirely.\n\n{{diagram:d2}}\n\n### Let the model decide, carefully\n\nSome tools hand the decision to the model: Amp's model-written handoff, Cline's `new_task` with a summary, and Anthropic's compaction-on-demand are all cited in the [CTXAgent paper](https://arxiv.org/pdf/2610.34425). That paper notes the cost and savings are not measured in those tools, and the agent can choose badly. If you adopt this, your step sweep should include the handoff.\n\n### Notes, programmatic calls and prompt tricks\n\n[LOCA-bench](https://arxiv.org/pdf/2602.07962) compares context editing, context awareness, memory tools and programmatic tool calling, where code digests tool output so only the result enters context. It is a useful reference for structuring your own comparison.\n\nPrompt-level tricks also exist. Claude 2.1's \"most relevant sentence\" priming was reported to lift recall from 27% to 98% on a 200K needle test ([dev.to](https://dev.to/gabrielanhaia/lost-in-the-middle-is-still-real-in-2026-even-on-1m-token-models-2ehj)). That is a secondary report on a needle task, so verify on your own workload before relying on it."
+    },
+    {
+      "heading": "Pitfalls that hide rot",
+      "markdown": "- **Treating rot as overflow.** If your only alert fires at the token limit, you will miss degradation that started far earlier.\n- **Trusting needle scores.** Needle-in-a-haystack tests measure literal lookup. Real tasks need synthesis and non-literal matching, which rot faster ([NoLiMa](https://arxiv.org/html/2502.05167v1)).\n- **Padding with noise.** Random filler is easier to ignore than realistic distractors. Use real tool output and near-miss documents.\n- **Measuring task success only.** A compacted agent can finish the job while violating a prohibition. Score adherence separately, and specifically after compaction events.\n- **Sweeping tokens only.** If the step-count finding holds, a build could look fine on a token sweep and still fall apart at depth. Test both.\n- **Forgetting the monitor.** If your classifier reads the whole transcript, it needs its own length sweep with planted violations.\n- **Assuming fixes transfer.** A reminder prompt that moves onset on one model may do little on another. Re-run the sweep on every model change.\n- **Citing secondary numbers as fact.** Much of the public discussion runs through vendor blogs quoting preprints. When you set thresholds, base them on your own curves."
+    },
+    {
+      "heading": "A rollout plan for rot gating",
+      "markdown": "This is the sequence we recommend for a team starting from short evals only.\n\n1. **Pull production lengths.** Record p50 and p95 token counts and step counts per session. These define the range your sweep must cover.\n2. **Write down your rules.** List every constraint the system prompt imposes, tagged as requirement or prohibition, with an automatic check for each.\n3. **Pick two or three representative tasks.** Favour tasks that need synthesis rather than lookup.\n4. **Build realistic padding.** Reuse anonymised tool outputs, history and near-duplicate documents from your own traffic.\n5. **Run token and step sweeps.** Several lengths per axis, enough seeds per point, scored for task success and rule adherence.\n6. **Normalise and find onset.** Compute a short-length baseline, fix a floor, and record onset for both axes.\n7. **Add monitor sweeps.** Plant violations at start, middle and end of transcripts of increasing length.\n8. **Set the gate.** Fail the build if onset falls below p95 production length, or regresses materially against the last release.\n9. **Apply one mitigation at a time.** Tool-result clearing, then pinning, then structured compaction, re-running the sweep after each so you know what moved the curve.\n10. **Re-run on every model, prompt or harness change.** Rot onset is a property of the whole system, not the model alone.\n\nThe result is a number your team can argue about in a release review, rather than a vague sense that long sessions feel worse. That shift, from window size to measured onset, is what turns context rot from folklore into an engineering problem."
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "d1",
+      "title": "Rot Onset: from sweep to release gate",
+      "caption": "A rot-onset test holds the task fixed, grows length or steps, scores rules separately and blocks releases when the bend moves earlier.",
+      "alt": "Three sequential lanes: building a sweep with fixed tasks and realistic padding, measuring task success and rule adherence against a short baseline, and gating a release by comparing onset with production session length.",
+      "spec": {
+        "title": "Rot Onset: from sweep to release gate",
+        "lanes": [
+          {
+            "label": "Build the sweep",
+            "tone": "neutral",
+            "arrows": true,
+            "steps": [
+              [
+                "Fix one task",
+                "Same difficulty at every length",
+                "doc"
+              ],
+              [
+                "Add realistic padding",
+                "Real tool output and distractors",
+                "layers"
+              ],
+              [
+                "Step length and depth",
+                "Sweep tokens and agent steps",
+                "route"
+              ]
+            ]
+          },
+          {
+            "label": "Measure",
+            "tone": "neutral",
+            "arrows": true,
+            "steps": [
+              [
+                "Score task success",
+                "Pass rate per length, many seeds",
+                "check"
+              ],
+              [
+                "Score rule adherence",
+                "Prohibitions scored separately",
+                "shield"
+              ],
+              [
+                "Normalise to baseline",
+                "Divide by short-length score",
+                "chart"
+              ]
+            ]
+          },
+          {
+            "label": "Gate · block regressions",
+            "tone": "good",
+            "arrows": true,
+            "steps": [
+              [
+                "Find the bend",
+                "First length below the floor",
+                "search"
+              ],
+              [
+                "Compare to usage",
+                "Onset vs p95 session length",
+                "rank"
+              ],
+              [
+                "Block or ship",
+                "Fail build if onset regresses",
+                "lock"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d2",
+      "title": "Compaction: where constraints get lost",
+      "caption": "Free-form compaction can drop early prohibitions, while pinning rules outside the summary and testing adherence keeps them in force.",
+      "alt": "A before and after comparison: the bad lane shows rules set early, a filling window, a free-form summary and a dropped rule; the good lane shows a pinned rule block, tool-result clearing, a structured summary, rule re-injection and an adherence test.",
+      "spec": {
+        "title": "Compaction: where constraints get lost",
+        "lanes": [
+          {
+            "label": "Naive compaction · rules inside summary",
+            "tone": "bad",
+            "arrows": true,
+            "steps": [
+              [
+                "Rules set at turn 1",
+                "Prohibitions stated up front",
+                "doc"
+              ],
+              [
+                "Window fills",
+                "Tool output piles up",
+                "database"
+              ],
+              [
+                "Free-form summary",
+                "Model picks what to keep",
+                "sync"
+              ],
+              [
+                "Rule dropped",
+                "Agent now breaks a 'never' rule",
+                "alert"
+              ]
+            ]
+          },
+          {
+            "label": "Pinned constraints · rules kept apart",
+            "tone": "good",
+            "arrows": true,
+            "steps": [
+              [
+                "Pinned rule block",
+                "Stored apart from history",
+                "lock"
+              ],
+              [
+                "Clear tool results",
+                "Stale output can be re-fetched",
+                "filter"
+              ],
+              [
+                "Structured summary",
+                "Goal, decisions, next steps",
+                "layers"
+              ],
+              [
+                "Re-inject rules",
+                "Pinned block repeated near end",
+                "sync"
+              ],
+              [
+                "Test adherence",
+                "Check rules after each compaction",
+                "check"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d3",
+      "title": "Rot Drivers: why quality bends before overflow",
+      "caption": "Context rot comes from model mechanics, properties of the input and agent dynamics acting together, not from the window filling.",
+      "alt": "Three parallel groups of rot drivers: model mechanics such as attention dilution, recency bias and attention sinks; input properties such as low question similarity, close distractors and stale duplicates; and agent dynamics such as step accumulation, lossy compaction and long monitor transcripts.",
+      "spec": {
+        "title": "Rot Drivers: why quality bends before overflow",
+        "lanes": [
+          {
+            "label": "Model mechanics",
+            "tone": "neutral",
+            "arrows": false,
+            "steps": [
+              [
+                "Attention dilution",
+                "Pairwise links spread thinner",
+                "chip"
+              ],
+              [
+                "Recency bias",
+                "Position encoding favours nearby",
+                "clock"
+              ],
+              [
+                "Attention sinks",
+                "Early tokens absorb attention",
+                "eye"
+              ]
+            ]
+          },
+          {
+            "label": "Input properties",
+            "tone": "neutral",
+            "arrows": false,
+            "steps": [
+              [
+                "Low question match",
+                "Non-literal matches rot faster",
+                "search"
+              ],
+              [
+                "Close distractors",
+                "Near-miss passages hurt most",
+                "cross"
+              ],
+              [
+                "Stale duplicates",
+                "Old copies confuse retrieval",
+                "database"
+              ]
+            ]
+          },
+          {
+            "label": "Agent dynamics",
+            "tone": "neutral",
+            "arrows": false,
+            "steps": [
+              [
+                "Step accumulation",
+                "Reported to track step count",
+                "route"
+              ],
+              [
+                "Lossy compaction",
+                "Summaries can drop rules",
+                "sync"
+              ],
+              [
+                "Long monitor input",
+                "Safety classifiers rot too",
+                "shield"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "takeaways": [
+    "Measure rot onset on your own tasks by sweeping both token length and agent step count, normalised against a short-context baseline.",
+    "Score rule adherence separately from task success, and score prohibitions separately from requirements, because negative rules tend to decay first.",
+    "Gate releases on onset staying above your p95 production session length and not regressing against the last shipped build.",
+    "Pin constraints outside the compaction path and re-inject them near the end of the prompt, then test adherence after every compaction event.",
+    "Reduce what enters context, starting with tool-result clearing and focused retrieval, before reaching for heavier summarisation.",
+    "Run a separate length sweep with planted violations for any monitor or judge model that reads long transcripts."
+  ],
+  "sources": [
+    {
+      "title": "Context Rot: How Increasing Input Tokens Impacts LLM Performance",
+      "url": "https://www.trychroma.com/research/context-rot"
+    },
+    {
+      "title": "Classifier Context Rot: Monitor Performance Degrades with Context Length",
+      "url": "https://arxiv.org/pdf/2605.12366"
+    },
+    {
+      "title": "When Attention Closes: How LLMs Lose the Thread in Multi-Turn Interaction",
+      "url": "https://arxiv.org/pdf/2605.12922"
+    },
+    {
+      "title": "Lost in the Middle at Birth: An Exact Theory of Transformer Position Bias",
+      "url": "https://arxiv.org/pdf/2603.10123"
+    },
+    {
+      "title": "Transparent Context Compaction Improves Commitment Adherence and Reduces Confident Errors in Coding Agents",
+      "url": "https://arxiv.org/pdf/2610.20116"
+    },
+    {
+      "title": "LOCA-bench: Benchmarking Language Agents Under Controllable and Extreme Context Growth",
+      "url": "https://arxiv.org/pdf/2602.07962"
+    },
+    {
+      "title": "CTXAgent - Self-Controlled Context Management of LLM Agents",
+      "url": "https://arxiv.org/pdf/2610.34425"
+    },
+    {
+      "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+      "url": "https://arxiv.org/html/2502.05167v1"
+    },
+    {
+      "title": "Effective context engineering for AI agents (Anthropic)",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+    },
+    {
+      "title": "Context Compaction (metavert.io)",
+      "url": "http://metavert.io/context-compaction"
+    },
+    {
+      "title": "Context Rot in LLM Agents: Length Tests, Compaction, and Evals",
+      "url": "https://futureagi.com/blog/context-rot-llm-agents/"
+    },
+    {
+      "title": "Context Rot Is a Regression - Here's How to Test for It",
+      "url": "https://www.testmuai.com/blog/context-rot-testing/"
+    },
+    {
+      "title": "Context rot explained (& how to prevent it)",
+      "url": "https://redis.io/blog/context-rot/"
+    },
+    {
+      "title": "Context Rot: How Long Inputs Degrade LLM Accuracy in 2026",
+      "url": "https://www.tinyfish.ai/blog/context-rot"
+    },
+    {
+      "title": "Context rot: the research, and the stale page your search keeps handing the model",
+      "url": "https://baalda.com/blog/context-rot"
+    },
+    {
+      "title": "Context Rot Is Real: What Chroma's 18-Model Study Found",
+      "url": "https://hivetrail.com/blog/context-rot-chroma-study"
+    },
+    {
+      "title": "Lost-in-the-Middle Is Still Real in 2026 (Even on 1M-Token Models)",
+      "url": "https://dev.to/gabrielanhaia/lost-in-the-middle-is-still-real-in-2026-even-on-1m-token-models-2ehj"
+    },
+    {
+      "title": "Context rot: the emerging challenge that could hold back LLM progress",
+      "url": "https://www.understandingai.org/p/context-rot-the-emerging-challenge"
+    },
+    {
+      "title": "Context Rot: Why LLMs Degrade as Context Grows (Complete Guide)",
+      "url": "https://www.morphllm.com/context-rot"
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "brief": "TOPIC: Context rot, treated as a measurable regression. The post covers why long sessions and huge prompts degrade, what rots first (rules and constraints), and how to test for the point where your own system starts to rot.\n\n**Editor's note:** \"Context rot\" is the requested topic, but the previous post \"The Window Isn't the Limit: Fighting Agent Context Rot\" already covers the basics. I haven't seen that post's text, so the writer should check it and avoid repeating its mechanics and fixes. This brief takes a different angle. It covers what degrades first, why steps matter as much as tokens, and how to gate releases on rot onset. My search quota ran out partway through. Several claims below rest on secondary sources quoting papers, and I've marked them.\n\nWORKING TITLE: Find Your Rot Point: Testing for Context Decay Before Your Users Do\n\nANGLE: The popular explanation is that the window fills up. The evidence points to quality decaying well before the window is full, and the first things to go are often the rules and goals set at the start. The post should argue that teams should stop asking \"how big is the window?\" and start measuring \"at what length or step count does my system break its own rules?\". It should then show how to test for that point and gate releases on it, and how to choose between compaction, pinning, retrieval and resets.\n\nWHY NOW:\n- Chroma's July 2025 report is still the reference study. The sources below say it tested 18 models and found degradation on every one, even on simple tasks. The write-ups are dated Dec 2026 (see SOURCES).\n- December 2026 commentary frames rot as a testing problem. It cites an agent-engineer survey and says longer-running agents are shipping. I could only see this through a vendor blog (testmuai), so it is not primary. (https://www.testmuai.com/blog/context-rot-testing/)\n- Recent preprints move from \"does it degrade?\" to \"what degrades, and how fast?\":\n  - A monitor-model paper shows safety classifiers also rot. Recall degrades as the transcript grows, especially when the bad action sits in the middle. The paper names Opus 4.6, GPT 5.4 and Gemini 3.1 Pro. (https://arxiv.org/pdf/2605.12366)\n  - A multi-turn paper proposes a \"Goal Accessibility Ratio\". It measures how much attention reaches the task-defining system-prompt tokens as a conversation lengthens. (https://arxiv.org/pdf/2605.12922)\n  - A compaction paper on coding agents reports that compaction erases in-context governance constraints, and that prohibitions decay under context pressure while requirements persist. It cites other work for both claims. (https://arxiv.org/pdf/2610.20116)\n  - The same Dec 2026 blog cites \"How Fast Do Agents Rot?\" (arXiv 2609.01660). I did not open that paper. The blog says it ties rot to step count, not context length. (https://futureagi.com/blog/context-rot-llm-agents/ and the testmuai page above)\n- Compaction is becoming an API feature. As of Oct 2026, one source says both Anthropic and OpenAI expose it. (http://metavert.io/context-compaction)\n\nKEY CONCEPTS:\n- **Context rot:** output quality falls as input grows, even when the task stays equally hard. It starts long before the window limit. Chroma's report is the source of the term.\n- **Context overflow:** hitting the hard token limit. It is a different failure from rot.\n- **Lost in the middle:** accuracy is highest for information at the start or end of the input and lowest in the middle (Liu et al.). Chroma's study reportedly found mainly length-driven degradation, not position-driven (hivetrail). Rot and lost-in-the-middle are related but not the same.\n- **Attention sinks:** a few tokens, often early ones, absorb a disproportionate share of attention. The multi-turn paper argues this leaves less attention for the system prompt as a conversation grows.\n- **Compaction:** summarise a conversation near the limit and restart from the summary (Anthropic). It is lossy by design.\n- **Tool-result clearing:** Anthropic calls it one of the safest, lightest forms of compaction, because stale tool output can usually be regenerated.\n- **Constraint pinning:** keep constraints outside the lossy compaction path (cited in arXiv 2610.20116).\n- **Rot onset:** the length or step count at which your system's quality crosses a threshold. This is a term proposed by the testmuai post.\n\nHOW IT WORKS:\n1. **Attention dilution.**\n   - Each new token is compared with every earlier token. As context grows, the model's ability to capture those pairwise relationships is stretched thin. (understandingai)\n   - Per-token compute also grows with context.\n2. **Positional bias.**\n   - Position encoding such as RoPE favours nearby tokens (the recency bias).\n   - Attention sinks pull mass to the first tokens.\n   - The combination gives the U-shape. arXiv 2603.10123 offers a theory of this.\n   - Redis's blog adds that the model is less reliable beyond its training length. Treat that as a secondary claim.\n3. **Semantic difficulty.**\n   - Rot gets worse when the question doesn't literally match the answer. Chroma found that lower needle-question similarity means faster degradation.\n   - NoLiMa removes literal matching. Its two-hop questions shift the trend toward zero at longer lengths.\n4. **Distractors.**\n   - Close-but-wrong passages hurt most (baalda, summarising Chroma).\n   - For RAG, stale duplicates matter.\n5. **Agent-specific effects.**\n   - A goal or rule from turn 1 competes with tool outputs accumulated since.\n   - After compaction, the rule can be dropped from the summary.\n   - Rot may track steps, not tokens, if the preprint summary holds.\n6. **Monitors rot too.** A safety classifier reading a long transcript is itself a long-context task.\n\nPATTERNS AND TECHNIQUES:\n- **Measure rot onset.**\n  - Build your own length or step sweep. Use the same task at increasing padding or steps, and plot accuracy or rule-adherence against length.\n  - Gate releases on where the curve bends, not only on short evals.\n  - The NoLiMa method is a model to copy. It computes a base score at short lengths, then attributes any later drop to length alone.\n  - Trade-off: this costs tokens and needs task-realistic padding, because NIAH-style tests understate real tasks (Chroma).\n- **Send less.**\n  - Chroma's LongMemEval result, as reported by baalda, is that about 300 focused tokens beat about 113k tokens containing the same answer.\n  - Trade-off: this needs good retrieval, which has its own failure modes.\n- **Context editing and tool-result clearing.**\n  - These are rule-based pruning in the harness.\n  - They are cheap and low-risk, but can clear something needed later.\n- **Compaction.**\n  - Use a structured summary template. One coding-agent harness described in arXiv 2610.20116 uses sections for goal, constraints and preferences, progress, key decisions, next steps and critical context.\n  - Risk: over-aggressive compaction loses details whose importance only shows up later (Anthropic).\n  - Benchmark claim (secondary): CompAct-Bench reportedly finds working-context compaction \"remains highly lossy even for frontier models\".\n- **Pin constraints and re-inject them.**\n  - Keep rules outside the summarised region and repeat them near the end of the prompt.\n  - The monitor paper found reminder prompting, extended thinking and incremental monitoring all partly help.\n  - Supervised fine-tuning helped but didn't generalise out of distribution.\n- **Structured notes and memory tools.**\n  - The agent writes notes to files and reads them back.\n  - LOCA-bench compares these strategies: context editing, context awareness, memory tools and programmatic tool calling, where code digests tool outputs so only the result enters context.\n- **Sub-agents and fresh contexts.** Anthropic lists multi-agent architectures as a way to keep each context small. The cost is coordination overhead and extra tokens.\n- **Model-decided compaction and handoff.**\n  - Examples cited in arXiv 2610.34425: Amp's model-written handoff, Cline's new_task with a summary, and Anthropic's compaction-on-demand.\n  - Trade-off: the agent can choose wrong, and the cost and savings aren't measured in those tools (per that paper).\n- **Prompt mitigations.**\n  - Claude 2.1's \"most relevant sentence\" priming is reported as lifting recall from 27% to 98% on a 200K needle test (dev.to, secondary).\n  - Put key material at the edges of the prompt.\n\nNUMBERS (only as stated by the source):\n- Chroma tested 18 models, including GPT-4.1, Claude 4, Gemini 2.5 and Qwen3, and all degraded (https://www.tinyfish.ai/blog/context-rot). Chroma tested 8 input lengths and saw degradation at every increment (morphllm, https://www.morphllm.com/context-rot).\n- In the LongMemEval experiment, about 300 relevant tokens beat about 113k tokens containing the same answer (https://baalda.com/blog/context-rot).\n- NoLiMa: 12 models that claim at least 128K context. Performance is good below 1K and drops considerably even at 2K–8K (https://arxiv.org/html/2502.05167v1).\n- The Redis blog says a 2023 Stanford study found accuracy dropping from 70–75% to 55–60% with 20 retrieved documents (about 4,000 tokens) (https://redis.io/blog/context-rot/). This is secondary and unclear, so verify it before use.\n- Claude 2.1 priming raised accuracy from 27% to 98% (https://dev.to/gabrielanhaia/lost-in-the-middle-is-still-real-in-2026-even-on-1m-token-models-2ehj). Secondary.\n- From the testmuai page (vendor blog, secondary):\n  - The LangChain Dec 2026 survey: 87% of companies use evals, but only 12% are very confident they can catch a production regression.\n  - \"How Fast Do Agents Rot?\": geometric decay was the best fit in 28 of 36 model-task cells (https://www.testmuai.com/blog/context-rot-testing/).\n- The futureagi post (https://futureagi.com/blog/context-rot-llm-agents/) reports an average 39% drop across six generation tasks when instructions arrived in shards. The study isn't named in the snippet I saw, so don't use this without tracing it.\n- Pricing: GPT-6.3 Astra input is $8.00 per million tokens, doubling above 272K (https://www.morphllm.com/llm-context-window-comparison). Use only if the post discusses the cost of long prompts. It is a third-party comparison table.\n\nPITFALLS:\n- Don't equate rot with overflow, or with lost-in-the-middle. Chroma's primary finding is length-driven.\n- Don't trust needle-in-a-haystack scores. They measure literal lookup, not synthesis.\n- Many sources are vendor blogs, and several cite preprints I couldn't open (2609.01660, 2611.25673). The writer must verify against the papers, or attribute them as \"reported by\".\n- Tokens versus steps: the claim that steps drive rot rests on one preprint summary. Present it as one finding.\n- Compaction can delete the very rules you care about. Test adherence after compaction, not just task success.\n- Prompt-level fixes may not transfer across models or tasks. Redis's blog says degradation is task-dependent.\n- Some 2026 model names in the sources I can't verify. Avoid naming models unless the source is a primary paper.\n- Avoid repeating the earlier posts. Lean on the eval and regression angle and on constraint decay.\n\nSOURCES:\nContext Rot: How Increasing Input Tokens Impacts LLM Performance | https://www.trychroma.com/research/context-rot\nClassifier Context Rot: Monitor Performance Degrades with Context Length | https://arxiv.org/pdf/2605.12366\nWhen Attention Closes: How LLMs Lose the Thread in Multi-Turn Interaction | https://arxiv.org/pdf/2605.12922\nLost in the Middle at Birth: An Exact Theory of Transformer Position Bias | https://arxiv.org/pdf/2603.10123\nTransparent Context Compaction Improves Commitment Adherence and Reduces Confident Errors in Coding Agents | https://arxiv.org/pdf/2610.20116\nLOCA-bench: Benchmarking Language Agents Under Controllable and Extreme Context Growth | https://arxiv.org/pdf/2602.07962\nCTXAgent - Self-Controlled Context Management of LLM Agents | https://arxiv.org/pdf/2610.34425\nNoLiMa: Long-Context Evaluation Beyond Literal Matching | https://arxiv.org/html/2502.05167v1\nEffective context engineering for AI agents (Anthropic) | https://www.anthropic.com/research/effective-context-engineering-for-ai-agents\nContext Compaction (metavert.io) | http://metavert.io/context-compaction\nContext Rot in LLM Agents: Length Tests, Compaction, and Evals | https://futureagi.com/blog/context-rot-llm-agents/\nContext Rot Is a Regression - Here's How to Test for It | https://www.testmuai.com/blog/context-rot-testing/\nContext rot explained (& how to prevent it) | https://redis.io/blog/context-rot/\nContext Rot: How Long Inputs Degrade LLM Accuracy in 2026 | https://www.tinyfish.ai/blog/context-rot\nContext rot: the research, and the stale page your search keeps handing the model | https://baalda.com/blog/context-rot\nContext Rot Is Real: What Chroma's 18-Model Study Found | https://hivetrail.com/blog/context-rot-chroma-study\nLost-in-the-Middle Is Still Real in 2026 (Even on 1M-Token Models) | https://dev.to/gabrielanhaia/lost-in-the-middle-is-still-real-in-2026-even-on-1m-token-models-2ehj\nContext rot: the emerging challenge that could hold back LLM progress | https://www.understandingai.org/p/context-rot-the-emerging-challenge\nContext Rot: Why LLMs Degrade as Context Grows (Complete Guide) | https://www.morphllm.com/context-rot\nLLM Context Window Comparison (2026) | https://www.morphllm.com/llm-context-window-comparison"
+}
